@@ -35,7 +35,7 @@ module SlashCommands
       options: [opt('category', 'Shop aisle', choices: choices('weapon', 'armor', 'accessory', 'potions'))] },
     { name: 'buy', description: 'Buy an item from the shop', options: [opt('item', 'Item name', required: true)] },
     { name: 'sell', description: 'Sell an item from your pack', options: [opt('item', 'Item name', required: true)] },
-    { name: 'cursedshop', description: 'Re-summon living gear you have torn free before (free)' },
+    { name: 'cursedshop', description: 'Covar: reclaim torn living gear, or buy his seam ripper' },
     { name: 'equipment', description: 'View your gear, trophy, and inventory' },
     { name: 'equip', description: 'Equip an item', options: [opt('item', 'Item name', required: true)] },
     { name: 'unequip', description: 'Unequip an item', options: [opt('item', 'Item name', required: true)] },

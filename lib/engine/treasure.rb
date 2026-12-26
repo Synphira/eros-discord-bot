@@ -248,6 +248,15 @@ module Engine
         backlash: 'The whip coils back and lashes *you* — suddenly you are desperate to please your enemies!',
         condition: { key: 'submissive_urge', name: 'Submissive Urge', floors: 2,
                      effects: { 'submission' => 2, 'strength' => -1, 'flee_bonus' => -0.15 } }
+      },
+      "Covar's Seam Ripper" => {
+        pliant: 0.10,
+        pliant_cap: 0.40,
+        hit: 'The seam ripper unpicks the %<name>s\'s guard — they grow easier to satisfy _(satisfy +%<pct>s%% this fight)_.',
+        backlash_chance: 0.25,
+        backlash_lust: 12,
+        backlash: 'The living edge turns in your hand and opens a seam in your own composure. Lust **+%<lust>s** (now %<now>s).',
+        condition: { key: 'opened_seam', name: 'Opened Seam', floors: 2, effects: { 'lust_mult' => 1.1 } }
       }
     }.freeze
 
@@ -304,8 +313,26 @@ module Engine
       MIMIC_TEMPLATES + EVENT_MIMICS
     end
 
+    # Sold only by Covar, and only after the dress restoration puts the
+    # Original on him. Kept out of chest drops and the 24-piece collection.
+    COVAR_SEAM_RIPPER = {
+      name: "Covar's Seam Ripper",
+      description: 'A tailor\'s blade Covar kept from the restoration. The edge is alive, and it remembers the dress it helped re-teach.',
+      type: 'weapon',
+      slot: 'weapon',
+      stat_modifiers: { 'damage' => 5, 'agility' => 1, 'appearance' => 3 },
+      violation_type: 'seam',
+      removal_cost: 22,
+      rarity: 5,
+      cost: 160
+    }.freeze
+
+    def covar_exclusive_templates
+      [COVAR_SEAM_RIPPER]
+    end
+
     def template_for(name)
-      all_mimic_templates.find { |t| t[:name] == name.to_s }
+      (all_mimic_templates + covar_exclusive_templates).find { |t| t[:name] == name.to_s }
     end
 
     # Cursed gear only binds a delver whose content toggles allow its theme,
@@ -439,8 +466,58 @@ module Engine
         stat_modifiers: { 'resistance' => 4, 'max_hp' => 10, 'lust_resist' => 1, 'appearance' => 1 } }
     ].freeze
 
+    def covar_exclusive_price(player)
+      raw = [(COVAR_SEAM_RIPPER[:cost] * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      player.lp_price(raw)
+    end
+
+    def covar_exclusive_visible?(player)
+      return true if Engine::Residents.vex_restored?(player)
+      return true if player.cursed_shop_unlocked?(COVAR_SEAM_RIPPER[:name])
+
+      item = ::Equipment.first(name: COVAR_SEAM_RIPPER[:name])
+      item && player.owns_equipment?(item.id)
+    end
+
+    def buy_covar_exclusive!(player)
+      sync_to_db!
+      tpl = COVAR_SEAM_RIPPER
+      item = ::Equipment.first(name: tpl[:name])
+      return { ok: false, message: 'That blade is not on the counter.' } unless item
+
+      unless Engine::Residents.vex_restored?(player)
+        return { ok: false, message: 'Covar only sells that blade after the dress is whole and on him.' }
+      end
+      if player.owns_equipment?(item.id)
+        return { ok: false, message: "You already own **#{item.name}**." }
+      end
+      if player.cursed_shop_unlocked?(item.name)
+        return { ok: false, message: "**#{item.name}** is already yours to call back for free." }
+      end
+
+      block = template_block_reason(player, tpl)
+      return { ok: false, message: "**#{item.name}** is sealed — #{block}." } if block
+
+      price = covar_exclusive_price(player)
+      unless player.spend_lp!(price, already_priced: true)
+        return { ok: false, message: "Covar wants **#{price} LP** for **#{item.name}**. You have #{player.lp}." }
+      end
+
+      grant = player.grant_equipment!(item)
+      unless grant[:ok]
+        player.refund_lp!(price) if price.positive?
+        return grant
+      end
+
+      player.remember!('mimics_removed', item.name)
+      { ok: true,
+        message: "Covar lays **#{item.name}** in your hands. The edge shifts, pleased to be held. " \
+                 "\"Restoration special,\" he says. \"It only leaves this counter for the delver who put the dress on me.\" " \
+                 "_(**#{price} LP**.)_\n#{grant[:message]}" }
+    end
+
     def sync_to_db!
-      (MIMIC_TEMPLATES + EVENT_MIMICS + BASIC_GEAR + CHEST_FINDS).each do |tpl|
+      (MIMIC_TEMPLATES + EVENT_MIMICS + BASIC_GEAR + CHEST_FINDS + covar_exclusive_templates).each do |tpl|
         item = ::Equipment.find_or_create(name: tpl[:name]) do |e|
           apply_template!(e, tpl)
         end

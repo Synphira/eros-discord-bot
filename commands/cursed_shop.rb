@@ -76,6 +76,10 @@ module Commands
                    "**#{label}** page **#{page + 1}/#{pages}**"
         )
 
+        if category == 'weapon' && page.zero?
+          attach_covar_exclusive(c, player, event.user.id)
+        end
+
         if page_items.empty?
           c.text_display(content: '_Nothing stirs in this aisle._')
         else
@@ -258,6 +262,58 @@ module Commands
       bedroom(event, notice: notice)
     end
 
+    def attach_covar_exclusive(container, player, owner_id)
+      return unless Engine::Treasure.covar_exclusive_visible?(player)
+
+      Engine::Treasure.sync_to_db!
+      item = ::Equipment.first(name: Engine::Treasure::COVAR_SEAM_RIPPER[:name])
+      return unless item
+
+      owned = player.owns_equipment?(item.id)
+      unlocked = player.cursed_shop_unlocked?(item.name)
+      price = Engine::Treasure.covar_exclusive_price(player)
+      mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+      label, style, disabled, custom =
+        if owned
+          ['Bound', :secondary, true, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
+        elsif unlocked
+          ['Take', :danger, false, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
+        else
+          ["Buy #{price} LP", :success, player.lp < price, "eros:cshop:buy:#{item.id}:#{owner_id}"]
+        end
+      state =
+        if owned then ' _(already bound)_'
+        elsif unlocked then ' _(free to call back)_'
+        else " _(#{price} LP — only after the dress is on Covar)_"
+        end
+
+      container.section do |section|
+        section.text_display(
+          content: "**#{item.name}**#{state} — _#{item.description}_\n" \
+                   "#{mods} · removal #{player.cursed_removal_cost(item)} LP"
+        )
+        section.button(label: label[0, 80], style: style, custom_id: custom, disabled: disabled)
+      end
+    end
+
+    def buy_exclusive(event, equipment_id)
+      player = ErosHelpers.require_player(event) or return
+      if Eros.encounter_for(player)
+        ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'Not mid-combat.') }
+        return
+      end
+
+      item = ::Equipment[equipment_id.to_i]
+      unless item && item.name == Engine::Treasure::COVAR_SEAM_RIPPER[:name]
+        show(event, player, notice: 'That blade is not on the counter.')
+        return
+      end
+
+      result = Engine::Treasure.buy_covar_exclusive!(player)
+      player.refresh
+      show(event, player, category: 'weapon', page: 0, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
     def take(event, equipment_id, category: 'weapon', page: 0)
       player = ErosHelpers.require_player(event) or return
       if Eros.encounter_for(player)
@@ -378,6 +434,13 @@ module Commands
       Commands::CursedShop.covar_sex(event, part)
     end
 
+    button(custom_id: /^eros:cshop:buy:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      item_id = event.custom_id[/\Aeros:cshop:buy:(\d+):\d+\z/, 1]
+      Commands::CursedShop.buy_exclusive(event, item_id)
+    end
+
     button(custom_id: /^eros:cshop:take:\d+:(weapon|armor|accessory):\d+:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -400,7 +463,7 @@ module Commands
 
     application_command(:cursedshop) { |event| Commands::CursedShop.run(event) }
 
-    command(:cursedshop, description: 'Re-summon living gear you have previously torn free (free)') do |event, category|
+    command(:cursedshop, description: 'Covar: reclaim torn living gear, or buy his seam ripper') do |event, category|
       Commands::CursedShop.run(event, category: category.to_s)
       nil
     end

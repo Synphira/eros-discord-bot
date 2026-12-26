@@ -20,7 +20,7 @@ Buy from **Madame Vex** under `/residents`. Seasonal pieces stay forever after y
 | **Satin Maid Dress** | chest | 80 LP | Appearance +10, +1 LP per fight ended, +1 LP on submit | Black satin, white apron, and a skirt built for bending over in. Dusting not included. |
 | **Service Heels** | feet | 50 LP | Appearance +7, +1 LP on submit | Heels polished to a shine you could check your reflection in. Service with a click. |
 
-### Restored rack (unlock via Vex's story / fittings)
+### Restored rack (unlocks after either ending of Vex's story; the mannequin path also needs the dress restored)
 
 | Name | Slot | Cost | Effects | Description |
 | --- | --- | ---: | --- | --- |
