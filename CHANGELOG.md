@@ -6,6 +6,12 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-25
+
+### Fixed
+
+- Tobin's **Buy honey** choice lists the 15 LP cost once, and says the jar restores 15 defiance.
+
 ## 2026-11-05
 
 ### Added

@@ -301,7 +301,7 @@ module Engine
                    'without looking up. "They are sweet as anything, and curious about strangers. Both things ' \
                    'can be true at once."',
             choices: [
-              { key: 'buy', label: 'Buy honey (15 LP)', text: 'A jar of the good stuff', cost: 15, heal: 15, set: 'bought',
+              { key: 'buy', label: 'Buy honey', text: 'A jar of the good stuff. Restores 15 defiance', cost: 15, heal: 15, set: 'bought',
                 scenes: ['He draws a jar off the comb like it was poured yesterday — dark, warm, luminous. ' \
                          '"Heart-honey," Tobin says. "Steadies the will. The girls make it from whatever ' \
                          'this place flowers with, and I do not ask what that is." The first spoonful ' \
