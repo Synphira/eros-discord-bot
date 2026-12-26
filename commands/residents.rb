@@ -199,7 +199,7 @@ module Commands
           else ''
           end
         { spec: spec, record: record, owned: owned, price: price,
-          line: "**#{spec[:name]}** (#{price_label})#{tag} — _#{spec[:description]}_\n-# #{mods}" }
+          line: "**#{spec[:name]}** (#{price_label})#{tag} — _#{Engine::ItemRarity.label(record)}_\n_#{spec[:description]}_\n-# #{mods}" }
       end
       pages = [(entries.size.to_f / RACK_PAGE_SIZE).ceil, 1].max
       page = page.to_i.clamp(0, pages - 1)

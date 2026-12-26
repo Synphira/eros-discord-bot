@@ -289,7 +289,8 @@ module Commands
 
       container.section do |section|
         section.text_display(
-          content: "**#{item.name}**#{state} — _#{item.description}_\n" \
+          content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_\n" \
+                   "_#{item.description}_\n" \
                    "#{mods} · removal #{player.cursed_removal_cost(item)} LP"
         )
         section.button(label: label[0, 80], style: style, custom_id: custom, disabled: disabled)

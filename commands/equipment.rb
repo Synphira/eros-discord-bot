@@ -80,14 +80,14 @@ module Commands
         next if slot == 'groin' && by_slot['groin'].nil?
 
         item = player.equipment_for_slot(slot)
-        label = item ? "#{item.name}#{item.cursed ? ' _(cursed)_' : ''}" : 'None'
+        label = item ? "#{item.name}#{item.cursed ? ' _(cursed)_' : ''} · #{Engine::ItemRarity.label(item)}" : 'None'
         "**#{slot.capitalize}:** #{label}"
       end
 
       trophy = player.equipment_for_slot(Player::TROPHY_SLOT)
       spare = (by_slot[Player::TROPHY_SLOT] || []).reject { |t| trophy && t.id == trophy.id }
       spare_note = spare.empty? ? '' : " _(#{spare.size} more in your pack — `/equip` to swap)_"
-      lines << "**Trophy:** #{trophy ? trophy.name : 'None'}#{spare_note}"
+      lines << "**Trophy:** #{trophy ? "#{trophy.name} · #{Engine::ItemRarity.label(trophy)}" : 'None'}#{spare_note}"
       if trophy&.stat_modifiers&.dig('cheat_death')
         left = player.phylactery_charges_left
         max = player.phylactery_max_uses
@@ -145,7 +145,7 @@ module Commands
         bits << "remove #{player.cursed_removal_cost(item)} LP" if item.cursed
         status = bits.empty? ? '' : " #{bits.join(' · ')}"
         effects = item.stat_modifiers.empty? ? '' : "\n#{Engine::Treasure.format_stat_changes(item.stat_modifiers)}"
-        "**#{item.name}**#{status}\n_#{item.description}_#{effects}"
+        "**#{item.name}**#{status} · #{Engine::ItemRarity.label(item)}\n_#{item.description}_#{effects}"
       end
       container.text_display(content: "### #{slot.capitalize}\n#{lines.join("\n\n")}"[0, 3500])
     end

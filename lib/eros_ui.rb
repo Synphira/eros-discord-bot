@@ -169,7 +169,7 @@ module ErosUI
     price = Engine::Shop.price_for(player, item)
     price_tag = price < item.cost.to_i ? "#{price} LP _(was #{item.cost})_" : "#{item.cost} LP"
     mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
-    content = "**#{item.name}** (#{price_tag})#{tag} — _#{item.description}_"
+    content = "**#{item.name}** (#{price_tag})#{tag} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_"
     content += "\n#{mods}" unless mods.to_s.empty? || mods == '_none_'
 
     container.section do |section|
@@ -206,7 +206,8 @@ module ErosUI
 
     content =
       if unlocked || owned
-        "**#{item.name}** (Free)#{owned ? ' _(already bound)_' : ''} — _#{item.description}_\n" \
+        "**#{item.name}** (Free)#{owned ? ' _(already bound)_' : ''} — _#{Engine::ItemRarity.label(item)}_\n" \
+          "_#{item.description}_\n" \
           "#{mods} · removal #{player.cursed_removal_cost(item)} LP" \
           "#{block_reason ? "\n_Sealed: #{block_reason}._" : ''}"
       else
