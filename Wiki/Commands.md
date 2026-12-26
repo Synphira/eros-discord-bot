@@ -38,7 +38,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | --- | --- | --- |
 | `/shop` | `e,shop [category]` | Shop hub |
 | `/buy` · `/sell` | `e,buy` · `e,sell` | Buy or sell by name |
-| `/equipment` | `e,equipment` | Gear, trophy, inventory |
+| `/equipment` | `e,equipment` | Gear, trophy, paged inventory with Equip and Unequip, saved outfits |
 | `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear or remove gear |
 | `/remove` | `e,remove [item]` | Tear off living gear |
 | `/cursedshop` | `e,cursedshop` | Covar — reclaim living gear |

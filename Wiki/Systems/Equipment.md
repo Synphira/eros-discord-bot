@@ -17,6 +17,8 @@ Effects below use Berry's listed base stats. Threat and support discounts change
 
 Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Covar's Seam Ripper** is the only **Legendary** piece for now.
 
+`/equipment` inventory lists one slot at a time, three pieces to a page. Each piece has **Equip** or **Unequip**. Living gear that is already worn still has to be torn free with `/remove`. Saved outfits on the Outfits tab can be deleted; the gear stays in your pack.
+
 ## Weapons
 
 | Name | Slot | Cost | Rarity | Effects | Description |
