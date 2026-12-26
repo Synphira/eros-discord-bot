@@ -12,6 +12,10 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 - Madame Vex’s fuller outfit rack opens after either ending of her story. Choosing to let her keep the dress no longer locks those pieces away. The mannequin ending still closes her counter until the dress is restored.
 
+### Fixed
+
+- Burden toggles on floor 1 no longer stay locked by a stale combat flag. If a fight or event is actually still open, the burdens panel says to finish that first instead of claiming the burdens are set until the tower is cleared.
+
 ### Added
 
 - After the dress restoration, Covar sells **Covar's Seam Ripper**, a living weapon. It is not in chests and does not count toward the 24-piece Cursed Shop collection. Once bought, it can be called back for free like other living gear. Re-register slash commands if the `/cursedshop` description should update.

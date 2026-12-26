@@ -81,7 +81,19 @@ module Engine
     end
 
     def free?(player)
+      # A combat flag with no encounter is stale. The status sheet clears
+      # that; the burdens panel has to do the same or floor 1 toggles stay locked.
+      player.reconcile_encounter! if player.respond_to?(:reconcile_encounter!)
       !player.in_combat && !player.active_event?
+    end
+
+    # Why a burden toggle is refused, or nil when it is allowed.
+    def toggle_block_reason(player)
+      return nil if changeable?(player)
+      return 'Finish the fight before changing burdens.' if player.in_combat
+      return 'Finish the event in front of you before changing burdens.' if player.active_event?
+
+      'Burdens are chosen at the start of a cycle. Yours are set until you clear the tower.'
     end
 
     # Manual take/shed of the three cycle burdens — floor 1 only.
@@ -101,8 +113,8 @@ module Engine
 
     def toggle!(player, key)
       return { ok: false, message: 'Unknown burden.' } unless BURDENS.key?(key.to_s)
-      unless changeable?(player)
-        return { ok: false, message: 'Burdens are chosen at the start of a cycle. Yours are set until you clear the tower.' }
+      if (reason = toggle_block_reason(player))
+        return { ok: false, message: reason }
       end
 
       list = active(player)
