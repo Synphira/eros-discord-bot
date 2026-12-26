@@ -15,7 +15,7 @@ You can **Talk** with Syn and Berry from the shop and quest panels (General, Cle
 
 ## Covar’s Cursed Shop
 
-**Covar Zephyren** sells and reclaims **living gear**. Torn pieces come back for free. You can Talk with him — or take him to bed.
+**Covar Zephyren** reclaims **living gear**. Torn pieces come back for free. If you finish the dress restoration and he ends up wearing the Original, he also sells **Covar's Seam Ripper**, a living weapon. You can Talk with him — or take him to bed.
 
 `/cursedshop`
 

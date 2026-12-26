@@ -217,6 +217,19 @@ module Engine
       player.tracker('vex_restoration_done').positive?
     end
 
+    # Either ending of Vex's story opens the fuller rack. The mannequin
+    # path still has to finish the restoration first, because she is
+    # exiled until then. Choosing to let her keep the dress opens it
+    # as soon as the story is done, so that choice does not lock the
+    # pieces away.
+    def vex_kept_dress?(player)
+      player.tracker_hash['vex_ending'].to_s == 'keep'
+    end
+
+    def vex_expanded_rack?(player)
+      vex_restored?(player) || vex_kept_dress?(player)
+    end
+
     def vex_exiled?(player)
       vex_mannequin?(player) && !vex_restored?(player)
     end
@@ -404,6 +417,8 @@ module Engine
                  "he wears the Original at the counter from now on. Across the tower, in a rundown room " \
                  "with a kettle and strong opinions, Madame Vex has put her sign back up — her fees are " \
                  "doubled now, and she will tell you exactly whose rent is responsible.\n" \
+                 "On his counter, Covar has set out **Covar's Seam Ripper** — a living tailor's blade " \
+                 "he will sell only to the delver who put the dress on him.\n" \
                  '_Kept, for the shelf: a spare button off the restored Original._' }
     end
 
@@ -547,8 +562,9 @@ module Engine
     # sold from beside her bench. Every piece dresses the delver down
     # the tower's favourite road: it raises their appearance — and so
     # their threat — and pays them for submitting in it. The counter is
-    # open whenever Vex is receiving; after her restoration the stock
-    # doubles, because the new room has a proper rack. Rent.
+    # open whenever Vex is receiving. The fuller rack opens after either
+    # ending of her story: at once if she keeps the dress, and after the
+    # restoration if the dress went to Covar.
 
     VEX_OUTFITS = [
       { name: 'Ribbon-Bound Harness', slot: 'chest', type: 'armor', cost: 60, tier: :basic,
@@ -747,7 +763,7 @@ module Engine
 
     def vex_outfit_stock(player)
       Engine::Seasons.reconcile_holiday_outfits!(player)
-      restored = vex_restored?(player)
+      expanded = vex_expanded_rack?(player)
       earned = Array(player.tracker_hash['holiday_outfits']).map(&:to_s)
       VEX_OUTFITS.select do |spec|
         if Engine::Seasons.seasonal_tier?(spec[:tier])
@@ -756,7 +772,7 @@ module Engine
         elsif spec[:tier] == :basic
           true
         else
-          restored
+          expanded
         end
       end
     end
@@ -808,8 +824,8 @@ module Engine
       spec = item && VEX_OUTFITS.find { |s| s[:name] == item.name }
       return { ok: false, message: 'Vex does not sell that. Her eyebrow says so.' } unless spec
       unless vex_outfit_stock(player).include?(spec)
-        return { ok: false, message: '"Not yet, delver. That rack opens when I have a room worth ' \
-                                     'hanging it in." She does not elaborate. The kettle does, at length.' }
+        return { ok: false, message: '"Not yet, delver. That rack opens when my story with the Original ' \
+                                     'is finished." She does not elaborate. The kettle does, at length.' }
       end
       return { ok: false, message: "You already own **#{item.name}**." } if player.owns_equipment?(item.id)
 

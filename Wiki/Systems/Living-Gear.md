@@ -8,7 +8,7 @@ Cursed, clingy equipment. It gives stats **and** acts on its own (tease, bind, m
 | --- | --- |
 | **Treasure chests / events** | Living pieces can bind you when your content options allow their theme |
 | **`/remove`** | Tear a piece free for LP — unlocks reclaim |
-| **Covar's Cursed Shop** (`/cursedshop`) | Browse by aisle and take back anything you've torn free, **for free** |
+| **Covar's Cursed Shop** (`/cursedshop`) | Browse by aisle and take back anything you've torn free, **for free**. After the dress restoration, Covar also sells **Covar's Seam Ripper** |
 | **Living Clothing** option | Must be on (or the piece's own required theme) or that item won't bind you |
 
 Some pieces also need a body part (breasts, anus, …). If your body doesn't have it, Covar won't hand it back.
@@ -48,3 +48,4 @@ Some pieces also need a body part (breasts, anus, …). If your body doesn't hav
 | --- | --- |
 | **Dagger of Aching Desire** | Steals LP on hit; sometimes floods *you* with lust |
 | **Whip of Will-Breaking** | Makes the foe easier to satisfy; sometimes lashes *you* into a submissive urge |
+| **Covar's Seam Ripper** | Sold by Covar only after the dress is restored onto him. Makes the foe easier to satisfy; sometimes turns on you and raises lust |

@@ -264,7 +264,7 @@ living = +<<~MD
   | --- | --- |
   | **Treasure chests / events** | Living pieces can bind you when your content options allow their theme |
   | **`/remove`** | Tear a piece free for LP — unlocks reclaim |
-  | **Covar's Cursed Shop** (`/cursedshop`) | Browse by aisle and take back anything you've torn free, **for free** |
+  | **Covar's Cursed Shop** (`/cursedshop`) | Browse by aisle and take back anything you've torn free, **for free**. After the dress restoration, Covar also sells **Covar's Seam Ripper** |
   | **Living Clothing** option | Must be on (or the piece's own required theme) or that item won't bind you |
 
   Some pieces also need a body part (breasts, anus, …). If your body doesn't have it, Covar won't hand it back.
@@ -289,6 +289,7 @@ living << <<~MD
   | --- | --- |
   | **Dagger of Aching Desire** | Steals LP on hit; sometimes floods *you* with lust |
   | **Whip of Will-Breaking** | Makes the foe easier to satisfy; sometimes lashes *you* into a submissive urge |
+  | **Covar's Seam Ripper** | Sold by Covar only after the dress is restored onto him. Makes the foe easier to satisfy; sometimes turns on you and raises lust |
 MD
 
 write!('Systems/Living-Gear.md', living)
@@ -296,7 +297,7 @@ write!('Systems/Living-Gear.md', living)
 # ---------- Outfits (Vex) ----------
 tier_label = {
   basic: 'Always in stock',
-  restored: 'Restored rack (unlock via Vex\'s story / fittings)',
+  restored: 'Restored rack (unlocks after either ending of Vex\'s story; the mannequin path also needs the dress restored)',
   halloween: "All Hallows' Heat — then free reclaim forever once owned",
   labor_day: "Pip's Slow Spell — then free reclaim forever once owned",
   thanksgiving: 'Feast of the Willing — then free reclaim forever once owned',

@@ -182,6 +182,7 @@ module Commands
     def vex_outfit_counter(c, player, owner, page: 0)
       c.separator(divider: true, spacing: :small)
       Engine::Residents.sync_vex_outfits!
+      expanded = Engine::Residents.vex_expanded_rack?(player)
       restored = Engine::Residents.vex_restored?(player)
       stock = Engine::Residents.vex_outfit_stock(player)
       entries = stock.filter_map do |spec|
@@ -206,7 +207,7 @@ module Commands
       intro = '**Her rack** — clothes, not living gear: cut by her own hand to be *read* in. Every ' \
               'piece raises your **Appearance** (and so your threat), makes monsters easier to ' \
               'satisfy, and pays better when you submit. The tower rewards being looked at.' \
-              "#{restored ? ' _The new room has a proper rack — the stock has doubled. Rent has its privileges._' : ''}"
+              "#{expanded ? (restored ? ' _The new room has a proper rack — the stock has doubled. Rent has its privileges._' : ' _The story is finished, and the fuller rack is open._') : ''}"
       parts = [intro]
       parts << "-# Rack **#{page + 1}/#{pages}**" if pages > 1
       parts << slice.map { |e| e[:line] }.join("\n\n") if slice.any?

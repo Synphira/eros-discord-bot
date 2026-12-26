@@ -45,7 +45,7 @@ module Commands
           ['/equipment', 'e,equipment', 'Your gear, trophy and inventory'],
           ['/equip · /unequip', 'e,equip [item] · e,unequip [item]', 'Wear or take off gear (one trophy at a time)'],
           ['/remove', 'e,remove [item]', 'Tear off living gear for LP'],
-          ['/cursedshop', 'e,cursedshop [weapon|armor|accessory]', "Covar Zephyren's counter: browse living gear by aisle and take back what you've torn free, for free — talk to him, or take him to bed"],
+          ['/cursedshop', 'e,cursedshop [weapon|armor|accessory]', "Covar Zephyren's counter: browse living gear by aisle, take back what you've torn free for free, and buy his seam ripper after the dress is on him — talk to him, or take him to bed"],
           ['/parlour', 'e,parlour', "Syn's permanent tattoos and piercings"],
           ['/quests', 'e,quests', "Berry's quest board: errands for bonus Lust Points"]
         ]

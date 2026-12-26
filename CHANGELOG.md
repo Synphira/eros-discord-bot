@@ -6,6 +6,16 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-26
+
+### Changed
+
+- Madame Vex’s fuller outfit rack opens after either ending of her story. Choosing to let her keep the dress no longer locks those pieces away. The mannequin ending still closes her counter until the dress is restored.
+
+### Added
+
+- After the dress restoration, Covar sells **Covar's Seam Ripper**, a living weapon. It is not in chests and does not count toward the 24-piece Cursed Shop collection. Once bought, it can be called back for free like other living gear. Re-register slash commands if the `/cursedshop` description should update.
+
 ## 2026-12-25
 
 ### Fixed
