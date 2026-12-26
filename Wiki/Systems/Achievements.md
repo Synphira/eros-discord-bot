@@ -102,20 +102,20 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 
 | Name | How to earn | Reward |
 | --- | --- | --- |
-| **Pit Veteran** | Survive the tentacle pit 5 times | 50 LP |
+| **Pit Veteran** | Survive the tentacle pit 5 times (escaping early counts) | 50 LP |
 | **Glory Hole Regular** | Use the glory hole 10 times | 40 LP |
 | **Dildo Collector** | Spring the dildo trap 10 times | 30 LP |
 | **Escape Artist** | Wriggle free of 5 multi-turn events early | 40 LP |
 | **Event Veteran** | Accept 50 fetish events | 75 LP |
 | **Glory Hole Legend** | Use the glory hole 25 times | 75 LP |
-| **Pit Master** | Survive the tentacle pit 15 times | 100 LP |
+| **Pit Master** | Survive the tentacle pit 15 times (escaping early counts) | 100 LP |
 | **Master Wriggler** | Wriggle free of 15 multi-turn events early | 75 LP |
 | **Dildo Diploma** | Spring the dildo trap 25 times | 60 LP |
 | **Kink Explorer** | Accept 25 fetish events | 50 LP |
 | **Connoisseur of Sin** | Accept 100 fetish events | 150 LP |
 | **Event Legend** | Accept 200 fetish events | 300 LP |
 | **Glory Hole Myth** | Use the glory hole 40 times | 125 LP |
-| **Pit Royalty** | Survive the tentacle pit 25 times | 200 LP |
+| **Pit Royalty** | Survive the tentacle pit 25 times (escaping early counts) | 200 LP |
 | **Escape Legend** | Wriggle free of 30 multi-turn events early | 150 LP |
 
 ### Exploration
