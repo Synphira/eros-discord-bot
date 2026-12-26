@@ -222,6 +222,14 @@ module Commands
       end
     end
 
+    def burden_lock_line(player, changeable)
+      return '-# Floor 1: take or shed burdens freely.' if changeable
+      return '-# Finish the fight before changing burdens.' if player.in_combat
+      return '-# Finish the event in front of you before changing burdens.' if player.active_event?
+
+      '-# Burdens locked — take/shed only on floor 1. Oaths and rerolls still work.'
+    end
+
     def burdens(event, notice: nil)
       player = ErosHelpers.require_player(event) or return
       active = Engine::Burdens.active(player)
@@ -250,10 +258,7 @@ module Commands
           "#{on ? '⛓️' : oath ? '📜' : '▫️'} **#{spec[:name]}**#{on ? ' _(carried)_' : oath ? ' _(oath)_' : ''} — #{spec[:description]}"
         end
         c.text_display(content: lines.join("\n"))
-        c.text_display(
-          content: changeable ? '-# Floor 1: take or shed burdens freely.' \
-                              : '-# Burdens locked — take/shed only on floor 1. Oaths and rerolls still work.'
-        )
+        c.text_display(content: burden_lock_line(player, changeable))
         c.row do |row|
           Engine::Burdens::BURDENS.each do |key, spec|
             on = active.include?(key)
