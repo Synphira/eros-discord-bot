@@ -5,9 +5,42 @@ module Engine
   # sorting stays stable. Display collapses that rank into four names.
   # Covar's Seam Ripper is the only Legendary piece for now.
   module ItemRarity
-    LEGENDARY_NAMES = ["Covar's Seam Ripper"].freeze
+    # Add future legendaries here. The codex catalogue and the obtain
+    # achievement both read this list, so a new name is tracked automatically.
+    CATALOG = [
+      {
+        name: "Covar's Seam Ripper",
+        hint: 'Buy it from Covar after the dress is restored onto him.'
+      }
+    ].freeze
+
+    LEGENDARY_NAMES = CATALOG.map { |entry| entry[:name] }.freeze
 
     module_function
+
+    def legendary?(name)
+      LEGENDARY_NAMES.include?(name.to_s)
+    end
+
+    # Remember every legendary the delver currently holds, including one
+    # bought before this catalogue existed.
+    def note_owned!(player)
+      owned = player.equipment.map(&:name).select { |name| legendary?(name) }
+      owned.each { |name| player.remember!('legendaries_obtained', name) }
+      owned
+    end
+
+    def obtained_names(player)
+      note_owned!(player)
+      Array(player.tracker_hash['legendaries_obtained']).map(&:to_s) & LEGENDARY_NAMES
+    end
+
+    def catalog(player)
+      obtained = obtained_names(player)
+      CATALOG.map do |entry|
+        entry.merge(obtained: obtained.include?(entry[:name]))
+      end
+    end
 
     def label(item_or_name, rarity = nil)
       name, rank =

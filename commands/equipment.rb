@@ -12,6 +12,10 @@ module Commands
 
     def run(event, view: :equipped, slot: nil, notice: nil)
       player = ErosHelpers.require_player(event) or return
+      Engine::ItemRarity.note_owned!(player)
+      news = player.check_progress!
+      notice = ([notice].compact + news).join("\n")
+      notice = nil if notice.to_s.empty?
 
       equipped_ids = player.equipped_items.map(&:id)
       by_slot = player.equipment.group_by(&:slot)

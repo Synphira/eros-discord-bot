@@ -55,7 +55,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/achievements` | `e,achievements` | Achievements by category |
 | `/transformation` | `e,transformation` / `e,hybrid` | Hybrids and Chimera fusion |
 | `/leaderboard` | `e,leaderboard` | Top delvers |
-| `/codex` | `e,codex` | Lore fragments you’ve earned |
+| `/codex` | `e,codex` | Lore fragments, the event index, and the legendary catalogue |
 
 ## Content options
 
