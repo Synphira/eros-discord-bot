@@ -1075,6 +1075,16 @@ class Player < Sequel::Model(:players)
     { ok: true, message: "Saved **Outfit #{slot}**: #{worn.map(&:name).join(', ')}." }
   end
 
+  def delete_outfit!(slot)
+    slots = outfit_slots
+    ids = slots[slot.to_s]
+    return { ok: false, message: "Outfit #{slot} is already empty." } if ids.nil? || ids.empty?
+
+    slots.delete(slot.to_s)
+    set_tracker!('outfit_slots', slots)
+    { ok: true, message: "Outfit #{slot} is cleared. The gear itself stays in your pack." }
+  end
+
   # Cursed pieces that loading this outfit would have to tear off: worn
   # living gear whose slot the outfit covers with something else. Each
   # costs its usual tear-free removal price, destroyed as usual.
