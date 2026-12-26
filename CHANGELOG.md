@@ -12,6 +12,10 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 - Madame Vex’s fuller outfit rack opens after either ending of her story. Choosing to let her keep the dress no longer locks those pieces away. The mannequin ending still closes her counter until the dress is restored.
 
+### Fixed
+
+- Escaping the tentacle pit early now counts as surviving it. Pit Veteran, Pit Master, Pit Royalty, and Pit Survivor were only counting a pit you endured to the last turn, so a high escape chance could keep those unlocks out of reach. Breaking in the pit still does not count.
+
 ### Added
 
 - After the dress restoration, Covar sells **Covar's Seam Ripper**, a living weapon. It is not in chests and does not count toward the 24-piece Cursed Shop collection. Once bought, it can be called back for free like other living gear. Re-register slash commands if the `/cursedshop` description should update.

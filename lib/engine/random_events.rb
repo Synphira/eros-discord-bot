@@ -952,6 +952,9 @@ module Engine
       if rand < chance
         player.clear_event!
         player.bump_tracker!('events_escaped')
+        # Slipping free is still surviving the pit. High escape chance
+        # otherwise keeps the pit achievements out of reach.
+        player.bump_tracker!('tentacle_pit_survived') if type == 'tentacle_pit'
         log << "You twist and wriggle at just the right moment and slip free of the **#{data[:name]}**! " \
                "_(AGI #{player.effective_agility} · #{(chance * 100).round}% per turn)_"
         return { ok: true, mode: :done, name: data[:name], colour: COLOUR, log: log, choices: [] }

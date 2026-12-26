@@ -36,7 +36,7 @@ Seasonal titles from holiday achievements stay after the event.
 | **Pure** | floors cleared this run: 30; submissions this run ≤ 0 | Clear 30 floors in a single run without ever submitting |
 | **Broken** | submissions: 100 | You've completely surrendered to your desires |
 | **Lust Addict** | LP earned: 2000; submissions: 50 | You crave the touch of monsters more than anything |
-| **Pit Survivor** | tentacle pits survived: 5 | You've been claimed by the pit and survived |
+| **Pit Survivor** | tentacle pits survived: 5 | You've been claimed by the pit and survived, including slipping free early |
 | **Glory Hole Veteran** | glory hole uses: 20 | You've serviced many unseen partners through the wall |
 | **Trap Expert** | traps triggered: 50 | You've experienced every trap the tower has to offer |
 | **Berry's Favourite** | berry quests completed: 25 | Berry has claimed you as her favourite errand-pet — Syn drew the collar, Berry picked it |
