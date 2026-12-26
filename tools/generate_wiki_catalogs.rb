@@ -12,6 +12,7 @@ $LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
 require_relative '../lib/engine/content_options'
 require_relative '../lib/engine/monster_types'
 require_relative '../lib/engine/fetish_events'
+require_relative '../lib/engine/item_rarity'
 require_relative '../lib/engine/shop'
 require_relative '../lib/engine/treasure'
 require_relative '../lib/engine/marks'
@@ -157,11 +158,8 @@ def human_tracker(key)
   @tracker_labels[key] || key.tr('_', ' ')
 end
 
-def rarity_stars(n)
-  n = n.to_i
-  return '' if n <= 0
-
-  '★' * n
+def rarity_stars(n, name = nil)
+  Engine::ItemRarity.label(name, n)
 end
 
 # Prefer FetishEvents.describe_effects — require it
@@ -189,6 +187,8 @@ shop_body = +<<~MD
 
   Effects below use Berry's listed base stats. Threat and support discounts change what you actually pay.
 
+  Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Covar's Seam Ripper** is the only **Legendary** piece for now.
+
 MD
 
 %w[weapon armor accessory special].each do |cat|
@@ -204,7 +204,7 @@ MD
       shop_body << "| **#{i[:name]}** | #{i[:cost]} LP | #{i[:description]} |\n"
     else
       mods = fmt_mods(i[:stat_modifiers])
-      shop_body << "| **#{i[:name]}** | #{i[:slot]} | #{i[:cost]} LP | #{rarity_stars(i[:rarity])} | #{mods} | #{i[:description]} |\n"
+      shop_body << "| **#{i[:name]}** | #{i[:slot]} | #{i[:cost]} LP | #{rarity_stars(i[:rarity], i[:name])} | #{mods} | #{i[:description]} |\n"
     end
   end
 end
@@ -268,6 +268,8 @@ living = +<<~MD
   | **Living Clothing** option | Must be on (or the piece's own required theme) or that item won't bind you |
 
   Some pieces also need a body part (breasts, anus, …). If your body doesn't have it, Covar won't hand it back.
+
+  Living gear is **Rare**, except **Covar's Seam Ripper**, which is **Legendary**.
 
   ## Catalog
 
