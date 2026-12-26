@@ -20,6 +20,8 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 ### Added
 
 - Equipment now shows a rarity: **Common**, **Uncommon**, or **Rare**. **Covar's Seam Ripper** is the only **Legendary** piece for now. The old star ranks still decide the tier: 1 is Common, 2 is Uncommon, and 3 or higher is Rare unless the piece is the Seam Ripper.
+- `/codex` has a **Legendary Catalogue** listing every legendary piece, including ones added later. Obtained pieces stay marked even if the item later leaves your pack.
+- **First Legendary**: obtain 1 legendary item (+75 LP). If you already own one, opening `/equipment` unlocks it.
 - After the dress restoration, Covar sells **Covar's Seam Ripper**, a living weapon. It is not in chests and does not count toward the 24-piece Cursed Shop collection. Once bought, it can be called back for free like other living gear. Re-register slash commands if the `/cursedshop` description should update.
 
 ## 2026-12-25

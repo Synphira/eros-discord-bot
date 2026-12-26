@@ -45,6 +45,17 @@ module Commands
           )
           section.button(label: 'Browse Events', style: :primary, custom_id: "eros:codex:events:0:#{event.user.id}")
         end
+        legendaries = Engine::ItemRarity.catalog(player)
+        found = legendaries.count { |entry| entry[:obtained] }
+        c.section do |section|
+          section.text_display(
+            content: "**Legendary Catalogue** — every legendary piece the tower has made, and the ones " \
+                     "still waiting to be named.\n" \
+                     "-# Obtained: **#{found}/#{legendaries.size}**"
+          )
+          section.button(label: 'Browse Legendaries', style: :primary,
+                         custom_id: "eros:codex:legendaries:#{event.user.id}")
+        end
         c.text_display(content: '-# Event counts accrue from when the index opened — earlier sightings are fond memories only.')
       end
     end
@@ -125,6 +136,31 @@ module Commands
       end
     end
 
+    def legendaries(event)
+      player = ErosHelpers.require_player(event) or return
+      catalog = Engine::ItemRarity.catalog(player)
+      found = catalog.count { |entry| entry[:obtained] }
+
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "## 📖 Legendary Catalogue — #{found}/#{catalog.size} obtained")
+        c.text_display(
+          content: 'Legendary pieces stay on this list after you obtain them. New legendaries join the ' \
+                   'catalogue when the tower adds them.'
+        )
+        lines = catalog.map do |entry|
+          if entry[:obtained]
+            "✓ **#{entry[:name]}** — obtained"
+          else
+            "🔒 **#{entry[:name]}** — #{entry[:hint]}"
+          end
+        end
+        c.text_display(content: lines.join("\n"))
+        c.row do |row|
+          row.button(label: '◀ Journal', style: :primary, custom_id: "eros:codex:view:#{event.user.id}")
+        end
+      end
+    end
+
     def read(event, key)
       player = ErosHelpers.require_player(event) or return
       entry = Engine::Codex.find(player, key)
@@ -153,6 +189,12 @@ module Commands
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Codex.fragments(event)
+    end
+
+    button(custom_id: /^eros:codex:legendaries:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Codex.legendaries(event)
     end
 
     button(custom_id: /^eros:codex:events:-?\d+:\d+$/) do |event|

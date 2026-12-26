@@ -275,6 +275,7 @@ class Player < Sequel::Model(:players)
     when :unique_relic_bosses
       Array(tracker_hash['relic_bosses_seen']).map(&:to_s).uniq.size
     when :mimics_removed_count then cursed_shop_unlocks.size
+    when :legendaries_obtained then Engine::ItemRarity.obtained_names(self).size
     when :cursed_gear_collection_complete
       names = Engine::Treasure.all_mimic_templates.map { |t| t[:name].to_s }
       (names - cursed_shop_unlocks).empty? ? 1 : 0
@@ -1602,6 +1603,7 @@ class Player < Sequel::Model(:players)
     end
 
     note_holiday_outfit!(item.name)
+    remember!('legendaries_obtained', item.name) if Engine::ItemRarity.legendary?(item.name)
 
     # A locked owner keeps every cursed grant in the pack, even when the
     # caller also asked to auto-equip. Uncursed auto-equip still binds.

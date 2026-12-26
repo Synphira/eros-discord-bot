@@ -59,6 +59,7 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Mimic Liberator** | Tear free 5 different living items | 80 LP |
 | **Mimic Collector** | Tear free 10 different living items | 150 LP |
 | **First Tear** | Tear free your first living item | 20 LP |
+| **First Legendary** | Obtain 1 legendary item | 75 LP |
 | **Mimic Curator** | Tear free 15 different living items for Covar to catalogue | 250 LP |
 | **Mimic Archivist** | Tear free 20 different living items for the Cursed Shop | 350 LP |
 | **Every Piece Remembers You** | Unlock all 24 different living items at the Cursed Shop | 500 LP |
