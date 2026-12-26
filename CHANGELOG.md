@@ -14,6 +14,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Fixed
 
+- Burden toggles on floor 1 no longer stay locked by a stale combat flag. If a fight or event is actually still open, the burdens panel says to finish that first instead of claiming the burdens are set until the tower is cleared.
 - Escaping the tentacle pit early now counts as surviving it. Pit Veteran, Pit Master, Pit Royalty, and Pit Survivor were only counting a pit you endured to the last turn, so a high escape chance could keep those unlocks out of reach. Breaking in the pit still does not count.
 
 ### Added
