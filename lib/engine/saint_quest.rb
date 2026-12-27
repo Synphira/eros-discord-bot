@@ -43,6 +43,10 @@ module Engine
       { ok: false, error: :shop_closed, message: shop_closed_line }
     end
 
+    def marks_closed_line
+      '_The bench is empty. No one here can add a mark, and no one here can take one off._'
+    end
+
     def band(player)
       depth = player.tracker('saint_depth')
       return 0 if depth <= 0

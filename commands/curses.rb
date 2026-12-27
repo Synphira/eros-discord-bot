@@ -25,6 +25,10 @@ module Commands
     def show(event, page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
 
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player, notice)
+      end
+
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
           c.text_display(
@@ -34,10 +38,6 @@ module Commands
           )
         end
         return
-      end
-
-      if Engine::SaintQuest.syn_gone?(player)
-        return show_sealed(event, player, notice)
       end
 
       entries, pages, page = page_entries(player, page)
@@ -182,15 +182,15 @@ module Commands
     def show_wake(event, page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
 
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player, notice)
+      end
+
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
           c.text_display(content: '_Syn\'s voice, flat: "Not mid-fight, pet."_')
         end
         return
-      end
-
-      if Engine::SaintQuest.syn_gone?(player)
-        return show_sealed(event, player, notice)
       end
 
       suppressed = player.suppressed_curses.sort_by(&:name)
@@ -254,6 +254,10 @@ module Commands
     def apply(event, action, curse_id, page: 0)
       player = ErosHelpers.require_player(event) or return
 
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player)
+      end
+
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
           c.text_display(content: '_Syn\'s voice, flat: "Not mid-fight, pet."_')
@@ -287,6 +291,10 @@ module Commands
 
     def apply_all(event, page: 0)
       player = ErosHelpers.require_player(event) or return
+
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player)
+      end
 
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
