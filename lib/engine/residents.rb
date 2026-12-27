@@ -813,6 +813,8 @@ module Engine
     end
 
     def buy_vex_outfit!(player, equipment_id)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       if vex_exiled?(player)
         return { ok: false,
                  message: 'There is no counter. Vex is exiled, and her rack stands empty under the same ' \
@@ -872,6 +874,8 @@ module Engine
     end
 
     def negotiate_off!(player, equipment_id)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       if vex_exiled?(player)
         return { ok: false,
                  message: 'Vex is not receiving anyone. Covar threw her out of the back room, and her ' \
@@ -902,6 +906,8 @@ module Engine
     end
 
     def refit!(player, equipment_id)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       if vex_exiled?(player)
         return { ok: false,
                  message: 'There is no bench to refit at. Vex is exiled, and the sheet over her worktable ' \
@@ -952,6 +958,7 @@ module Engine
     end
 
     def buy_spotting!(player)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
       return { ok: false, message: 'Pip is already Queen-watching for you — the next trap will be spotted.' } if player.tracker('pip_spotting').positive?
 
       price = player.lp_price(spotting_price(player))
@@ -966,6 +973,8 @@ module Engine
     end
 
     def buy_wedge!(player)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       if player.tracker('traps_triggered') < 10
         return { ok: false, message: 'Pip shakes her head. "Not yet. Get caught ten times so I can study your technique. For science."' }
       end
@@ -1044,6 +1053,8 @@ module Engine
     end
 
     def shrine_visit!(player)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       unless Engine::ContentOptions.enabled?(player, 'lactation')
         return { ok: false, message: 'The shrine stands quiet and dark. (Enable the lactation theme in `/options` to wake it.)' }
       end
@@ -1104,6 +1115,8 @@ module Engine
     end
 
     def buy_sketch!(player)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       price = player.lp_price(sketch_price(player))
       unless player.spend_lp!(price, already_priced: true)
         return { ok: false, message: "A sketch costs **#{price} LP** — you have #{player.lp}." }

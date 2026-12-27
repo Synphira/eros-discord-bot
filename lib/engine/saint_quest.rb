@@ -28,6 +28,21 @@ module Engine
       player.tracker('syn_taken').positive? && !player.tracker('saint_quest_done').positive?
     end
 
+    # While Syn is in the tank, the counters stay shut. The residents will
+    # still talk. They will not sell.
+    def shop_closed?(player)
+      syn_gone?(player)
+    end
+
+    def shop_closed_line
+      '_The counters are shut. Syn is gone, and the tower will not sell to the delver who walked her ' \
+        'to the glass. Talk if you must. Buy nothing, and sell nothing._'
+    end
+
+    def shop_closed_result
+      { ok: false, error: :shop_closed, message: shop_closed_line }
+    end
+
     def band(player)
       depth = player.tracker('saint_depth')
       return 0 if depth <= 0

@@ -24,6 +24,14 @@ module Commands
 
     def run(event, category: 'weapon', page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        ErosUI.reply_v2(event, colour: COLOUR) do |c|
+          c.text_display(content: '## Cursed Shop — Shut')
+          c.text_display(content: Engine::SaintQuest.shop_closed_line)
+        end
+        return
+      end
+
       show(event, player, category: category, page: page, notice: notice)
     end
 
@@ -299,6 +307,12 @@ module Commands
 
     def buy_exclusive(event, equipment_id)
       player = ErosHelpers.require_player(event) or return
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        ErosUI.reply_v2(event, colour: COLOUR) do |c|
+          c.text_display(content: Engine::SaintQuest.shop_closed_line)
+        end
+        return
+      end
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'Not mid-combat.') }
         return
@@ -317,6 +331,12 @@ module Commands
 
     def take(event, equipment_id, category: 'weapon', page: 0)
       player = ErosHelpers.require_player(event) or return
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        ErosUI.reply_v2(event, colour: COLOUR) do |c|
+          c.text_display(content: Engine::SaintQuest.shop_closed_line)
+        end
+        return
+      end
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'Not mid-combat.') }
         return
