@@ -21,9 +21,13 @@ module Commands
         c.text_display(content: '## The Residents')
         c.text_display(content: notice) if notice
         c.text_display(
-          content: '_Not every soul is hunting you. Some settled, took a trade, and keep hours — Vex, Pip, ' \
-                   'Nectar, Fang. Berry points them out the way she points out her counters: proudly, with ' \
-                   'opinions, and a *good girl* if you treat them right._'
+          content: if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+                     Engine::SaintQuest.shop_closed_line
+                   else
+                     '_Not every soul is hunting you. Some settled, took a trade, and keep hours — Vex, Pip, ' \
+                     'Nectar, Fang. Berry points them out the way she points out her counters: proudly, with ' \
+                     'opinions, and a *good girl* if you treat them right._'
+                   end
         )
         Engine::Residents::RESIDENTS.each do |id, spec|
           exiled = id.to_s == 'vex' && Engine::Residents.vex_exiled?(player)
@@ -76,51 +80,81 @@ module Commands
         return
       end
 
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        vex_talk = id.to_s == 'vex' && Engine::SaintQuest.errands_open?(player)
+        return refusal_visit(event, player, id, spec, notice: notice) unless vex_talk
+      end
+
       Engine::Residents.mark_met!(player, id)
       owner = event.user.id
+      shut = defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## #{spec[:name]} — #{spec[:title]}")
         c.text_display(content: notice) if notice
-        c.text_display(content: Engine::Residents.resident_intro(id, player))
-        case Engine::ThreatCalculator.calculate(player).category
-        when :high
-          c.text_display(
-            content: '_The greeting dies on its way out. What you are wearing has already introduced ' \
-                     'you — thoroughly, and at volume._'
-          )
-        when :medium
-          c.text_display(
-            content: '_You are looked over once, with professional interest. The outfit registers. ' \
-                     'So does its intent._'
-          )
-        end
-        if id.to_s == 'vex' && Engine::Residents.vex_restored?(player)
-          c.text_display(
-            content: '_The new room is rundown and entirely hers: a kettle, a worktable, a sign in her own ' \
-                     'hand. The Original is gone from her — worn now, gloriously, by her landlord — and she ' \
-                     'has opinions about the arrangement that she delivers like weather. Her fees have ' \
-                     'doubled. Rent, she says. Kettle. Standards._'
-          )
+        c.text_display(content: shut ? Engine::SaintQuest.refusal(player, id) : Engine::Residents.resident_intro(id, player))
+        unless shut
+          case Engine::ThreatCalculator.calculate(player).category
+          when :high
+            c.text_display(
+              content: '_The greeting dies on its way out. What you are wearing has already introduced ' \
+                       'you — thoroughly, and at volume._'
+            )
+          when :medium
+            c.text_display(
+              content: '_You are looked over once, with professional interest. The outfit registers. ' \
+                       'So does its intent._'
+            )
+          end
+          if id.to_s == 'vex' && Engine::Residents.vex_restored?(player)
+            c.text_display(
+              content: '_The new room is rundown and entirely hers: a kettle, a worktable, a sign in her own ' \
+                       'hand. The Original is gone from her — worn now, gloriously, by her landlord — and she ' \
+                       'has opinions about the arrangement that she delivers like weather. Her fees have ' \
+                       'doubled. Rent, she says. Kettle. Standards._'
+            )
+          end
         end
 
         c.row do |row|
           row.button(label: '💬 Talk', style: :primary, custom_id: "eros:talk:#{id}:#{owner}")
         end
-
-        case id.to_s
-        when 'vex'
-          vex_services(c, player, owner, rack_page: rack_page)
-          vex_outfit_counter(c, player, owner, page: rack_page)
-        when 'pip' then pip_services(c, player, owner)
-        when 'nectar' then nectar_services(c, player, owner)
-        when 'cartographer' then cartographer_services(c, player, owner)
+        if shut && Engine::SaintQuest.thread_ready?(player) && id.to_s == 'vex'
+          c.row do |row|
+            row.button(label: 'Ask for the thread', style: :danger,
+                       custom_id: "eros:saint:thread:#{owner}")
+          end
         end
 
-        story_block(c, player, id, owner)
+        unless shut
+          case id.to_s
+          when 'vex'
+            vex_services(c, player, owner, rack_page: rack_page)
+            vex_outfit_counter(c, player, owner, page: rack_page)
+          when 'pip' then pip_services(c, player, owner)
+          when 'nectar' then nectar_services(c, player, owner)
+          when 'cartographer' then cartographer_services(c, player, owner)
+          end
+
+          story_block(c, player, id, owner)
+        end
 
         c.row do |row|
           row.button(label: 'Residents', style: :primary, custom_id: "eros:residents:view:#{owner}")
+          row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+        end
+      end
+    end
+
+    def refusal_visit(event, player, id, spec, notice: nil)
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "## #{spec[:name]} — #{spec[:title]}")
+        c.text_display(content: notice) if notice
+        c.text_display(content: Engine::SaintQuest.refusal(player, id))
+        c.row do |row|
+          row.button(label: '💬 Talk', style: :primary, custom_id: "eros:talk:#{id}:#{owner}")
+          row.button(label: 'Residents', style: :secondary, custom_id: "eros:residents:view:#{owner}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
         end
       end

@@ -298,8 +298,35 @@ module Engine
       }
     end
 
+    def eros_wrath_fight?(enc)
+      return false unless defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(@player)
+
+      name = enc.is_a?(Hash) ? (enc[:name] || enc['name']) : enc&.name
+      Engine::BossFights.canonical_name(name) == 'Eros'
+    end
+
+    def fight_strength(enc = nil)
+      value = @player.effective_strength
+      eros_wrath_fight?(enc || current_encounter) ? Engine::SaintQuest.wrath_stat(value) : value
+    end
+
+    def fight_agility(enc = nil)
+      value = @player.effective_agility
+      eros_wrath_fight?(enc || current_encounter) ? Engine::SaintQuest.wrath_stat(value) : value
+    end
+
+    def fight_resistance(enc = nil)
+      value = @player.effective_resistance
+      eros_wrath_fight?(enc || current_encounter) ? Engine::SaintQuest.wrath_stat(value) : value
+    end
+
+    def current_encounter
+      data = @player.encounter_data
+      data.is_a?(Hash) ? data : nil
+    end
+
     def player_hit_damage(enc)
-      strike = self.class.strike_power(@player.effective_strength)
+      strike = self.class.strike_power(fight_strength(enc))
       agi_cut = enc[:agility].to_f / 2.0
       agi_cut = [agi_cut, strike * AGI_CUT_CAP].min
       base = (strike - agi_cut).round
@@ -310,8 +337,8 @@ module Engine
         @player.curse_effect_sum("#{enc[:type]}_thorns").round
     end
 
-    def resistance_factor
-      100.0 / (100 + (@player.effective_resistance * 3.5))
+    def resistance_factor(enc = nil)
+      100.0 / (100 + (fight_resistance(enc) * 3.5))
     end
 
     # Signed submission (stance + gear + curses). Unlike effective_submission,
@@ -359,7 +386,7 @@ module Engine
     end
 
     def monster_lust_hit(enc)
-      base = (enc[:lust_damage] * resistance_factor) - @player.effective_lust_resist
+      base = (enc[:lust_damage] * resistance_factor(enc)) - @player.effective_lust_resist
       base *= 0.9 if Engine::TransformationSystem.resonance?(@player, enc[:type])
       base = (base * @player.curse_effect_product("#{enc[:type]}_damage_mult", default: 1.0)).to_f
       base *= @player.lust_damage_multiplier(monster_type: enc[:type])
@@ -426,7 +453,7 @@ module Engine
     end
 
     def dodge_chance(enc)
-      base = 0.1 + (0.02 * (@player.effective_agility - (enc[:agility].to_i / 2.0)))
+      base = 0.1 + (0.02 * (fight_agility(enc) - (enc[:agility].to_i / 2.0)))
       base += @player.curse_effect_sum('dodge_bonus') + @player.curse_effect_sum("#{enc[:type]}_dodge_bonus")
       base.clamp(0.05, 0.5)
     end
@@ -445,7 +472,7 @@ module Engine
         return :blocked
       end
 
-      flee_chance = @player.effective_agility * 10.0
+      flee_chance = fight_agility(enc) * 10.0
       flee_chance *= 1.0 + @player.flee_bonus
       flee_chance *= @player.curse_effect_product("#{enc[:type]}_escape_bonus", default: 1.0)
       flee_chance *= @player.curse_effect_product("#{enc[:type]}_escape_penalty", default: 1.0)
@@ -529,6 +556,12 @@ module Engine
     end
 
     def boss_submit_roll!(enc, log, chance)
+      if eros_wrath_fight?(enc)
+        boss_line!(enc, :unimpressed, log)
+        log << Engine::SaintQuest.eros_wrath_unsatisfied
+        return nil
+      end
+
       needed = self.class.boss_satisfy_needed(@player)
       if rand < chance
         enc[:satisfaction] = enc[:satisfaction].to_i + 1
@@ -565,9 +598,14 @@ module Engine
       log << { scene: Engine::BossFights.phase_line(@player, enc[:name], :intro) }
       cost = [(@player.max_defiance * PHASE_RESIST_COST).round, 1].max
       lp = (PHASE_GIVE_LP * @player.cycle_multiplier).round
+      give_hint = if eros_wrath_fight?(enc)
+                    "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, it recovers a little, satisfaction stays shut)"
+                  else
+                    "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)"
+                  end
       log << "**The #{enc[:name].delete_prefix('The ')} changes tactics!** " \
              "**#{spec[:resist_label]}** _(−#{cost} defiance, a heavy blow, but it fights harder after)_ or " \
-             "**#{spec[:give_label]}** _(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)_?"
+             "**#{spec[:give_label]}** _#{give_hint}_?"
       @player.store_encounter!(enc)
       { ok: true, ongoing: true, phase: phase_labels(enc), encounter: enc, log: log }
     end
@@ -591,10 +629,16 @@ module Engine
       @player.gain_lust!(PHASE_GIVE_LUST)
       @player.gain_lp!(lp)
       enc[:hp] = [enc[:hp] + heal, enc[:max_hp]].min
-      enc[:satisfaction] = enc[:satisfaction].to_i + 1
+      wrath = eros_wrath_fight?(enc)
+      enc[:satisfaction] = enc[:satisfaction].to_i + 1 unless wrath
       log << { scene: Engine::BossFights.phase_line(@player, enc[:name], :give) }
-      log << "You give in. Lust **+#{PHASE_GIVE_LUST}** (now #{@player.lust}) · **+#{lp} LP** · " \
-             "satisfaction **#{enc[:satisfaction]}/#{self.class.boss_satisfy_needed(@player)}** · it recovers **#{heal}** HP."
+      if wrath
+        log << "You give in. Lust **+#{PHASE_GIVE_LUST}** (now #{@player.lust}) · **+#{lp} LP** · " \
+               "it recovers **#{heal}** HP. Satisfaction does not move."
+      else
+        log << "You give in. Lust **+#{PHASE_GIVE_LUST}** (now #{@player.lust}) · **+#{lp} LP** · " \
+               "satisfaction **#{enc[:satisfaction]}/#{self.class.boss_satisfy_needed(@player)}** · it recovers **#{heal}** HP."
+      end
       climax = climax!(enc)
       if climax
         log.concat(climax[:lines])
@@ -607,6 +651,7 @@ module Engine
           end
         end
       end
+      return nil if eros_wrath_fight?(enc)
       return nil if enc[:satisfaction] < self.class.boss_satisfy_needed(@player)
 
       boss_line!(enc, :sated, log)
@@ -635,6 +680,7 @@ module Engine
       cap = (0.70 - (0.02 * (@player.current_cycle.to_i - 1))).clamp(0.40, 0.70)
       chance = chance.clamp(0.05, cap)
       chance = 1.0 if Engine::Dev.debug?(@player)
+      chance = 0.0 if eros_wrath_fight?(enc)
       chance
     end
 

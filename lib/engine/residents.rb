@@ -305,6 +305,8 @@ module Engine
     end
 
     def claim_restoration!(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'covar') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       spec = restoration_current(player)
       return { ok: false, message: 'There is no dress to restore.' } unless spec
       return { ok: false, message: 'That part of the work is the fitting — begin it when you are ready.' } if spec[:finale]
@@ -383,6 +385,8 @@ module Engine
     end
 
     def finish_restoration!(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'covar') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       spec = restoration_current(player)
       unless spec && spec[:finale] && restoration_complete?(player)
         return { ok: false, message: 'The fitting is not ready. Finish the work first.' }
@@ -526,6 +530,8 @@ module Engine
     end
 
     def claim_story!(player, id)
+      return Engine::SaintQuest.shop_closed_result(player, id) if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       spec = story_current(player, id)
       return { ok: false, message: 'That story is finished.' } unless spec
       return { ok: false, message: 'That ending must be chosen, not claimed.' } if spec[:choice]
@@ -539,6 +545,8 @@ module Engine
     end
 
     def choose_ending!(player, id, ending_key)
+      return Engine::SaintQuest.shop_closed_result(player, id) if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       spec = story_current(player, id)
       ending = ENDINGS.dig(id.to_s, ending_key.to_s)
       return { ok: false, message: 'That ending is not on offer.' } unless spec && spec[:choice] && ending
@@ -813,7 +821,7 @@ module Engine
     end
 
     def buy_vex_outfit!(player, equipment_id)
-      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'vex') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       if vex_exiled?(player)
         return { ok: false,
@@ -874,7 +882,7 @@ module Engine
     end
 
     def negotiate_off!(player, equipment_id)
-      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'vex') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       if vex_exiled?(player)
         return { ok: false,
@@ -906,7 +914,7 @@ module Engine
     end
 
     def refit!(player, equipment_id)
-      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'vex') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       if vex_exiled?(player)
         return { ok: false,
@@ -958,7 +966,7 @@ module Engine
     end
 
     def buy_spotting!(player)
-      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'pip') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
       return { ok: false, message: 'Pip is already Queen-watching for you — the next trap will be spotted.' } if player.tracker('pip_spotting').positive?
 
       price = player.lp_price(spotting_price(player))
@@ -973,7 +981,7 @@ module Engine
     end
 
     def buy_wedge!(player)
-      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'pip') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       if player.tracker('traps_triggered') < 10
         return { ok: false, message: 'Pip shakes her head. "Not yet. Get caught ten times so I can study your technique. For science."' }
@@ -1025,6 +1033,7 @@ module Engine
     end
 
     def deliver_pip_note!(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'pip') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
       return { ok: false, message: 'There is no note yet. Fifty catches, scholar.' } unless pip_beat_available?(player, 50)
       return { ok: false, message: 'The note is delivered. Whatever answers, answers to Pip.' } if player.tracker('pip_note_delivered').positive?
 
@@ -1053,7 +1062,7 @@ module Engine
     end
 
     def shrine_visit!(player)
-      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'nectar') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       unless Engine::ContentOptions.enabled?(player, 'lactation')
         return { ok: false, message: 'The shrine stands quiet and dark. (Enable the lactation theme in `/options` to wake it.)' }
@@ -1115,7 +1124,7 @@ module Engine
     end
 
     def buy_sketch!(player)
-      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'cartographer') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       price = player.lp_price(sketch_price(player))
       unless player.spend_lp!(price, already_priced: true)

@@ -24,18 +24,31 @@ module Commands
 
     def run(event, category: 'weapon', page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
-      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
-        ErosUI.reply_v2(event, colour: COLOUR) do |c|
-          c.text_display(content: '## Cursed Shop — Shut')
-          c.text_display(content: Engine::SaintQuest.shop_closed_line)
-        end
-        return
-      end
+      return covar_shut(event, player) if shop_closed?(player)
 
       show(event, player, category: category, page: page, notice: notice)
     end
 
+    def shop_closed?(player)
+      defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+    end
+
+    def covar_shut(event, player, notice: nil)
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: '## Cursed Shop — Shut')
+        c.text_display(content: notice) if notice
+        c.text_display(content: Engine::SaintQuest.refusal(player, 'covar'))
+        c.row do |row|
+          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{owner}")
+          row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+        end
+      end
+    end
+
     def show(event, player, category: 'weapon', page: 0, notice: nil)
+      return covar_shut(event, player, notice: notice) if shop_closed?(player)
+
       category = normalize_category(category)
       items = stock_for(player, category)
       pages = page_count(items)
@@ -145,6 +158,7 @@ module Commands
     # on boss victory screens.
     def dress_quest(event, notice: nil)
       player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player, notice: notice) if shop_closed?(player)
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## 🪡 Restore the Dress — #{player.display_name}")
@@ -193,6 +207,7 @@ module Commands
     # stays a shopfront. The sex options live here, nowhere else.
     def bedroom(event, notice: nil)
       player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player) if shop_closed?(player)
 
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
@@ -259,6 +274,8 @@ module Commands
 
     def covar_sex(event, part)
       player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player) if shop_closed?(player)
+
       result = Engine::Conversations.covar_sex(player, part)
       notice =
         if result[:ok]
@@ -307,12 +324,7 @@ module Commands
 
     def buy_exclusive(event, equipment_id)
       player = ErosHelpers.require_player(event) or return
-      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
-        ErosUI.reply_v2(event, colour: COLOUR) do |c|
-          c.text_display(content: Engine::SaintQuest.shop_closed_line)
-        end
-        return
-      end
+      return covar_shut(event, player) if shop_closed?(player)
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'Not mid-combat.') }
         return
@@ -331,12 +343,7 @@ module Commands
 
     def take(event, equipment_id, category: 'weapon', page: 0)
       player = ErosHelpers.require_player(event) or return
-      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
-        ErosUI.reply_v2(event, colour: COLOUR) do |c|
-          c.text_display(content: Engine::SaintQuest.shop_closed_line)
-        end
-        return
-      end
+      return covar_shut(event, player) if shop_closed?(player)
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'Not mid-combat.') }
         return

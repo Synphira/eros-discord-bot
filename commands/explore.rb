@@ -172,13 +172,17 @@ module Commands
 
       player.set_tracker!('eros_intro_pending', 0)
       ErosUI.reply_v2(event, colour: 0x5c0a2e, with_actions: :combat) do |c|
-        c.text_display(content: Engine::BossFights.boss_combat_banner(enc))
+        c.text_display(content: Engine::BossFights.boss_combat_banner(enc, player: player))
         c.separator(divider: true, spacing: :small)
+        submit_hint = if defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+                        "\n-# Submit if you must. She will not be satisfied, and kneeling will not finish this fight."
+                      else
+                        "\n-# Submitting is a gamble: land #{Engine::CombatEngine.boss_satisfy_needed(player)} successful " \
+                        "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
+                        "but it keeps attacking and you can't dodge while submitting."
+                      end
         c.text_display(
-          content: '**Boss fight!** Choose **Fight**, **Flee**, or **Submit**.' \
-                   "\n-# Submitting is a gamble: land #{Engine::CombatEngine.boss_satisfy_needed(player)} successful " \
-                   "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
-                   "but it keeps attacking and you can't dodge while submitting."
+          content: '**Boss fight!** Choose **Fight**, **Flee**, or **Submit**.' + submit_hint
         )
       end
     end

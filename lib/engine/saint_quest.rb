@@ -34,13 +34,113 @@ module Engine
       syn_gone?(player)
     end
 
-    def shop_closed_line
-      '_The counters are shut. Syn is gone, and the tower will not sell to the delver who walked her ' \
-        'to the glass. Talk if you must. Buy nothing, and sell nothing._'
+    # Errands open when the glass cracks. Berry and Vex will talk then.
+    # Every counter still refuses to buy or sell until Syn is pulled free.
+    def errands_open?(player)
+      syn_gone?(player) && player.tracker('saint_cracked').positive?
     end
 
-    def shop_closed_result
-      { ok: false, error: :shop_closed, message: shop_closed_line }
+    # The warmth errand: glass cracked, Syn still gone, Eros not yet beaten.
+    # Hidden combat cut. The fight stays winnable; the numbers stay off the panel.
+    WRATH_STAT_MULT = 0.85
+
+    def eros_wrath?(player)
+      errands_open?(player) && !player.tracker('saint_warmth').positive?
+    end
+
+    def wrath_stat(value)
+      [(value.to_f * WRATH_STAT_MULT).round, 1].max
+    end
+
+    def eros_wrath_dialogue(player)
+      [
+        '_Eros does not smile. The tentacles stay coiled, and the candlelight goes thin. "You walked my fairy to the glass. Do not kneel. I will not be satisfied by the delver who put her in the water. Fight, or leave my temple unfinished."_',
+        '_Eros rises only enough for the horns to catch the light. "She is further down than the last time you stood here. Your devotion is not a door. Beat me, or the tank keeps her."_',
+        '_Eros looks at you the way a goddess looks at a theft. "At this depth I am not interested in being pleased. The warmth you came for is not a gift. Take it off me."_'
+      ][band(player)]
+    end
+
+    def eros_wrath_phase(player, key)
+      case key.to_sym
+      when :intro
+        '_Eros opens her arms anyway, and the heat in the chamber is anger wearing perfume. "Kneel if you like. It will not finish this. I am not taking a surrender from you."_'
+      when :resist
+        '_You refuse her. The word lands, and for one heartbeat the goddess looks almost pleased that you still know how to fight._'
+      when :give
+        '_You kneel. Eros takes what you offer and gives nothing back that ends the fight. "Pretty," she says. "Useless. Get up and hit me."_'
+      end
+    end
+
+    def eros_wrath_unsatisfied
+      '_Eros takes the submission and stays cold. Satisfaction does not move. She will not be finished that way._'
+    end
+
+    def shop_closed_line
+      '_The counters are shut. The tower is angry, and the people who keep its shops are done being polite about why._'
+    end
+
+    def shop_closed_result(player, who)
+      { ok: false, error: :shop_closed, message: refusal(player, who) }
+    end
+
+    def refusal(player, who)
+      deep = band(player)
+      case who.to_s
+      when 'berry'
+        if errands_open?(player)
+          [
+            '_Berry\'s hands are steady. Her eyes are not. "I will talk to you. I will not trade with you. If you came for her needle, ask. The shelves stay closed."_',
+            '_Berry shuts the ledger on your name. "Talk, then. Buy nothing. She is further down, and I am still not your shopkeep."_',
+            '_Berry does not offer the counter. "I will hear you. I will not sell to you. Bring her back, or do not come in here expecting kindness."_'
+          ][deep]
+        else
+          [
+            '_Berry\'s smile is gone. "You walked my wife to the glass. I will not sell you steel, and I will not buy what you dragged back. Do not ask me to be sweet about it."_',
+            '_Berry does not look at the ledger. "She is further away than she was. My counter stays shut. Get out of my light."_',
+            '_Berry\'s wings are still. "If you came to shop, the answer is no. If you came to be forgiven, that answer is no as well."_'
+          ][deep]
+        end
+      when 'vex'
+        if errands_open?(player)
+          [
+            '_Vex sets one pin down. "I will speak. I will not fit you, and I will not take a living piece off you. If you came for the thread, say so."_',
+            '_Vex\'s hands are careful and cold. "Talk. Do not shop. The knot is here if you came for it."_',
+            '_Vex almost sends you out. Then she doesn\'t. "I will speak because she would want the stitch finished. I will not serve you."_'
+          ][deep]
+        else
+          [
+            '_Vex does not pull out the chair. "You took the stitcher to the glass. I am not listening for coin. Not today."_',
+            '_Vex\'s pins stay in their row. "She is further than a voice. My bench is shut. Do not ask me to pretend this is a fitting."_',
+            '_Vex will not look at the rack. "At this depth I have nothing to sell you. The listening is closed."_'
+          ][deep]
+        end
+      when 'covar'
+        [
+          '_Covar does not grin. "Syn is the closest thing I have to an older sister. You walked her into that tank. My counter is shut, and I will not dress the delver who did it."_',
+          '_Covar\'s tail is still. "She is lower than the last time. I am not in the mood to sell you anything that remembers her hands."_',
+          '_Covar will not lean on the counter. "At this depth I would be a monster to flirt. The shop is closed. She was family."_'
+        ][deep]
+      when 'pip'
+        [
+          '_Pip pushes her goggles up and does not smile. "She kept half this tower standing. I am angry, and I am not selling you a kindness. Go."_',
+          '_Pip kicks a plate and leaves it. "Something under the floor is heavier. I am not helping you shop while she is down there."_',
+          '_Pip\'s voice goes small. "I am sad, and I am furious, and my bench is shut. Don\'t ask me to be useful to you today."_'
+        ][deep]
+      when 'nectar'
+        [
+          '_Nectar\'s candle stays dark. "The shrine does not open for the delver who emptied the parlour. I grieve her. I will not serve you."_',
+          '_Nectar sets the hymn aside. "She is lower than the song knows how to go. No milk. No blessing. Leave the frame alone."_',
+          '_Nectar will not light the candle. "I will not dress this up as mercy. The shrine is shut, and I am done being gentle with you."_'
+        ][deep]
+      when 'cartographer'
+        [
+          '_Fang does not look up from the map. "I am not drawing you a path, and I am not selling you a sketch. She is gone, and I am angry about it."_',
+          '_Fang rolls the map shut. "The blank is bigger. You do not get a sketch while that is true."_',
+          '_Fang will not unroll it. "Some depths are not a floor. I am not helping the person who left her there."_'
+        ][deep]
+      else
+        shop_closed_line
+      end
     end
 
     def marks_closed_line
@@ -167,12 +267,11 @@ module Engine
     # Returns true only when this clear is the one that earns Eros's warmth,
     # so that clear itself does not also drag Syn deeper.
     def note_eros!(player, log, satisfied:)
-      return false unless syn_gone?(player)
-      return false unless player.tracker('saint_cracked').positive?
-      return false if player.tracker('saint_warmth').positive?
+      return false unless eros_wrath?(player)
+      return false if satisfied
 
       player.set_tracker!('saint_warmth', 1)
-      log << warmth_line(player, satisfied)
+      log << warmth_line(player, false)
       true
     end
 
@@ -328,12 +427,11 @@ module Engine
       '_You kneel, and the tank takes the kneeling as permission to hold her lower. She is not saved. She is deeper._'
     end
 
-    def warmth_line(player, satisfied)
-      how = satisfied ? 'You satisfy Eros with Syn still in the tank.' : 'You beat Eros with Syn still in the tank.'
+    def warmth_line(player, _satisfied = false)
       tail = [
-        "#{how} The goddess puts a heat in your ribs that is not for you. \"For the fairy,\" she says. \"Not for you.\"",
-        "#{how} Eros does not praise the clear. The warmth she leaves is a coal with someone else's name on it.",
-        "#{how} Eros does not look at you. The warmth arrives anyway, furious, and aimed at the tank. \"For the fairy.\""
+        'You beat Eros with Syn still in the tank. The goddess puts a heat in your ribs that is not for you. "For the fairy," she says. "Not for you."',
+        'You beat Eros with Syn still in the tank. Eros does not praise the clear. The warmth she leaves is a coal with someone else\'s name on it.',
+        'You beat Eros with Syn still in the tank. Eros does not look at you. The warmth arrives anyway, furious, and aimed at the tank. "For the fairy."'
       ][band(player)]
       "_#{tail}_"
     end
@@ -395,7 +493,7 @@ module Engine
         [
           '_Covar sets both hands on the counter and does not grin. "The stitcher is not upstairs. Do not ask me to sell you a way to pretend otherwise."_',
           '_Covar\'s tail is still. "She is lower than the last time you walked in. The merchandise can wait."_',
-          '_Covar will not lean on the counter. "At this depth I would be a monster to flirt. Buy something, or don\'t. The tank is not for sale."_'
+          '_Covar will not lean on the counter. "At this depth I would be a monster to flirt. The tank is not for sale, and neither is anything else."_'
         ][depth]
       end
     end

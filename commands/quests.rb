@@ -27,6 +27,25 @@ module Commands
         return
       end
 
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        ErosUI.reply_v2(event, colour: COLOUR) do |c|
+          c.text_display(content: "## Berry's Quest Board — Shut")
+          c.text_display(content: notice) if notice
+          c.text_display(content: Engine::SaintQuest.refusal(player, 'berry'))
+          c.row do |row|
+            row.button(label: '🍓 Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{event.user.id}")
+            row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
+          end
+          if Engine::SaintQuest.needle_ready?(player)
+            c.row do |row|
+              row.button(label: 'Ask Berry for the needle', style: :danger,
+                         custom_id: "eros:saint:needle:#{event.user.id}")
+            end
+          end
+        end
+        return
+      end
+
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: INTRO)
         c.text_display(content: notice) if notice

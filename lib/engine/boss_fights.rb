@@ -829,8 +829,11 @@ module Engine
 
       cycle_note = player.current_cycle.to_i > 1 ? " · Cycle #{player.current_cycle} ×#{cycle.round(2)}" : ''
       intro = "**Floor #{floor}** — the air grows heavy."
+      wrath = boss[:final] && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
       warning =
-        if boss[:final]
+        if wrath
+          'This is the goddess herself, and she is angry. Defeat her. Satisfying her will not end this fight, and she will return you herself to begin the next cycle.'
+        elsif boss[:final]
           'This is the goddess herself. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
         else
           "This foe is far more dangerous than any you've faced before."
@@ -902,12 +905,15 @@ module Engine
       end
       regard = eros_regard_lines(player)
       parts << regard.join("\n") if regard.any?
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+        parts << Engine::SaintQuest.eros_wrath_dialogue(player)
+      end
       parts.join("\n\n")
     end
 
     # The fight-facing half of a boss arrival: stakes and numbers,
     # shown when combat actually begins.
-    def boss_combat_banner(encounter)
+    def boss_combat_banner(encounter, player: nil)
       enc = encounter.is_a?(Hash) ? encounter.transform_keys(&:to_sym) : encounter
       name = enc[:name] || enc.name
       hp = enc[:max_hp] || enc.max_hp
@@ -915,8 +921,13 @@ module Engine
       str = enc[:strength] || enc.strength
       agi = enc[:agility] || enc.agility
       lust = enc[:lust_damage] || enc.lust_damage
-      "This is the goddess herself. Defeat or satisfy her, and she will return you herself to begin the next cycle.\n" \
-        "**#{name}** HP `#{cur}/#{hp}` · STR `#{str}` · AGI `#{agi}` · Lust hit `#{lust}`"
+      wrath = player && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+      stakes = if wrath
+                 'This is the goddess herself, and she is angry. Defeat her. Satisfying her will not end this fight, and she will return you herself to begin the next cycle.'
+               else
+                 'This is the goddess herself. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
+               end
+      "#{stakes}\n**#{name}** HP `#{cur}/#{hp}` · STR `#{str}` · AGI `#{agi}` · Lust hit `#{lust}`"
     end
 
     def start_relic_encounter(player, floor, host, relic, relic_key)
@@ -1152,6 +1163,11 @@ module Engine
     end
 
     def phase_line(player, boss_name, key)
+      if canonical_name(boss_name) == 'Eros' && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+        text = Engine::SaintQuest.eros_wrath_phase(player, key)
+        return text if text
+      end
+
       text = phase(boss_name)&.dig(key) or return nil
       text = "#{text} #{give_anatomy_line(player, boss_name)}" if key.to_sym == :give
       Engine::ContentOptions.pick(player, [text].compact)

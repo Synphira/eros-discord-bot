@@ -13,7 +13,6 @@ module Commands
       return menu(event, notice: notice) if category.nil?
 
       player = ErosHelpers.require_player(event) or return
-      return closed(event) if shop_closed?(player)
 
       show(event, player, category: category, page: page, notice: notice)
     end
@@ -22,10 +21,22 @@ module Commands
       defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
     end
 
-    def closed(event)
+    def berry_shut(event, player, notice: nil)
+      owner = event.user.id
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
-        c.text_display(content: '## The Shops — Shut')
-        c.text_display(content: Engine::SaintQuest.shop_closed_line)
+        c.text_display(content: "## Berry's Counter — Shut")
+        c.text_display(content: notice) if notice
+        c.text_display(content: Engine::SaintQuest.refusal(player, 'berry'))
+        c.row do |row|
+          row.button(label: '🍓 Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{owner}")
+          row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+        end
+        if Engine::SaintQuest.needle_ready?(player)
+          c.row do |row|
+            row.button(label: 'Ask Berry for the needle', style: :danger,
+                       custom_id: "eros:saint:needle:#{owner}")
+          end
+        end
       end
     end
 
@@ -33,7 +44,7 @@ module Commands
     # button, so new shops join this list instead of Berry's shelves.
     def menu(event, notice: nil)
       player = ErosHelpers.require_player(event) or return
-      return closed(event) if shop_closed?(player)
+      shut = shop_closed?(player)
 
       unlocked = (player.cursed_shop_unlocks & Commands::CursedShop.stock_names).size
       total = Commands::CursedShop.stock_names.size
@@ -67,9 +78,13 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: '## The Shops')
         c.text_display(
-          content: '_**Berry** zips in on iridescent wings — seed-freckles, sunny smile, ledger like a leash. ' \
-                   '"Welcome in, sugar. Pick a counter. Mine are the tidy ones. Behave, and I might even call ' \
-                   'you a *good girl*."_'
+          content: if shut
+                     Engine::SaintQuest.shop_closed_line
+                   else
+                     '_**Berry** zips in on iridescent wings — seed-freckles, sunny smile, ledger like a leash. ' \
+                     '"Welcome in, sugar. Pick a counter. Mine are the tidy ones. Behave, and I might even call ' \
+                     'you a *good girl*."_'
+                   end
         )
         c.text_display(content: notice) if notice
         c.text_display(content: "Your Lust Points: **#{player.lp}**")
@@ -79,12 +94,15 @@ module Commands
             section.button(label: 'Visit', style: :primary, custom_id: custom_id)
           end
         end
-        c.text_display(content: '-# Or `e,buy` / `e,sell` by name from anywhere.')
+        c.text_display(
+          content: shut ? '-# The counters are shut. Visit a keeper if you need to hear it from them.'
+                        : '-# Or `e,buy` / `e,sell` by name from anywhere.'
+        )
       end
     end
 
     def show(event, player, category: 'weapon', page: 0, notice: nil)
-      return closed(event) if shop_closed?(player)
+      return berry_shut(event, player, notice: notice) if shop_closed?(player)
 
       category = Engine::Shop.normalize_category(category)
       pages = Engine::Shop.page_count(category)
@@ -152,7 +170,7 @@ module Commands
 
     def buy(event, item_name)
       player = ErosHelpers.require_player(event) or return
-      return closed(event) if shop_closed?(player)
+      return berry_shut(event, player) if shop_closed?(player)
       return missing_name(event, 'buy') if item_name.nil? || item_name.to_s.strip.empty?
 
       matches = ::Equipment
@@ -177,7 +195,7 @@ module Commands
     end
 
     def buy_by_id(event, player, item_id, category:, page:)
-      return closed(event) if shop_closed?(player)
+      return berry_shut(event, player) if shop_closed?(player)
 
       result = Engine::Shop.buy_item(player, item_id)
       notice = result[:ok] ? "✅ #{result[:message]}" : "❌ #{result[:message]}"
@@ -187,7 +205,7 @@ module Commands
 
     def sell(event, item_name)
       player = ErosHelpers.require_player(event) or return
-      return closed(event) if shop_closed?(player)
+      return berry_shut(event, player) if shop_closed?(player)
       return missing_name(event, 'sell') if item_name.nil? || item_name.to_s.strip.empty?
 
       row = DB[:player_equipment]

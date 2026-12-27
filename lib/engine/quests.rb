@@ -136,6 +136,10 @@ module Engine
     end
 
     def accept!(player, key)
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        return Engine::SaintQuest.shop_closed_result(player, 'berry')
+      end
+
       spec = quest(key)
       return { ok: false, message: 'Berry has never heard of that errand.' } unless spec
       return { ok: false, message: "**#{spec[:name]}** is already on your list, sugar." } if active_keys(player).include?(key.to_s)
@@ -151,6 +155,10 @@ module Engine
     end
 
     def claim!(player, key)
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        return Engine::SaintQuest.shop_closed_result(player, 'berry')
+      end
+
       row = active(player).find { |r| r['key'].to_s == key.to_s }
       spec = row && quest(key)
       return { ok: false, message: 'That quest is not on your list.' } unless spec

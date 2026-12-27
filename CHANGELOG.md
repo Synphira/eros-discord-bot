@@ -10,7 +10,8 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Changed
 
-- While Syn is gone in the hidden Drowned Sin story, every shop counter stays shut. Berry will not buy or sell, Covar will not open the cursed counter, and Vex, Pip, Sister Nectar, and the Cartographer will not sell their services. Talk still works. The counters reopen when Syn is pulled free.
+- During the hidden Drowned Sin story, once the glass has cracked and before Eros grants her warmth, the fight with Eros is her wrath. She says so. Satisfying her always fails, so the clear has to be a fight. A hidden penalty lowers the delver's combat stats for that fight only. The fight is meant to be a challenge and still winnable.
+- While Syn is gone in the hidden Drowned Sin story, every shop counter stays shut. Each keeper refuses service in their own words: Berry is furious and heartbroken over her wife, Covar is upset because Syn is like an older sister, and Vex, Pip, Sister Nectar, and the Cartographer are angry or grieving. After the glass cracks, Berry and Vex will still talk, and the needle and thread can be asked for at their counters. They still will not buy, sell, or take payment. Talk still works. The counters reopen when Syn is pulled free.
 - While Syn is gone, marks cannot be added or removed. The parlour and the curse ledger stay open, but they do not speak in her voice.
 
 - `/equipment` inventory shows 3 pieces per page, with a page for each slot and Equip or Unequip on each piece. Living gear that is already worn still has to be torn free with `e,remove`.
