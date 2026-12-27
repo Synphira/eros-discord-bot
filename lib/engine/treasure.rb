@@ -480,6 +480,8 @@ module Engine
     end
 
     def buy_covar_exclusive!(player)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       sync_to_db!
       tpl = COVAR_SEAM_RIPPER
       item = ::Equipment.first(name: tpl[:name])

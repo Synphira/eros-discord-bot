@@ -10,6 +10,9 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Changed
 
+- While Syn is gone in the hidden Drowned Sin story, every shop counter stays shut. Berry will not buy or sell, Covar will not open the cursed counter, and Vex, Pip, Sister Nectar, and the Cartographer will not sell their services. Talk still works. The counters reopen when Syn is pulled free.
+- While Syn is gone, marks cannot be added or removed. The parlour and the curse ledger stay open, but they do not speak in her voice.
+
 - `/equipment` inventory shows 3 pieces per page, with a page for each slot and Equip or Unequip on each piece. Living gear that is already worn still has to be torn free with `e,remove`.
 - The Outfits tab has a Delete button for each saved outfit. Deleting a slot clears the saved set and leaves the gear in your pack.
 - Madame Vex’s fuller outfit rack opens after either ending of her story. Choosing to let her keep the dress no longer locks those pieces away. The mannequin ending still closes her counter until the dress is restored.

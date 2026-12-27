@@ -23,7 +23,11 @@ module Commands
 
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
-          c.text_display(content: 'Syn will not ink a delver mid-fight. Deal with the monster first — Berry is taking bets.')
+          c.text_display(
+            content: Engine::SaintQuest.syn_gone?(player) ?
+              'The bench is empty. Deal with the monster first.' :
+              'Syn will not ink a delver mid-fight. Deal with the monster first — Berry is taking bets.'
+          )
         end
         return
       end
@@ -34,17 +38,22 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: intro)
         c.text_display(content: notice) if notice
-        if (regard = Engine::Regard.line(player, :parlour))
-          c.text_display(content: regard)
+        unless Engine::SaintQuest.syn_gone?(player)
+          if (regard = Engine::Regard.line(player, :parlour))
+            c.text_display(content: regard)
+          end
         end
         lines = owned.map { |k| "◆ #{Engine::Marks.label(k)} — _#{Engine::Marks::MARKS[k][:perk]}_" }
+        bare = Engine::SaintQuest.syn_gone?(player) ? '_Your skin is still bare. The bench is empty._' : '_Your skin is still bare. Syn is already sketching on it in her head._'
         c.text_display(
           content: "**Your marks** #{owned.size}/#{Engine::Marks.max_marks(player)} · **LP** #{player.lp}\n" \
-                   "#{lines.empty? ? '_Your skin is still bare. Syn is already sketching on it in her head._' : lines.join("\n")}"
+                   "#{lines.empty? ? bare : lines.join("\n")}"
         )
         c.separator(divider: true, spacing: :small)
 
-        if offers.any? && owned.size < Engine::Marks.max_marks(player)
+        if Engine::SaintQuest.syn_gone?(player)
+          c.text_display(content: Engine::SaintQuest.marks_closed_line)
+        elsif offers.any? && owned.size < Engine::Marks.max_marks(player)
           c.row do |row|
             row.string_select(custom_id: "eros:parlour:buy:#{event.user.id}", placeholder: "Choose a design from Syn…",
                               min_values: 1, max_values: 1) do |menu|
@@ -61,7 +70,7 @@ module Commands
           c.text_display(content: '-# Syn has nothing new for you right now. More designs unlock with themes in `/options`.')
         end
 
-        if owned.any?
+        if owned.any? && !Engine::SaintQuest.syn_gone?(player)
           c.row do |row|
             row.string_select(custom_id: "eros:parlour:remove:#{event.user.id}", placeholder: 'Remove a mark (free)…',
                               min_values: 1, max_values: 1) do |menu|
@@ -125,6 +134,11 @@ module Commands
       player = ErosHelpers.require_player(event) or return
       if Eros.encounter_for(player)
         show(event)
+        return
+      end
+
+      if Engine::SaintQuest.syn_gone?(player)
+        show(event, notice: Engine::SaintQuest.marks_closed_line)
         return
       end
 

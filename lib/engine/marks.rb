@@ -194,6 +194,10 @@ module Engine
     end
 
     def buy!(player, key)
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.syn_gone?(player)
+        return { ok: false, error: :syn_gone, message: Engine::SaintQuest.marks_closed_line }
+      end
+
       mark = MARKS[key.to_s]
       return { ok: false, message: 'Syn has never heard of that design.' } unless mark
       return { ok: false, message: "You already wear the **#{mark[:name]}**." } if owns?(player, key)
@@ -216,6 +220,10 @@ module Engine
     end
 
     def remove!(player, key)
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.syn_gone?(player)
+        return { ok: false, error: :syn_gone, message: Engine::SaintQuest.marks_closed_line }
+      end
+
       mark = MARKS[key.to_s]
       return { ok: false, message: "You don't wear that mark." } unless mark && owns?(player, key)
 

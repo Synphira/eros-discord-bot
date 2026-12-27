@@ -268,6 +268,8 @@ module Engine
     end
 
     def buy_item(player, item_id)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       item = ::Equipment[item_id]
       return { ok: false, error: :not_found, message: 'Item not found.' } unless item
       return { ok: false, error: :not_sold, message: 'That item is not sold here.' } unless shop_item?(item)
@@ -462,6 +464,8 @@ module Engine
     end
 
     def sell_item(player, equipment_id)
+      return Engine::SaintQuest.shop_closed_result if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+
       row = DB[:player_equipment]
             .where(player_id: player.discord_id, equipment_id: equipment_id)
             .first
