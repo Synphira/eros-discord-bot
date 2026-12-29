@@ -19,6 +19,10 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - Three new **Legendary** pieces, each sold only after a finished story: **The Returned Needle** from Syn after the hidden Saint story, **Vow of the Second Wedding** from Syn after her second wedding, and **Listener's Mantle** from Madame Vex after she keeps the Original. They are lost on defeat and can be bought again. You can wear only one legendary at a time, including Covar's Seam Ripper.
 - New achievements and matching titles cover content that had none yet: Fae and Eldritch fights and submissions, clown defeats, Hard Mode cycle clears, roaming Lingering Sin and Syn, the hidden Saint story, collecting every legendary, Hibiki and Ruby's training, the Feather Array, tea ceremonies, false exits, and the play themes that still lacked a kink achievement. Older Fae, Eldritch, Saint, trainer-meeting, tea, false-exit, and legendary progress already on a save can unlock as soon as `/achievements` or another progress check runs. Hard Mode clears, roaming clears, trainer purchases, and Feather Array finishes start counting from this update.
 
+### Fixed
+
+- Syn's curse ledger no longer leaves a stray `_` after a suppress, remove, or bulk-strip notice. The LP cost sat in a second italic inside the first, so Discord printed the leftover closer.
+
 ### Changed
 
 - The Feather Array now plays like the tentacle pit. After the first turn, **Continue** advances the ordeal, and each Continue has an AGI-based chance to slip free early. Enduring it to the last turn still leaves you **Ticklish**. Escaping early does not.

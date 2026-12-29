@@ -335,7 +335,7 @@ module Commands
           "\"Vandal.\" Syn watches **#{curse.name}** leave your skin. \"Gone. Permanently. Your " \
           'Lust Points bought the deed, pet. They did not buy my forgiveness."'
         end
-      "_🖤 **Syn:** #{line} _(#{cost} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
+      "_🖤 **Syn:** #{line} (#{cost} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
     end
 
     def syn_wake_notice(result)
@@ -376,7 +376,7 @@ module Commands
       lp_left = result[:message][/LP left: (\d+)/, 1]
       "_🖤 **Syn:** \"Monster.\" She works over your skin until the whole gallery is stripped. \"I " \
         "did that for your Lust Points, pet. Do not expect me to call it anything but vandalism.\" " \
-        "_(**#{result[:count]} blessings** destroyed · #{result[:cost]} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
+        "(**#{result[:count]} blessings** destroyed · #{result[:cost]} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
     end
 
     def run(event)
