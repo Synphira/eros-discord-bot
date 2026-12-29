@@ -281,7 +281,13 @@ module Commands
         end
         if viewer
           rank = Engine::ProfileSystem.rank_of(viewer, stat)
-          note = rank ? "Your rank: **##{rank}**" : 'Set a character name (`/profile` → **Rename** in the menu) to appear on the leaderboard.'
+          note = if Engine::ProfileSystem.hidden_from_leaderboard?(viewer)
+                   'You are hidden from the leaderboard.'
+                 elsif rank
+                   "Your rank: **##{rank}**"
+                 else
+                   'Set a character name (`/profile` → **Rename** in the menu) to appear on the leaderboard.'
+                 end
           c.text_display(content: "-# #{note}")
         end
         c.row do |row|

@@ -36,6 +36,9 @@ module Engine
     }.freeze
 
     DEFAULT_STAT = 'cycles'
+    # Developer test account. Dev commands inflate these numbers, so the
+    # delver stays off every ranking. The save itself is left alone.
+    HIDDEN_DISCORD_IDS = [701_432_383_160_975_380].freeze
 
     module_function
 
@@ -43,9 +46,18 @@ module Engine
       STATS.key?(stat.to_s) ? stat.to_s : DEFAULT_STAT
     end
 
+    def hidden_from_leaderboard?(player)
+      return false unless player
+
+      id = player.respond_to?(:discord_id) ? player.discord_id : player
+      HIDDEN_DISCORD_IDS.include?(id.to_i) ||
+        (defined?(Engine::Dev) && Engine::Dev.owner?(id))
+    end
+
     def ranked(stat)
       spec = STATS.fetch(normalize_stat(stat))
       Player.exclude(character_name: nil).all
+            .reject { |p| hidden_from_leaderboard?(p) }
             .map { |p| { player: p, value: spec[:value].call(p) } }
             .sort_by { |row| [-row[:value], row[:player].character_name.downcase] }
     end

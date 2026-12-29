@@ -25,6 +25,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Changed
 
+- The developer test delver **Syn** is hidden from every `/leaderboard` ranking. Dev-command progress no longer sits on the public board. The save is unchanged.
 - The Feather Array now plays like the tentacle pit. After the first turn, **Continue** advances the ordeal, and each Continue has an AGI-based chance to slip free early. Enduring it to the last turn still leaves you **Ticklish**. Escaping early does not.
 - During the hidden Saint story, the angry fight with Eros no longer shaves a stacked delver's stats. Combat STR, AGI, and RES are forced to set numbers for that fight, and her HP, speed, and lust are scaled to a fixed difficulty. The fight no longer explains how kneeling will go.
 - Equipping a legendary now takes off the legendary you were already wearing, unless that piece is living gear. Living legendaries still have to be torn free first.

@@ -54,7 +54,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/titles` · `/title` | `e,titles` · `e,title` | View and wear titles |
 | `/achievements` | `e,achievements` | Achievements by category |
 | `/transformation` | `e,transformation` / `e,hybrid` | Hybrids and Chimera fusion |
-| `/leaderboard` | `e,leaderboard` | Top delvers |
+| `/leaderboard` | `e,leaderboard` | Top delvers. Unnamed delvers and the developer test account are hidden |
 | `/codex` | `e,codex` | Lore fragments, the event index, and the legendary catalogue |
 
 ## Content options
