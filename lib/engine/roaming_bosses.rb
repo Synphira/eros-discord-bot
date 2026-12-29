@@ -42,6 +42,14 @@ module Engine
       enc[:roaming] || enc['roaming']
     end
 
+    def note_clear!(player, encounter, satisfied: false)
+      player.bump_tracker!('roaming_bosses_cleared')
+      player.bump_tracker!('roaming_bosses_satisfied') if satisfied
+      name = (encounter[:name] || encounter['name']).to_s
+      player.bump_tracker!('lingering_sin_clears') if name == 'Lingering Sin'
+      player.bump_tracker!('syn_roaming_clears') if name == 'Syn'
+    end
+
     def flee_cap(encounter)
       name = (encounter[:name] || encounter['name']).to_s
       return SYN_FLEE_CAP if name == 'Syn'

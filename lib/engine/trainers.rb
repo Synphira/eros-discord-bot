@@ -210,6 +210,7 @@ module Engine
       end
 
       player.update(submission: value)
+      player.bump_tracker!('trainers_stances')
       label = CharacterArchetypes.submission_label(value)
       log << "You hand over **#{cost} LP** (now #{player.lp})."
       log << { scene: stance_scene(label) }
@@ -229,6 +230,8 @@ module Engine
         log << result[:message]
         return show_main(player, data, log)
       end
+
+      player.bump_tracker!('trainers_levels')
 
       log << { scene: level_scene }
       log << result[:message]

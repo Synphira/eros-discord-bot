@@ -32,11 +32,25 @@ Seasonal titles from holiday achievements stay after the event.
 | **Succubus's Pet** | succubus submissions: 8 | Succubi have claimed you as their favourite plaything |
 | **Incubus Bane** | incubi defeated: 10 | Ten incubi have fallen to you — their charm no longer works |
 | **Incubus's Plaything** | incubus submissions: 8 | Incubi seek you out, knowing how eagerly you yield |
+| **Fae Bane** | fae defeated: 10 | Ten fae have fallen to you — the court has started using your name as a warning |
+| **Fae Favourite** | fae submissions: 15 | You've offered yourself to the glamoured court until they started leaving gifts |
+| **Depth Hunter** | eldritch pests defeated: 10 | Ten lesser eldritch things have fallen to you, and the wrong angles remember |
+| **Deep Consort** | eldritch submissions: 15 | You've knelt for things that should not have mouths, and they kept you |
+| **Clown Bane** | clowns defeated: 10 | Ten carnival pests have fallen to you — the calliope plays a little quieter |
+| **Hard Climber** | Hard Mode cycles completed: 1 | You cleared the tower with Hard Mode on — caps, cruel fights, and all |
+| **What Lingered** | Lingering Sin cleared: 1 | You beat or satisfied the leftover that still walks the halls after a certain deep errand |
+| **Downstairs Appointment** | roaming Syn cleared: 1 | Syn came downstairs herself, and you sent her back up spent |
+| **The Returned** | hidden Saint story finished | You finished the hidden Saint story and brought what was drowning back |
+| **Legendary Shelf** | every legendary obtained | Every legendary the tower currently sells has passed through your hands |
+| **Well Taught** | Hibiki and Ruby met: 1 | Hibiki and Ruby found you in the halls and offered their training |
+| **Clicker-Trained** | stance rewrites bought: 1 | You paid Hibiki to rewrite your stance, and Ruby held still so you could watch |
+| **Feathered** | Feather Arrays survived: 3 | You lasted the Feather Array through to the last turn, more than once |
+| **Tea Guest** | tea ceremonies finished: 3 | You sat for the tower tea until the cup started pouring back |
 | **Royal Consort** | demon royals cleared: 2; succubus submissions: 3; incubus submissions: 3 | You have known both the Succubus Queen and the Incubus King — and their kin |
 | **Pure** | floors cleared this run: 30; submissions this run ≤ 0 | Clear 30 floors in a single run without ever submitting |
 | **Broken** | submissions: 100 | You've completely surrendered to your desires |
 | **Lust Addict** | LP earned: 2000; submissions: 50 | You crave the touch of monsters more than anything |
-| **Pit Survivor** | tentacle pits survived: 5 | You've been claimed by the pit and survived, including slipping free early |
+| **Pit Survivor** | tentacle pits survived: 5 | You've been claimed by the pit and survived |
 | **Glory Hole Veteran** | glory hole uses: 20 | You've serviced many unseen partners through the wall |
 | **Trap Expert** | traps triggered: 50 | You've experienced every trap the tower has to offer |
 | **Berry's Favourite** | berry quests completed: 25 | Berry has claimed you as her favourite errand-pet — Syn drew the collar, Berry picked it |
@@ -124,6 +138,20 @@ Seasonal titles from holiday achievements stay after the event.
 | **Wide Open** | gaping events: 3 | You've been fisted and left gaping, and loved every inch of it |
 | **Carnival Slut** | clowns: 3 | Pies, balloons, and painted smiles — you kept coming back |
 | **Clown Consort** | clown submissions: 15 | You've offered yourself to the tower's carnival pests |
+| **Open Mouth** | oral: 3 | Your mouth has learned the tower by taste |
+| **Taken** | vaginal events: 3 | You have been opened and used until the halls knew the shape |
+| **Slow Press** | anal events: 3 | You took the long way in, and asked for more |
+| **Handled** | breast_play: 3 | Hands, mouths, and mills have all had their turn |
+| **Knotted** | knotting events: 3 | You have been tied in place by something that would not pull free |
+| **Breathless** | choking: 3 | The tower has held your breath and given it back smiling |
+| **Well Used** | toy events: 3 | The toy mill knows your measurements now |
+| **Sweet Heat** | aphrodisiacs: 3 | You drank, breathed, or stepped into the heat and stayed |
+| **Coiled** | tentacle events: 3 | Tentacles have found you outside the pit as well |
+| **Ridden** | possession events: 3 | Something else has worn you and liked the fit |
+| **Floor Show** | bunny service events: 3 | Cuffs, tray, and a smile that stayed on after the shift |
+| **Swelling** | part growth events: 3 | Parts of you have grown past polite, and you kept them |
+| **On the Brink** | denial: 3 | You have been held at the edge until the edge was the point |
+| **On the Hanger** | living clothing events: 3 | Clothes that walk have dressed you and refused to come off |
 | **Masquerade Meat** | All Hallows submissions: 10 | Ten submissions during All Hallows — the mask never really came off |
 | **Sweet Tooth** | Halloween candy eaten: 8 | You saved the candy and ate it when you wanted — season or not |
 | **Door-to-Door** | trick-or-treat events: 3 | You knocked. Treats, tricks, and sticky fingers followed |

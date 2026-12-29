@@ -859,6 +859,7 @@ module Engine
       end
 
       if is_boss && (enc[:roaming] || enc['roaming'])
+        Engine::RoamingBosses.note_clear!(@player, enc, satisfied: satisfied)
         lp = Engine::RoamingBosses.reward_lp(@player, enc)
         lp = (lp * BOSS_SATISFY_LP_MULT).round if satisfied
         @player.gain_lp!(lp)

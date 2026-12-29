@@ -1028,6 +1028,7 @@ module Engine
         log << "You ride the tea out to its last shiver. The brewer's regards arrive as **+#{gain} LP**."
       when 'feather_array'
         player.bump_tracker!('tickling_events')
+        player.bump_tracker!('feather_arrays_survived')
         player.add_condition!(
           'ticklish', name: 'Ticklish', floors: 3,
           effects: { 'agility' => 1 },

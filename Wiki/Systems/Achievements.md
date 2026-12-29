@@ -23,6 +23,12 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Adored By Everything** | Win admirers of all 6 monster kinds | 300 LP |
 | **Depraved Disciple** | Clear Eros, Goddess of Lust 3 times with every content theme enabled as you face her | 500 LP |
 | **Purist** | Earn the Pure title | 150 LP |
+| **The Hard Way** | Complete a cycle with Hard Mode on | 200 LP |
+| **Still Standing** | Complete 3 cycles with Hard Mode on | 400 LP |
+| **What the Glass Left** | Defeat or satisfy Lingering Sin | 150 LP |
+| **Parlour Downstairs** | Defeat or satisfy Syn when she comes downstairs herself | 200 LP |
+| **Brought Her Back** | Finish the hidden Saint story | 250 LP |
+| **Adored by the New Courts** | Win a fae admirer and an eldritch admirer | 200 LP |
 
 ### Combat
 
@@ -50,6 +56,12 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Elite Ender** | Defeat 50 elite monsters | 200 LP |
 | **Boss Executioner** | Defeat 50 bosses | 400 LP |
 | **Succubus Nightmare** | Defeat 25 succubi | 120 LP |
+| **Fae Hunter** | Defeat 5 fae | 30 LP |
+| **Fae Scourge** | Defeat 15 fae | 60 LP |
+| **Depth Hunter** | Defeat 5 eldritch hallway pests | 30 LP |
+| **Depth Scourge** | Defeat 15 eldritch hallway pests | 60 LP |
+| **Clown Hunter** | Defeat 5 clowns | 30 LP |
+| **Clown Scourge** | Defeat 15 clowns | 60 LP |
 
 ### Cursed Shop
 
@@ -68,6 +80,7 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Behind the Curtain** | Take Covar to bed for the first time | 40 LP |
 | **Counter Regular** | Take Covar to bed 5 times | 100 LP |
 | **Covar's Devotion** | Take Covar to bed 10 times | 200 LP |
+| **The Full Shelf** | Obtain every legendary item | 250 LP |
 
 ### Curses
 
@@ -103,21 +116,24 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 
 | Name | How to earn | Reward |
 | --- | --- | --- |
-| **Pit Veteran** | Survive the tentacle pit 5 times (escaping early counts) | 50 LP |
+| **Pit Veteran** | Survive the tentacle pit 5 times | 50 LP |
 | **Glory Hole Regular** | Use the glory hole 10 times | 40 LP |
 | **Dildo Collector** | Spring the dildo trap 10 times | 30 LP |
 | **Escape Artist** | Wriggle free of 5 multi-turn events early | 40 LP |
 | **Event Veteran** | Accept 50 fetish events | 75 LP |
 | **Glory Hole Legend** | Use the glory hole 25 times | 75 LP |
-| **Pit Master** | Survive the tentacle pit 15 times (escaping early counts) | 100 LP |
+| **Pit Master** | Survive the tentacle pit 15 times | 100 LP |
 | **Master Wriggler** | Wriggle free of 15 multi-turn events early | 75 LP |
 | **Dildo Diploma** | Spring the dildo trap 25 times | 60 LP |
 | **Kink Explorer** | Accept 25 fetish events | 50 LP |
 | **Connoisseur of Sin** | Accept 100 fetish events | 150 LP |
 | **Event Legend** | Accept 200 fetish events | 300 LP |
 | **Glory Hole Myth** | Use the glory hole 40 times | 125 LP |
-| **Pit Royalty** | Survive the tentacle pit 25 times (escaping early counts) | 200 LP |
+| **Pit Royalty** | Survive the tentacle pit 25 times | 200 LP |
 | **Escape Legend** | Wriggle free of 30 multi-turn events early | 150 LP |
+| **Feathered** | Survive the Feather Array through to the last turn 3 times | 40 LP |
+| **Tea Guest** | Finish 3 tea ceremonies | 40 LP |
+| **Wrong Door** | Open a false exit | 30 LP |
 
 ### Exploration
 
@@ -258,6 +274,20 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Afterparty Mess** | Survive 3 Parade Excess rooms | 30 LP |
 | **Mmmph** | Wear a gag or hood 3 times | 25 LP |
 | **Wide Open** | Experience fisting 3 times | 30 LP |
+| **Open Mouth** | Experience oral play 3 times | 25 LP |
+| **Taken** | Experience vaginal play 3 times | 25 LP |
+| **Slow Press** | Experience anal play 3 times | 25 LP |
+| **Handled** | Experience breast play 3 times | 25 LP |
+| **Knotted** | Experience knotting 3 times | 30 LP |
+| **Breathless** | Experience breath play 3 times | 25 LP |
+| **Well Used** | Experience toy play 3 times | 25 LP |
+| **Sweet Heat** | Experience aphrodisiacs 3 times | 25 LP |
+| **Coiled** | Experience tentacle play 3 times | 30 LP |
+| **Ridden** | Experience possession 3 times | 30 LP |
+| **Floor Show** | Serve as a bunny 3 times | 25 LP |
+| **Swelling** | Experience part growth 3 times | 25 LP |
+| **On the Brink** | Experience denial play 3 times | 25 LP |
+| **On the Hanger** | Experience living clothing events 3 times | 25 LP |
 | **Frustrated** | Have an orgasm denied by chastity 5 times | 20 LP |
 | **Desperate** | Have an orgasm denied by chastity 10 times | 40 LP |
 | **Broken by Denial** | Have an orgasm denied by chastity 25 times | 80 LP |
@@ -308,6 +338,9 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Every Story** | Hear out all 8 of the tower's residents | 200 LP |
 | **Noticed** | Raise Eros's Attention to 25 | 40 LP |
 | **Quest Legend** | Complete 100 of Berry's quests | 400 LP |
+| **Hired Help** | Meet Hibiki and Ruby in the halls | 40 LP |
+| **Retrained** | Buy a stance rewrite from Hibiki and Ruby | 50 LP |
+| **Discounted Climb** | Buy 5 discounted levels from Hibiki and Ruby | 80 LP |
 
 ### Submission
 
@@ -342,3 +375,7 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Garden Devotion** | Submit to 50 plant-type monsters | 90 LP |
 | **Living Mattress** | Submit to 50 mimic-type monsters | 110 LP |
 | **Boss Magnet** | Satisfy 25 bosses through submission | 300 LP |
+| **Fae Charmed** | Submit to 10 fae | 30 LP |
+| **Court Favourite** | Submit to 30 fae | 60 LP |
+| **Deep Offering** | Submit to 10 eldritch hallway pests | 30 LP |
+| **Wrong-Angle Devotion** | Submit to 30 eldritch hallway pests | 60 LP |

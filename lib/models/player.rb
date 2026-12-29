@@ -276,6 +276,9 @@ class Player < Sequel::Model(:players)
       Array(tracker_hash['relic_bosses_seen']).map(&:to_s).uniq.size
     when :mimics_removed_count then cursed_shop_unlocks.size
     when :legendaries_obtained then Engine::ItemRarity.obtained_names(self).size
+    when :legendary_shelf_complete
+      names = Engine::ItemRarity::LEGENDARY_NAMES
+      (names - Engine::ItemRarity.obtained_names(self)).empty? ? 1 : 0
     when :cursed_gear_collection_complete
       names = Engine::Treasure.all_mimic_templates.map { |t| t[:name].to_s }
       (names - cursed_shop_unlocks).empty? ? 1 : 0
@@ -463,8 +466,10 @@ class Player < Sequel::Model(:players)
     gain_lp!(reward)
     expired = tick_conditions!
 
+    hard_clear = defined?(Engine::HardMode) && Engine::HardMode.active?(self)
     data = tracker_hash.dup
     data['cycles_completed'] = data['cycles_completed'].to_i + 1
+    data['hard_mode_cycles'] = data['hard_mode_cycles'].to_i + 1 if hard_clear
     data['highest_cycle'] = [data['highest_cycle'].to_i, cleared + 1].max
     data['rooms_floor_stamp'] = "#{cleared + 1}:1"
     data['rooms_on_floor'] = 0

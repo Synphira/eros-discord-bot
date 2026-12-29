@@ -164,6 +164,8 @@ module Commands
 
       action = event.custom_id[/\Aeros:saint:(glass|taking|pull):\d+\z/, 1]
       text = Engine::SaintQuest.press!(player, action)
+      news = player.check_progress!
+      text = ([text] + news).join("\n") if news.any?
       ErosUI.reply_v2(event, ephemeral: true) do |c|
         c.text_display(content: text)
       end
