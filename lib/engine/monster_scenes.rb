@@ -68,6 +68,8 @@ module Engine
         when 'plant' then generate_plant_scene(parts, monster_name)
         when 'mimic' then generate_mimic_scene(parts, monster_name)
         when 'clown' then generate_clown_scene(parts, monster_name)
+        when 'fae' then generate_fae_scene(parts, monster_name)
+        when 'eldritch' then generate_eldritch_scene(parts, monster_name)
         else []
         end
       scenes += Engine::ChastitySystem.lines_for(player, :monster, actor: monster_name)
@@ -86,6 +88,8 @@ module Engine
         when 'plant' then generate_plant_assault(parts, monster_name)
         when 'mimic' then generate_mimic_assault(parts, monster_name)
         when 'clown' then generate_clown_assault(parts, monster_name)
+        when 'fae' then generate_fae_assault(parts, monster_name)
+        when 'eldritch' then generate_eldritch_assault(parts, monster_name)
         else []
         end
       scenes += Engine::ChastitySystem.lines_for(player, :monster, actor: monster_name)
@@ -640,6 +644,8 @@ module Engine
         when 'plant' then generate_plant_willing(parts, monster_name)
         when 'mimic' then generate_mimic_willing(parts, monster_name)
         when 'clown' then generate_clown_willing(parts, monster_name)
+        when 'fae' then generate_fae_willing(parts, monster_name)
+        when 'eldritch' then generate_eldritch_willing(parts, monster_name)
         else []
         end
       scenes += Engine::ChastitySystem.lines_for(player, :willing, actor: monster_name)
@@ -682,6 +688,16 @@ module Engine
         'The %<name>s honks twice in triumph and smears a little more greasepaint across your cheek. Curtain call.',
         '"What a show!" the %<name>s crows, wiping cream off your thighs with a flourish. "Encore later, sugar."',
         'The %<name>s bows so low its wig tips, then pats your ass like a closing drumroll.'
+      ],
+      'fae' => [
+        '"A fair bargain," the %<name>s purrs, glitter still wet on your skin. "You paid beautifully."',
+        'The %<name>s tucks a stolen kiss behind your ear and smiles like the court just applauded.',
+        'The %<name>s traces a glowing sigil on your thigh. "Come find me again. I collect favourites."'
+      ],
+      'eldritch' => [
+        'The %<name>s folds a few of its extra angles shut and leaves you wet, shaking, and briefly sure the hallway has more corners than it did.',
+        'The %<name>s hums in a register your bones understand. You were useful. That is almost praise.',
+        'The %<name>s withdraws its tendrils one by one, tasting the air as if memorising the shape of you.'
       ]
     }.freeze
 
@@ -970,6 +986,188 @@ module Engine
         scenes << "You shove your tits into the #{monster_name}'s painted face and moan when it motorboats and sucks by turns."
         scenes << "You smear pie cream on your nipples and feed them to the #{monster_name}, shivering at every sticky lick."
         scenes << "You hold your breasts together for the #{monster_name}'s cock to thrust between, laughing when it honks mid-stroke."
+      end
+
+      scenes
+    end
+
+    def generate_fae_assault(parts, monster_name)
+      d = demon_traits(monster_name)
+      scenes = []
+
+      if parts.include?('vagina')
+        scenes << "The #{monster_name} bargains with a smile, then drives its #{d[:cock]} into your cunt before you finish saying yes."
+        scenes << "Glamour-slick fingers spread you open; the #{monster_name} fills your pussy while its wings tickle your thighs."
+        scenes << "The #{monster_name} pins you with a too-clever look and fucks you in teasing, glittering thrusts until you clench around it."
+      end
+
+      if parts.include?('penis')
+        scenes << "The #{monster_name} kneels with courtly grace and swallows your cock, its #{d[:tongue]} working you like a stolen favour."
+        scenes << "Long-fingered hands pump your shaft while the #{monster_name} hums a bargain against the head."
+        scenes << "The #{monster_name} sits in your lap and rides, wings shivering, squeezing every drop out of you as if it won a wager."
+      end
+
+      if parts.include?('anus')
+        scenes << "The #{monster_name} laughs softly, then slides its #{d[:cock]} into your ass with glamoured care and no intention of stopping."
+        scenes << "Too-clever fingers open you first; then the #{monster_name} fucks your hole in slow, sparkling strokes."
+        scenes << "The #{monster_name} holds your hips and fills your ass, whispering that this was always part of the price."
+      end
+
+      if parts.include?('breasts')
+        scenes << "The #{monster_name} dusts glitter across your nipples, then sucks them clean with wicked devotion."
+        scenes << "Long-fingered hands cup your tits and squeeze until you're flushed and aching."
+        scenes << "The #{monster_name} kisses a glowing mark between your breasts and teases both nipples until you beg."
+      end
+
+      scenes
+    end
+
+    def generate_fae_scene(parts, monster_name)
+      d = demon_traits(monster_name)
+      scenes = []
+
+      if parts.include?('vagina')
+        scenes << "The #{monster_name} traces a glowing circle over your mound before easing into your cunt, smile never slipping as it fucks you in teasing little thrusts."
+        scenes << "Glamour-slick fingers spread you open; the #{monster_name} fills your pussy while a stolen kiss warms your throat."
+        scenes << "The #{monster_name} rolls you through drifting glitter and takes you slow, wings brushing your thighs with every grind."
+      end
+
+      if parts.include?('penis')
+        scenes << "The #{monster_name} offers a courtly bow, then wraps clever lips around your cock and sucks like the bargain depends on it."
+        scenes << "Glitter-sticky fingers pump your shaft while the #{monster_name} hums against the head."
+        scenes << "The #{monster_name} sits in your lap and rides, wings fluttering, squeezing every drop out of you with a wink."
+      end
+
+      if parts.include?('anus')
+        scenes << "The #{monster_name} kisses the small of your back, then slides glamoured fingers — and then cock — into your hole with theatrical care."
+        scenes << "A wingtip brushes your spine as the #{monster_name} fucks your ass in a lazy, delighted rhythm."
+        scenes << "The #{monster_name} oils you with something sweet first, then fills you proper, leaving you open and sparkling."
+      end
+
+      if parts.include?('breasts')
+        scenes << "The #{monster_name} paints little stars around your nipples, then sucks them clean."
+        scenes << "Clever hands cup your tits and squeeze until glitter sticks between its fingers."
+        scenes << "The #{monster_name} rests its cheek between your breasts and nuzzles until you're laughing and wet."
+      end
+
+      scenes
+    end
+
+    def generate_fae_willing(parts, monster_name)
+      scenes = []
+
+      if parts.include?('vagina')
+        scenes << "You hitch your skirts for the #{monster_name} and pull it into your cunt, moaning when the glamoured thrusts make you clench."
+        scenes << "You sit on the #{monster_name}'s lap, guide it inside, and grind until its wings shiver against your thighs."
+        scenes << "You hold its clever fingers to your clit while the #{monster_name} fucks you, laughing into its shoulder when you come."
+      end
+
+      if parts.include?('penis')
+        scenes << "You feed your cock between the #{monster_name}'s lips and fuck its throat while it hums a pleased little tune."
+        scenes << "You let the #{monster_name} glitter your shaft and lick you clean, hips jerking into long-fingered hands."
+        scenes << "You pull the #{monster_name} down to ride you, hands on those slim hips, spilling when it squeezes and winks."
+      end
+
+      if parts.include?('anus')
+        scenes << "You bend over and beg the #{monster_name} for it — it obliges, glamoured and relentless in your ass."
+        scenes << "You back onto the #{monster_name}'s cock yourself, gasping as clever hands steady your hips."
+        scenes << "You offer your hole with a mock curtsy; the #{monster_name} bows back and fucks you open like a kept promise."
+      end
+
+      if parts.include?('breasts')
+        scenes << "You shove your tits into the #{monster_name}'s face and moan when it sucks and nuzzles by turns."
+        scenes << "You dust glitter on your nipples and feed them to the #{monster_name}, shivering at every lick."
+        scenes << "You hold your breasts together for the #{monster_name}'s cock to thrust between, laughing when it kisses your throat mid-stroke."
+      end
+
+      scenes
+    end
+
+    def generate_eldritch_assault(parts, monster_name)
+      scenes = []
+
+      if parts.include?('vagina')
+        scenes << "The #{monster_name} unfolds too many limbs and drives a slick tendril into your cunt, thrusting from an angle that should not fit."
+        scenes << "Wrong-jointed hands spread your thighs; the #{monster_name} fills your pussy while smaller mouths kiss your clit."
+        scenes << "The #{monster_name} holds you open and fucks you with patient, inhuman rhythm until you gush around it."
+      end
+
+      if parts.include?('penis')
+        scenes << "The #{monster_name} wraps a cool tendril around your cock and pumps you, tasting every twitch."
+        scenes << "A mouth that was not there a moment ago swallows your shaft; the #{monster_name} sucks until your knees fail."
+        scenes << "The #{monster_name} sinks onto you from a direction the hallway does not have, clenching in pulses that drag you over the edge."
+      end
+
+      if parts.include?('anus')
+        scenes << "The #{monster_name} oils you with something star-cold, then pushes a tendril into your ass and fucks you open."
+        scenes << "Too many fingers hold your cheeks spread while the #{monster_name} fills your hole with slow, relentless strokes."
+        scenes << "The #{monster_name} hilts itself in your ass and hums, the vibration running through you until you shake."
+      end
+
+      if parts.include?('breasts')
+        scenes << "The #{monster_name} cups your breasts with suckered palms and rolls your nipples until they ache."
+        scenes << "Small mouths open along a tendril and latch onto your nipples, sucking in an uneven, hungry rhythm."
+        scenes << "The #{monster_name} presses you to its smooth body and kneads your tits while something else strokes between your legs."
+      end
+
+      scenes
+    end
+
+    def generate_eldritch_scene(parts, monster_name)
+      scenes = []
+
+      if parts.include?('vagina')
+        scenes << "The #{monster_name} traces a wrong-angled circle over your mound, then eases a tendril into your cunt and fucks you with curious, thorough care."
+        scenes << "Cool suckers kiss your folds; the #{monster_name} fills your pussy and watches your face as if learning what pleasure looks like."
+        scenes << "The #{monster_name} folds you against its smooth body and takes you slow, extra limbs holding you open."
+      end
+
+      if parts.include?('penis')
+        scenes << "The #{monster_name} studies your cock, then wraps a tendril around it and pumps you with patient fascination."
+        scenes << "A newly opened mouth slides down your shaft; the #{monster_name} sucks as if tasting a secret."
+        scenes << "The #{monster_name} settles over you and rides, clenching in strange pulses until you spill."
+      end
+
+      if parts.include?('anus')
+        scenes << "The #{monster_name} kisses the small of your back with something that is not a mouth, then slides a tendril into your hole."
+        scenes << "Cool fingers open you; the #{monster_name} fucks your ass in a slow rhythm that never quite repeats."
+        scenes << "The #{monster_name} fills you proper and holds you there, humming until the stretch turns sweet."
+      end
+
+      if parts.include?('breasts')
+        scenes << "The #{monster_name} maps your nipples with careful suckers, then squeezes your breasts as if memorising them."
+        scenes << "Small mouths latch onto your nipples and flutter, curious and devoted."
+        scenes << "The #{monster_name} presses your tits together around a tendril and thrusts between them, pleased with the mess."
+      end
+
+      scenes
+    end
+
+    def generate_eldritch_willing(parts, monster_name)
+      scenes = []
+
+      if parts.include?('vagina')
+        scenes << "You open your thighs for the #{monster_name} and pull a tendril into your cunt, moaning when the wrong angle hits exactly right."
+        scenes << "You sit back onto the #{monster_name} and grind, gasping as extra limbs hold you open and fill you."
+        scenes << "You guide a suckered tip to your clit while the #{monster_name} fucks you, shaking when you come around it."
+      end
+
+      if parts.include?('penis')
+        scenes << "You feed your cock into a waiting mouth and fuck it while the #{monster_name} hums around your shaft."
+        scenes << "You let a tendril coil your cock and pump you, hips jerking into the cool, slick grip."
+        scenes << "You pull the #{monster_name} down to ride you, hands on smooth impossible flesh, spilling when it clenches."
+      end
+
+      if parts.include?('anus')
+        scenes << "You bend over and beg the #{monster_name} for it — it obliges, cool and relentless in your ass."
+        scenes << "You back onto a tendril yourself, gasping as extra limbs steady your hips."
+        scenes << "You offer your hole; the #{monster_name} accepts like a ritual and fucks you open."
+      end
+
+      if parts.include?('breasts')
+        scenes << "You press your tits into the #{monster_name}'s suckered palms and moan when it squeezes and sucks by turns."
+        scenes << "You offer your nipples to those small mouths, shivering at every flutter."
+        scenes << "You hold your breasts together for a tendril to thrust between, gasping when it pulses mid-stroke."
       end
 
       scenes

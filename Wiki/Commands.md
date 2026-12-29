@@ -39,10 +39,10 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/shop` | `e,shop [category]` | Shop hub. Counters stay shut while Syn is gone in the hidden Drowned Sin story |
 | `/buy` · `/sell` | `e,buy` · `e,sell` | Buy or sell by name |
 | `/equipment` | `e,equipment` | Gear, trophy, paged inventory with Equip and Unequip, saved outfits |
-| `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear or remove gear |
+| `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear or remove gear. One trophy at a time, and one legendary at a time |
 | `/remove` | `e,remove [item]` | Tear off living gear |
 | `/cursedshop` | `e,cursedshop` | Covar — reclaim living gear |
-| `/parlour` | `e,parlour` | Syn’s marks. While she is gone, marks cannot be added or removed, and the bench does not speak as her |
+| `/parlour` | `e,parlour` | Syn’s marks, and legendary pieces after her stories. While she is gone, marks cannot be added or removed, and the bench does not speak as her |
 | `/quests` | `e,quests` | Berry’s quest board |
 | `/residents` | `e,residents` | Vex, Pip, Sister Nectar, Pale Cartographer |
 
@@ -61,6 +61,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 
 | Slash | Prefix | What it does |
 | --- | --- | --- |
-| `/options` | `e,options` | Theme toggles |
+| `/options` | `e,options` | Theme toggles and Hard Mode |
+| — | `e,hardmode [on\|off]` | Toggle Hard Mode on floor 1 after a cleared cycle |
 | `/fetish_options` | `e,fetish_options [option] [on/off]` | Toggle one theme |
 | — | `e,sluttify [on/off]` | Every theme at once (prefix only) |

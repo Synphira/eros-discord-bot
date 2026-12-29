@@ -6,6 +6,24 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-28
+
+### Added
+
+- The wiki has a Conditions page. It explains what conditions are, lists every condition, and names the event or other cause that grants it and the content options that must be on for that cause to happen.
+- Every content toggle now has the missing play styles filled in. If a theme did not already have a timed ordeal, an instant event, or a trap, it has one now. Timed rooms use **Continue** and an AGI escape chance, same as the tentacle pit. Seasonal themes still only appear in their holiday window. New rooms can leave temporary conditions.
+- Each existing hallway type has more named pests. From cycle 5, **Fae** and **Eldritch** also spawn as random encounters, each with its own roster. Desire Magnet can favour those kinds once they can appear.
+- Roaming bosses can appear in non-boss fight rooms. After the hidden Saint story is finished, **Lingering Sin** may show up as a copy of that fused fight. From cycle 5, **Syn** may come downstairs herself if she is in the tower. Both use boss rules, do not open the floor, and pay LP for a win. Syn is tuned as a very hard fight, including for delvers who have not been struggling.
+- **Hibiki the Bunnyboy** and **Ruby Awooby the Wolfgirl** wander the halls from floor 26. You are guaranteed to meet them once per cycle if you have not already. They sell stance retraining (your base Submission) and whole levels at a discount compared with `/levelup`. Talk is available during the encounter. After you meet them, Syn, Berry, and Covar can be asked about the pair.
+- **Hard Mode** can be switched in `/options` on floor 1 after you have beaten at least one cycle. It doubles LP gains, caps STR, AGI, RES, and max Defiance, and scales every fight to those caps. Traps are harder to avoid and hit lust harder. Submit is worse. Curse chance is higher. Gear, conditions, and curses matter more because raw stats stop helping past the caps.
+- Three new **Legendary** pieces, each sold only after a finished story: **The Returned Needle** from Syn after the hidden Saint story, **Vow of the Second Wedding** from Syn after her second wedding, and **Listener's Mantle** from Madame Vex after she keeps the Original. They are lost on defeat and can be bought again. You can wear only one legendary at a time, including Covar's Seam Ripper.
+
+### Changed
+
+- The Feather Array now plays like the tentacle pit. After the first turn, **Continue** advances the ordeal, and each Continue has an AGI-based chance to slip free early. Enduring it to the last turn still leaves you **Ticklish**. Escaping early does not.
+- During the hidden Saint story, the angry fight with Eros no longer shaves a stacked delver's stats. Combat STR, AGI, and RES are forced to set numbers for that fight, and her HP, speed, and lust are scaled to a fixed difficulty. The fight no longer explains how kneeling will go.
+- Equipping a legendary now takes off the legendary you were already wearing, unless that piece is living gear. Living legendaries still have to be torn free first.
+
 ## 2026-12-26
 
 ### Changed

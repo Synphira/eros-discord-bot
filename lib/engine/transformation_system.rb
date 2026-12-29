@@ -638,7 +638,7 @@ module Engine
     GROUP_AFFINITIES = {
       'Beast' => 'beast', 'Demon' => 'demon', 'Plant' => 'plant', 'Supernatural' => 'undead',
       'Eldritch' => 'eldritch', 'Arachnid' => 'beast', 'Dragon' => 'beast', 'Stone' => 'undead',
-      'Object' => 'mimic', 'Synthetic' => 'slime', 'Holy' => 'demon', 'Fae' => 'demon'
+      'Object' => 'mimic', 'Synthetic' => 'slime', 'Holy' => 'demon', 'Fae' => 'fae'
     }.freeze
 
     def resonance?(player, monster_type)
@@ -768,9 +768,9 @@ module Engine
         enc[:pliant] = [before + 0.20, 0.45].min
         ((enc[:pliant] - before) * 100).round
       when :thrall then hurt!(enc, [enc[:strength].to_i, 1].max)
-      when :crush then hurt!(enc, [(player.effective_strength * 1.5).round, 1].max)
+      when :crush then hurt!(enc, [(combat_strength(player, enc) * 1.5).round, 1].max)
       when :drain
-        dealt = hurt!(enc, [(player.effective_strength / 2.0).round + (floor / 2), 1].max)
+        dealt = hurt!(enc, [(combat_strength(player, enc) / 2.0).round + (floor / 2), 1].max)
         player.heal_defiance!(dealt)
         dealt
       when :divine
@@ -778,6 +778,16 @@ module Engine
         player.update(lust: [player.lust - 15, player.base_lust].max)
         healed
       end
+    end
+
+    def combat_strength(player, enc)
+      name = enc.is_a?(Hash) ? (enc[:name] || enc['name']) : enc&.name
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player) &&
+         defined?(Engine::BossFights) && Engine::BossFights.canonical_name(name) == 'Eros'
+        return Engine::SaintQuest.wrath_strength
+      end
+
+      player.effective_strength
     end
 
     def hurt!(enc, damage)

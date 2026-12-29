@@ -41,38 +41,69 @@ module Engine
     end
 
     # The warmth errand: glass cracked, Syn still gone, Eros not yet beaten.
-    # Hidden combat cut. The fight stays winnable; the numbers stay off the panel.
-    WRATH_STAT_MULT = 0.85
+    # Combat stats are forced to these numbers for that fight only.
+    WRATH_STRENGTH = 32
+    WRATH_AGILITY = 14
+    WRATH_RESISTANCE = 22
+    WRATH_TARGET_HITS = 20
+    WRATH_FLEE_CAP = 12
+    WRATH_BOSS_STRENGTH = 42
+    WRATH_BOSS_AGILITY = 34
+    WRATH_LUST_DAMAGE = 72
 
     def eros_wrath?(player)
       errands_open?(player) && !player.tracker('saint_warmth').positive?
     end
 
-    def wrath_stat(value)
-      [(value.to_f * WRATH_STAT_MULT).round, 1].max
+    def wrath_strength
+      WRATH_STRENGTH
+    end
+
+    def wrath_agility
+      WRATH_AGILITY
+    end
+
+    def wrath_resistance
+      WRATH_RESISTANCE
+    end
+
+    # Same fight for every delver. Incoming cycle/threat numbers are ignored.
+    def scale_wrath_boss(**_incoming)
+      {
+        strength: WRATH_BOSS_STRENGTH,
+        hp: wrath_hit_against(WRATH_BOSS_AGILITY) * WRATH_TARGET_HITS,
+        agility: WRATH_BOSS_AGILITY,
+        lust_damage: WRATH_LUST_DAMAGE
+      }
+    end
+
+    def wrath_hit_against(monster_agi)
+      strike = Engine::CombatEngine.strike_power(WRATH_STRENGTH)
+      cut = [monster_agi.to_f / 2.0, strike * Engine::CombatEngine::AGI_CUT_CAP].min
+      [(strike - cut).round, 1].max
     end
 
     def eros_wrath_dialogue(player)
       [
-        '_Eros does not smile. The tentacles stay coiled, and the candlelight goes thin. "You walked my fairy to the glass. Do not kneel. I will not be satisfied by the delver who put her in the water. Fight, or leave my temple unfinished."_',
-        '_Eros rises only enough for the horns to catch the light. "She is further down than the last time you stood here. Your devotion is not a door. Beat me, or the tank keeps her."_',
-        '_Eros looks at you the way a goddess looks at a theft. "At this depth I am not interested in being pleased. The warmth you came for is not a gift. Take it off me."_'
+        '_Eros does not smile. The tentacles stay coiled, and the candlelight goes thin. "You walked my fairy to the glass. Fight, or leave my temple unfinished."_',
+        '_Eros rises only enough for the horns to catch the light. "She is further down than the last time you stood here. Beat me, or the tank keeps her."_',
+        '_Eros looks at you the way a goddess looks at a theft. "The warmth you came for is not a gift. Take it off me."_'
       ][band(player)]
     end
 
     def eros_wrath_phase(player, key)
       case key.to_sym
       when :intro
-        '_Eros opens her arms anyway, and the heat in the chamber is anger wearing perfume. "Kneel if you like. It will not finish this. I am not taking a surrender from you."_'
+        '_Eros opens her arms anyway, and the heat in the chamber is anger wearing perfume. "Kneel if you like. I am still here."_'
       when :resist
         '_You refuse her. The word lands, and for one heartbeat the goddess looks almost pleased that you still know how to fight._'
       when :give
-        '_You kneel. Eros takes what you offer and gives nothing back that ends the fight. "Pretty," she says. "Useless. Get up and hit me."_'
+        '_You kneel. Eros takes what you offer and does not soften. "Pretty," she says. "Get up."_'
       end
     end
 
     def eros_wrath_unsatisfied
-      '_Eros takes the submission and stays cold. Satisfaction does not move. She will not be finished that way._'
+      '_Eros takes the submission and stays cold. She is not finished._'
     end
 
     def shop_closed_line
@@ -137,6 +168,12 @@ module Engine
           '_Fang does not look up from the map. "I am not drawing you a path, and I am not selling you a sketch. She is gone, and I am angry about it."_',
           '_Fang rolls the map shut. "The blank is bigger. You do not get a sketch while that is true."_',
           '_Fang will not unroll it. "Some depths are not a floor. I am not helping the person who left her there."_'
+        ][deep]
+      when 'trainers'
+        [
+          '_Hibiki puts the clicker away. Ruby stays at his heel, ears flat. "Syn hired us. She is gone. We will talk. We will not train you, and we will not take your LP."_',
+          '_Ruby\'s tail is still. Hibiki does not smile. "The work stops while she is missing. Ask if you must. Pay us nothing."_',
+          '_Hibiki looks at you like a debt. "You do not get cheaper levels or a new stance from us. Not until she is back."_'
         ][deep]
       else
         shop_closed_line
@@ -288,7 +325,7 @@ module Engine
     def parlour_intro(player)
       return nil unless syn_gone?(player)
 
-      ready = errands_done?(player) ? "\n\n_Berry shuts the ledger. \"The next throne that can hold her will hold her. Do not kneel.\"_" : ''
+      ready = errands_done?(player) ? "\n\n_Berry shuts the ledger. \"The next throne that can hold her will hold her.\"_" : ''
       "## Syn & Berry's\n" \
         '_Half the parlour is still Berry: steel, bottled light, the ledger open to a page she is not writing in. ' \
         'The other half is an empty bench. The needle is stuck in a scrap of black lace, mid-stitch, as if the hand ' \
@@ -494,6 +531,12 @@ module Engine
           '_Covar sets both hands on the counter and does not grin. "The stitcher is not upstairs. Do not ask me to sell you a way to pretend otherwise."_',
           '_Covar\'s tail is still. "She is lower than the last time you walked in. The merchandise can wait."_',
           '_Covar will not lean on the counter. "At this depth I would be a monster to flirt. The tank is not for sale, and neither is anything else."_'
+        ][depth]
+      when 'trainers'
+        [
+          '_Hibiki keeps the clicker closed. "She hired us. She is gone. Talk if you want. Do not ask us to train you."_',
+          '_Ruby\'s ears stay flat. Hibiki does not look at the clicker. "Further down than yesterday. The lessons wait."_',
+          '_Hibiki will not smile. "At this depth the work is grief, not training. Ask, then leave us the hall."_'
         ][depth]
       end
     end

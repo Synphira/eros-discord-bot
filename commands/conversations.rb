@@ -8,6 +8,7 @@ module Commands
     COLOURS = {
       'berry' => 0xe14b7a, 'syn' => 0x9b2d6f, 'covar' => 0x5c1a4a,
       'vex' => 0x6b4c7a, 'pip' => 0x3d7a4a, 'nectar' => 0xc4a35a, 'cartographer' => 0x4a5568,
+      'trainers' => 0xc47a3a,
       'broodmother' => 0x8b4513, 'queen' => 0x9b2d6f, 'king' => 0xb33a3a,
       'dryad' => 0x2e7d4f, 'lich' => 0x5b7c99, 'alpha' => 0x8b6914, 'eros' => 0xb01030
     }.freeze
@@ -30,6 +31,13 @@ module Commands
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
           c.text_display(content: 'Nobody is starting a conversation mid-fight. Deal with the monster first.')
+        end
+        return
+      end
+
+      if person == 'trainers' && !Engine::Trainers.met?(player)
+        ErosUI.reply_v2(event, ephemeral: true) do |c|
+          c.text_display(content: 'You have not met Hibiki and Ruby yet. They wait on the Alpha Beast\'s floors.')
         end
         return
       end
@@ -240,6 +248,14 @@ module Commands
         c.row do |row|
           row.button(label: '◀ Explore', style: :primary, custom_id: "eros:explore_path:#{uid}")
         end
+      elsif person == 'trainers'
+        c.row do |row|
+          if player.event_data && player.event_data[:type].to_s == 'trainers'
+            row.button(label: '◀ Training', style: :primary, custom_id: "eros:trainers:back:#{uid}")
+          else
+            row.button(label: '◀ Explore', style: :primary, custom_id: "eros:explore_path:#{uid}")
+          end
+        end
       else
         c.row do |row|
           row.button(label: '🍓 Talk to Berry', style: person == 'berry' ? :primary : :secondary,
@@ -257,6 +273,29 @@ module Commands
           row.button(label: '📖 Journal', style: :secondary, custom_id: "eros:codex:view:#{uid}")
         end
       end
+    end
+
+    button(custom_id: /^eros:trainers:back:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      data = player.event_data
+      unless data && data[:type].to_s == 'trainers'
+        ErosUI.reply_v2(event, ephemeral: true) do |c|
+          c.text_display(content: 'They have already moved on. Use `/explore` to climb.')
+        end
+        next
+      end
+
+      Commands::Explore.render_event(event, player, {
+        mode: :choice,
+        name: Engine::Trainers::NAME,
+        colour: Engine::Trainers::COLOUR,
+        log: ['Hibiki waits, clicker idle. Ruby stays at his heel.', 'Choose a button below.'],
+        choices: Engine::Trainers.choices(player, data)
+      })
     end
 
     button(custom_id: /^eros:talk:subjects:(#{PERSON_RE}):\d+$/) do |event|

@@ -2,7 +2,7 @@
 
 Hallway monsters come in typed pools. Holiday seasons give them **aliases** — same fight, festive name. There are well over a hundred named pests in the base roster.
 
-Bosses and relics are listed under [People](../People/Index.md), not here.
+Bosses and relics are listed under [People](../People/Index.md), not here. The goddess and the Drowned Saint are not hallway pests.
 
 ## Types
 
@@ -15,33 +15,45 @@ Bosses and relics are listed under [People](../People/Index.md), not here.
 | **Plant** | Hungry flora | — |
 | **Mimic** | Things that were furniture a moment ago | — |
 | **Clown** | Carnival pests | Only if **Clowns** is on in `/options` |
+| **Fae** | Glamoured court pests | From **cycle 5** onward |
+| **Eldritch** | Lesser wrong-angled pests | From **cycle 5** onward |
 
 ## Roster by type
 
 ### Beast
 
-Wolf, Bear, Minotaur, Gargoyle, Silkweaver, Giant Spider, Giant Moth, Giant Bee, Broodmother, Lamia, Naga, Centaur, Harpy, Satyr, Ogre, Troll, Goblin, Orc, Kitsune, Dragon, HuCow, Wildcat, Wild Dog, Basilisk, Gorgon Matron
+Wolf, Bear, Minotaur, Gargoyle, Silkweaver, Giant Spider, Giant Moth, Giant Bee, Broodmother, Lamia, Naga, Centaur, Harpy, Satyr, Ogre, Troll, Goblin, Orc, Kitsune, Dragon, HuCow, Wildcat, Wild Dog, Basilisk, Gorgon Matron, Griffin, Manticore, Unicorn, Sphinx, Fenrir
 
 ### Demon
 
-Imp, Succubus, Incubus, Hellhound, Demoness, Oni, Siren, Fae Trickster, Cambion, Rakshasa, Ifrit, Djinn, Night Hag, Pit Fiend, Chain Devil, Velvet Devil, Sin Eater, Dream Eater, Carnal Fiend, Ember Fiend, Marionette Mistress
+Imp, Succubus, Incubus, Hellhound, Demoness, Oni, Siren, Fae Trickster, Cambion, Rakshasa, Ifrit, Djinn, Night Hag, Pit Fiend, Chain Devil, Velvet Devil, Sin Eater, Dream Eater, Carnal Fiend, Ember Fiend, Marionette Mistress, Balor, Lilin, Alp, Gremlin, Aeshma
 
 ### Slime
 
-Green Slime, Purple Slime, Jelly Cube, Gelatinous Mass, Amber Slime, Cream Slime, Crystal Slime, Rubber Slime, Jellyfish, Rose Slime, Honey Slime, Milk Slime, Oil Slime, Bubble Slime, Syrup Slime, Pudding Slime, Mercury Slime, Glow Slime, Tar Slime, Foam Slime, Champagne Slime
+Green Slime, Purple Slime, Jelly Cube, Gelatinous Mass, Amber Slime, Cream Slime, Crystal Slime, Rubber Slime, Jellyfish, Rose Slime, Honey Slime, Milk Slime, Oil Slime, Bubble Slime, Syrup Slime, Pudding Slime, Mercury Slime, Glow Slime, Tar Slime, Foam Slime, Champagne Slime, Wine Slime, Ink Slime, Pearl Slime, Magma Slime, Soap Slime
 
 ### Undead
 
-Zombie, Skeleton, Ghost, Wraith, Vampire, Lich, Banshee, Ghoul, Mummy, Revenant, Specter, Wight, Poltergeist, Dullahan, Jiangshi, Headless Knight, Tomb Widow, Pale Bride, Crypt Keeper, Bone Dancer
+Zombie, Skeleton, Ghost, Wraith, Vampire, Lich, Banshee, Ghoul, Mummy, Revenant, Specter, Wight, Poltergeist, Dullahan, Jiangshi, Headless Knight, Tomb Widow, Pale Bride, Crypt Keeper, Bone Dancer, Draugr, Penanggalan, Nachzehrer, Grave Hag, Shade
 
 ### Plant
 
-Tentacle Vine, Alraune, Man-Eating Flower, Living Ivy, Dryad, Mycelian, Black Orchid, Treant, Mandrake, Corpse Flower, Blood Rose, Venus Mantrap, Pitcher Plant, Sundew, Moonflower, Strangler Fig, Thorn Vine, Pollen Sprite, Sap Dryad, Nightshade
+Tentacle Vine, Alraune, Man-Eating Flower, Living Ivy, Dryad, Mycelian, Black Orchid, Treant, Mandrake, Corpse Flower, Blood Rose, Venus Mantrap, Pitcher Plant, Sundew, Moonflower, Strangler Fig, Thorn Vine, Pollen Sprite, Sap Dryad, Nightshade, Rafflesia, Willow Vine, Lotus Dryad, Bramble Queen, Honeyblossom
 
 ### Mimic
 
-Chest Mimic, Door Mimic, Statue Mimic, Item Pile Mimic, Chair Mimic, Wardrobe Mimic, Couch Mimic, Clothing Mimic, Stone Golem, Bed Mimic, Book Mimic, Mirror Mimic, Bath Mimic, Throne Mimic, Curtain Mimic, Rug Mimic, Chandelier Mimic, Clock Mimic, Piano Mimic, Loom Mimic
+Chest Mimic, Door Mimic, Statue Mimic, Item Pile Mimic, Chair Mimic, Wardrobe Mimic, Couch Mimic, Clothing Mimic, Stone Golem, Bed Mimic, Book Mimic, Mirror Mimic, Bath Mimic, Throne Mimic, Curtain Mimic, Rug Mimic, Chandelier Mimic, Clock Mimic, Piano Mimic, Loom Mimic, Armor Mimic, Fountain Mimic, Coffin Mimic, Lantern Mimic, Carriage Mimic
 
 ### Clown (opt-in)
 
-Carnival Clown, Balloon Mistress, Pie Clown, Honker, Ringmaster, Jester, Cotton-Candy Imp, Big-Shoe Brute
+Carnival Clown, Balloon Mistress, Pie Clown, Honker, Ringmaster, Jester, Cotton-Candy Imp, Big-Shoe Brute, Balloon Dog, Cream-Pie Nun, Calliope, Tightrope Tease, Confetti Brute
+
+### Fae (cycle 5+)
+
+Pixie, Sidhe Knight, Redcap, Selkie, Puck, Gancanagh, Leanan Sidhe, Will-o-Wisp
+
+Fae Trickster and Djinn still wander as **Demon** pests. True Fae are a separate kind.
+
+### Eldritch (cycle 5+)
+
+Star Spawn, Void Polyp, Many-Angled One, Dreaming Maw, Ink Tendril, Hollow Choir, Unnamed Depth, Prism Leech

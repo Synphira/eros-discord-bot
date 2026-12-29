@@ -14,6 +14,7 @@ module Commands
     def run(event, view: :equipped, slot: nil, page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
       Engine::ItemRarity.note_owned!(player)
+      player.enforce_one_legendary!
       news = player.check_progress!
       notice = ([notice].compact + news).join("\n")
       notice = nil if notice.to_s.empty?
@@ -47,7 +48,7 @@ module Commands
         c.separator(divider: false, spacing: :small)
         c.text_display(
           content: '-# Inventory pages hold 3 pieces. Equip and Unequip are on each piece. ' \
-                   '`e,remove [name]` destroys living gear for LP · one trophy at a time; trophies are lost on defeat.'
+                   '`e,remove [name]` destroys living gear for LP · one trophy at a time · one legendary at a time; trophies are lost on defeat.'
         )
       end
     end

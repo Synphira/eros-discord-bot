@@ -49,7 +49,7 @@ module Engine
     ].freeze
 
 
-  # Labor Day — 135 aliases
+  # Labor Day — 186 aliases
   MONSTER_ALIASES = {
       "Alraune" => "Field-Test Alraune",
       "Amber Slime" => "Grease Amber Slime",
@@ -185,7 +185,58 @@ module Engine
       "Wildcat" => "Shop Wildcat",
       "Wolf" => "Spring-Loaded Wolf",
       "Wraith" => "Smoke Wraith",
-      "Zombie" => "Overtime Zombie"
+      "Zombie" => "Overtime Zombie",
+      "Aeshma" => "Shift Aeshma",
+      "Alp" => "Shift Alp",
+      "Armor Mimic" => "Shift Armor Mimic",
+      "Balloon Dog" => "Shift Balloon Dog",
+      "Balor" => "Shift Balor",
+      "Bramble Queen" => "Shift Bramble Queen",
+      "Calliope" => "Shift Calliope",
+      "Carriage Mimic" => "Shift Carriage Mimic",
+      "Coffin Mimic" => "Shift Coffin Mimic",
+      "Confetti Brute" => "Shift Confetti Brute",
+      "Cream-Pie Nun" => "Shift Cream-Pie Nun",
+      "Draugr" => "Shift Draugr",
+      "Dreaming Maw" => "Shift Dreaming Maw",
+      "Fenrir" => "Shift Fenrir",
+      "Fountain Mimic" => "Shift Fountain Mimic",
+      "Gancanagh" => "Shift Gancanagh",
+      "Grave Hag" => "Shift Grave Hag",
+      "Gremlin" => "Shift Gremlin",
+      "Griffin" => "Shift Griffin",
+      "Hollow Choir" => "Shift Hollow Choir",
+      "Honeyblossom" => "Shift Honeyblossom",
+      "Ink Slime" => "Shift Ink Slime",
+      "Ink Tendril" => "Shift Ink Tendril",
+      "Lantern Mimic" => "Shift Lantern Mimic",
+      "Leanan Sidhe" => "Shift Leanan Sidhe",
+      "Lilin" => "Shift Lilin",
+      "Lotus Dryad" => "Shift Lotus Dryad",
+      "Magma Slime" => "Shift Magma Slime",
+      "Manticore" => "Shift Manticore",
+      "Many-Angled One" => "Shift Many-Angled One",
+      "Nachzehrer" => "Shift Nachzehrer",
+      "Pearl Slime" => "Shift Pearl Slime",
+      "Penanggalan" => "Shift Penanggalan",
+      "Pixie" => "Shift Pixie",
+      "Prism Leech" => "Shift Prism Leech",
+      "Puck" => "Shift Puck",
+      "Rafflesia" => "Shift Rafflesia",
+      "Redcap" => "Shift Redcap",
+      "Selkie" => "Shift Selkie",
+      "Shade" => "Shift Shade",
+      "Sidhe Knight" => "Shift Sidhe Knight",
+      "Soap Slime" => "Shift Soap Slime",
+      "Sphinx" => "Shift Sphinx",
+      "Star Spawn" => "Shift Star Spawn",
+      "Tightrope Tease" => "Shift Tightrope Tease",
+      "Unicorn" => "Shift Unicorn",
+      "Unnamed Depth" => "Shift Unnamed Depth",
+      "Void Polyp" => "Shift Void Polyp",
+      "Will-o-Wisp" => "Shift Will-o-Wisp",
+      "Willow Vine" => "Shift Willow Vine",
+      "Wine Slime" => "Shift Wine Slime"
   }.freeze
 
     # Traps + trap-like events Pip can be caught in while the season runs.

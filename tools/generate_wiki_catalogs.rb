@@ -13,6 +13,7 @@ require_relative '../lib/engine/content_options'
 require_relative '../lib/engine/monster_types'
 require_relative '../lib/engine/fetish_events'
 require_relative '../lib/engine/item_rarity'
+require_relative '../lib/engine/legendaries'
 require_relative '../lib/engine/shop'
 require_relative '../lib/engine/treasure'
 require_relative '../lib/engine/marks'
@@ -187,7 +188,7 @@ shop_body = +<<~MD
 
   Effects below use Berry's listed base stats. Threat and support discounts change what you actually pay.
 
-  Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Covar's Seam Ripper** is the only **Legendary** piece for now.
+  Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Legendary** pieces are quest rewards. You can wear only **one legendary at a time**.
 
 MD
 
@@ -237,6 +238,26 @@ end
 
 shop_body << <<~MD
 
+  ## Legendary pieces
+
+  Quest rewards. Lost on defeat unless the piece is living gear. Buy them again from the same counter after the story is done. Wear only one legendary at a time.
+
+  | Name | Slot | Cost | Where | Effects | Description |
+  | --- | --- | ---: | --- | --- | --- |
+  | **Covar's Seam Ripper** | weapon | 160 LP | Covar, after the dress is restored onto him | damage 5, AGI +1, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+MD
+Engine::Legendaries::ITEMS.each do |item|
+  where =
+    case item[:vendor]
+    when :syn then "Syn — #{item[:hint].sub(/\ABuy it from Syn after /, '')}"
+    when :vex then "Vex — #{item[:hint].sub(/\ABuy it from Madame Vex after /, '')}"
+    else item[:hint]
+    end
+  shop_body << "| **#{item[:name]}** | #{item[:slot]} | #{item[:cost]} LP | #{where} | #{fmt_mods(item[:stat_modifiers])} | #{item[:description]} |\n"
+end
+
+shop_body << <<~MD
+
   ## Hidden outfit sets
 
   Wear every piece of a set at once and a bonus wakes up (shown on `/equipment` once active). Pieces come from Berry, Vex, chests, and seasons — see [Outfits](Outfits.md).
@@ -269,7 +290,7 @@ living = +<<~MD
 
   Some pieces also need a body part (breasts, anus, …). If your body doesn't have it, Covar won't hand it back.
 
-  Living gear is **Rare**, except **Covar's Seam Ripper**, which is **Legendary**.
+  Living gear is **Rare**, except **Covar's Seam Ripper**, which is **Legendary**. You can wear only one legendary at a time.
 
   ## Catalog
 

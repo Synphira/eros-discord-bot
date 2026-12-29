@@ -8,7 +8,7 @@ Open `/shop` for the hub, or jump straight to a counter with the commands below.
 | --- | --- | --- |
 | Gear & potions | Berry | `/shop`, `/buy`, `/sell` |
 | Quest board | Berry | `/quests` |
-| Parlour | Syn | `/parlour` |
+| Parlour | Syn | `/parlour` — marks, and legendary pieces after her stories |
 | Curse ledger | Syn | `/curses` |
 
 You can **Talk** with Syn and Berry from the shop and quest panels (General, Clergy, Residents, Temple — clergy Talk is mainly from boss victory).
@@ -19,13 +19,17 @@ You can **Talk** with Syn and Berry from the shop and quest panels (General, Cle
 
 `/cursedshop`
 
+## Hibiki & Ruby
+
+Wandering trainers, not a counter. From floor 26 they are guaranteed once per cycle. They sell stance retraining and discounted levels. See [Hibiki & Ruby](../People/Trainers.md).
+
 ## Residents
 
 `/residents` — settled folk with their own services and errands:
 
 | Resident | Known for |
 | --- | --- |
-| **Madame Vex** | Living-clothing fittings and seasonal outfits |
+| **Madame Vex** | Living-clothing fittings and seasonal outfits. After she keeps the Original, she also sells **Listener's Mantle** |
 | **Pip** | Traps (self-appointed trapwright) |
 | **Sister Nectar** | The Milking Shrine |
 | **The Pale Cartographer** | Reading the next few rooms |

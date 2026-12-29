@@ -43,10 +43,10 @@ module Commands
           ['/shop', 'e,shop [category]', 'The Shops menu — pick a counter (gear, potions, cursed gear, quests, parlour), or jump straight to an aisle'],
           ['/buy · /sell', 'e,buy [item] · e,sell [item]', 'Buy a shop item or sell normal gear by name'],
           ['/equipment', 'e,equipment', 'Your gear, trophy and inventory'],
-          ['/equip · /unequip', 'e,equip [item] · e,unequip [item]', 'Wear or take off gear (one trophy at a time)'],
+          ['/equip · /unequip', 'e,equip [item] · e,unequip [item]', 'Wear or take off gear (one trophy at a time, one legendary at a time)'],
           ['/remove', 'e,remove [item]', 'Tear off living gear for LP'],
           ['/cursedshop', 'e,cursedshop [weapon|armor|accessory]', "Covar Zephyren's counter: browse living gear by aisle, take back what you've torn free for free, and buy his seam ripper after the dress is on him — talk to him, or take him to bed"],
-          ['/parlour', 'e,parlour', "Syn's permanent tattoos and piercings"],
+          ['/parlour', 'e,parlour', "Syn's permanent tattoos and piercings, and legendary pieces after her stories"],
           ['/quests', 'e,quests', "Berry's quest board: errands for bonus Lust Points"]
         ]
       },
@@ -64,8 +64,9 @@ module Commands
       'options' => {
         label: 'Content Options', emoji: '🎚️', blurb: 'Choose which themes the tower shows you',
         commands: [
-          ['/options', 'e,options', 'Content toggles (body sizes come from Potions in /shop)'],
+          ['/options', 'e,options', 'Content toggles (body sizes come from Potions in /shop). Hard Mode after a cleared cycle, floor 1'],
           ['/fetish_options', 'e,fetish_options [option] [on/off]', 'Toggle one theme (no arguments lists them all)'],
+          [nil, 'e,hardmode [on/off]', 'Toggle Hard Mode on floor 1 after a cleared cycle'],
           [nil, 'e,sluttify [on/off]', 'Turn every theme on or off at once']
         ]
       }

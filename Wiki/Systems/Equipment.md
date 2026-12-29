@@ -15,7 +15,7 @@ Ordinary gear is usually **lost on defeat**. Potions are used when you buy them 
 
 Effects below use Berry's listed base stats. Threat and support discounts change what you actually pay.
 
-Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Covar's Seam Ripper** is the only **Legendary** piece for now.
+Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Legendary** pieces are quest rewards. You can wear only **one legendary at a time**.
 
 `/equipment` inventory lists one slot at a time, three pieces to a page. Each piece has **Equip** or **Unequip**. Living gear that is already worn still has to be torn free with `/remove`. Saved outfits on the Outfits tab can be deleted; the gear stays in your pack.
 
@@ -110,6 +110,17 @@ Cheap scraps you can pick up while exploring.
 | **Reinforced Bracers** | accessory | STR +1 | Simple bracers that steady your grip. |
 | **Padded Vest** | chest | RES +1, Appearance -1 | Light padding — better than nothing. |
 | **Short Blade** | weapon | STR +1 | A plain iron short blade from some forgotten delver. |
+
+## Legendary pieces
+
+Quest rewards. Lost on defeat unless the piece is living gear. Buy them again from the same counter after the story is done. Wear only one legendary at a time.
+
+| Name | Slot | Cost | Where | Effects | Description |
+| --- | --- | ---: | --- | --- | --- |
+| **Covar's Seam Ripper** | weapon | 160 LP | Covar, after the dress is restored onto him | damage 5, AGI +1, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+| **The Returned Needle** | trophy | 220 LP | Syn, after the hidden Saint story is finished | lust taken −18%, −3 lust per hit, max defiance +12, RES +2, Appearance +3 | Syn's needle, brought back with her. It still remembers the water, and it keeps your will from going under with it. |
+| **Vow of the Second Wedding** | accessory | 200 LP | Syn, after her second wedding | +4 LP per victory, +2 LP when you submit, −2 lust per hit, max defiance +8, Appearance +4 | A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise. |
+| **Listener's Mantle** | chest | 210 LP | Vex, after she keeps the Original | RES +4, lust taken −12%, max defiance +12, Appearance +5 | A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds. |
 
 ## Hidden outfit sets
 

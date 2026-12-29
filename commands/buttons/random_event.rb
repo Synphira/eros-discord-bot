@@ -17,6 +17,12 @@ module Commands
         end
 
         key = event.custom_id[/\Aeros:event_choice:([a-z_]+):\d+\z/, 1]
+        data = player.event_data
+        if key == 'talk' && data && data[:type].to_s == 'trainers'
+          Commands::Conversations.show(event, 'trainers')
+          next
+        end
+
         result = Engine::RandomEvents.choose!(player, key)
         Commands::Explore.render_event(event, player, result)
       end

@@ -602,6 +602,9 @@ module ErosUI
                "**AGI** #{player.effective_agility} _(#{player.agility})_ · " \
                "**RES** #{player.effective_resistance} _(#{player.resistance})_"
     )
+    if defined?(Engine::HardMode) && (hard = Engine::HardMode.status_line(player))
+      container.text_display(content: hard)
+    end
 
     # Threat
     container.separator(divider: true, spacing: :small)

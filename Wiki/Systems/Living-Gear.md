@@ -13,7 +13,7 @@ Cursed, clingy equipment. It gives stats **and** acts on its own (tease, bind, m
 
 Some pieces also need a body part (breasts, anus, …). If your body doesn't have it, Covar won't hand it back.
 
-Living gear is **Rare**, except **Covar's Seam Ripper**, which is **Legendary**.
+Living gear is **Rare**, except **Covar's Seam Ripper**, which is **Legendary**. You can wear only one legendary at a time.
 
 ## Catalog
 

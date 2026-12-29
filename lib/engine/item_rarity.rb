@@ -3,7 +3,6 @@
 module Engine
   # Named equipment tiers. The database still stores the old 1–5 rank so
   # sorting stays stable. Display collapses that rank into four names.
-  # Covar's Seam Ripper is the only Legendary piece for now.
   module ItemRarity
     # Add future legendaries here. The codex catalogue and the obtain
     # achievement both read this list, so a new name is tracked automatically.
@@ -11,6 +10,18 @@ module Engine
       {
         name: "Covar's Seam Ripper",
         hint: 'Buy it from Covar after the dress is restored onto him.'
+      },
+      {
+        name: 'The Returned Needle',
+        hint: 'Buy it from Syn after the hidden Saint story is finished.'
+      },
+      {
+        name: 'Vow of the Second Wedding',
+        hint: 'Buy it from Syn after her second wedding.'
+      },
+      {
+        name: "Listener's Mantle",
+        hint: 'Buy it from Madame Vex after she keeps the Original.'
       }
     ].freeze
 

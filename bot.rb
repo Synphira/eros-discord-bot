@@ -10,6 +10,7 @@ require_relative 'lib/presence'
 require_relative 'lib/guild_watch'
 require_relative 'config/database'
 require_relative 'lib/engine/tower'
+require_relative 'lib/engine/hard_mode'
 require_relative 'lib/engine/seasons'
 require_relative 'lib/engine/weekly'
 require_relative 'lib/engine/halloween'
@@ -48,14 +49,17 @@ require_relative 'lib/engine/threat_calculator'
 require_relative 'lib/engine/monster_types'
 require_relative 'lib/engine/monster_scenes'
 require_relative 'lib/engine/curse_catalog'
+require_relative 'lib/engine/roaming_bosses'
 require_relative 'lib/engine/exploration'
 require_relative 'lib/engine/combat_engine'
 require_relative 'lib/engine/item_rarity'
+require_relative 'lib/engine/legendaries'
 require_relative 'lib/engine/shop'
 require_relative 'lib/engine/treasure'
 require_relative 'lib/engine/fetish_events'
 require_relative 'lib/engine/random_events'
 require_relative 'lib/engine/npc_system'
+require_relative 'lib/engine/trainers'
 require_relative 'lib/engine/content_options'
 require_relative 'lib/engine/extra_events'
 require_relative 'lib/engine/dev'
@@ -141,6 +145,7 @@ bot.ready do |_event|
     
     Engine::Shop.sync_to_db!
     Engine::Treasure.sync_to_db!
+    Engine::Legendaries.sync_to_db!
     Engine::BossFights.sync_trophies!
     Engine::Wardrobe.sync_dev_gear!
     puts "Shop / treasure inventory synced (#{Equipment.count} items)."

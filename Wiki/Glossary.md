@@ -6,6 +6,7 @@
 | **Burden** | Cycle torment chosen on floor 1 (+25% LP); up to three, then locked until clear |
 | **Chimera** | Two hybrid forms fused together |
 | **Codex** | Your journal of lore fragments (`/codex`) |
+| **Condition** | A temporary change from an event, trap, orgasm, or similar; listed on `/status` |
 | **Curse** | A lasting brand; raises Threat |
 | **Cycle** | What starts after you clear floor 35 — harder climb, better payouts |
 | **Defeat** | 0 Defiance → floor 1, new curse, ordinary gear usually gone |

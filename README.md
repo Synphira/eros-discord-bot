@@ -104,7 +104,7 @@ works for phones that auto-capitalise).
 | `/shop` | `e,shop [category]` | Shops menu (gear, potions, cursed, quests, parlour) |
 | `/buy` · `/sell` | `e,buy` · `e,sell` | Buy / sell by name (living gear cannot be sold) |
 | `/equipment` | `e,equipment` | Gear, trophy, inventory |
-| `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear / remove normal gear (one trophy at a time) |
+| `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear / remove normal gear (one trophy at a time, one legendary at a time) |
 | `/remove` | `e,remove [item]` | Tear off living gear for LP (unlocks Cursed Shop) |
 | `/cursedshop` | `e,cursedshop` | Covar’s counter — free reclaim of torn living gear; Talk / bed |
 | `/parlour` | `e,parlour` | Syn’s permanent marks |

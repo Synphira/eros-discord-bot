@@ -11,6 +11,7 @@ require_relative '../lib/engine/monster_types'
 require_relative '../lib/engine/shop'
 require_relative '../lib/engine/treasure'
 require_relative '../lib/engine/fetish_events'
+require_relative '../lib/engine/themed_events'
 require_relative '../lib/engine/residents'
 require_relative '../lib/engine/wardrobe'
 
@@ -24,11 +25,14 @@ OUT = File.join(ROOT, 'docs', 'art')
 FEMALE = %w[
   Succubus Demoness Siren Night\ Hag Marionette\ Mistress Lamia Harpy HuCow
   Gorgon\ Matron Alraune Dryad Sap\ Dryad Silkweaver Tomb\ Widow Banshee
-  Balloon\ Mistress Pollen\ Sprite Mandrake
+  Balloon\ Mistress Pollen\ Sprite Mandrake Sphinx Lilin Grave\ Hag
+  Lotus\ Dryad Bramble\ Queen Honeyblossom Cream-Pie\ Nun Calliope
+  Tightrope\ Tease Pixie Selkie Leanan\ Sidhe Penanggalan
 ].freeze
 
 QUADRUPED = %w[
   Wolf Bear Hellhound Wildcat Wild\ Dog Basilisk Dragon Giant\ Spider Giant\ Bee Giant\ Moth
+  Griffin Fenrir Manticore Unicorn Balloon\ Dog
 ].freeze
 
 # Encounter monsters whose look is already locked on a boss or relic sheet.
@@ -173,7 +177,58 @@ LOOK = {
   'Ringmaster' => '1boy, adult, mature male, ringmaster, full body, red coat open, top hat, whip, bare chest, thick cock, commanding',
   'Jester' => '1boy, adult, mature male, jester, full body, belled cap, motley open at the crotch, slim, cock with a ribbon, grin',
   'Cotton-Candy Imp' => '1girl, adult, mature female, imp, full body, small wiry adult, pink cotton-candy hair, sugar on her skin, tiny horns, nude, plump pussy',
-  'Big-Shoe Brute' => '1boy, adult, mature male, clown, full body, huge shoes, hulking, makeup, costume torn open, massive cock'
+  'Big-Shoe Brute' => '1boy, adult, mature male, clown, full body, huge shoes, hulking, makeup, costume torn open, massive cock',
+  'Griffin' => '1boy, adult, beast, griffin, feral, full body, {{standing on all fours}}, eagle head, lion body, gold-brown feathers, wings, thick feline cock, knot',
+  'Manticore' => '1boy, adult, beast, manticore, feral, full body, {{standing on all fours}}, lion body, human-like face, scorpion tail, tawny fur, thick cock, heavy balls',
+  'Unicorn' => '1boy, adult, beast, unicorn, feral, full body, {{standing on all fours}}, white coat, single horn, gold mane, huge flared equine cock, heavy balls',
+  'Sphinx' => '1girl, adult, mature female, sphinx, full body, lion body, human breasts, gold jewelry, wings, riddle-smile, plump pussy',
+  'Fenrir' => '1boy, adult, beast, wolf, feral, full body, {{standing on all fours}}, enormous black wolf, broken chain, ice-pale eyes, red canine cock, fat knot, heavy balls',
+  'Balor' => '1boy, adult, mature male, balor, full body, huge, one burning eye, vast wings, horns, massive ridged cock',
+  'Lilin' => '1girl, adult, mature female, lilin, full body, night-dark hair, small horns, bat wings, large breasts, plump pussy, ridged cock',
+  'Alp' => '1boy, adult, mature male, alp, full body, pale night-visitor, pointed cap, long fingers, flushed, ridged cock',
+  'Gremlin' => '1boy, adult, mature male, gremlin, full body, small wiry adult, green-grey skin, pointed ears, sharp grin, oversized cock for his frame',
+  'Aeshma' => '1boy, adult, mature male, aeshma, full body, wrathful demon, bronze skin, horns, heat, massive ridged cock',
+  'Wine Slime' => '1girl, adult, slime girl, full body, deep red wine slime, slow drip, elegant curves, pseudopod cock',
+  'Ink Slime' => '1girl, adult, slime girl, full body, black ink slime, glossy, humanoid, pseudopod cock',
+  'Pearl Slime' => '1girl, adult, slime girl, full body, pale pearl slime, iridescent as flat color bands, curvy, pseudopod cock',
+  'Magma Slime' => '1girl, adult, slime girl, full body, orange-black magma slime, heat cracks as flat lines, pseudopod cock',
+  'Soap Slime' => '1girl, adult, slime girl, full body, white soap slime, bubbles, slick, curvy, pseudopod cock',
+  'Draugr' => '1boy, adult, mature male, draugr, full body, barrow-blue intact skin, glowing eyes, grave clothes open, cold cock',
+  'Penanggalan' => '1girl, adult, mature female, penanggalan, full body, floating head and trailing organs stylized as dark ribbons, long hair, bare, plump pussy, no gore',
+  'Nachzehrer' => '1boy, adult, mature male, nachzehrer, full body, grave-pale, shroud open, hungry eyes, cold cock',
+  'Grave Hag' => '1girl, adult, mature female, grave hag, full body, severe adult face, grave dirt as flat color, long claws, long breasts, nude',
+  'Shade' => '1girl, adult, shade, full body, translucent dark silhouette, faint face, glowing pussy',
+  'Rafflesia' => '1other, rafflesia, full body, huge red-brown bloom, wet pink throat, fleshy petals, sucking mouth',
+  'Willow Vine' => '1other, willow vine, full body, hanging willow tendrils, pale leaves, pink tips, ridged stalks',
+  'Lotus Dryad' => '1girl, adult, mature female, lotus dryad, full body, lotus petals in her hair, pale green skin, large breasts, nectar',
+  'Bramble Queen' => '1girl, adult, mature female, bramble queen, full body, thorn crown, dark green skin, vine drapery, bare breasts, plump pussy',
+  'Honeyblossom' => '1girl, adult, mature female, honeyblossom, full body, gold flower hair, honey on her breasts and thighs, large breasts, nectar dripping pussy',
+  'Armor Mimic' => '1other, armor mimic, full body, empty plate armor standing open, mouth in the breastplate, tongue, wet interior',
+  'Fountain Mimic' => '1other, fountain mimic, full body, stone fountain, water rising as a tongue, mouth in the basin',
+  'Coffin Mimic' => '1other, coffin mimic, full body, open coffin, lid as a mouth, velvet interior, long tongue',
+  'Lantern Mimic' => '1other, lantern mimic, full body, hanging lantern, glass panels as teeth, flame-tongue, wet glow',
+  'Carriage Mimic' => '1other, carriage mimic, full body, ornate carriage, door open as a mouth, cushion tongue, wheels',
+  'Balloon Dog' => '1boy, adult, beast, balloon dog, full body, {{standing on all fours}}, twisted balloon animal, painted nose, glossy, canine cock',
+  'Cream-Pie Nun' => '1girl, adult, mature female, clown, full body, nun habit falling open, cream pie on bare breasts, painted smile, plump pussy',
+  'Calliope' => '1girl, adult, mature female, clown, full body, calliope pipes, painted face, costume open, large breasts, plump pussy',
+  'Tightrope Tease' => '1girl, adult, mature female, clown, full body, tightrope, painted smile, leotard pulled aside, plump pussy, balance pole',
+  'Confetti Brute' => '1boy, adult, mature male, clown, full body, hulking, confetti in his hair, makeup, costume torn open, massive cock',
+  'Pixie' => '1girl, adult, mature female, pixie, full body, small adult, pointed ears, translucent wings, glitter, nude, plump pussy',
+  'Sidhe Knight' => '1boy, adult, mature male, sidhe, full body, elegant armor open, pointed ears, long hair, glamoured cock',
+  'Redcap' => '1boy, adult, mature male, redcap, full body, red cap, wiry adult, sharp grin, oversized cock',
+  'Selkie' => '1girl, adult, mature female, selkie, full body, seal-fur cloak slipping off, wet hair, bare breasts, plump pussy',
+  'Puck' => '1boy, adult, mature male, puck, full body, goatish grin, pointed ears, slim, cock, mischievous',
+  'Gancanagh' => '1boy, adult, mature male, gancanagh, full body, beautiful, clay pipe, open shirt, glamoured cock, seductive',
+  'Leanan Sidhe' => '1girl, adult, mature female, leanan sidhe, full body, pale muse, long dark hair, bare breasts, plump pussy, hungry smile',
+  'Will-o-Wisp' => '1other, will-o-wisp, full body, floating pale flame with a faint adult silhouette inside, glowing, suggestive shape',
+  'Star Spawn' => '1other, star spawn, full body, smooth dark body, too many limbs, star-flecked skin, tendrils, no gore',
+  'Void Polyp' => '1other, void polyp, full body, glossy black polyp, many mouths, tendrils, wet, no gore',
+  'Many-Angled One' => '1other, many-angled one, full body, geometry that does not sit still, smooth planes, extra joints, tendrils',
+  'Dreaming Maw' => '1other, dreaming maw, full body, sleeping mouth-body, soft lips, tendrils, closed eyes, wet',
+  'Ink Tendril' => '1other, ink tendril, full body, living black ink, tendrils, glossy, cock-shaped tips',
+  'Hollow Choir' => '1other, hollow choir, full body, cluster of pale mouths on a smooth body, singing, tendrils, no gore',
+  'Unnamed Depth' => '1other, unnamed depth, full body, dark water given a body, smooth, tentacles, faint eyes',
+  'Prism Leech' => '1other, prism leech, full body, faceted glass leech, rainbow as flat bands, sucker mouth, sleek'
 }.freeze
 
 def clean(text)
@@ -276,13 +331,15 @@ PACKS = {
   'april_fools' => Engine::EventPacks::APRIL_FOOLS,
   'may_day' => Engine::EventPacks::MAY_DAY,
   'midsummer' => Engine::EventPacks::MIDSUMMER,
-  'pride' => Engine::EventPacks::PRIDE
+  'pride' => Engine::EventPacks::PRIDE,
+  'themed_timed' => Engine::ThemedEvents::TIMED,
+  'themed_immediate' => Engine::ThemedEvents::IMMEDIATE
 }.freeze
 
 def event_section(key, data)
   name = data[:name] || key
   blurb = clean(data[:blurb])
-  intro = one_sentence(data[:intro])
+  intro = one_sentence(data[:intro] || data[:description])
   tags = "explicit scene, full body, centered, adult, #{name}, #{blurb}, #{intro}"
   "### #{name}\n\n#{block(tags, explicit: true)}"
 end

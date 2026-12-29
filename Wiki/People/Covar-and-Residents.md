@@ -12,7 +12,7 @@ Open `/residents` for their panels, errands, and services.
 
 | Name | Title | What they offer |
 | --- | --- | --- |
-| **Madame Vex** | the Listener | Fittings for living clothing; seasonal souvenir outfits. Her fuller rack opens after either ending of her story |
+| **Madame Vex** | the Listener | Fittings for living clothing; seasonal souvenir outfits. Her fuller rack opens after either ending of her story. If she keeps the Original, she sells **Listener's Mantle** |
 | **Pip** | Self-Appointed Trapwright | Trap talk and errands; her season is **Pip's Slow Spell** |
 | **Sister Nectar** | Keeper of the Milking Shrine | Milking service (turn on Lactation in `/options` for the full scenes) |
 | **The Pale Cartographer** | Reader of the Dreaming Land | Reads what the next few rooms intend |

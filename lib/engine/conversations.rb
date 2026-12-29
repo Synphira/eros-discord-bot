@@ -94,6 +94,14 @@ module Engine
         intro: '_Fang does not look up from the map that is also his room. "The room moved again. Hold this ' \
                'corner — or ask. I\'m mid-line."_'
       },
+      'trainers' => {
+        name: 'Hibiki & Ruby',
+        emoji: '🐇',
+        heading: 'Talking with Hibiki & Ruby',
+        intro: '_Hibiki keeps the clicker in one hand and Ruby at his heel. Bunny ears, gold rings, a body ' \
+               'that does not bother hiding what it is. Ruby watches you like a well-kept wolf: collar, ' \
+               'tail, waiting. "Ask," Hibiki says. "Training is the job. Talk is free."_'
+      },
       'broodmother' => {
         name: 'Mimic Broodmother',
         emoji: '📦',
@@ -504,6 +512,15 @@ module Engine
                'hands — but this place is hers, and it decided I was worth improving. I\'ve never met her. I ' \
                'don\'t need to. Every morning I wake up in this body, in this shop, in these halls, and I say ' \
                'thank you. That\'s not captivity, delver. That\'s gratitude with a pulse."'
+      },
+      {
+        key: 'trainers', label: 'Hibiki & Ruby', question: 'What about the bunny and the wolf?',
+        category: 'residents', unlock: { requirement: { trainers_met: 1 } },
+        unlock_text: 'Meet Hibiki and Ruby',
+        covar: '"Hibiki used to come in here still smelling like the halls," Covar says, fond and a little ' \
+               'wicked. "Then Syn put a wage in his hand and a wolf on a clicker, and suddenly he was staff. ' \
+               'Ruby lets me scratch behind her ears if I ask him first. Good friends. Filthy professionals. ' \
+               'If they offer you a cheaper level, take it — I would."'
       }
     ].freeze
 
@@ -887,7 +904,61 @@ module Engine
                'page. And I am not discussing his favourite doorway."',
         syn: '"He filed every scrap I teased him with." Amused. "Regular now. Still invents excuses to ' \
              'blush. Adorable. Don\'t ruin it by naming anything."'
+      },
+      {
+        key: 'trainers', label: 'Hibiki & Ruby', question: 'What about Hibiki and Ruby?',
+        category: 'residents', unlock: { requirement: { trainers_met: 1 } },
+        unlock_text: 'Meet Hibiki and Ruby',
+        berry: '"Syn\'s pair," Berry says, like that explains the ears. "Former delvers. He trains, she ' \
+               'demonstrates, and they are disgustingly good friends with Covar. I like them. They send ' \
+               'people back upstairs harder to break and slightly more honest about what they want."',
+        syn: '"I hired them." Smirk. "Hibiki already knew how to keep a pet. Ruby already wanted the clicker. ' \
+             'I just paid them to do it where climbers could buy a lesson. Covar adores them. Berry feeds ' \
+             'them. I collect the results."'
       }
+    ].freeze
+
+    TRAINER_TOPICS = [
+      { key: 'who', label: 'Who you are', category: 'general', unlock: :always,
+        question: 'Who are you two?',
+        trainers: '"Former delvers," Hibiki says. "We climbed, we broke, we got back up meaner. Now we sell ' \
+                  'what the tower taught us. I am Hibiki. This is Ruby Awooby. She is mine. The work is ours." ' \
+                  'Ruby\'s tail sweeps once at her name.' },
+      { key: 'training', label: 'The training', category: 'general', unlock: :always,
+        question: 'What do you sell?',
+        trainers: '"Two things," Hibiki says, clicking once so Ruby sits prettier. "I can rewrite your base ' \
+                  'Submission — Eager through Resistant, the same stances you picked at the door. And I can ' \
+                  'put a level on you for less than the tower charges upstairs. Gear still stacks. I only ' \
+                  'change what you were born with, or what you pay me to become."' },
+      { key: 'ruby', label: 'Ruby', category: 'general', unlock: :always,
+        question: 'What about Ruby?',
+        trainers: 'Ruby answers only after Hibiki nods. "Click means move. No click means wait." She smiles, ' \
+                  'wolf-bright and pleased with herself. "He trained me. I like being trained. If you buy a ' \
+                  'stance, you will learn the same patience. I will watch."' },
+      { key: 'hibiki', label: 'Hibiki', category: 'general', unlock: :always,
+        question: 'What about Hibiki?',
+        trainers: '"I keep her," Hibiki says, not bothering to dress it up. "Bunny enough to look harmless. ' \
+                  'Not harmless. The clicker is for her. The prices are for you. If you want a softer master, ' \
+                  'climb until someone else offers."' },
+      { key: 'syn', label: 'Syn', category: 'general', unlock: :always,
+        question: 'You work for Syn?',
+        trainers: '"She hired us," Hibiki says. "Special training for delvers we catch in the deep halls. ' \
+                  'She likes climbers who last. We like being paid. Ruby likes the work. That is the whole ' \
+                  'contract."' },
+      { key: 'berry', label: 'Berry', category: 'general', unlock: :always,
+        question: 'What about Berry?',
+        trainers: '"Berry feeds us when we come up," Hibiki says, almost fond. "She pretends the clicker is ' \
+                  'a shop tool. Ruby steals fruit off her counter and Berry lets her. Friends. Loud ones."' },
+      { key: 'covar', label: 'Covar', category: 'general', unlock: :always,
+        question: 'What about Covar?',
+        trainers: '"Covar is family-adjacent," Hibiki says. "He talks to living clothes. I talk to a wolf. ' \
+                  'We understand each other. Ruby sits on his counter when he asks nicely, and he always ' \
+                  'asks nicely." Ruby looks smug about that.' },
+      { key: 'halls', label: 'These halls', category: 'general', unlock: :always,
+        question: 'Why wait down here?',
+        trainers: '"Alpha\'s floors," Hibiki says. "Deep enough that a delver still climbing is worth the ' \
+                  'lesson. We make sure you see us once a cycle. After that, luck. The Beast can have the ' \
+                  'gate. We take the corridor."' }
     ].freeze
 
     # Resident self-talk (ported from Residents::TOPICS + lore crumbs).
@@ -1245,6 +1316,8 @@ module Engine
       list =
         if person == 'covar'
           COVAR_TOPICS
+        elsif person == 'trainers'
+          TRAINER_TOPICS
         elsif RESIDENT_PEOPLE.include?(person)
           RESIDENT_SELF_TOPICS.fetch(person, [])
         elsif CLERGY_PEOPLE.include?(person)

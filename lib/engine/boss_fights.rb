@@ -168,7 +168,7 @@ module Engine
         special: 'many_arms', trophy: 'Ring of the Drowned Saint', affinity: [25],
         hp_mult: 1.05, strength_mult: 0.95, agility_mult: 1.0, lust_mult: 1.2,
         object: 'a glass reliquary tank taller than the throne, full of dark water, in which something vast and patient is coiled',
-        awakening: 'The glass does not break. It opens — a seam of light, a sigh of cold water — and she comes out of her reliquary the way the goddess comes out of her throne room: unhurried, enormous, and attended by more tentacles than you can count, each one tipped in crimson and already reaching for you. There are two eldritch things in this temple, delver. You are looking at the one that is not allowed upstairs.'
+        awakening: 'The glass does not break. It opens — a seam of light, a sigh of cold water — and she comes out of her reliquary the way the goddess comes out of her throne room: unhurried, enormous, and attended by more tentacles than you can count, each one tipped in crimson and already reaching for you. There are two eldritch things this temple keeps, delver. You are looking at the one that is not allowed upstairs.'
       },
       'drowned_sin' => {
         name: 'The Drowned Sin', type: 'eldritch', type_name: 'Relic · Eldritch', color: 0x3b0a2e,
@@ -501,6 +501,28 @@ module Engine
         unimpressed: ['The tentacles withdraw into the dark water. Even the deep can be disappointed.'],
         beaten: ['The great shape slides apart and pours itself back toward the reliquary, tentacles retreating into the dark until only ripples remain.']
       },
+      'Syn' => {
+        assault: {
+          'vagina' => ['Syn pins you with an inked hand and fucks you like a commission she means to finish — needle-sure, unhurried, violet eyes bored and hungry while she works your cunt open.',
+                       'She puts you on your back in the hall and takes your pussy with the same patience she uses on a stubborn curse, watching every flinch as if it were a line she meant to draw.'],
+          'penis' => ['Syn wraps an inked hand around your cock and strokes you like she is signing her name, needle tucked behind one ear, smirking when you leak for her.',
+                      'She kneels only enough to take you in her mouth, parlour-slow, and ruins the idea that you were ever in control of this.'],
+          'anus' => ['Syn turns you, spreads you, and works you open with slick fingers and then herself, murmuring that a delver who never falls still has places left to be taught.'],
+          'breasts' => ['She paints a wet line around your nipples with the needle\'s blunt end, then sucks the heat in, pleased when you arch for more.'],
+          'any' => ['Syn takes you apart the way she takes a curse apart: carefully, thoroughly, and with no intention of leaving you the same.']
+        },
+        willing: {
+          'vagina' => ['You open your thighs for Syn and she fills your cunt like she was owed the kneeling, violet eyes half-lidded, wings shivering once.'],
+          'penis' => ['You offer your cock and Syn takes it in her inked hand, stroking you until you spill like a confession she already knew.'],
+          'anus' => ['You present yourself and Syn uses you with parlour patience, holding your hips as if the hall were her bench.'],
+          'breasts' => ['You bare your breasts and Syn mouths them, needle-cool fingers pinching until you shake.'],
+          'any' => ['You stop pretending this is a fight you can walk out of, and Syn ruins you with the fond cruelty of someone who came downstairs specifically for this.']
+        },
+        wanting: ['Syn tips her head, needle glinting. "Again. You are not finished falling."'],
+        sated: ['Syn exhales, wipes ink from her thumb onto your lip, and looks almost fond. "There. Ruined properly."'],
+        unimpressed: ['Syn looks you over and does not bother to hide the disappointment. "The tower has had better manners from people who lost."'],
+        beaten: ['Syn steps back, hair mussed, wings drooping, and laughs once under her breath. "Fine. Get up. I will be upstairs when you remember how to fall."']
+      },
       'The Drowned Sin' => {
         assault: {
           'vagina' => ['She pins your thighs with an inked hand and a white tentacle at once. The tentacle — smooth, its ' \
@@ -587,6 +609,11 @@ module Engine
       'first_worship' => ['The %<name>s hums the first hymn, and the note goes through the floor and up your spine like a hand.'],
       'hoard_heat' => ['The %<name>s\'s heart slams in its golden cage, and furnace heat rolls off her scales in waves!'],
       'many_arms' => ['Another tentacle — and another — uncoils out of the dark of the %<name>s, and they find you all at once.'],
+      'parlour_ruin' => ['%<name>s draws a needle down your sternum and the ink blooms hot. "Hold still. I am working."',
+                        '%<name>s catches your wrist, violet eyes bored and hungry at once. "You have been winning too easily."'],
+      'parlour_ruin_block' => ['%<name>s crooks a finger and the hall forgets it had an exit. "I did not come down here to watch you run."',
+                               '%<name>s does not chase you. She simply is already where you meant to flee. "Sit."'],
+      'parlour_ruin_rage' => ['%<name>s sets the needle aside. The patience goes with it. "Enough. Fall."'],
       'fused_reach' => ['%<name>s reaches with an inked hand and a white tentacle at once — needle, crimson suckers, ' \
                         'platinum hair and pitch-black horns all arriving together.',
                         '%<name>s\'s smoked-glass wings shed another tentacle. Ash-grey heart-marked bangs fall across ' \
@@ -797,6 +824,13 @@ module Engine
       agility = [(boss[:agility] * threat.stat_mult * cycle).round, 1].max
       hp = [(boss[:hp] * threat.stat_mult * cycle * level_hp).round, 20].max
       lust_damage = [(boss[:lust_damage] * threat.lust_mult * cycle).round, 1].max
+      if boss[:final] && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+        scaled = Engine::SaintQuest.scale_wrath_boss
+        strength = scaled[:strength]
+        hp = scaled[:hp]
+        agility = scaled[:agility]
+        lust_damage = scaled[:lust_damage]
+      end
 
       encounter = CombatEngine::Encounter.new(
         name: boss[:name],
@@ -811,6 +845,7 @@ module Engine
         special: boss[:special],
         is_boss: true
       )
+      Engine::HardMode.scale_encounter!(player, encounter) if defined?(Engine::HardMode)
 
       player.store_encounter!(CombatEngine.encounter_snapshot(encounter))
       start_lines = player.apply_combat_start_effects!(boss[:type])
@@ -832,7 +867,7 @@ module Engine
       wrath = boss[:final] && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
       warning =
         if wrath
-          'This is the goddess herself, and she is angry. Defeat her. Satisfying her will not end this fight, and she will return you herself to begin the next cycle.'
+          'This is the goddess herself, and she is angry. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
         elsif boss[:final]
           'This is the goddess herself. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
         else
@@ -923,7 +958,7 @@ module Engine
       lust = enc[:lust_damage] || enc.lust_damage
       wrath = player && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
       stakes = if wrath
-                 'This is the goddess herself, and she is angry. Defeat her. Satisfying her will not end this fight, and she will return you herself to begin the next cycle.'
+                 'This is the goddess herself, and she is angry. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
                else
                  'This is the goddess herself. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
                end
@@ -971,6 +1006,7 @@ module Engine
         is_boss: true,
         relic: relic_key
       )
+      Engine::HardMode.scale_encounter!(player, encounter) if defined?(Engine::HardMode)
 
       player.store_encounter!(CombatEngine.encounter_snapshot(encounter))
       start_lines = player.apply_combat_start_effects!(relic[:type])
@@ -1120,6 +1156,16 @@ module Engine
               'kissing you in a hundred places, drawn down into an embrace with no edges until you cannot ' \
               'remember the surface at all.'
       },
+      'Syn' => {
+        intro: 'Syn sets the needle down as if the fight were a commission. Platinum hair, violet eyes, smoked-glass ' \
+               'wings, ink on every place the parlour ever claimed. *"You have been walking my tower like it cannot ' \
+               'touch you,"* she says. *"Kneel, and I will ruin you properly. Or stand. I brought enough for both."*',
+        resist_label: 'Stay standing', give_label: 'Kneel for the needle',
+        resist: 'You stay on your feet. Syn smiles like a stitch pulled tight and comes in anyway — needle, mouth, ' \
+                'and the kind of patience that has already decided how you fall.',
+        give: 'You kneel. Syn takes the kneeling as permission: inked hands, a needle-kiss at your throat, and a ' \
+              'ruin that feels like being finished as a piece she meant to keep.'
+      },
       'The Drowned Sin' => {
         intro: 'She stops, and the tank-water runs off all of her at once: Syn\'s ruined waist-length platinum hair and ' \
                'inked, pierced skin poured into Eros\'s towering shape — ash-grey bangs marked with crimson hearts, ' \
@@ -1152,14 +1198,20 @@ module Engine
     LEGACY_NAMES = { 'The Tower Lord' => 'Eros', 'Ancient Treant' => 'Verdant Dryad' }.freeze
 
     # Names that never take "the" in combat text.
-    PROPER_NAMES = %w[Eros].freeze
+    PROPER_NAMES = %w[Eros Syn].freeze
 
     def canonical_name(boss_name)
       LEGACY_NAMES.fetch(boss_name.to_s, boss_name.to_s)
     end
 
+    def scene_name(boss_name)
+      return 'The Drowned Sin' if boss_name.to_s == 'Lingering Sin'
+
+      canonical_name(boss_name)
+    end
+
     def phase(boss_name)
-      PHASES[canonical_name(boss_name)]
+      PHASES[scene_name(boss_name)]
     end
 
     def phase_line(player, boss_name, key)
@@ -1177,7 +1229,13 @@ module Engine
     # body, picked by the parts available to be used.
     def give_anatomy_line(player, boss_name)
       parts = Engine::ChastitySystem.scene_parts(player)
-      case canonical_name(boss_name)
+      case scene_name(boss_name)
+      when 'Syn'
+        if parts.include?('vagina')
+          'Her inked fingers slide into your pussy and curl, needle-sure, while she watches your face like a line she meant to draw.'
+        elsif parts.include?('penis')
+          'Her inked hand closes around your cock and strokes you slow, as if signing the ruin she came downstairs to finish.'
+        end
       when 'Alpha Beast'
         if parts.include?('vagina')
           'Its cock sinks deep into your pussy with every slow rut, its swelling knot pressing against you.'
@@ -1309,7 +1367,7 @@ module Engine
     end
 
     def scene(player, boss_name, kind)
-      boss_name = canonical_name(boss_name)
+      boss_name = scene_name(boss_name)
       if boss_name == 'Mirror Queen'
         return Engine::ContentOptions.pick(player, mirror_queen_scenes(player, kind),
                                            fallback: SCENES.dig('Mirror Queen', kind, 'any'))
@@ -1519,7 +1577,7 @@ module Engine
     end
 
     def line(player, boss_name, key)
-      lines = Array(SCENES.dig(canonical_name(boss_name), key))
+      lines = Array(SCENES.dig(scene_name(boss_name), key))
       lines.empty? ? nil : Engine::ContentOptions.pick(player, lines)
     end
 
@@ -1613,6 +1671,25 @@ module Engine
                               "#{name} reaches for you with an inked hand and a white tentacle at once!")
           player.gain_lust!(10)
           log << "Lust +10! (now #{player.lust})"
+        end
+
+      when 'parlour_ruin'
+        if action == :flee && rand(100) < 70
+          log << special_line(player, 'parlour_ruin_block', name,
+                              "#{name} does not look up from the needle. You stay.")
+          return :blocked
+        end
+        if rand(100) < 40
+          log << special_line(player, 'parlour_ruin', name,
+                              "#{name} kisses a needle-mark into you and the heat follows!")
+          player.gain_lust!(12)
+          log << "Lust +12! (now #{player.lust})"
+        end
+        if encounter[:hp] < (encounter[:max_hp] * 0.4) && !encounter[:enraged]
+          log << special_line(player, 'parlour_ruin_rage', name,
+                              "#{name} stops playing. Her touch burns hotter!")
+          encounter[:lust_damage] = (encounter[:lust_damage] * 1.25).round
+          encounter[:enraged] = true
         end
 
       when 'seductive_gaze'

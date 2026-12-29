@@ -1,0 +1,177 @@
+# frozen_string_literal: true
+
+module Engine
+  # Quest-tied legendary pieces. Covar's Seam Ripper stays on his counter;
+  # these three are sold only after the story that earns them.
+  module Legendaries
+    ITEMS = [
+      {
+        name: 'The Returned Needle',
+        vendor: :syn,
+        unlock: :saint,
+        hint: 'Buy it from Syn after the hidden Saint story is finished.',
+        type: 'accessory',
+        slot: 'trophy',
+        cost: 220,
+        rarity: 5,
+        description: 'Syn\'s needle, brought back with her. It still remembers the water, and it keeps your will from going under with it.',
+        stat_modifiers: { 'lust_mult' => 0.82, 'lust_resist' => 3, 'max_hp' => 12, 'resistance' => 2, 'appearance' => 3 }
+      },
+      {
+        name: 'Vow of the Second Wedding',
+        vendor: :syn,
+        unlock: :wedding,
+        hint: 'Buy it from Syn after her second wedding.',
+        type: 'accessory',
+        slot: 'accessory',
+        cost: 200,
+        rarity: 5,
+        description: 'A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise.',
+        stat_modifiers: { 'victory_lp_bonus' => 4, 'submit_lp_bonus' => 2, 'lust_resist' => 2, 'max_hp' => 8, 'appearance' => 4 }
+      },
+      {
+        name: "Listener's Mantle",
+        vendor: :vex,
+        unlock: :vex_keep,
+        hint: 'Buy it from Madame Vex after she keeps the Original.',
+        type: 'armor',
+        slot: 'chest',
+        cost: 210,
+        rarity: 5,
+        description: 'A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds.',
+        stat_modifiers: { 'resistance' => 4, 'lust_mult' => 0.88, 'max_hp' => 12, 'appearance' => 5 }
+      }
+    ].freeze
+
+    module_function
+
+    def templates
+      ITEMS
+    end
+
+    def template_for(name)
+      ITEMS.find { |item| item[:name] == name.to_s }
+    end
+
+    def for_vendor(vendor)
+      ITEMS.select { |item| item[:vendor] == vendor.to_sym }
+    end
+
+    def unlocked?(player, spec)
+      spec = template_for(spec) unless spec.is_a?(Hash)
+      return false unless spec && player
+
+      case spec[:unlock]
+      when :saint
+        player.tracker('saint_quest_done').positive?
+      when :wedding
+        defined?(Engine::Quests) && Engine::Quests.story_done?(player)
+      when :vex_keep
+        defined?(Engine::Residents) && Engine::Residents.vex_kept_dress?(player)
+      else
+        false
+      end
+    end
+
+    def visible?(player, spec)
+      spec = template_for(spec) unless spec.is_a?(Hash)
+      return false unless spec && player
+      return true if unlocked?(player, spec)
+
+      item = ::Equipment.first(name: spec[:name])
+      item && player.owns_equipment?(item.id)
+    end
+
+    def price(player, spec)
+      spec = template_for(spec) unless spec.is_a?(Hash)
+      raw = [(spec[:cost].to_i * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      player.lp_price(raw)
+    end
+
+    def buy!(player, name)
+      spec = template_for(name)
+      return { ok: false, message: 'That piece is not for sale.' } unless spec
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        vendor = spec[:vendor] == :vex ? 'vex' : 'syn'
+        return Engine::SaintQuest.shop_closed_result(player, vendor)
+      end
+
+      sync_to_db!
+      item = ::Equipment.first(name: spec[:name])
+      return { ok: false, message: 'That piece is not on the counter.' } unless item
+      unless unlocked?(player, spec)
+        return { ok: false, message: locked_line(spec) }
+      end
+      if player.owns_equipment?(item.id)
+        return { ok: false, message: "You already own **#{item.name}**." }
+      end
+
+      cost = price(player, spec)
+      unless player.spend_lp!(cost, already_priced: true)
+        seller = seller_name(spec)
+        return { ok: false, message: "#{seller} wants **#{cost} LP** for **#{item.name}**. You have #{player.lp}." }
+      end
+
+      grant = player.grant_equipment!(item)
+      unless grant[:ok]
+        player.refund_lp!(cost) if cost.positive?
+        return grant
+      end
+
+      { ok: true,
+        message: "#{sale_line(spec)} _(**#{cost} LP**.)_\n#{grant[:message]}" }
+    end
+
+    def locked_line(spec)
+      case spec[:unlock]
+      when :saint
+        'Syn only sells that needle after the hidden Saint story is finished.'
+      when :wedding
+        'Syn only sells that vow after her second wedding.'
+      when :vex_keep
+        'Vex only sells that mantle after she keeps the Original.'
+      else
+        'That piece is not for sale yet.'
+      end
+    end
+
+    def seller_name(spec)
+      spec[:vendor] == :vex ? 'Vex' : 'Syn'
+    end
+
+    def sale_line(spec)
+      case spec[:name]
+      when 'The Returned Needle'
+        'Syn sets **The Returned Needle** in your palm. It is warm, and it does not drip. "You brought me back," she says. "Wear what came with me."'
+      when 'Vow of the Second Wedding'
+        'Syn slides **Vow of the Second Wedding** onto the bench. "Berry cried. I pretended not to. Take it — family gets the matching piece."'
+      when "Listener's Mantle"
+        'Vex settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "It is not the Original," she says. "It does not have to be."'
+      else
+        "You buy **#{spec[:name]}**."
+      end
+    end
+
+    def sync_to_db!
+      ITEMS.each do |tpl|
+        item = ::Equipment.find_or_create(name: tpl[:name]) do |record|
+          apply_template!(record, tpl)
+        end
+        apply_template!(item, tpl)
+        item.save_changes
+      end
+    end
+
+    def apply_template!(record, tpl)
+      record.type = tpl[:type]
+      record.slot = tpl[:slot]
+      record.description = tpl[:description]
+      record.stat_modifiers = tpl[:stat_modifiers] || {}
+      record.cost = tpl[:cost] || 0
+      record.rarity = tpl[:rarity] || 5
+      record.cursed = false
+      record.violation_type = nil
+      record.removal_cost = 0
+    end
+  end
+end

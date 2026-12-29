@@ -53,9 +53,10 @@ module Commands
           ErosUI.reply_v2(event, colour: result.colour, with_actions: :combat) do |c|
             c.text_display(content: result.message)
             c.separator(divider: true, spacing: :small)
+            needed = enc[:roaming] ? Engine::RoamingBosses.satisfy_needed(player, enc) : Engine::CombatEngine.boss_satisfy_needed(player)
             c.text_display(
               content: '**Boss fight!** Choose **Fight**, **Flee**, or **Submit**.' \
-                       "\n-# Submitting is a gamble: land #{Engine::CombatEngine.boss_satisfy_needed(player)} successful " \
+                       "\n-# Submitting is a gamble: land #{needed} successful " \
                        "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
                        "but it keeps attacking and you can't dodge while submitting."
             )
@@ -174,13 +175,9 @@ module Commands
       ErosUI.reply_v2(event, colour: 0x5c0a2e, with_actions: :combat) do |c|
         c.text_display(content: Engine::BossFights.boss_combat_banner(enc, player: player))
         c.separator(divider: true, spacing: :small)
-        submit_hint = if defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
-                        "\n-# Submit if you must. She will not be satisfied, and kneeling will not finish this fight."
-                      else
-                        "\n-# Submitting is a gamble: land #{Engine::CombatEngine.boss_satisfy_needed(player)} successful " \
-                        "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
-                        "but it keeps attacking and you can't dodge while submitting."
-                      end
+        submit_hint = "\n-# Submitting is a gamble: land #{Engine::CombatEngine.boss_satisfy_needed(player)} successful " \
+                      "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
+                      "but it keeps attacking and you can't dodge while submitting."
         c.text_display(
           content: '**Boss fight!** Choose **Fight**, **Flee**, or **Submit**.' + submit_hint
         )

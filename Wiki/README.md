@@ -21,12 +21,13 @@ Browse the same files here on GitHub, or open that URL for the searchable site.
 | [Outfits](Systems/Outfits.md) | Madame Vex’s rack (incl. seasonal) |
 | [Marks](Systems/Marks.md) | Syn’s parlour tattoos & piercings |
 | [Curses](Systems/Curses.md) | Full curse list by type |
+| [Conditions](Systems/Conditions.md) | Temporary conditions, their causes, and the options that allow them |
 | [Titles](Systems/Titles.md) | Every title and how to earn it |
 | [Achievements](Systems/Achievements.md) | `/achievements` checklist |
 | [Transformations](Systems/Transformation.md) | Hybrid forms & unlocks |
 | [Calendar](Calendar/Index.md) | Holiday seasons |
 | [Bestiary](Bestiary/Index.md) | Monster types |
-| [People](People/Index.md) | Goddess, lords, shopkeepers, residents |
+| [People](People/Index.md) | Goddess, lords, shopkeepers, residents, trainers |
 | [Places](Places/The-Tower.md) | Tower, biomes, shops |
 | [Glossary](Glossary.md) | Terms at a glance |
 

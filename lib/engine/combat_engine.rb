@@ -6,6 +6,7 @@ require_relative 'monster_scenes'
 require_relative 'curse_catalog'
 require_relative 'boss_fights'
 require_relative 'exploration'
+require_relative 'roaming_bosses'
 
 module Engine
   class CombatEngine
@@ -15,7 +16,8 @@ module Engine
 
     # Bosses demand one extra successful submit every two cycles.
     def self.boss_satisfy_needed(player)
-      BOSS_SATISFY_NEEDED + ((player.current_cycle.to_i - 1) / 2)
+      needed = BOSS_SATISFY_NEEDED + ((player.current_cycle.to_i - 1) / 2)
+      defined?(Engine::HardMode) ? Engine::HardMode.boss_satisfy_needed(player, needed) : needed
     end
     PHASE_ACTIONS = %i[resist give_in].freeze
     PHASE_RESIST_COST = 0.1
@@ -47,7 +49,7 @@ module Engine
 
     Encounter = Struct.new(
       :name, :type, :type_name, :color, :strength, :agility, :lust_damage, :hp, :max_hp,
-      :special, :enraged, :is_boss, :elite, :relic,
+      :special, :enraged, :is_boss, :elite, :relic, :roaming,
       keyword_init: true
     )
 
@@ -99,6 +101,7 @@ module Engine
         is_boss: h[:is_boss] || h['is_boss'],
         elite: h[:elite] || h['elite'],
         relic: h[:relic] || h['relic'],
+        roaming: h[:roaming] || h['roaming'],
         phase: h[:phase] || h['phase'],
         satisfaction: (h[:satisfaction] || h['satisfaction']).to_i,
         negation_used: h[:negation_used] || h['negation_used'],
@@ -131,6 +134,7 @@ module Engine
         max_hp: max_hp,
         elite: template[:elite]
       )
+      Engine::HardMode.scale_encounter!(@player, encounter) if defined?(Engine::HardMode)
 
       snapshot = self.class.encounter_snapshot(encounter)
       snapshot[:base_name] = template[:base_name] || template['base_name']
@@ -263,6 +267,7 @@ module Engine
     def foe_name(enc, article = 'the')
       name = enc[:name].to_s
       return name.sub(/\Athe\b/i, article) if name.match?(/\Athe\b/i)
+      return name if Engine::BossFights::PROPER_NAMES.include?(name)
 
       "#{article} #{name}"
     end
@@ -289,6 +294,7 @@ module Engine
         is_boss: encounter[:is_boss] || encounter['is_boss'],
         elite: encounter[:elite] || encounter['elite'],
         relic: encounter[:relic] || encounter['relic'],
+        roaming: encounter[:roaming] || encounter['roaming'],
         phase: encounter[:phase] || encounter['phase'],
         negation_used: encounter[:negation_used] || encounter['negation_used'],
         satisfaction: (encounter[:satisfaction] || encounter['satisfaction']).to_i,
@@ -306,18 +312,21 @@ module Engine
     end
 
     def fight_strength(enc = nil)
-      value = @player.effective_strength
-      eros_wrath_fight?(enc || current_encounter) ? Engine::SaintQuest.wrath_stat(value) : value
+      return Engine::SaintQuest.wrath_strength if eros_wrath_fight?(enc || current_encounter)
+
+      @player.effective_strength
     end
 
     def fight_agility(enc = nil)
-      value = @player.effective_agility
-      eros_wrath_fight?(enc || current_encounter) ? Engine::SaintQuest.wrath_stat(value) : value
+      return Engine::SaintQuest.wrath_agility if eros_wrath_fight?(enc || current_encounter)
+
+      @player.effective_agility
     end
 
     def fight_resistance(enc = nil)
-      value = @player.effective_resistance
-      eros_wrath_fight?(enc || current_encounter) ? Engine::SaintQuest.wrath_stat(value) : value
+      return Engine::SaintQuest.wrath_resistance if eros_wrath_fight?(enc || current_encounter)
+
+      @player.effective_resistance
     end
 
     def current_encounter
@@ -333,6 +342,8 @@ module Engine
       # Fighting a Basilisk with your eyes averted: you land less.
       base = [(base * 0.75).round, 1].max if enc[:gaze_averted]
       base = 1 if base < 1
+      return base if eros_wrath_fight?(enc)
+
       base + @player.equipment_effect_sum('damage').round +
         @player.curse_effect_sum("#{enc[:type]}_thorns").round
     end
@@ -386,7 +397,8 @@ module Engine
     end
 
     def monster_lust_hit(enc)
-      base = (enc[:lust_damage] * resistance_factor(enc)) - @player.effective_lust_resist
+      lust_resist = eros_wrath_fight?(enc) ? 0 : @player.effective_lust_resist
+      base = (enc[:lust_damage] * resistance_factor(enc)) - lust_resist
       base *= 0.9 if Engine::TransformationSystem.resonance?(@player, enc[:type])
       base = (base * @player.curse_effect_product("#{enc[:type]}_damage_mult", default: 1.0)).to_f
       base *= @player.lust_damage_multiplier(monster_type: enc[:type])
@@ -403,7 +415,8 @@ module Engine
       chance = base.to_f
       chance += CURSE_CHANCE_PER_CYCLE * (@player.current_cycle.to_i - 1)
       chance += 0.10 if Engine::Elites.elite?(enc)
-      [chance, CURSE_CHANCE_CAP].min
+      chance = [chance, CURSE_CHANCE_CAP].min
+      defined?(Engine::HardMode) ? Engine::HardMode.curse_chance(@player, chance) : chance
     end
 
     def roll_curse!(enc, log, base_chance, flavour)
@@ -416,7 +429,8 @@ module Engine
 
     def apply_fight!(enc, log)
       damage = Engine::Dev.debug?(@player) ? enc[:hp] : player_hit_damage(enc)
-      surprise = !Engine::Dev.debug?(@player) && rand < @player.curse_effect_sum('crit_chance')
+      surprise = !Engine::Dev.debug?(@player) && !eros_wrath_fight?(enc) &&
+                 rand < @player.curse_effect_sum('crit_chance')
       damage *= 2 if surprise
       enc[:hp] = [enc[:hp] - damage, 0].max
       log << "**Surprise attack!** You catch #{foe_name(enc, 'the')} off guard." if surprise
@@ -454,7 +468,9 @@ module Engine
 
     def dodge_chance(enc)
       base = 0.1 + (0.02 * (fight_agility(enc) - (enc[:agility].to_i / 2.0)))
-      base += @player.curse_effect_sum('dodge_bonus') + @player.curse_effect_sum("#{enc[:type]}_dodge_bonus")
+      unless eros_wrath_fight?(enc)
+        base += @player.curse_effect_sum('dodge_bonus') + @player.curse_effect_sum("#{enc[:type]}_dodge_bonus")
+      end
       base.clamp(0.05, 0.5)
     end
 
@@ -479,6 +495,13 @@ module Engine
       bind = @player.curse_effect_product("#{enc[:type]}_bind_bonus", default: 1.0)
       flee_chance /= bind if bind.positive?
       flee_chance = [[flee_chance.round, 1].max, 100].min
+      if (cap = Engine::RoamingBosses.flee_cap(enc))
+        flee_chance = [flee_chance, cap].min
+      end
+      flee_chance = [flee_chance, Engine::SaintQuest::WRATH_FLEE_CAP].min if eros_wrath_fight?(enc)
+      if defined?(Engine::HardMode) && (hard_cap = Engine::HardMode.flee_cap(@player, enc))
+        flee_chance = [flee_chance, hard_cap].min
+      end
       flee_chance = 100 if Engine::Dev.debug?(@player)
 
       if rand(100) < flee_chance
@@ -523,6 +546,7 @@ module Engine
       end
 
       lust_increase = (monster_lust_hit(enc) * 0.5).round
+      lust_increase = Engine::HardMode.submit_lust(@player, lust_increase) if defined?(Engine::HardMode)
       @player.gain_lust!(lust_increase)
       log << "Your lust increases by **#{lust_increase}** from the passionate encounter! (now #{@player.lust})"
       Engine::Corruption.add!(@player, 5, log)
@@ -562,7 +586,11 @@ module Engine
         return nil
       end
 
-      needed = self.class.boss_satisfy_needed(@player)
+      needed = if defined?(Engine::RoamingBosses) && Engine::RoamingBosses.roaming?(enc)
+                 Engine::RoamingBosses.satisfy_needed(@player, enc)
+               else
+                 self.class.boss_satisfy_needed(@player)
+               end
       if rand < chance
         enc[:satisfaction] = enc[:satisfaction].to_i + 1
         if enc[:satisfaction] >= needed
@@ -598,11 +626,7 @@ module Engine
       log << { scene: Engine::BossFights.phase_line(@player, enc[:name], :intro) }
       cost = [(@player.max_defiance * PHASE_RESIST_COST).round, 1].max
       lp = (PHASE_GIVE_LP * @player.cycle_multiplier).round
-      give_hint = if eros_wrath_fight?(enc)
-                    "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, it recovers a little, satisfaction stays shut)"
-                  else
-                    "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)"
-                  end
+      give_hint = "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)"
       log << "**The #{enc[:name].delete_prefix('The ')} changes tactics!** " \
              "**#{spec[:resist_label]}** _(−#{cost} defiance, a heavy blow, but it fights harder after)_ or " \
              "**#{spec[:give_label]}** _#{give_hint}_?"
@@ -633,11 +657,12 @@ module Engine
       enc[:satisfaction] = enc[:satisfaction].to_i + 1 unless wrath
       log << { scene: Engine::BossFights.phase_line(@player, enc[:name], :give) }
       if wrath
+        needed = self.class.boss_satisfy_needed(@player)
         log << "You give in. Lust **+#{PHASE_GIVE_LUST}** (now #{@player.lust}) · **+#{lp} LP** · " \
-               "it recovers **#{heal}** HP. Satisfaction does not move."
+               "satisfaction **#{enc[:satisfaction].to_i}/#{needed}** · it recovers **#{heal}** HP."
       else
         log << "You give in. Lust **+#{PHASE_GIVE_LUST}** (now #{@player.lust}) · **+#{lp} LP** · " \
-               "satisfaction **#{enc[:satisfaction]}/#{self.class.boss_satisfy_needed(@player)}** · it recovers **#{heal}** HP."
+               "satisfaction **#{enc[:satisfaction]}/#{(defined?(Engine::RoamingBosses) && Engine::RoamingBosses.roaming?(enc) ? Engine::RoamingBosses.satisfy_needed(@player, enc) : self.class.boss_satisfy_needed(@player))}** · it recovers **#{heal}** HP."
       end
       climax = climax!(enc)
       if climax
@@ -652,7 +677,12 @@ module Engine
         end
       end
       return nil if eros_wrath_fight?(enc)
-      return nil if enc[:satisfaction] < self.class.boss_satisfy_needed(@player)
+      needed = if defined?(Engine::RoamingBosses) && Engine::RoamingBosses.roaming?(enc)
+                 Engine::RoamingBosses.satisfy_needed(@player, enc)
+               else
+                 self.class.boss_satisfy_needed(@player)
+               end
+      return nil if enc[:satisfaction] < needed
 
       boss_line!(enc, :sated, log)
       log << "#{foe_name(enc, 'The')} arches and cries out, **completely satisfied**!"
@@ -681,6 +711,7 @@ module Engine
       chance = chance.clamp(0.05, cap)
       chance = 1.0 if Engine::Dev.debug?(@player)
       chance = 0.0 if eros_wrath_fight?(enc)
+      chance = Engine::HardMode.satisfy_chance(@player, chance) if defined?(Engine::HardMode) && !Engine::Dev.debug?(@player)
       chance
     end
 
@@ -825,6 +856,22 @@ module Engine
         @player.bump_tracker!("#{enc[:type]}_defeats") if enc[:type]
         kind = demon_kind(enc)
         @player.bump_tracker!("#{kind}_defeats") if kind
+      end
+
+      if is_boss && (enc[:roaming] || enc['roaming'])
+        lp = Engine::RoamingBosses.reward_lp(@player, enc)
+        lp = (lp * BOSS_SATISFY_LP_MULT).round if satisfied
+        @player.gain_lp!(lp)
+        if satisfied
+          log << "You satisfied #{foe_name(enc, 'the')}! You gain **#{lp}** Lust Points " \
+                 "_(×#{BOSS_SATISFY_LP_MULT} for winning through submission)_!"
+        else
+          log << "You defeated #{foe_name(enc, 'the')}! You gain **#{lp}** Lust Points!"
+        end
+        log << '_The hall is only a hall again. The floor does not open._'
+        roll_curse!(enc, log, CURSE_CHANCE_BOSS,
+                    "Even spent, #{foe_name(enc, 'the')} leaves a mark on you")
+        return { ok: true, victory: true, encounter: enc, log: log }
       end
 
       if is_boss
@@ -1070,7 +1117,7 @@ module Engine
         **Combat!** What do you want to do?#{elite ? "\n\n#{elite}" : ''}
 
         **#{encounter.name}** _(#{encounter.type_name})_ — HP `#{encounter.hp}/#{encounter.max_hp}` · STR `#{encounter.strength}` · AGI `#{encounter.agility}` · Lust hit `#{encounter.lust_damage}`
-        Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{@player.effective_strength} · AGI #{@player.effective_agility} · RES #{@player.effective_resistance}
+        Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{fight_strength(encounter)} · AGI #{fight_agility(encounter)} · RES #{fight_resistance(encounter)}
 
         This monster wants you whatever you choose. Choose **Fight**, **Flee**, or **Submit** — or type `e,fight` / `e,flee` / `e,submit`.
       MSG

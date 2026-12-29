@@ -24,3 +24,6 @@ webapp/
 # Syn-voice Discord paste fodder (player-facing announcements only)
 DISCORD_CHANGELOG.md
 DISCORD_EVENTS.md
+
+# Local NPC dialogue bible for editing. Not published.
+npc-dialogue/

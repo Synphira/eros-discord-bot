@@ -5,6 +5,8 @@ require_relative 'monster_types'
 require_relative 'boss_fights'
 require_relative 'treasure'
 require_relative 'random_events'
+require_relative 'roaming_bosses'
+require_relative 'trainers'
 
 module Engine
   class Exploration
@@ -56,11 +58,21 @@ module Engine
       { name: 'Waxworks', effect: :wax, value: 3, tag: 'temperature' }
     ].freeze
 
+    def self.trap_pool
+      TRAP_POOL + Engine::ThemedEvents::TRAPS
+    end
+
     def self.generate_trap(player = nil)
-      pool = TRAP_POOL
+      pool = trap_pool
       if player
-        pool = pool.select { |t| t[:tag].nil? || Engine::ContentOptions.enabled?(player, t[:tag]) }
+        pool = pool.select do |t|
+          next false if t[:tag] && !Engine::ContentOptions.enabled?(player, t[:tag])
+          next Engine::ThemedEvents.trap_available?(player, t) if t[:effect].to_s == 'themed'
+
+          true
+        end
       end
+      pool = TRAP_POOL if pool.empty?
       pool.sample.dup.tap { |t| t.delete(:tag) }
     end
 
@@ -107,7 +119,8 @@ module Engine
         'The floor ahead is a shallow lake of warm wax, smooth as a ballroom, still steaming gently. ' \
           'Figures stand in it at intervals — statues, presumably. Presumably.'
       else
-        'It waits, patient and hungry.'
+        themed = Engine::ThemedEvents.trap_for(name)
+        themed ? themed[:tease].to_s : 'It waits, patient and hungry.'
       end
     end
 
@@ -194,7 +207,14 @@ module Engine
           s << 'Where it sets, it sets beautifully. That will be its own problem, shortly.'
           s
         else
-          ['The trap springs, and hot, invisible hands make a thorough example of you before it lets you go.']
+          themed = Engine::ThemedEvents.trap_for(trap[:name])
+          if themed
+            s = Array(themed[:scenes]).dup
+            Hash(themed[:parts]).each { |part, line| s << line if parts.include?(part.to_s) }
+            s
+          else
+            ['The trap springs, and hot, invisible hands make a thorough example of you before it lets you go.']
+          end
         end
       if (parts & %w[vagina penis]).empty? && caged.any?
         case trap[:name].to_s
@@ -233,20 +253,26 @@ module Engine
 
     # Resolves a spotted trap the player chose not to dodge automatically.
     # Returns [detail_line, broken].
+    def self.trap_lust_amount(player, amount)
+      defined?(Engine::HardMode) ? Engine::HardMode.trap_lust(player, amount) : amount.to_i
+    end
+
     def self.apply_trap_effect(player, trap)
       case trap[:effect].to_s
       when 'lust'
         lines = trap_scenes(player, trap)
-        player.gain_lust!(trap[:value].to_i)
-        lines << "Lust surges — **+#{trap[:value].to_i} Lust** (now #{player.lust})."
+        lust = trap_lust_amount(player, trap[:value])
+        player.gain_lust!(lust)
+        lines << "Lust surges — **+#{lust} Lust** (now #{player.lust})."
         trap_finish_lust!(player, lines)
       when 'kiss'
         player.set_tracker!('kiss_ward', 1)
         lines = trap_scenes(player, trap)
-        player.gain_lust!(trap[:value].to_i)
+        lust = trap_lust_amount(player, trap[:value])
+        player.gain_lust!(lust)
         lines << 'Your blown kiss drifts ahead of you — **the next monster you meet starts charmed** ' \
                  '(admirer progress for its kind, or a refreshed admirer).'
-        lines << "Lust **+#{trap[:value].to_i}** (now #{player.lust})."
+        lines << "Lust **+#{lust}** (now #{player.lust})."
         trap_finish_lust!(player, lines)
       when 'shrink'
         lines = trap_scenes(player, trap)
@@ -272,9 +298,10 @@ module Engine
           effects: { 'satisfy_bonus' => 0.05 },
           summary: Engine::FetishEvents.describe_effects('satisfy_bonus' => 0.05)
         )
-        player.gain_lust!(10)
+        lust = trap_lust_amount(player, 10)
+        player.gain_lust!(lust)
         lines << "The ink stays for **#{trap[:value].to_i} floors** — monsters read it, and lean in closer. " \
-                 'Lust **+10** (now ' + player.lust.to_s + ').'
+                 "Lust **+#{lust}** (now #{player.lust})."
         trap_finish_lust!(player, lines)
       when 'honey'
         lines = trap_scenes(player, trap)
@@ -283,16 +310,17 @@ module Engine
           effects: { 'agility' => -2, 'beast_encounter_rate' => 1.5 },
           summary: Engine::FetishEvents.describe_effects('agility' => -2, 'beast_encounter_rate' => 1.5)
         )
-        player.gain_lust!(5)
+        player.gain_lust!(trap_lust_amount(player, 5))
         lines << '**Honey-Slowed** until you leave this floor — and the smell of you draws beasts closer.'
         trap_finish_lust!(player, lines)
       when 'alarm'
         player.set_tracker!('alarm_bells', 1)
         lines = trap_scenes(player, trap)
-        player.gain_lust!(trap[:value].to_i)
+        lust = trap_lust_amount(player, trap[:value])
+        player.gain_lust!(lust)
         lines << 'The bells stay rigged through your clothes — **your next encounter starts watched**: ' \
                  'an audience, a little extra lust, and a monster showing off for the crowd.'
-        lines << "Lust **+#{trap[:value].to_i}** (now #{player.lust})."
+        lines << "Lust **+#{lust}** (now #{player.lust})."
         trap_finish_lust!(player, lines)
       when 'wax'
         lines = trap_scenes(player, trap)
@@ -306,16 +334,18 @@ module Engine
           effects: { 'satisfy_bonus' => 0.08 },
           summary: Engine::FetishEvents.describe_effects('satisfy_bonus' => 0.08)
         )
-        player.gain_lust!(10)
+        lust = trap_lust_amount(player, 10)
+        player.gain_lust!(lust)
         lines << '**Wax-Slowed** for this floor — then the wax finishes setting into **Sculpted** ' \
                  "(#{trap[:value].to_i} floors): monsters keep complimenting the workmanship, and lean in. " \
-                 'Lust **+10** (now ' + player.lust.to_s + ').'
+                 "Lust **+#{lust}** (now #{player.lust})."
         trap_finish_lust!(player, lines)
       when 'feather'
-        Engine::RandomEvents.note_seen!(player, 'feather_array')
-        result = Engine::RandomEvents.start_timed!(player, 'feather_array', player.current_floor, trap[:value].to_i)
+        result = start_feather_array!(player, trap)
         lines = result[:log].map { |e| e.is_a?(Hash) ? (e[:scene] || e['scene']).to_s : e.to_s }
         [lines.join("\n"), result[:broken] ? true : false]
+      when 'themed'
+        Engine::ThemedEvents.apply_trap!(player, trap)
       when 'agility'
         new_agi = [player.agility + trap[:value].to_i, 1].max
         player.update(agility: new_agi)
@@ -323,6 +353,11 @@ module Engine
       else
         ['The trap fizzles harmlessly.', false]
       end
+    end
+
+    def self.start_feather_array!(player, trap)
+      Engine::RandomEvents.note_seen!(player, 'feather_array')
+      Engine::RandomEvents.start_timed!(player, 'feather_array', player.current_floor, trap[:value].to_i)
     end
 
     def self.resolve_trap_choice!(player, data, choice)
@@ -341,6 +376,13 @@ module Engine
         { ok: true, mode: :done, name: trap[:name], colour: COLOURS[:empty], broken: false, log: log, choices: [] }
       when 'let_it_happen'
         player.bump_tracker!('traps_triggered')
+        player.set_tracker!('last_trap_name', trap[:name])
+        if trap[:effect].to_s == 'feather'
+          result = start_feather_array!(player, trap)
+          result[:log] = ["You see the **#{trap[:name]}** coming — and stay exactly where you are."] +
+                         Array(result[:log])
+          return result
+        end
         detail, broken = apply_trap_effect(player, trap)
         log << "You see the **#{trap[:name]}** coming — and stay exactly where you are."
         log << detail
@@ -480,6 +522,10 @@ module Engine
       return manifestation_room if court && rand < 0.12
 
       return event_room(Engine::Altars.present!(@player)) if rand < (court ? 0.16 : 0.07)
+
+      if (trainers = Engine::Trainers.maybe_start!(@player))
+        return event_room(trainers)
+      end
 
       if (npc = Engine::NPCSystem.maybe_start!(@player))
         return event_room(npc)
@@ -696,6 +742,17 @@ module Engine
     end
 
     def monster_room
+      if (roaming = Engine::RoamingBosses.maybe_start!(@player))
+        colour = roaming[:encounter].is_a?(Hash) ? roaming[:encounter][:color] : roaming[:encounter].color
+        return RoomResult.new(
+          kind: :boss,
+          monster: roaming[:encounter],
+          colour: colour || COLOURS[:monster],
+          with_actions: true,
+          message: roaming[:message]
+        )
+      end
+
       monster = self.class.generate_monster(@player.current_floor, player: @player)
 
       # A Basilisk is met eyes-first: the fight waits on your nerve.
@@ -800,6 +857,14 @@ module Engine
 
       @player.bump_tracker!('traps_triggered')
       @player.set_tracker!('last_trap_name', trap[:name])
+      if trap[:effect].to_s == 'feather' && @player.tracker('pip_wedges').to_i <= 0
+        result = self.class.start_feather_array!(@player, trap)
+        result[:log] = [
+          "**Floor #{@player.current_floor}** — the floor gives way.",
+          "You've triggered a **#{trap[:name]}**!"
+        ] + Array(result[:log])
+        return event_room(result)
+      end
       if @player.tracker('pip_wedges').positive?
         @player.set_tracker!('pip_wedges', @player.tracker('pip_wedges') - 1)
         return RoomResult.new(

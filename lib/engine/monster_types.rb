@@ -13,7 +13,8 @@ module Engine
         common_monsters: ['Wolf', 'Bear', 'Minotaur', 'Gargoyle', 'Silkweaver', 'Giant Spider',
                           'Giant Moth', 'Giant Bee', 'Broodmother', 'Lamia', 'Naga', 'Centaur',
                           'Harpy', 'Satyr', 'Ogre', 'Troll', 'Goblin', 'Orc', 'Kitsune', 'Dragon',
-                          'HuCow', 'Wildcat', 'Wild Dog', 'Basilisk', 'Gorgon Matron'],
+                          'HuCow', 'Wildcat', 'Wild Dog', 'Basilisk', 'Gorgon Matron',
+                          'Griffin', 'Manticore', 'Unicorn', 'Sphinx', 'Fenrir'],
         color: 0x8b4513
       },
       demon: {
@@ -22,7 +23,8 @@ module Engine
         common_monsters: ['Imp', 'Succubus', 'Incubus', 'Hellhound', 'Demoness', 'Oni', 'Siren',
                           'Fae Trickster', 'Cambion', 'Rakshasa', 'Ifrit', 'Djinn', 'Night Hag',
                           'Pit Fiend', 'Chain Devil', 'Velvet Devil', 'Sin Eater', 'Dream Eater',
-                          'Carnal Fiend', 'Ember Fiend', 'Marionette Mistress'],
+                          'Carnal Fiend', 'Ember Fiend', 'Marionette Mistress',
+                          'Balor', 'Lilin', 'Alp', 'Gremlin', 'Aeshma'],
         color: 0xff0000
       },
       slime: {
@@ -32,7 +34,8 @@ module Engine
                           'Amber Slime', 'Cream Slime', 'Crystal Slime', 'Rubber Slime', 'Jellyfish',
                           'Rose Slime', 'Honey Slime', 'Milk Slime', 'Oil Slime', 'Bubble Slime',
                           'Syrup Slime', 'Pudding Slime', 'Mercury Slime', 'Glow Slime', 'Tar Slime',
-                          'Foam Slime', 'Champagne Slime'],
+                          'Foam Slime', 'Champagne Slime', 'Wine Slime', 'Ink Slime', 'Pearl Slime',
+                          'Magma Slime', 'Soap Slime'],
         color: 0x00ff00
       },
       undead: {
@@ -41,7 +44,7 @@ module Engine
         common_monsters: ['Zombie', 'Skeleton', 'Ghost', 'Wraith', 'Vampire', 'Lich', 'Banshee',
                           'Ghoul', 'Mummy', 'Revenant', 'Specter', 'Wight', 'Poltergeist', 'Dullahan',
                           'Jiangshi', 'Headless Knight', 'Tomb Widow', 'Pale Bride', 'Crypt Keeper',
-                          'Bone Dancer'],
+                          'Bone Dancer', 'Draugr', 'Penanggalan', 'Nachzehrer', 'Grave Hag', 'Shade'],
         color: 0x9370db
       },
       plant: {
@@ -50,7 +53,8 @@ module Engine
         common_monsters: ['Tentacle Vine', 'Alraune', 'Man-Eating Flower', 'Living Ivy', 'Dryad',
                           'Mycelian', 'Black Orchid', 'Treant', 'Mandrake', 'Corpse Flower',
                           'Blood Rose', 'Venus Mantrap', 'Pitcher Plant', 'Sundew', 'Moonflower',
-                          'Strangler Fig', 'Thorn Vine', 'Pollen Sprite', 'Sap Dryad', 'Nightshade'],
+                          'Strangler Fig', 'Thorn Vine', 'Pollen Sprite', 'Sap Dryad', 'Nightshade',
+                          'Rafflesia', 'Willow Vine', 'Lotus Dryad', 'Bramble Queen', 'Honeyblossom'],
         color: 0x228b22
       },
       mimic: {
@@ -59,7 +63,8 @@ module Engine
         common_monsters: ['Chest Mimic', 'Door Mimic', 'Statue Mimic', 'Item Pile Mimic', 'Chair Mimic',
                           'Wardrobe Mimic', 'Couch Mimic', 'Clothing Mimic', 'Stone Golem', 'Bed Mimic',
                           'Book Mimic', 'Mirror Mimic', 'Bath Mimic', 'Throne Mimic', 'Curtain Mimic',
-                          'Rug Mimic', 'Chandelier Mimic', 'Clock Mimic', 'Piano Mimic', 'Loom Mimic'],
+                          'Rug Mimic', 'Chandelier Mimic', 'Clock Mimic', 'Piano Mimic', 'Loom Mimic',
+                          'Armor Mimic', 'Fountain Mimic', 'Coffin Mimic', 'Lantern Mimic', 'Carriage Mimic'],
         color: 0x696969
       },
       # Only rolled when ContentOptions "clowns" is on — carnival filth for
@@ -68,18 +73,30 @@ module Engine
         name: 'Clown',
         description: 'Painted carnival pests — balloons, pies, honks, and sticky applause',
         common_monsters: ['Carnival Clown', 'Balloon Mistress', 'Pie Clown', 'Honker',
-                          'Ringmaster', 'Jester', 'Cotton-Candy Imp', 'Big-Shoe Brute'],
+                          'Ringmaster', 'Jester', 'Cotton-Candy Imp', 'Big-Shoe Brute',
+                          'Balloon Dog', 'Cream-Pie Nun', 'Calliope', 'Tightrope Tease', 'Confetti Brute'],
         color: 0xff69b4,
         requires_option: 'clowns'
       },
-      # Eldritch is deliberately pool-empty: only two eldritch things
-      # exist in the tower — Eros herself, and the Drowned Saint she
-      # keeps. Nothing eldritch is ever rolled as a random encounter.
+      # True Fae (not the demon-typed tricksters) only wander from cycle 5.
+      fae: {
+        name: 'Fae',
+        description: 'Glamoured court pests — bargains, wings, and too-clever hands',
+        common_monsters: ['Pixie', 'Sidhe Knight', 'Redcap', 'Selkie', 'Puck',
+                          'Gancanagh', 'Leanan Sidhe', 'Will-o-Wisp'],
+        color: 0x7cfc00,
+        requires_cycle: 5
+      },
+      # Hallway eldritch are lesser wrong-angled pests. Eros and the
+      # Drowned Saint stay relics/bosses and are never rolled here.
+      # The pool opens at cycle 5, same as Fae.
       eldritch: {
         name: 'Eldritch',
-        description: 'Things from outside the temple\'s categories — the goddess, and what she keeps',
-        common_monsters: [],
-        color: 0x5c0a2e
+        description: 'Lesser things from outside the temple\'s categories — wrong angles, too many mouths',
+        common_monsters: ['Star Spawn', 'Void Polyp', 'Many-Angled One', 'Dreaming Maw',
+                          'Ink Tendril', 'Hollow Choir', 'Unnamed Depth', 'Prism Leech'],
+        color: 0x5c0a2e,
+        requires_cycle: 5
       }
     }.freeze
 
@@ -102,6 +119,8 @@ module Engine
       'Centaur' => :equine, 'Harpy' => :feathered, 'Satyr' => :equine, 'Ogre' => :brute,
       'Troll' => :brute, 'Goblin' => :brute, 'Orc' => :brute, 'Kitsune' => :furred,
       'Dragon' => :scaled, 'HuCow' => :furred, 'Wildcat' => :furred, 'Wild Dog' => :furred,
+      'Griffin' => :feathered, 'Manticore' => :furred, 'Unicorn' => :equine, 'Sphinx' => :furred,
+      'Fenrir' => :furred,
       # Demon
       'Imp' => :hellish, 'Succubus' => :hellish, 'Incubus' => :hellish, 'Hellhound' => :hellish,
       'Marionette Mistress' => :hellish,
@@ -110,6 +129,8 @@ module Engine
       'Night Hag' => :hellish, 'Pit Fiend' => :hellish, 'Chain Devil' => :hellish,
       'Velvet Devil' => :hellish, 'Sin Eater' => :hellish, 'Dream Eater' => :hellish,
       'Carnal Fiend' => :hellish, 'Ember Fiend' => :hellish,
+      'Balor' => :hellish, 'Lilin' => :hellish, 'Alp' => :hellish, 'Gremlin' => :hellish,
+      'Aeshma' => :hellish,
       # Slime
       'Green Slime' => :gelatinous, 'Purple Slime' => :gelatinous, 'Jelly Cube' => :gelatinous,
       'Gelatinous Mass' => :gelatinous, 'Amber Slime' => :gelatinous, 'Cream Slime' => :gelatinous,
@@ -118,6 +139,8 @@ module Engine
       'Oil Slime' => :gelatinous, 'Bubble Slime' => :gelatinous, 'Syrup Slime' => :gelatinous,
       'Pudding Slime' => :gelatinous, 'Mercury Slime' => :gelatinous, 'Glow Slime' => :gelatinous,
       'Tar Slime' => :gelatinous, 'Foam Slime' => :gelatinous, 'Champagne Slime' => :gelatinous,
+      'Wine Slime' => :gelatinous, 'Ink Slime' => :gelatinous, 'Pearl Slime' => :gelatinous,
+      'Magma Slime' => :gelatinous, 'Soap Slime' => :gelatinous,
       # Undead
       'Zombie' => :corporeal, 'Skeleton' => :corporeal, 'Ghost' => :spectral, 'Wraith' => :spectral,
       'Vampire' => :corporeal, 'Lich' => :corporeal, 'Banshee' => :spectral, 'Ghoul' => :corporeal,
@@ -125,6 +148,8 @@ module Engine
       'Poltergeist' => :spectral, 'Dullahan' => :corporeal, 'Jiangshi' => :corporeal,
       'Headless Knight' => :corporeal, 'Tomb Widow' => :corporeal, 'Pale Bride' => :corporeal,
       'Crypt Keeper' => :corporeal, 'Bone Dancer' => :corporeal,
+      'Draugr' => :corporeal, 'Penanggalan' => :corporeal, 'Nachzehrer' => :corporeal,
+      'Grave Hag' => :corporeal, 'Shade' => :spectral,
       # Plant
       'Tentacle Vine' => :floral, 'Alraune' => :floral, 'Man-Eating Flower' => :floral,
       'Living Ivy' => :floral, 'Dryad' => :floral, 'Mycelian' => :floral, 'Black Orchid' => :floral,
@@ -132,6 +157,8 @@ module Engine
       'Venus Mantrap' => :floral, 'Pitcher Plant' => :floral, 'Sundew' => :floral,
       'Moonflower' => :floral, 'Strangler Fig' => :floral, 'Thorn Vine' => :floral,
       'Pollen Sprite' => :floral, 'Sap Dryad' => :floral, 'Nightshade' => :floral,
+      'Rafflesia' => :floral, 'Willow Vine' => :floral, 'Lotus Dryad' => :floral,
+      'Bramble Queen' => :floral, 'Honeyblossom' => :floral,
       # Mimic
       'Chest Mimic' => :object, 'Door Mimic' => :object, 'Statue Mimic' => :object,
       'Item Pile Mimic' => :object, 'Chair Mimic' => :object, 'Wardrobe Mimic' => :object,
@@ -140,16 +167,27 @@ module Engine
       'Bath Mimic' => :object, 'Throne Mimic' => :object, 'Curtain Mimic' => :object,
       'Rug Mimic' => :object, 'Chandelier Mimic' => :object, 'Clock Mimic' => :object,
       'Piano Mimic' => :object, 'Loom Mimic' => :object,
+      'Armor Mimic' => :object, 'Fountain Mimic' => :object, 'Coffin Mimic' => :object,
+      'Lantern Mimic' => :object, 'Carriage Mimic' => :object,
       # Clown
       'Carnival Clown' => :painted, 'Balloon Mistress' => :painted, 'Pie Clown' => :painted,
       'Honker' => :painted, 'Ringmaster' => :painted, 'Jester' => :painted,
-      'Cotton-Candy Imp' => :painted, 'Big-Shoe Brute' => :painted
+      'Cotton-Candy Imp' => :painted, 'Big-Shoe Brute' => :painted,
+      'Balloon Dog' => :painted, 'Cream-Pie Nun' => :painted, 'Calliope' => :painted,
+      'Tightrope Tease' => :painted, 'Confetti Brute' => :painted,
+      # Fae
+      'Pixie' => :fae, 'Sidhe Knight' => :fae, 'Redcap' => :fae, 'Selkie' => :fae,
+      'Puck' => :fae, 'Gancanagh' => :fae, 'Leanan Sidhe' => :fae, 'Will-o-Wisp' => :fae,
+      # Eldritch
+      'Star Spawn' => :smooth, 'Void Polyp' => :smooth, 'Many-Angled One' => :smooth,
+      'Dreaming Maw' => :smooth, 'Ink Tendril' => :smooth, 'Hollow Choir' => :smooth,
+      'Unnamed Depth' => :smooth, 'Prism Leech' => :smooth
     }.freeze
 
     DEFAULT_FAMILIES = {
       'beast' => :furred, 'demon' => :hellish, 'slime' => :gelatinous,
       'undead' => :corporeal, 'plant' => :floral, 'mimic' => :object,
-      'clown' => :painted, 'eldritch' => :smooth
+      'clown' => :painted, 'fae' => :fae, 'eldritch' => :smooth
     }.freeze
 
     module_function
@@ -182,10 +220,11 @@ module Engine
     def generate_monster(floor, player: nil, type: nil, elite: true)
       f = [floor.to_i, 1].max
       requested = type && TYPES.key?(type.to_sym) ? type.to_sym : nil
-      # Option-gated kinds (clowns) never spawn unless the delver opted in —
-      # even if a caller hard-codes the type.
+      # Option-gated kinds (clowns) and cycle-gated kinds (fae, eldritch)
+      # never spawn unless the delver qualifies — even if a caller
+      # hard-codes the type.
       type =
-        if requested && option_allows?(player, requested)
+        if requested && spawn_allows?(player, requested)
           requested
         else
           weighted_type(player)
@@ -235,13 +274,30 @@ module Engine
       Engine::ContentOptions.enabled?(player, req)
     end
 
+    def cycle_allows?(player, type)
+      need = TYPES.dig(type.to_sym, :requires_cycle).to_i
+      return true if need <= 1
+      return false unless player
+
+      player.current_cycle.to_i >= need
+    end
+
+    def spawn_allows?(player, type)
+      info = TYPES[type.to_sym]
+      return false unless info
+      return false if Array(info[:common_monsters]).empty?
+
+      option_allows?(player, type) && cycle_allows?(player, type)
+    end
+
     def encounterable_types(player)
-      keys.reject { |t| TYPES[t][:common_monsters].empty? || !option_allows?(player, t) }
+      keys.select { |t| spawn_allows?(player, t) }
     end
 
     def weighted_type(player)
-      # Pool-empty types (eldritch) are never rolled as encounters.
-      # Option-gated types (clown) stay out unless the delver opted in.
+      # Empty pools never roll. Option-gated types (clown) stay out unless
+      # the delver opted in. Cycle-gated types (fae, eldritch) stay out
+      # until cycle 5.
       pool = encounterable_types(player)
       weights = pool.map do |type|
         weight = 1.0

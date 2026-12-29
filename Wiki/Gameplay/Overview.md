@@ -3,7 +3,7 @@
 ## Create your delver
 
 1. Pick a **body type**.
-2. Choose a **submission stance** (Eager → Resistant). This attitude lasts — defeat does not wipe it.
+2. Choose a **submission stance** (Eager → Resistant). This attitude lasts through defeat. Hibiki and Ruby can retrain the base stance later for LP.
 3. Name yourself.
 
 `/restart` starts a new body and stance while keeping titles, achievements, and most long progress (story quests reset).
@@ -12,7 +12,7 @@
 
 `/explore` rolls the next room. You might find:
 
-- A monster (or elite)
+- A monster (or elite), or rarely a roaming boss
 - A trap
 - A treasure chest
 - An event
@@ -21,6 +21,10 @@
 - A strange biome room
 
 In a fight, use **Fight**, **Flee**, or **Submit** (buttons or commands).
+
+Timed ordeals — the Tentacle Pit, the Feather Array, and similar rooms — last several turns. Press **Continue** to endure. Each Continue has a chance to slip free, based on AGI.
+
+Every `/options` theme has choice rooms. Most themes also have a timed ordeal, an instant event, and a trap of their own. Seasonal themes only appear in their holiday window.
 
 ## What to watch
 
@@ -36,9 +40,10 @@ In a fight, use **Fight**, **Flee**, or **Submit** (buttons or commands).
 
 - `/rest` — clear lust and fully restore Defiance (5-minute cooldown)
 - `/levelup` — spend LP on STR, AGI, RES, or a whole level
+- Hibiki & Ruby — from floor 26, once per cycle guaranteed: paid stance retraining, and levels at a discount
 - `/shop` — Berry’s gear and potions, Covar’s living gear, Syn’s parlour, Berry’s quests
-- `/status` — sheet, Threat, burdens, support bonuses, seasonal treats
-- `/options` — content themes
+- `/status` — sheet, Threat, burdens, support bonuses, [conditions](../Systems/Conditions.md), seasonal treats
+- `/options` — content themes, and **Hard Mode** on floor 1 after a cleared cycle
 
 ## What survives a break
 

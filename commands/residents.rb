@@ -130,6 +130,7 @@ module Commands
           case id.to_s
           when 'vex'
             vex_services(c, player, owner, rack_page: rack_page)
+            vex_legendary_counter(c, player, owner)
             vex_outfit_counter(c, player, owner, page: rack_page)
           when 'pip' then pip_services(c, player, owner)
           when 'nectar' then nectar_services(c, player, owner)
@@ -211,6 +212,33 @@ module Commands
       stock = Engine::Residents.vex_outfit_stock(player)
       index = stock.index { |spec| Engine::Residents.vex_outfit_record(spec)&.id.to_s == item_id.to_s }
       index ? index / RACK_PAGE_SIZE : 0
+    end
+
+    def vex_legendary_counter(c, player, owner)
+      Engine::Legendaries.sync_to_db!
+      spec = Engine::Legendaries.for_vendor(:vex).find { |entry| Engine::Legendaries.visible?(player, entry) }
+      return unless spec
+
+      item = ::Equipment.first(name: spec[:name])
+      return unless item
+
+      owned = player.owns_equipment?(item.id)
+      cost = Engine::Legendaries.price(player, spec)
+      mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+      state = owned ? ' _(already owned)_' : " _(#{cost} LP — only after she keeps the Original)_"
+      c.separator(divider: true, spacing: :small)
+      c.section do |section|
+        section.text_display(
+          content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_\n" \
+                   "_#{item.description}_\n#{mods}\n-# One legendary worn at a time."
+        )
+        section.button(
+          label: owned ? 'Owned' : "Buy #{cost} LP",
+          style: owned ? :secondary : :success,
+          custom_id: "eros:resident:vex:legend:#{item.id}:#{owner}",
+          disabled: owned || player.lp < cost
+        )
+      end
     end
 
     def vex_outfit_counter(c, player, owner, page: 0)
@@ -412,6 +440,24 @@ module Commands
 
       action, item_id = event.custom_id.match(/\Aeros:resident:vex:(off|refit):(\d+):\d+\z/).captures
       result = action == 'off' ? Engine::Residents.negotiate_off!(player, item_id) : Engine::Residents.refit!(player, item_id)
+      player.refresh
+      Commands::Residents.show(event, 'vex', notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
+    button(custom_id: /^eros:resident:vex:legend:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      item_id = event.custom_id[/\Aeros:resident:vex:legend:(\d+):\d+\z/, 1]
+      item = ::Equipment[item_id.to_i]
+      unless item && Engine::Legendaries.template_for(item.name)&.dig(:vendor) == :vex
+        Commands::Residents.show(event, 'vex', notice: 'That piece is not on Vex\'s bench.')
+        next
+      end
+
+      result = Engine::Legendaries.buy!(player, item.name)
       player.refresh
       Commands::Residents.show(event, 'vex', notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
     end

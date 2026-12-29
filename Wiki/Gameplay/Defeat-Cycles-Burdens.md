@@ -18,6 +18,7 @@ Clear **floor 35 (Eros)** and you start a new **cycle**:
 - Monsters and bosses hit harder and pay better (about **×1.3** per cycle)
 - Curses brand more readily
 - Relic bosses can appear from cycle 2
+- From **cycle 5**, **Fae** and **Eldritch** hallway pests start spawning with their own rosters
 
 Climb, clear, climb hungrier — that’s the long game.
 

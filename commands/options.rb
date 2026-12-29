@@ -19,22 +19,22 @@ module Commands
 
     PER_PAGE = 5
 
-    # The Desire Magnet's kinds: every pool type (eldritch is not a
-    # kind that wanders, and the tower will not be magnetised to it).
-    MAGNET_KINDS = %w[beast demon slime undead plant mimic clown].freeze
+    # The Desire Magnet's kinds: every pool type. Fae and eldritch only
+    # appear once a delver can actually meet them (cycle 5+).
+    MAGNET_KINDS = %w[beast demon slime undead plant mimic clown fae eldritch].freeze
 
     module_function
 
     def magnet_kind(player)
       kind = player.tracker_hash['desire_magnet'].to_s
       return nil unless MAGNET_KINDS.include?(kind)
-      return nil unless Engine::MonsterTypes.option_allows?(player, kind)
+      return nil unless Engine::MonsterTypes.spawn_allows?(player, kind)
 
       kind
     end
 
     def magnet_kinds_for(player)
-      MAGNET_KINDS.select { |kind| Engine::MonsterTypes.option_allows?(player, kind) }
+      MAGNET_KINDS.select { |kind| Engine::MonsterTypes.spawn_allows?(player, kind) }
     end
 
     # The options home: one button per family of toggles, with its tally.
@@ -75,6 +75,26 @@ module Commands
                           description: Engine::MonsterTypes.fetch(kind)[:description][0, 100],
                           default: magnet == kind)
             end
+          end
+        end
+        hard_on = defined?(Engine::HardMode) && Engine::HardMode.active?(player)
+        hard_unlocked = defined?(Engine::HardMode) && Engine::HardMode.beaten_cycle?(player)
+        hard_text =
+          if !hard_unlocked
+            '**Hard Mode** — locked until you have beaten at least one cycle. Switch it on floor 1.'
+          elsif player.current_floor.to_i != 1
+            "**Hard Mode** — currently **#{hard_on ? 'on' : 'off'}**. Return to floor 1 to change it."
+          else
+            "**Hard Mode** — currently **#{hard_on ? 'on' : 'off'}**. Double LP. Stat caps. Brutal fights, traps, and Submit."
+          end
+        c.text_display(content: hard_text)
+        if hard_unlocked && player.current_floor.to_i == 1
+          c.row do |row|
+            row.button(
+              label: hard_on ? 'Hard Mode · On' : 'Hard Mode · Off',
+              style: hard_on ? :danger : :secondary,
+              custom_id: "eros:opts:hard:#{event.user.id}"
+            )
           end
         end
         c.text_display(
@@ -193,6 +213,16 @@ module Commands
       Commands::Options.show(event)
     end
 
+    button(custom_id: /^eros:opts:hard:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      result = Engine::HardMode.set!(player, !Engine::HardMode.active?(player))
+      Commands::Options.show(event, notice: result[:message])
+    end
+
     button(custom_id: /^eros:opts:group:(core|body|kink|fetish):\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -227,6 +257,24 @@ module Commands
 
     command(:options, description: 'Content preferences') do |event|
       Commands::Options.show(event)
+      nil
+    end
+
+    command(:hardmode, description: 'Toggle Hard Mode on floor 1 after a cleared cycle') do |event, state|
+      player = ErosHelpers.require_player(event)
+      next unless player
+
+      enabled =
+        case state.to_s.downcase.strip
+        when 'on', 'true', 'yes', 'enable' then true
+        when 'off', 'false', 'no', 'disable' then false
+        else !Engine::HardMode.active?(player)
+        end
+      result = Engine::HardMode.set!(player, enabled)
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: '## Hard Mode')
+        c.text_display(content: result[:message])
+      end
       nil
     end
 

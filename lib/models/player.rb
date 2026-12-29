@@ -183,7 +183,7 @@ class Player < Sequel::Model(:players)
   # Names of the tower's own — fairies, the goddess, residents, and bosses.
   # Only the developer may wear one (Syn is based on them, after all).
   def self.reserved_character_names
-    names = %w[syn berry eros covar] + ['covar zephyren']
+    names = %w[syn berry eros covar hibiki ruby] + ['covar zephyren', 'ruby awooby']
     if defined?(Engine::NPCSystem) && Engine::NPCSystem.const_defined?(:NPCS)
       names += Engine::NPCSystem::NPCS.values.map { |n| n[:name] }
     end
@@ -602,17 +602,20 @@ class Player < Sequel::Model(:players)
 
   def effective_strength
     base = [strength + curse_effect_sum('strength').round, 1].max
-    [base + equipment_effect_sum('strength').round, 1].max
+    value = [base + equipment_effect_sum('strength').round, 1].max
+    defined?(Engine::HardMode) ? Engine::HardMode.cap_stat(self, :strength, value) : value
   end
 
   def effective_agility
     base = [agility + curse_effect_sum('agility').round, 1].max
-    [base + equipment_effect_sum('agility').round, 1].max
+    value = [base + equipment_effect_sum('agility').round, 1].max
+    defined?(Engine::HardMode) ? Engine::HardMode.cap_stat(self, :agility, value) : value
   end
 
   def effective_resistance
     base = [resistance + curse_effect_sum('resistance').round, 1].max
-    [base + equipment_effect_sum('resistance').round, 1].max
+    value = [base + equipment_effect_sum('resistance').round, 1].max
+    defined?(Engine::HardMode) ? Engine::HardMode.cap_stat(self, :resistance, value) : value
   end
 
   def effective_lust_resist
@@ -646,11 +649,13 @@ class Player < Sequel::Model(:players)
     return 1.0 if Engine::Dev.debug?(self)
     return 0.0 if curse_effect_flag?('no_trap_dodge')
 
-    ((0.1 + (0.02 * effective_agility)).clamp(0.1, 0.6) + curse_effect_sum('trap_avoid_bonus')).clamp(0.1, 0.85)
+    chance = ((0.1 + (0.02 * effective_agility)).clamp(0.1, 0.6) + curse_effect_sum('trap_avoid_bonus')).clamp(0.1, 0.85)
+    defined?(Engine::HardMode) ? Engine::HardMode.trap_avoid(self, chance) : chance
   end
 
   def event_escape_chance
-    (0.05 + (0.02 * effective_agility)).clamp(0.05, 0.4)
+    chance = (0.05 + (0.02 * effective_agility)).clamp(0.05, 0.4)
+    defined?(Engine::HardMode) ? Engine::HardMode.event_escape(self, chance) : chance
   end
 
   def max_lp_base
@@ -673,7 +678,8 @@ class Player < Sequel::Model(:players)
 
     bonus = curse_effect_sum('max_hp_bonus') + equipment_effect_sum('max_hp') +
             Engine::Wardrobe.effect_sum(self, 'max_hp')
-    [self.class.calculate_max_hp(level) + bonus.round, 1].max
+    value = [self.class.calculate_max_hp(level) + bonus.round, 1].max
+    defined?(Engine::HardMode) ? Engine::HardMode.cap_defiance(self, value) : value
   end
 
   def starting_defiance
@@ -1038,6 +1044,7 @@ class Player < Sequel::Model(:players)
       amount = (amount * Engine::ThreatCalculator.lp_multiplier(self)).round
       # Support-server tag / booster — small cut for the devoted.
       amount = (amount * Engine::SupportBonuses.lp_multiplier(self)).round
+      amount = Engine::HardMode.lp_gain(self, amount) if defined?(Engine::HardMode)
     end
     attrs = { lp: lp + amount }
     attrs[:trackers] = tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount) if amount.positive?
@@ -1118,11 +1125,31 @@ class Player < Sequel::Model(:players)
                         "and you have #{lp}." }
     end
 
+    if target.any? { |item| Engine::ItemRarity.legendary?(item.name) }
+      worn = equipped_legendary
+      if worn&.cursed && target.none? { |item| item.id == worn.id }
+        return {
+          ok: false,
+          error: :legendary_limit,
+          message: "Outfit #{slot} includes a legendary, and **#{worn.name}** is still bound. " \
+                   "Tear it off first with `e,remove #{worn.name}`."
+        }
+      end
+    end
+
     spent = 0
     conflicts.each do |item|
       result = remove_cursed_equipment!(item.id)
       spent += cursed_removal_cost(item) if result[:ok]
       refresh
+    end
+
+    if target.any? { |item| Engine::ItemRarity.legendary?(item.name) }
+      worn = equipped_legendary
+      if worn && target.none? { |item| item.id == worn.id }
+        unequip_item(worn.id)
+        refresh
+      end
     end
 
     worn_now = equipped_items.reject { |item| item.slot.to_s == TROPHY_SLOT }
@@ -1177,8 +1204,8 @@ class Player < Sequel::Model(:players)
     }
   end
 
-  def upgrade_level!
-    cost = lp_price(level_upgrade_cost)
+  def upgrade_level!(base_cost: nil)
+    cost = lp_price(base_cost.nil? ? level_upgrade_cost : base_cost)
     unless spend_lp!(cost, already_priced: true)
       return { ok: false, error: :insufficient_lp, message: "You need **#{cost}** LP to level up (you have `#{lp}`)." }
     end
@@ -1650,6 +1677,23 @@ class Player < Sequel::Model(:players)
     ).first
   end
 
+  def equipped_legendary
+    equipped_items.find { |piece| Engine::ItemRarity.legendary?(piece.name) }
+  end
+
+  def enforce_one_legendary!
+    worn = equipped_items.select { |piece| Engine::ItemRarity.legendary?(piece.name) }
+    return if worn.size <= 1
+
+    worn.drop(1).each do |piece|
+      next if piece.cursed
+
+      DB[:player_equipment]
+        .where(player_id: discord_id, equipment_id: piece.id)
+        .update(is_equipped: false)
+    end
+  end
+
   def equip_item(equipment_id)
     item = equipment_dataset.where(Sequel[:equipment][:id] => equipment_id).first
     return { ok: false, error: :not_found, message: 'Item not found.' } unless item
@@ -1661,14 +1705,32 @@ class Player < Sequel::Model(:players)
     end
 
     current = equipment_for_slot(item.slot)
-    if current
-      if current.cursed && current.id != item.id
-        return {
-          ok: false,
-          error: :cursed_slot,
-          message: "Your **#{current.name}** won't come off normally. Use `e,remove #{current.name}` (costs LP)."
-        }
+    if current && current.cursed && current.id != item.id
+      return {
+        ok: false,
+        error: :cursed_slot,
+        message: "Your **#{current.name}** won't come off normally. Use `e,remove #{current.name}` (costs LP)."
+      }
+    end
+
+    if Engine::ItemRarity.legendary?(item.name)
+      worn = equipped_legendary
+      if worn && worn.id != item.id
+        if worn.cursed
+          return {
+            ok: false,
+            error: :legendary_limit,
+            message: "You can wear only one legendary at a time. Tear off **#{worn.name}** first " \
+                     "with `e,remove #{worn.name}`."
+          }
+        end
+        DB[:player_equipment]
+          .where(player_id: discord_id, equipment_id: worn.id)
+          .update(is_equipped: false)
       end
+    end
+
+    if current && current.id != item.id
       DB[:player_equipment]
         .where(player_id: discord_id, equipment_id: current.id)
         .update(is_equipped: false)

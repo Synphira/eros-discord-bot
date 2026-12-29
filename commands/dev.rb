@@ -550,12 +550,21 @@ module Commands
         player.set_tracker!(Engine::NPCSystem::PROGRESS_KEY, {})
         return reply(event, 'NPC progress wiped.')
       end
+      if id == 'trainers' || id == 'hibiki' || id == 'ruby'
+        reply(event, 'Hibiki & Ruby — wandering trainers.')
+        Eros.clear_encounter!(player)
+        player.clear_event!
+        result = Engine::Trainers.start!(player)
+        Commands::Explore.render_event(event, player, result)
+        return
+      end
+
       spec = Engine::NPCSystem.npc(id)
       unless spec
         list = Engine::NPCSystem::NPCS.map { |k, s| "`#{k}` (#{s[:stages].size} stage#{'s' unless s[:stages].size == 1})" }
         progress = Engine::NPCSystem.progress(player).map { |k, v| "#{k}: #{v}" }
         finished = Engine::NPCSystem.finished_counts(player).map { |k, v| "#{k} ×#{v}" }
-        return reply(event, "NPC ids:\n#{list.join(' ')}\n\nYour progress: #{progress.empty? ? 'none' : progress.join(', ')}\n" \
+        return reply(event, "NPC ids:\n#{list.join(' ')} `trainers`\n\nYour progress: #{progress.empty? ? 'none' : progress.join(', ')}\n" \
                             "Stories finished: #{finished.empty? ? 'none' : finished.join(', ')}")
       end
 
