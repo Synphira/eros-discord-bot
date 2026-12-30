@@ -13,6 +13,9 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - Chimera forms are gone. A delver wears one hybrid form. The Chimera button and menu are off the form page, and `e,transformation fuse` no longer fuses.
 - `e,dev unchimera` drops the secondary form from every chimera and leaves the primary form in place.
 - `e,dev help` is split into pages with Prev and Next, instead of one long list.
+- Hybrid forms hit harder. Each form's buff is stronger, and each form is weak to one monster type. That type deals double lust damage.
+- Form bond now runs to stage 10. Stages 2, 4, 7, and 9 let you choose a buff. Stages 1, 3, 5, 6, and 8 grant a stat. Stage 10 lowers the weakness from double lust damage to 1.3 times damage.
+- `e,dev bond <0-10>` sets the worn form's bond stage.
 
 ## 2026-12-28
 

@@ -11,15 +11,15 @@ module Engine
         name: 'Kitten', group: 'Beast',
         description: "You've developed feline features — soft ears, a swishing tail, and heightened senses",
         appearance: ['cat ears', 'flexible spine', 'retractable claws', 'cat tail'],
-        buff: 'Feline Agility', buff_description: '+20% dodge chance, +10% seduction chance',
-        effects: { 'dodge_bonus' => 0.2, 'satisfy_bonus' => 0.1 }
+        buff: 'Feline Agility', buff_description: '+30% dodge chance, +15% satisfy chance',
+        effects: { 'dodge_bonus' => 0.3, 'satisfy_bonus' => 0.15 }
       ),
       'puppy' => PETKIN.merge(
         name: 'Puppy', group: 'Beast',
         description: "You've developed canine features — floppy ears, a wagging tail, and an eager-to-please heart",
         appearance: ['floppy ears', 'wagging tail', 'keen nose', 'padded palms'],
-        buff: 'Canine Loyalty', buff_description: 'Take 25% less lust damage, +15% LP gain from submission',
-        effects: { 'damage_reduction' => 0.75, 'submit_lp_mult' => 1.15 }
+        buff: 'Canine Loyalty', buff_description: 'take 38% less lust damage, submit LP ×1.225',
+        effects: { 'damage_reduction' => 0.625, 'submit_lp_mult' => 1.225 }
       ),
       'hucow' => {
         name: 'HuCow', group: 'Beast',
@@ -27,16 +27,16 @@ module Engine
         requirement: { being_milked_events: 3, lactation_events: 3, weight_gain_events: 3 },
         appearance: ['multiple breasts', 'udder', 'small horns', 'cow tail'],
         events: { 'lactation' => 35, 'weight_gain' => 25 },
-        buff: 'Bovine Endurance', buff_description: 'Take 30% less lust damage, +20% LP from being milked',
-        effects: { 'damage_reduction' => 0.7, 'lactation_event_lp_mult' => 1.2 }
+        buff: 'Bovine Endurance', buff_description: 'take 45% less lust damage, +30% LP from being milked',
+        effects: { 'damage_reduction' => 0.55, 'lactation_event_lp_mult' => 1.3 }
       },
       'harpy' => {
         name: 'Harpy', group: 'Beast',
         description: "You've developed avian features including wings and clawed feet",
         requirement: { petplay_events: 5, body_growth_events: 3, exhibitionism_events: 3 },
         appearance: ['feathered arms/wings', 'clawed feet', 'lighter bones'],
-        buff: 'Avian Grace', buff_description: '+25% dodge chance, +15% flee chance',
-        effects: { 'dodge_bonus' => 0.25, 'flee_bonus' => 0.15 },
+        buff: 'Avian Grace', buff_description: '+38% dodge chance, +22% flee chance',
+        effects: { 'dodge_bonus' => 0.38, 'flee_bonus' => 0.22 },
         special_event: 'Wing Display',
         special_event_description: 'Sometimes your wings unfurl dramatically, and the monster forgets to attack',
         special: { kind: :stun, chance: 0.12,
@@ -47,8 +47,8 @@ module Engine
         description: 'Your body has become partially gelatinous and amorphous',
         requirement: { slime_submissions: 10, inflation_events: 3 },
         appearance: ['semi-translucent skin', 'amorphous limbs', 'no fixed shape'],
-        buff: 'Amorphous Form', buff_description: 'Take 20% less lust damage, can squeeze through small openings',
-        effects: { 'damage_reduction' => 0.8 },
+        buff: 'Amorphous Form', buff_description: 'take 30% less lust damage, can squeeze through small openings',
+        effects: { 'damage_reduction' => 0.7 },
         special_event: 'Absorption',
         special_event_description: "When struck, you sometimes partially absorb the attacker and regain defiance",
         special: { kind: :absorb, chance: 0.2,
@@ -59,8 +59,8 @@ module Engine
         description: "You've transformed into a creature of seduction and dreams",
         requirement: { demon_submissions: 15, futanari_events: 3 },
         appearance: ['small wings', 'small horns', 'supernatural beauty', 'tail'],
-        buff: 'Seductive Power', buff_description: '+30% seduction chance, +10 LP from sexual acts',
-        effects: { 'satisfy_bonus' => 0.3, 'submit_lp_bonus' => 10 },
+        buff: 'Seductive Power', buff_description: '+45% satisfy chance, +15 LP from sexual acts',
+        effects: { 'satisfy_bonus' => 0.45, 'submit_lp_bonus' => 15 },
         special_event: 'Dream Walking',
         special_event_description: "Sometimes you slip into the monster's dreams, gaining LP without being touched",
         special: { kind: :dream, chance: 0.15,
@@ -71,8 +71,8 @@ module Engine
         description: "You've transformed into a creature of seduction and desire",
         requirement: { demon_submissions: 15, futanari_events: 3 },
         appearance: ['supernatural charm', 'small wings', 'small horns'],
-        buff: 'Incubus Charm', buff_description: '+30% seduction chance, +10 LP from sexual acts',
-        effects: { 'satisfy_bonus' => 0.3, 'submit_lp_bonus' => 10 },
+        buff: 'Incubus Charm', buff_description: '+45% satisfy chance, +15 LP from sexual acts',
+        effects: { 'satisfy_bonus' => 0.45, 'submit_lp_bonus' => 15 },
         special_event: 'Shadow Form',
         special_event_description: 'Sometimes you melt into shadow and the monster loses you entirely',
         special: { kind: :stun, chance: 0.12,
@@ -83,8 +83,8 @@ module Engine
         description: "You've transformed into a small, mischievous lesser demon",
         requirement: { demon_submissions: 10, body_reduction_events: 3, mind_control_events: 3 },
         appearance: ['small stature', 'wings', 'horns', 'tail'],
-        buff: 'Impish Agility', buff_description: '+20% dodge chance, +15% surprise attack chance (double damage)',
-        effects: { 'dodge_bonus' => 0.2, 'crit_chance' => 0.15 },
+        buff: 'Impish Agility', buff_description: '+30% dodge chance, +22% surprise-hit chance',
+        effects: { 'dodge_bonus' => 0.3, 'crit_chance' => 0.22 },
         special_event: 'Prank',
         special_event_description: 'Sometimes you play a prank on the monster, stunning it',
         special: { kind: :stun, chance: 0.12,
@@ -95,8 +95,8 @@ module Engine
         description: "You've become one with the plant life of the tower",
         requirement: { plant_submissions: 10, objectification_events: 3 },
         appearance: ['bark skin', 'leaves in hair', 'root-like feet'],
-        buff: 'Plant Resilience', buff_description: 'Take 25% less lust damage, heal 5 defiance at the start of each fight',
-        effects: { 'damage_reduction' => 0.75, 'combat_start_regen' => 5 },
+        buff: 'Plant Resilience', buff_description: 'take 38% less lust damage, heal 8 defiance at the start of each fight',
+        effects: { 'damage_reduction' => 0.625, 'combat_start_regen' => 8 },
         special_event: 'Root Network',
         special_event_description: "Sometimes the tower's roots warn you about a foe, lowering its AGI for the fight",
         special: { kind: :insight, chance: 0.3,
@@ -107,8 +107,8 @@ module Engine
         description: "You've become a predatory plant creature focused on luring prey",
         requirement: { plant_submissions: 10, futanari_events: 3, mind_control_events: 3 },
         appearance: ['petal-like skin', 'sweet scent', 'vine hair'],
-        buff: 'Luring Scent', buff_description: '+25% seduction chance, +15% trap avoidance',
-        effects: { 'satisfy_bonus' => 0.25, 'trap_avoid_bonus' => 0.15 },
+        buff: 'Luring Scent', buff_description: '+38% satisfy chance, +22% trap avoidance',
+        effects: { 'satisfy_bonus' => 0.38, 'trap_avoid_bonus' => 0.22 },
         special_event: 'Digestive Trap',
         special_event_description: 'Sometimes your vines snare the monster, weakening it for the rest of the fight',
         special: { kind: :weaken, chance: 0.15,
@@ -119,8 +119,8 @@ module Engine
         description: "You've become more object than person, with porcelain skin and jointed limbs",
         requirement: { objectification_events: 5, petplay_events: 3, mind_control_events: 3 },
         appearance: ['porcelain skin', 'jointed limbs', 'glass eyes'],
-        buff: "Doll's Stillness", buff_description: 'Take 20% less lust damage, can feign death',
-        effects: { 'damage_reduction' => 0.8 },
+        buff: "Doll's Stillness", buff_description: 'take 30% less lust damage, can feign death',
+        effects: { 'damage_reduction' => 0.7 },
         special_event: 'Toy Box',
         special_event_description: 'Sometimes you go perfectly still as a toy, and the monster loses interest for a turn',
         special: { kind: :stun, chance: 0.12,
@@ -132,8 +132,8 @@ module Engine
         requirement: { objectification_events: 10, slavery_events: 5, bondage_events: 3 },
         appearance: ['wood-like skin', 'functional shape'],
         events: { 'objectification' => 40, 'slavery' => 30, 'bondage' => 25 },
-        buff: 'Functional Form', buff_description: 'Take 30% less lust damage, can feign death perfectly',
-        effects: { 'damage_reduction' => 0.7 },
+        buff: 'Functional Form', buff_description: 'take 45% less lust damage, can feign death perfectly',
+        effects: { 'damage_reduction' => 0.55 },
         special_event: 'Furniture Surprise',
         special_event_description: 'Sometimes you trap the monster inside your furniture form, stopping its attack',
         special: { kind: :stun, chance: 0.12,
@@ -144,8 +144,8 @@ module Engine
         description: "You've become a creature of the night — a thrall-maker with undead hunger",
         requirement: { undead_submissions: 15, mind_control_events: 3, slavery_events: 3 },
         appearance: ['pale skin', 'fangs', 'red eyes'],
-        buff: 'Vampiric Charm', buff_description: '+25% seduction chance, heal 25% of the damage you deal',
-        effects: { 'satisfy_bonus' => 0.25, 'lifesteal' => 0.25 },
+        buff: 'Vampiric Charm', buff_description: '+38% satisfy chance, heal 38% of the damage you deal',
+        effects: { 'satisfy_bonus' => 0.38, 'lifesteal' => 0.38 },
         special_event: 'Thrall Making',
         special_event_description: 'Sometimes you briefly enthrall the monster and it attacks itself',
         special: { kind: :thrall, chance: 0.12,
@@ -156,8 +156,8 @@ module Engine
         description: "You've become ethereal, partially intangible",
         requirement: { undead_submissions: 10, sensory_deprivation_events: 3, bondage_events: 3 },
         appearance: ['translucent body', 'floats', 'cold touch'],
-        buff: 'Ethereal Form', buff_description: '+20% dodge chance, can pass through solid objects briefly',
-        effects: { 'dodge_bonus' => 0.2 },
+        buff: 'Ethereal Form', buff_description: '+30% dodge chance, can pass through solid objects briefly',
+        effects: { 'dodge_bonus' => 0.3 },
         special_event: 'Haunting',
         special_event_description: 'Sometimes you phase through the monster, draining it as you pass',
         special: { kind: :drain, chance: 0.15,
@@ -168,8 +168,8 @@ module Engine
         description: 'Your skin has become shiny and synthetic, erasing your human features',
         requirement: { latex_events: 10, mind_control_events: 3 },
         appearance: ['rubber skin', 'featureless face', 'seamless body'],
-        buff: 'Synthetic Skin', buff_description: 'Take 25% less lust damage, immune to corrosion (half lust damage from slimes)',
-        effects: { 'damage_reduction' => 0.75, 'slime_lust_mult' => 0.5 },
+        buff: 'Synthetic Skin', buff_description: 'take 38% less lust damage, half lust damage from slimes',
+        effects: { 'damage_reduction' => 0.625, 'slime_lust_mult' => 0.5 },
         special_event: 'Living Latex',
         special_event_description: 'Sometimes your skin wraps around the monster, restraining it for a turn',
         special: { kind: :stun, chance: 0.12,
@@ -180,8 +180,8 @@ module Engine
         description: "You've become a hybrid of slime and rubber properties",
         requirement: { latex_events: 7, inflation_events: 3, slime_submissions: 7 },
         appearance: ['shiny translucent skin', 'amorphous shape'],
-        buff: 'Elastic Form', buff_description: 'Take 20% less lust damage, can stretch limbs',
-        effects: { 'damage_reduction' => 0.8 },
+        buff: 'Elastic Form', buff_description: 'take 30% less lust damage, can stretch limbs',
+        effects: { 'damage_reduction' => 0.7 },
         special_event: 'Encase',
         special_event_description: 'Sometimes you encase the monster in your rubbery body, crushing it',
         special: { kind: :crush, chance: 0.12,
@@ -194,8 +194,8 @@ module Engine
         appearance: ['feathered wings', 'soft halo', 'radiant skin'],
         monster_rate: 0.7,
         event_rate: 1.35,
-        buff: 'Divine Presence', buff_description: 'Take 20% less lust damage, +15% chance to intimidate monsters',
-        effects: { 'damage_reduction' => 0.8, 'intimidate_chance' => 0.15 },
+        buff: 'Divine Presence', buff_description: 'take 30% less lust damage, +22% chance monsters back off',
+        effects: { 'damage_reduction' => 0.7, 'intimidate_chance' => 0.22 },
         special_event: 'Divine Intervention',
         special_event_description: 'When your defiance runs low, your light sometimes flares, driving the monster back and restoring you',
         special: { kind: :divine, chance: 0.35,
@@ -207,8 +207,8 @@ module Engine
         requirement: { tentacle_events: 8, possession_events: 3 },
         appearance: ['tentacle hair', 'suckered fingertips', 'star-flecked eyes', 'a whispering second shadow'],
         events: { 'tentacles' => 35 },
-        buff: 'Beloved of the Deep', buff_description: '+20% seduction chance, take 15% less lust damage — and Eros looks at you differently',
-        effects: { 'satisfy_bonus' => 0.2, 'damage_reduction' => 0.85 },
+        buff: 'Beloved of the Deep', buff_description: '+30% satisfy chance, take 22% less lust damage, Eros looks at you differently',
+        effects: { 'satisfy_bonus' => 0.3, 'damage_reduction' => 0.775 },
         special_event: 'Grasping Devotion',
         special_event_description: 'Sometimes your tentacle hair lashes out on its own, weakening the monster for the rest of the fight',
         special: { kind: :weaken, chance: 0.15,
@@ -219,8 +219,8 @@ module Engine
         description: "Silk glands and eight knowing eyes — the tower's traps have started checking for *you*",
         requirement: { bondage_events: 8, objectification_events: 3 },
         appearance: ['silk spinnerets', 'eight dark eyes', 'chitin-kissed forearms', 'thread always on your fingertips'],
-        buff: 'Silk and Patience', buff_description: '+20% trap avoidance, +10% dodge chance',
-        effects: { 'trap_avoid_bonus' => 0.2, 'dodge_bonus' => 0.1 },
+        buff: 'Silk and Patience', buff_description: '+30% trap avoidance, +15% dodge chance',
+        effects: { 'trap_avoid_bonus' => 0.3, 'dodge_bonus' => 0.15 },
         special_event: 'Silk Snare',
         special_event_description: 'Sometimes you web the monster mid-lunge, costing it a turn',
         special: { kind: :stun, chance: 0.14,
@@ -231,8 +231,8 @@ module Engine
         description: 'Below the waist you are all serpent — long, scaled, and made for coiling around problems',
         requirement: { mind_control_events: 5, size_events: 3 },
         appearance: ['long serpent tail', 'scaled hips', 'forked tongue', 'heat-sensing gaze'],
-        buff: 'Constrictor', buff_description: '+20% seduction chance, +1 submission',
-        effects: { 'satisfy_bonus' => 0.2, 'submission' => 1 },
+        buff: 'Constrictor', buff_description: '+30% satisfy chance, +2 Submission',
+        effects: { 'satisfy_bonus' => 0.3, 'submission' => 2 },
         special_event: 'Coils',
         special_event_description: 'Sometimes your tail crushes the fight out of the monster',
         special: { kind: :crush, chance: 0.13,
@@ -243,8 +243,8 @@ module Engine
         description: 'Fox ears, multiplying tails, and a trickster’s delight in being underestimated',
         requirement: { furry_events: 5, mind_control_events: 5 },
         appearance: ['fox ears', 'three flourishing tails', 'quick golden eyes'],
-        buff: 'Trickster', buff_description: '+15% dodge chance, +10% surprise-hit chance',
-        effects: { 'dodge_bonus' => 0.15, 'crit_chance' => 0.1 },
+        buff: 'Trickster', buff_description: '+22% dodge chance, +15% surprise-hit chance',
+        effects: { 'dodge_bonus' => 0.22, 'crit_chance' => 0.15 },
         special_event: 'Ninefold Illusion',
         special_event_description: 'Sometimes your illusions feed on the monster’s fantasies, gaining LP untouched',
         special: { kind: :dream, chance: 0.15,
@@ -255,8 +255,8 @@ module Engine
         description: 'Scales, gem-bright eyes, and a possessive certainty that every shining thing is yours',
         requirement: { treasure_found: 25 },
         appearance: ['scaled forearms', 'curved horns', 'gem-bright eyes', 'smoke on your breath'],
-        buff: 'Hoard Sense', buff_description: '+3 LP from treasure, take 15% less lust damage',
-        effects: { 'treasure_lp' => 3, 'damage_reduction' => 0.85 },
+        buff: 'Hoard Sense', buff_description: '+5 LP from treasure, take 22% less lust damage',
+        effects: { 'treasure_lp' => 5, 'damage_reduction' => 0.775 },
         special_event: 'Territorial Roar',
         special_event_description: 'Sometimes your roar reminds the monster whose hoard this is, stunning it',
         special: { kind: :stun, chance: 0.12,
@@ -267,8 +267,8 @@ module Engine
         description: 'Stone skin and statuesque patience — you were made to be looked at, and to outlast it',
         requirement: { exhibitionism_events: 6, objectification_events: 5 },
         appearance: ['smooth stone skin', 'small folded wings', 'chiseled features', 'a perch-worthy stillness'],
-        buff: 'Living Statue', buff_description: 'Take 35% less lust damage, +10% chance monsters back off',
-        effects: { 'damage_reduction' => 0.65, 'intimidate_chance' => 0.1 },
+        buff: 'Living Statue', buff_description: 'take 53% less lust damage, +15% chance monsters back off',
+        effects: { 'damage_reduction' => 0.475, 'intimidate_chance' => 0.15 },
         special_event: 'Statue Stillness',
         special_event_description: 'Sometimes you simply become a statue, and the monster loses its turn to confusion',
         special: { kind: :stun, chance: 0.12,
@@ -280,8 +280,8 @@ module Engine
         requirement: { plant_submissions: 8, aphrodisiac_events: 5 },
         appearance: ['mushroom-cap hair', 'spore-dusted skin', 'glowing gill patterns'],
         events: { 'aphrodisiacs' => 30 },
-        buff: 'Spore Cloud', buff_description: '+15% seduction chance, take 15% less lust damage',
-        effects: { 'satisfy_bonus' => 0.15, 'damage_reduction' => 0.85 },
+        buff: 'Spore Cloud', buff_description: '+22% satisfy chance, take 22% less lust damage',
+        effects: { 'satisfy_bonus' => 0.22, 'damage_reduction' => 0.775 },
         special_event: 'Intoxicating Spores',
         special_event_description: 'Sometimes your spores intoxicate the monster, weakening it for the rest of the fight',
         special: { kind: :weaken, chance: 0.15,
@@ -292,8 +292,8 @@ module Engine
         description: 'Below the waist you are all horse — proud, powerful, and built to be ridden',
         requirement: { pony_events: 5, body_growth_events: 3 },
         appearance: ['sleek equine lower body', 'a glossy tail', 'hooves that ring on stone'],
-        buff: 'Wild Gallop', buff_description: '+20% flee chance, +10% dodge chance',
-        effects: { 'flee_bonus' => 0.2, 'dodge_bonus' => 0.1 },
+        buff: 'Wild Gallop', buff_description: '+30% flee chance, +15% dodge chance',
+        effects: { 'flee_bonus' => 0.3, 'dodge_bonus' => 0.15 },
         special_event: 'Thunder Kick',
         special_event_description: 'Sometimes your hind hooves lash out and stun the monster',
         special: { kind: :stun, chance: 0.13,
@@ -304,8 +304,8 @@ module Engine
         description: 'Your voice has learned to reach into dreams and pull them toward the rocks',
         requirement: { mind_control_events: 5, exhibitionism_events: 5 },
         appearance: ['iridescent scale flecks', 'hair that moves like water', 'a voice with harmonics'],
-        buff: 'Rocksong', buff_description: '+20% seduction chance',
-        effects: { 'satisfy_bonus' => 0.2 },
+        buff: 'Rocksong', buff_description: '+30% satisfy chance',
+        effects: { 'satisfy_bonus' => 0.3 },
         special_event: 'Dreamtide',
         special_event_description: 'Sometimes your song drags the monster into a fantasy it never wants to leave, gaining LP',
         special: { kind: :dream, chance: 0.15,
@@ -316,8 +316,8 @@ module Engine
         description: 'Horns, muscle, and a labyrinth hunger — the maze of the tower answers to you now',
         requirement: { being_milked_events: 5, beast_submissions: 10 },
         appearance: ['broad curved horns', 'a heavy gold nose ring', 'corded muscle under soft hide'],
-        buff: 'Labyrinth Bulk', buff_description: 'Take 25% less lust damage, +10% surprise-hit chance',
-        effects: { 'damage_reduction' => 0.75, 'crit_chance' => 0.1 },
+        buff: 'Labyrinth Bulk', buff_description: 'take 38% less lust damage, +15% surprise-hit chance',
+        effects: { 'damage_reduction' => 0.625, 'crit_chance' => 0.15 },
         special_event: 'Crushing Charge',
         special_event_description: 'Sometimes you simply charge, and the monster folds',
         special: { kind: :crush, chance: 0.13,
@@ -328,8 +328,8 @@ module Engine
         description: 'Wound brass, perfect posture, and a devotion to service that ticks in perfect time',
         requirement: { maid_events: 5, objectification_events: 5 },
         appearance: ['brass key turning slowly at your back', 'porcelain-smooth joints', 'a frilled apron worn over plate'],
-        buff: 'Perfect Service', buff_description: '+15% trap avoidance, take 20% less lust damage',
-        effects: { 'trap_avoid_bonus' => 0.15, 'damage_reduction' => 0.8 },
+        buff: 'Perfect Service', buff_description: '+22% trap avoidance, take 30% less lust damage',
+        effects: { 'trap_avoid_bonus' => 0.22, 'damage_reduction' => 0.7 },
         special_event: 'Service Interruption',
         special_event_description: 'Sometimes you curtsey so perfectly the monster forgets its turn',
         special: { kind: :stun, chance: 0.13,
@@ -340,8 +340,8 @@ module Engine
         description: 'Glazed, posed, and priceless — a work of art the tower keeps putting on display',
         requirement: { objectification_events: 8, exhibitionism_events: 5 },
         appearance: ['glazed porcelain skin', 'painted lashes', 'fine cracks healed with gold'],
-        buff: 'Priceless Object', buff_description: 'Take 30% less lust damage, +10% chance monsters back off',
-        effects: { 'damage_reduction' => 0.7, 'intimidate_chance' => 0.1 },
+        buff: 'Priceless Object', buff_description: 'take 45% less lust damage, +15% chance monsters back off',
+        effects: { 'damage_reduction' => 0.55, 'intimidate_chance' => 0.15 },
         special_event: 'Gallery Stillness',
         special_event_description: 'Sometimes you hold your pose, and the monster cannot bring itself to mar the art',
         special: { kind: :stun, chance: 0.12,
@@ -352,8 +352,8 @@ module Engine
         description: 'Strings you cannot see move limbs you only partly own, and the dead hold the other ends',
         requirement: { undead_submissions: 10, bondage_events: 5 },
         appearance: ['visible string-lines at your joints', 'ball-jointed wrists', 'a painted smile'],
-        buff: 'Dancing Strings', buff_description: '+25% dodge chance',
-        effects: { 'dodge_bonus' => 0.25 },
+        buff: 'Dancing Strings', buff_description: '+38% dodge chance',
+        effects: { 'dodge_bonus' => 0.38 },
         special_event: 'Dead Hands',
         special_event_description: 'Sometimes the strings yank you through the monster, draining it as you pass',
         special: { kind: :drain, chance: 0.15,
@@ -365,8 +365,8 @@ module Engine
         requirement: { is_developer: true },
         appearance: ['waist-length platinum-blonde hair, forever artfully messy', 'heavy-lidded violet eyes with smudged dark makeup',
                      'drooping smoked-glass black wings', 'skin inked and pierced like a parlour catalogue', 'an exhausted, knowing smirk'],
-        buff: 'The Original', buff_description: '+25% seduction chance, +15% dodge chance — and Eros looks at you very differently',
-        effects: { 'satisfy_bonus' => 0.25, 'dodge_bonus' => 0.15 },
+        buff: 'The Original', buff_description: '+38% satisfy chance, +22% dodge chance, Eros looks at you very differently',
+        effects: { 'satisfy_bonus' => 0.38, 'dodge_bonus' => 0.22 },
         special_event: 'Parlour Needle',
         special_event_description: 'Sometimes you ink a binding sigil mid-fight, and the monster holds still to be decorated',
         special: { kind: :stun, chance: 0.15,
@@ -378,8 +378,8 @@ module Engine
         requirement: { weight_gain_events: 5 },
         appearance: ['snout', 'soft floppy ears', 'curly tail', 'plush belly'],
         events: { 'weight_gain' => 35 },
-        buff: 'Greedy Bulk', buff_description: 'Take 25% less lust damage, +20% LP from weight-gain events',
-        effects: { 'damage_reduction' => 0.75, 'weight_gain_event_lp_mult' => 1.2 },
+        buff: 'Greedy Bulk', buff_description: 'take 38% less lust damage, +30% LP from weight-gain events',
+        effects: { 'damage_reduction' => 0.625, 'weight_gain_event_lp_mult' => 1.3 },
         special_event: 'Mud Wallow',
         special_event_description: 'Sometimes your soft hide drinks a hit and turns it into defiance',
         special: { kind: :absorb, chance: 0.18,
@@ -391,8 +391,8 @@ module Engine
         requirement: { maid_events: 3, bunny_events: 5 },
         appearance: ['long ears', 'cotton tail', 'digitigrade calves', 'powder-soft fur along the hips'],
         events: { 'bunny_service' => 30, 'maid_service' => 20 },
-        buff: 'Hop and Serve', buff_description: '+20% dodge chance, +10% seduction chance',
-        effects: { 'dodge_bonus' => 0.2, 'satisfy_bonus' => 0.1 },
+        buff: 'Hop and Serve', buff_description: '+30% dodge chance, +15% satisfy chance',
+        effects: { 'dodge_bonus' => 0.3, 'satisfy_bonus' => 0.15 },
         special_event: 'Cottonflash',
         special_event_description: 'Sometimes a flash of ears and tail freezes the monster for a beat',
         special: { kind: :stun, chance: 0.13,
@@ -403,8 +403,8 @@ module Engine
         description: 'A soft bell-dome crown and trailing fronds that numb whatever they kiss',
         requirement: { slime_submissions: 10, oviposition_events: 3 },
         appearance: ['translucent fringe-hair', 'soft bell-dome crown', 'trailing oral arms', 'faint bioluminescence'],
-        buff: 'Nettle Veil', buff_description: 'Take 20% less lust damage, half lust damage from slimes',
-        effects: { 'damage_reduction' => 0.8, 'slime_lust_mult' => 0.5 },
+        buff: 'Nettle Veil', buff_description: 'take 30% less lust damage, half lust damage from slimes',
+        effects: { 'damage_reduction' => 0.7, 'slime_lust_mult' => 0.5 },
         special_event: 'Nettle Sting',
         special_event_description: 'Sometimes your trailing fronds numb the monster, costing it a turn',
         special: { kind: :stun, chance: 0.18,
@@ -416,8 +416,8 @@ module Engine
         requirement: { demon_defeats: 15, monsters_killed: 25 },
         appearance: ['crimson skin flush', 'short thick horns', 'tusks', 'iron club calluses'],
         monsters: { demon: 25 },
-        buff: 'Club Right', buff_description: '+3 Strength, +4 LP on fight victories, submit LP ×0.75',
-        effects: { 'strength' => 3, 'victory_lp_bonus' => 4, 'submit_lp_mult' => 0.75, 'crit_chance' => 0.1 },
+        buff: 'Club Right', buff_description: '+5 Strength, +6 LP on fight victories, +15% surprise-hit chance, submit LP ×0.75',
+        effects: { 'strength' => 5, 'victory_lp_bonus' => 6, 'submit_lp_mult' => 0.75, 'crit_chance' => 0.15 },
         special_event: 'Horn Slam',
         special_event_description: 'Sometimes you simply slam horn-first and fold the monster',
         special: { kind: :crush, chance: 0.14,
@@ -428,8 +428,8 @@ module Engine
         description: 'Living serpent hair and a gaze that softens foes into eager, slack devotion',
         requirement: { mind_control_events: 5, objectification_events: 5 },
         appearance: ['living serpent hair', 'slit-pupil eyes', 'scale-dusted cheekbones', 'a gaze that pins'],
-        buff: 'Serpent Gaze', buff_description: '+25% seduction / satisfy chance',
-        effects: { 'satisfy_bonus' => 0.25 },
+        buff: 'Serpent Gaze', buff_description: '+38% satisfy chance',
+        effects: { 'satisfy_bonus' => 0.38 },
         special_event: 'Petrifying Glance',
         special_event_description: 'Sometimes your gaze leaves the monster slack and far easier to satisfy for the rest of the fight',
         special: { kind: :pliant, chance: 0.18,
@@ -464,7 +464,10 @@ module Engine
     module_function
 
     def get(key)
-      TRANSFORMATIONS[key.to_s]
+      entry = TRANSFORMATIONS[key.to_s]
+      return nil unless entry
+
+      entry.merge(weak_to: WEAKNESSES[key.to_s])
     end
 
     def find(query)
@@ -566,19 +569,41 @@ module Engine
       merged
     end
 
-    # --- Deepening: a form grows into itself -------------------------------
-    # Winning fights or satisfying monsters while wearing a form deepens it
-    # (Stage I at 3, II at 8, III at 15). Each stage lets the delver choose
-    # one of three mutations; chosen mutations apply only in that form.
+    # --- Form bond: a form grows into itself -------------------------------
+    # Winning fights or satisfying monsters while wearing a form raises its
+    # bond, up to stage 10. Stages 2, 4, 7, and 9 offer a chosen buff.
+    # The other stages grant a stat. Stage 10 also eases the form's weakness.
 
-    DEEPEN_THRESHOLDS = [3, 8, 15].freeze
+    DEEPEN_THRESHOLDS = [2, 4, 6, 8, 11, 14, 17, 20, 24, 28].freeze
+    BOND_PICK_STAGES = [2, 4, 7, 9].freeze
+    BOND_STATS = {
+      1 => { 'strength' => 1 },
+      3 => { 'agility' => 1 },
+      5 => { 'resistance' => 1 },
+      6 => { 'submission' => 1 },
+      8 => { 'strength' => 1, 'agility' => 1 }
+    }.freeze
+    WEAKNESS_MULT = 2.0
+    BONDED_WEAKNESS_MULT = 1.3
+    WEAKNESSES = {
+      'kitten' => 'beast', 'puppy' => 'plant', 'hucow' => 'beast', 'harpy' => 'plant',
+      'slimekin' => 'undead', 'succubus' => 'undead', 'incubus' => 'undead', 'imp' => 'clown',
+      'dryad' => 'beast', 'alraune' => 'beast', 'living_doll' => 'mimic', 'furniture' => 'mimic',
+      'vampire' => 'plant', 'ghost' => 'demon', 'latexdoll' => 'clown', 'rubberslime' => 'mimic',
+      'angel' => 'demon', 'eldritch_bride' => 'clown', 'weaver' => 'plant', 'lamia' => 'beast',
+      'kitsune' => 'demon', 'hoard_dragon' => 'mimic', 'gargoyle' => 'slime', 'mycelian' => 'beast',
+      'centaur' => 'plant', 'siren' => 'undead', 'minotaur' => 'clown', 'clockwork_maid' => 'mimic',
+      'porcelain_muse' => 'mimic', 'bone_marionette' => 'undead', 'syn_fae' => 'eldritch',
+      'pig' => 'beast', 'bunny' => 'beast', 'jellyfish' => 'plant', 'oni' => 'demon',
+      'gorgon' => 'mimic'
+    }.freeze
     MUTATIONS = {
-      'keener_senses' => { name: 'Keener Senses', description: '+3% dodge chance', effects: { 'dodge_bonus' => 0.03 } },
-      'thicker_hide' => { name: 'Thicker Hide', description: 'Take 5% less lust damage', effects: { 'damage_reduction' => 0.95 } },
-      'hungrier_heart' => { name: 'Hungrier Heart', description: '+3% chance to satisfy monsters', effects: { 'satisfy_bonus' => 0.03 } },
-      'tireless_body' => { name: 'Tireless Body', description: '+1 strength', effects: { 'strength' => 1 } },
-      'silken_voice' => { name: 'Silken Voice', description: '+2 LP whenever you submit', effects: { 'submit_lp_bonus' => 2 } },
-      'predator_grace' => { name: 'Predator Grace', description: '+1 agility', effects: { 'agility' => 1 } }
+      'keener_senses' => { name: 'Keener Senses', description: '+8% dodge chance', effects: { 'dodge_bonus' => 0.08 } },
+      'thicker_hide' => { name: 'Thicker Hide', description: 'Take 10% less lust damage', effects: { 'damage_reduction' => 0.9 } },
+      'hungrier_heart' => { name: 'Hungrier Heart', description: '+8% chance to satisfy monsters', effects: { 'satisfy_bonus' => 0.08 } },
+      'tireless_body' => { name: 'Tireless Body', description: '+2 strength', effects: { 'strength' => 2 } },
+      'silken_voice' => { name: 'Silken Voice', description: '+4 LP whenever you submit', effects: { 'submit_lp_bonus' => 4 } },
+      'predator_grace' => { name: 'Predator Grace', description: '+2 agility', effects: { 'agility' => 2 } }
     }.freeze
 
     def deepen_key(player)
@@ -601,7 +626,41 @@ module Engine
     end
 
     def pending_mutations(player, key = deepen_key(player))
-      [deepen_stage(player, key) - mutations_for(player, key).size, 0].max
+      reached = BOND_PICK_STAGES.count { |stage| deepen_stage(player, key) >= stage }
+      [reached - mutations_for(player, key).size, 0].max
+    end
+
+    def bond_stat_effects(player, key = deepen_key(player))
+      stage = deepen_stage(player, key)
+      merged = Hash.new(0)
+      BOND_STATS.each do |need, effects|
+        next if stage < need
+
+        effects.each { |stat, value| merged[stat] += value }
+      end
+      merged
+    end
+
+    def bond_stage_reward(stage)
+      return 'choose a bond buff' if BOND_PICK_STAGES.include?(stage)
+      return 'weakness lust damage falls from ×2 to ×1.3' if stage == 10
+
+      stats = BOND_STATS[stage]
+      return nil unless stats
+
+      stats.map { |stat, value| "+#{value} #{stat.capitalize}" }.join(', ')
+    end
+
+    def weakness_for(key)
+      WEAKNESSES[key.to_s]
+    end
+
+    def weakness_lust_mult(player, monster_type)
+      key = player.active_transformation_key.to_s
+      weak = weakness_for(key)
+      return 1.0 if weak.nil? || monster_type.to_s != weak
+
+      deepen_stage(player, key) >= 10 ? BONDED_WEAKNESS_MULT : WEAKNESS_MULT
     end
 
     def mutation_choices(player, key = deepen_key(player))
@@ -613,11 +672,11 @@ module Engine
       key = deepen_key(player)
       return { ok: false, message: 'Take a hybrid form first.' } if key.nil? || key.empty?
       return { ok: false, message: 'Unknown mutation.' } unless MUTATIONS.key?(mutation_key.to_s)
-      return { ok: false, message: 'Your form has not deepened enough for another mutation yet.' } if pending_mutations(player, key) <= 0
-      return { ok: false, message: 'Choose one of the mutations your form is offering.' } unless mutation_choices(player, key).include?(mutation_key.to_s)
+      return { ok: false, message: 'Your form bond has not reached another buff yet.' } if pending_mutations(player, key) <= 0
+      return { ok: false, message: 'Choose one of the bond buffs your form is offering.' } unless mutation_choices(player, key).include?(mutation_key.to_s)
 
       player.update(trackers: player.tracker_hash.merge("form_mutations_#{key}" => mutations_for(player, key) + [mutation_key.to_s]))
-      { ok: true, message: "Your form deepens — **#{MUTATIONS[mutation_key.to_s][:name]}**: #{MUTATIONS[mutation_key.to_s][:description]}." }
+      { ok: true, message: "Your form bond settles — **#{MUTATIONS[mutation_key.to_s][:name]}**: #{MUTATIONS[mutation_key.to_s][:description]}." }
     end
 
     def record_deepen!(player, log)
@@ -630,7 +689,11 @@ module Engine
       return unless after > before
 
       form = active(player)
-      log << "🧬 Your **#{form[:name]}** deepens (Stage #{after}) — choose a mutation in `/transformation`."
+      reward = bond_stage_reward(after)
+      line = "🧬 Your **#{form[:name]}** bond reaches stage **#{after}**/10"
+      line += " — #{reward}" if reward
+      line += '. Choose it in `/transformation`.' if BOND_PICK_STAGES.include?(after)
+      log << line
     end
 
     # --- Resonance: monsters know their own kind ---------------------------
@@ -660,6 +723,7 @@ module Engine
     def visible(player)
       owned = player.unlocked_transformations
       TRANSFORMATIONS.select { |k, t| owned.include?(k) || Engine::TitleSystem.visible?(player, t) }
+                    .to_h { |k, _t| [k, get(k)] }
     end
 
     def active(player)
@@ -696,6 +760,9 @@ module Engine
     def effects(player)
       merged = {}
       Hash(active(player)&.dig(:effects)).each { |k, v| merged[k.to_s] = v }
+      bond_stat_effects(player).each do |stat, value|
+        merged[stat] = merged.fetch(stat, 0).to_f + value
+      end
       mutations_for(player).each do |m|
         MUTATIONS[m][:effects].each do |k, v|
           key = k.to_s
@@ -815,6 +882,10 @@ module Engine
         lines << "#{label} events +#{pct}%"
       end
       lines << "**#{entry[:buff]}:** #{entry[:buff_description]}" if entry[:buff]
+      if entry[:weak_to]
+        label = MONSTER_LABELS.fetch(entry[:weak_to].to_sym, entry[:weak_to].to_s.capitalize)
+        lines << "**Weak to #{label}:** ×2 lust damage"
+      end
       lines << "**#{entry[:special_event]}:** #{entry[:special_event_description]}" if entry[:special_event]
       lines
     end

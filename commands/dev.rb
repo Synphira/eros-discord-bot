@@ -34,6 +34,7 @@ module Commands
         '`e,dev tracker <key> <n>`',
         '`e,dev title <key|all>` · `e,dev achievement <id|all>` · `e,dev wipeprogress`',
         '`e,dev hybrid <key|all|none>` — unlock or lock hybrid forms',
+        '`e,dev bond <0-10>` — set the worn form\'s bond stage',
         '`e,dev unchimera` — drop the secondary form from every chimera and leave the primary',
         '`e,dev unlockcursed` — unlock every Cursed Shop item',
         '`e,dev conditions [clear]`'
@@ -154,6 +155,14 @@ module Commands
       when 'title' then grant_titles(event, player, args[0].to_s)
       when 'achievement', 'ach' then grant_achievements(event, player, args[0].to_s)
       when 'hybrid', 'transformation' then grant_hybrids(event, player, args[0].to_s.downcase)
+      when 'bond'
+        key = player.active_transformation_key
+        return reply(event, 'Wear a hybrid form first.') unless key
+
+        stage = args[0].to_i.clamp(0, 10)
+        count = stage.zero? ? 0 : Engine::TransformationSystem::DEEPEN_THRESHOLDS[stage - 1]
+        player.set_tracker!("form_deepen_#{key}", count)
+        reply(event, "**#{player.active_transformation_name}** bond set to stage **#{stage}**/10.")
       when 'wipeprogress'
         player.update(titles: [], achievements: [], selected_title: nil, trackers: {})
         reply(event, 'Titles, achievements, and trackers wiped.')

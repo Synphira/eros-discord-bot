@@ -17,15 +17,17 @@ module Commands
 
       stage = Engine::TransformationSystem.deepen_stage(player, active_key)
       chosen = Engine::TransformationSystem.mutations_for(player, active_key)
+      reward = Engine::TransformationSystem.bond_stage_reward(stage + 1)
       container.text_display(
-        content: "🧬 **Deepening** — Stage **#{stage}**/3" \
-                 "#{chosen.any? ? " · mutations: #{chosen.map { |m| Engine::TransformationSystem::MUTATIONS[m][:name] }.join(', ')}" : ''}\n" \
-                 '-# Win fights or satisfy monsters in this form to deepen it.'
+        content: "🧬 **Form bond** — Stage **#{stage}**/10" \
+                 "#{chosen.any? ? " · buffs: #{chosen.map { |m| Engine::TransformationSystem::MUTATIONS[m][:name] }.join(', ')}" : ''}\n" \
+                 "#{reward ? "-# Next: #{reward}\n" : ''}" \
+                 '-# Win fights or satisfy monsters in this form to raise the bond.'
       )
       return unless Engine::TransformationSystem.pending_mutations(player, active_key).positive?
 
       container.row do |row|
-        row.string_select(custom_id: "eros:mutation:pick:#{owner_id}", placeholder: 'Your form stirs — choose a mutation…',
+        row.string_select(custom_id: "eros:mutation:pick:#{owner_id}", placeholder: 'Your form stirs — choose a bond buff…',
                           min_values: 1, max_values: 1) do |menu|
           Engine::TransformationSystem.mutation_choices(player, active_key).each do |m|
             spec = Engine::TransformationSystem::MUTATIONS[m]
