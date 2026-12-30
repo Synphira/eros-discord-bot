@@ -6,6 +6,12 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-30
+
+### Changed
+
+- The **HuCow** form no longer lists multiple breasts or an udder. Its look is now heavier breasts, lactating, small horns, and a cow tail.
+
 ## 2026-12-28
 
 ### Added
