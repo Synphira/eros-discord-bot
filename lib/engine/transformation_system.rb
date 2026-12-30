@@ -17,7 +17,7 @@ module Engine
       'puppy' => PETKIN.merge(
         name: 'Puppy', group: 'Beast',
         description: "You've developed canine features — floppy ears, a wagging tail, and an eager-to-please heart",
-        appearance: ['floppy ears', 'wagging tail', 'keen nose', 'padded palms'],
+        appearance: ['floppy ears', 'wagging tail', 'keen nose', 'padded palms', 'knotted cock'],
         buff: 'Canine Loyalty', buff_description: 'Take 25% less lust damage, +15% LP gain from submission',
         effects: { 'damage_reduction' => 0.75, 'submit_lp_mult' => 1.15 }
       ),

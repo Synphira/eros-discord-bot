@@ -7,7 +7,7 @@ Related scenes lean on matching `/options` themes (petplay, latex, and so on).
 | Form | Group | Buff | Effects | How to unlock | Look |
 | --- | --- | --- | --- | --- | --- |
 | **Kitten** | Beast | *Feline Agility* — +20% dodge chance, +10% seduction chance | dodge +20%, satisfy +10% | petplay events: 5; beast submissions: 10 | cat ears, flexible spine, retractable claws, cat tail |
-| **Puppy** | Beast | *Canine Loyalty* — Take 25% less lust damage, +15% LP gain from submission | lust damage taken ×0.75, submit LP ×1.15 | petplay events: 5; beast submissions: 10 | floppy ears, wagging tail, keen nose, padded palms |
+| **Puppy** | Beast | *Canine Loyalty* — Take 25% less lust damage, +15% LP gain from submission | lust damage taken ×0.75, submit LP ×1.15 | petplay events: 5; beast submissions: 10 | floppy ears, wagging tail, keen nose, padded palms, knotted cock |
 | **HuCow** | Beast | *Bovine Endurance* — Take 30% less lust damage, +20% LP from being milked | lust damage taken ×0.7, lactation event lp mult 1.2 | milking events: 3; lactation events: 3; weight gain events: 3 | heavier breasts, lactating, small horns, cow tail |
 | **Harpy** | Beast | *Avian Grace* — +25% dodge chance, +15% flee chance | dodge +25%, flee +15% | petplay events: 5; body growth events: 3; exhibitionism events: 3 | feathered arms/wings, clawed feet, lighter bones |
 | **Slimekin** | Beast | *Amorphous Form* — Take 20% less lust damage, can squeeze through small openings | lust damage taken ×0.8 | slime submissions: 10; inflation events: 3 | semi-translucent skin, amorphous limbs, no fixed shape |
