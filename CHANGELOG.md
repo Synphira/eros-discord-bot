@@ -31,7 +31,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Removing a curse costs **75 LP**, up from 50. Suppressing one costs **120 LP**, up from 25, because smothering a curse was the cheaper way to keep its downside asleep. Waking a smothered curse costs **40 LP**.
 - The **Chastity Belt** holds through the first **3** denied orgasms. From the 4th denial on, it can break, and the chance rises by **5%** with each further denial, up to **75%**. A break destroys the belt, unlocks a free reclaim at Covar's counter, and lets that orgasm happen unless something else is still denying you. `/status` shows how many orgasms the belt has denied and the current break chance.
 - The **HuCow** form no longer lists multiple breasts or an udder. Its look is now heavier breasts, lactating, small horns, and a cow tail.
-- Trap, event, and fight text that mentions your body now names the matching traits of the hybrid form you are wearing. A Puppy's scenes mention a knotted cock when a cock is involved. A HuCow's scenes mention heavier, lactating breasts when breasts are involved. Chimera scenes use both forms' traits.
+- Trap, event, and fight text that mentions your body now weaves in the matching traits of the hybrid form you are wearing. A line about your cock can become a line about your knotted cock. A HuCow line about your breasts can become a line about your heavier, lactating breasts. Chimera scenes use both forms' traits.
 
 
 ### Added

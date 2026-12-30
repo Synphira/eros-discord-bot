@@ -49,9 +49,53 @@ module Engine
 
       traits = traits_for(player, form, mentioned)
       return text if traits.empty?
-      return text if traits.all? { |trait| text.downcase.include?(trait.downcase) }
 
-      "#{text.rstrip} Your #{form[:name]} traits show: #{traits.join(', ')}."
+      weave(text, traits)
+    end
+
+    # Put the trait into the sentence itself. "your cock" becomes
+    # "your knotted cock" instead of a separate traits line.
+    def weave(text, traits)
+      rewritten = text.dup
+      traits.each do |trait|
+        noun = trait_noun(trait)
+        next unless noun
+
+        pattern = /\byour #{Regexp.escape(noun)}\b/i
+        next unless rewritten.match?(pattern)
+        next if rewritten.downcase.include?(trait.downcase)
+
+        rewritten = rewritten.sub(pattern, "your #{trait}")
+      end
+
+      if traits.include?('lactating') && rewritten.match?(/\bbreasts?\b/i) && !rewritten.match?(/lactat/i)
+        rewritten = rewritten.sub(/\byour ((?:[\w-]+, )*[\w-]+ )?breasts\b/i) do
+          phrase = Regexp.last_match(1).to_s.strip
+          if phrase.empty?
+            'your lactating breasts'
+          elsif phrase.include?('lactating')
+            "your #{phrase} breasts"
+          else
+            "your #{phrase.sub(/,\z/, '')}, lactating breasts"
+          end
+        end
+      end
+
+      rewritten
+    end
+
+    def trait_noun(trait)
+      text = trait.to_s.downcase
+      return 'cock' if text.include?('cock')
+      return 'breasts' if text.include?('breast')
+      return 'tail' if text.include?('tail')
+      return 'ears' if text.include?('ear')
+      return 'horns' if text.include?('horn')
+      return 'wings' if text.include?('wing')
+      return 'skin' if text.include?('skin')
+      return 'hair' if text.include?('hair')
+
+      nil
     end
 
     def mentioned_regions(text)
