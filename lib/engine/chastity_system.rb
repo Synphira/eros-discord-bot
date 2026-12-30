@@ -96,7 +96,7 @@ module Engine
     # The belt holds through this many denied orgasms. After that, each
     # further denial can break it, and the chance climbs with the count.
     SAFE_DENIALS = 3
-    BREAK_CHANCE_STEP = 0.15
+    BREAK_CHANCE_STEP = 0.05
     BREAK_CHANCE_CAP = 0.75
     DENIAL_TRACKER = 'chastity_belt_denials'
 
