@@ -467,7 +467,7 @@ module Engine
     ].freeze
 
     def covar_exclusive_price(player)
-      raw = [(COVAR_SEAM_RIPPER[:cost] * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      raw = [(Engine::Tower.price(COVAR_SEAM_RIPPER[:cost]) * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
       player.lp_price(raw)
     end
 
@@ -533,11 +533,11 @@ module Engine
       record.slot = tpl[:slot]
       record.description = tpl[:description]
       record.stat_modifiers = tpl[:stat_modifiers] || {}
-      record.cost = tpl[:cost] || 0
+      record.cost = Engine::Tower.price(tpl[:cost] || 0)
       record.rarity = tpl[:rarity] || 1
       record.cursed = tpl.key?(:violation_type)
       record.violation_type = tpl[:violation_type]
-      record.removal_cost = tpl[:removal_cost] || 0
+      record.removal_cost = Engine::Tower.price(tpl[:removal_cost] || 0)
     end
     module_function :apply_template!
 

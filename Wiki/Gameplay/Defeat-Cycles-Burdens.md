@@ -15,7 +15,8 @@ Clear **floor 35 (Eros)** and you start a new **cycle**:
 
 - Same delver, gear, titles, and progress
 - A clear bonus in LP
-- Monsters and bosses hit harder and pay better (about **×1.3** per cycle)
+- Monsters and bosses hit harder (about **×1.3** per cycle). LP rewards grow faster (about **×1.5** per cycle)
+- Shop prices, marks, training, and living-gear removal are higher than they used to be
 - Curses brand more readily
 - Relic bosses can appear from cycle 2
 - From **cycle 5**, **Fae** and **Eldritch** hallway pests start spawning with their own rosters

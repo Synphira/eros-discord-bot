@@ -6,6 +6,20 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-30
+
+### Added
+
+- Hallway monsters now fight by kind. Beasts hit with hungrier lust, demons brand more readily, slimes are softer and hotter, the dead are harder to kill and satisfy, plants are harder to flee, mimics are tougher, clowns can slip a blow, fae can slip your blows, and eldritch things hit harder. The encounter names the trait.
+- Fae and Eldritch each have their own curse pool. Fae curses lean helpful, with a small cost. Eldritch curses are severe.
+- The **Unbinding Seal** trap wakes every smothered curse and leaves **Ink Unbound** for 3 floors. While that lasts, Syn cannot suppress a curse.
+
+### Changed
+
+- LP rewards grow faster each cycle, about ×1.5, while monster stats still grow about ×1.3. The tower-clear bonus grows with that faster LP curve too.
+- Shop gear, potions, marks, Vex outfits, legendaries, training, level-ups, altar tithes, burden rerolls, NPC payments, and living-gear removal all cost twice what they did.
+- Removing a curse costs **75 LP**, up from 50. Suppressing one costs **120 LP**, up from 25, because smothering a curse was the cheaper way to keep its downside asleep. Waking a smothered curse costs **40 LP**.
+
 ## 2026-12-28
 
 ### Added

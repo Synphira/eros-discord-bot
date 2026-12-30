@@ -74,7 +74,7 @@ module Commands
                    "**Your LP:** #{player.lp}\n" \
                    "_**Remove** (#{Player::CURSE_REMOVE_COST} LP) pays Syn to destroy one for good. " \
                    "**Suppress** (#{Player::CURSE_SUPPRESS_COST} LP) pays her to smother one until your " \
-                   "next defeat. **Unsuppress** (#{Player::CURSE_SUPPRESS_COST} LP) pays the same to wake " \
+                   "next defeat. **Unsuppress** (#{Player::CURSE_UNSUPPRESS_COST} LP) pays to wake " \
                    'a smothered blessing now. She accepts the Lust Points. She does not accept your taste._'
         )
 
@@ -202,7 +202,7 @@ module Commands
       pages = [(suppressed.size.to_f / PAGE_SIZE).ceil, 1].max
       page = page.to_i.clamp(0, pages - 1)
       slice = suppressed.slice(page * PAGE_SIZE, PAGE_SIZE) || []
-      cost = Player::CURSE_SUPPRESS_COST
+      cost = Player::CURSE_UNSUPPRESS_COST
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## 🖤 Syn's Curse Ledger — #{player.display_name}")
@@ -244,7 +244,7 @@ module Commands
         end
 
         c.separator(divider: false, spacing: :small)
-        c.text_display(content: "-# Only smothered blessings · **Unsuppress** costs #{cost} LP, the same as suppression")
+        c.text_display(content: "-# Only smothered blessings · **Unsuppress** costs #{cost} LP")
       end
     end
 
@@ -356,7 +356,7 @@ module Commands
 
       curse = result[:curse]
       lp_left = result[:message][/LP left: (\d+)/, 1]
-      cost = Player::CURSE_SUPPRESS_COST
+      cost = Player::CURSE_UNSUPPRESS_COST
       "_🖤 **Syn:** She peels the ink back with something like relief. **#{curse.name}** stirs awake on " \
         "your skin. \"There. As it should be.\" She still holds out her hand. " \
         "**#{cost} LP#{lp_left ? " · LP left: #{lp_left}" : ''}**_"
