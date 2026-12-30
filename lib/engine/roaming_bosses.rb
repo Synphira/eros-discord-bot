@@ -22,6 +22,9 @@ module Engine
       return nil unless player
       return start_syn!(player) if syn_eligible?(player) && rand < SYN_CHANCE
       return start_lingering!(player) if lingering_eligible?(player) && rand < LINGERING_CHANCE
+      if defined?(Engine::SinQuest) && (sin = Engine::SinQuest.maybe_roam!(player))
+        return sin
+      end
 
       nil
     end

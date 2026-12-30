@@ -6,6 +6,13 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-30
+
+### Added
+
+- After **3** tower clears, beating Eros again lets her offer a climb against her sins given form. Accept, and the next climb's floor bosses are **Pride** on floor 5, **Gluttony** on 10, **Sloth** on 15, **Envy** on 20, **Greed** on 25, **Wrath** on 30, and **Lust** on 35. Those fights are harder than the usual bosses.
+- Beating Lust finishes the climb. Eros praises you, Berry sells the legendary **Crown of the Seven Sins**, and the seven sins can appear as roaming bosses near the floors where you fought them. The roaming fights are weaker than the throne fights.
+
 ## 2026-12-28
 
 ### Added

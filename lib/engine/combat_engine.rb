@@ -1005,7 +1005,10 @@ module Engine
       if satisfied && (closing = Engine::BossFights.satisfy_closing(enc[:name]))
         log << { scene: closing }
       end
+      sin_clear = defined?(Engine::SinQuest) && Engine::SinQuest.active?(@player) && enc[:name].to_s == 'Lust'
       clear = @player.complete_cycle!(deepen: !granted_warmth)
+      Engine::SinQuest.finish_lust!(@player, log) if sin_clear
+      Engine::SinQuest.note_clear!(@player, log) if defined?(Engine::SinQuest) && !sin_clear
       log << "**#{enc[:name]} yields!** The Endless Ruins shudder — you have conquered the goddess's tower!"
       log << "Tower clear reward: **+#{clear[:lp]} LP**."
       log << "The ruins twist and reset around you. You awaken on **Floor 1** of **Cycle #{clear[:new_cycle]}** — " \

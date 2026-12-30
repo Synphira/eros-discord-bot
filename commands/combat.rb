@@ -47,6 +47,7 @@ module Commands
           dress_ask_button(c, player, result[:encounter], event.user.id)
           victory_talk_button(c, result[:encounter], event.user.id)
           saint_button(c, player, result[:encounter], event.user.id, allow_pull: false)
+          sin_offer_buttons(c, player, event.user.id)
         end
         return
       end
@@ -122,6 +123,15 @@ module Commands
       end
     end
 
+    def sin_offer_buttons(container, player, owner_id)
+      return unless defined?(Engine::SinQuest) && Engine::SinQuest.offer_due?(player)
+
+      container.row do |row|
+        row.button(label: 'Accept the sins', style: :primary, custom_id: "eros:sins:accept:#{owner_id}")
+        row.button(label: 'Not this climb', style: :secondary, custom_id: "eros:sins:decline:#{owner_id}")
+      end
+    end
+
     def saint_button(container, player, enc, owner_id, allow_pull:)
       return unless enc
 
@@ -154,6 +164,19 @@ module Commands
 
       choice = event.custom_id[/\Aeros:phase:(resist|give_in):\d+\z/, 1]
       Commands::Combat.run_action(event, choice.to_sym)
+    end
+
+    button(custom_id: /^eros:sins:(accept|decline):\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      action = event.custom_id[/\Aeros:sins:(accept|decline):\d+\z/, 1]
+      text = action == 'accept' ? Engine::SinQuest.accept!(player) : Engine::SinQuest.decline!(player)
+      ErosUI.reply_v2(event, ephemeral: true) do |c|
+        c.text_display(content: text)
+      end
     end
 
     button(custom_id: /^eros:saint:(glass|taking|pull):\d+$/) do |event|
