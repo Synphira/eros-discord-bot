@@ -393,8 +393,10 @@ class Player < Sequel::Model(:players)
     return nil unless transformations_supported?
 
     key = active_transformation.to_s
-    return Engine::TransformationSystem::CHIMERA_KEY if key == Engine::TransformationSystem::CHIMERA_KEY &&
-                                                         Engine::TransformationSystem.chimera_combo(self)
+    if key == Engine::TransformationSystem::CHIMERA_KEY
+      primary = tracker_hash[Engine::TransformationSystem::CHIMERA_PRIMARY_TRACKER].to_s
+      return unlocked_transformations.include?(primary) ? primary : nil
+    end
 
     unlocked_transformations.include?(key) ? key : nil
   end
@@ -426,11 +428,7 @@ class Player < Sequel::Model(:players)
     end
 
     if key.to_s == Engine::TransformationSystem::CHIMERA_KEY
-      form = Engine::TransformationSystem.chimera_form(self)
-      return { ok: false, message: 'You have no chimera fused. Fuse two unlocked forms first.' } unless form
-
-      update(active_transformation: Engine::TransformationSystem::CHIMERA_KEY)
-      return { ok: true, message: "Your fused shapes surface — you are now a **#{form[:name]}**." }
+      return { ok: false, message: 'Chimera forms are gone. Take one hybrid form instead.' }
     end
 
     entry = Engine::TransformationSystem.get(key)

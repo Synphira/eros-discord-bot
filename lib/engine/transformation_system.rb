@@ -648,28 +648,8 @@ module Engine
       GROUP_AFFINITIES[form[:group].to_s] == monster_type.to_s
     end
 
-    def fuse!(player, primary_key, secondary_key)
-      primary = get(primary_key)
-      secondary = get(secondary_key)
-      return { ok: false, message: 'Choose two real hybrid forms to fuse.' } unless primary && secondary
-      return { ok: false, message: 'A chimera needs two *different* forms.' } if primary_key.to_s == secondary_key.to_s
-
-      owned = player.unlocked_transformations
-      unless owned.include?(primary_key.to_s) && owned.include?(secondary_key.to_s)
-        return { ok: false, message: 'You can only fuse forms you have unlocked.' }
-      end
-      fusion_price = player.lp_price(FUSION_COST)
-      unless player.spend_lp!(fusion_price, already_priced: true)
-        return { ok: false, message: "Fusing two forms costs **#{fusion_price} LP** — you have #{player.lp}." }
-      end
-
-      player.set_tracker!(CHIMERA_PRIMARY_TRACKER, primary_key.to_s)
-      player.set_tracker!(CHIMERA_SECONDARY_TRACKER, secondary_key.to_s)
-      player.update(active_transformation: CHIMERA_KEY)
-      form = chimera_form(player)
-      { ok: true, form: form,
-        message: "Your two shapes weave together — you are now a **#{form[:name]}**! " \
-                 "#{primary[:name]} leads at full strength; #{secondary[:name]} echoes at half. (−#{fusion_price} LP)" }
+    def fuse!(_player, _primary_key, _secondary_key)
+      { ok: false, message: 'Chimera fusion is gone. Take one hybrid form instead.' }
     end
 
     def eligible?(player, key)
@@ -683,8 +663,34 @@ module Engine
     end
 
     def active(player)
-      key = player.active_transformation_key
-      key.to_s == CHIMERA_KEY ? chimera_form(player) : get(key)
+      get(player.active_transformation_key)
+    end
+
+    # Collapse every fused chimera to its primary form and drop the
+    # secondary. Unlocked forms themselves stay unlocked.
+    def unchimera_all!
+      changed = 0
+      Player.each do |player|
+        next unless player.transformations_supported?
+
+        primary = player.tracker_hash[CHIMERA_PRIMARY_TRACKER].to_s
+        secondary = player.tracker_hash[CHIMERA_SECONDARY_TRACKER].to_s
+        wearing = player.active_transformation.to_s == CHIMERA_KEY
+        next if primary.empty? && secondary.empty? && !wearing
+
+        data = player.tracker_hash.dup
+        data.delete(CHIMERA_SECONDARY_TRACKER)
+        data.delete('chimera_pick_primary')
+        data.delete('chimera_pick_secondary')
+        data.delete('chimera_pick_page')
+        attrs = { trackers: data }
+        if wearing
+          attrs[:active_transformation] = player.unlocked_transformations.include?(primary) ? primary : nil
+        end
+        player.update(attrs)
+        changed += 1
+      end
+      changed
     end
 
     def effects(player)

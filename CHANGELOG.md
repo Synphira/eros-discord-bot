@@ -6,6 +6,14 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-30
+
+### Changed
+
+- Chimera forms are gone. A delver wears one hybrid form. The Chimera button and menu are off the form page, and `e,transformation fuse` no longer fuses.
+- `e,dev unchimera` drops the secondary form from every chimera and leaves the primary form in place.
+- `e,dev help` is split into pages with Prev and Next, instead of one long list.
+
 ## 2026-12-28
 
 ### Added
