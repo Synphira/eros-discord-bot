@@ -1253,6 +1253,12 @@ class Player < Sequel::Model(:players)
     type = monster_type&.to_s
 
     if climax_denied?
+      if Engine::ChastitySystem.belt_breaks?(self)
+        lines << "_#{Engine::ChastitySystem.break_belt!(self)}_"
+      end
+    end
+
+    if climax_denied?
       update(lust: CLIMAX_THRESHOLD - 5)
       adjust_defiance!(-DENIAL_DEFIANCE_LOSS)
       gain_lp!(Engine::ChastitySystem::DENIAL_LP)
@@ -1745,6 +1751,7 @@ class Player < Sequel::Model(:players)
       .where(player_id: discord_id, equipment_id: equipment_id)
       .update(is_equipped: true)
     clamp_defiance!
+    Engine::ChastitySystem.reset_belt_denials!(self) if item.name.to_s == Engine::ChastitySystem::BELT_NAME
 
     { ok: true, message: "Equipped **#{item.name}**!" }
   end
@@ -1799,6 +1806,7 @@ class Player < Sequel::Model(:players)
 
     DB[:player_equipment].where(player_id: discord_id, equipment_id: item.id).delete
     clamp_defiance!
+    Engine::ChastitySystem.reset_belt_denials!(self) if item.name.to_s == Engine::ChastitySystem::BELT_NAME
     first_time = !cursed_shop_unlocked?(item.name)
     remember!('mimics_removed', item.name)
     unlock = first_time ? "\n_**#{item.name}** is now available for free in the Cursed Shop (`/cursedshop`)._" : ''

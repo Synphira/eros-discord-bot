@@ -42,7 +42,7 @@ Living gear is **Rare**, except **Covar's Seam Ripper**, which is **Legendary**.
 | **Living Bodysuit** | chest | 18 LP | Living Clothing | RES +2, lust resist -1 | A second skin of glossy, breathing fabric that squeezes wherever you are most sensitive. |
 | **Living Stockings** | legs | 14 LP | Living Clothing | AGI +2, lust resist -1 | Sheer stockings that crawl higher on their own, stroking your thighs with every step. |
 | **Living Gloves** | accessory | 14 LP | Living Clothing | STR +2, lust resist -1 | Silken gloves that sometimes decide where your hands should wander. |
-| **Chastity Belt** | groin | 25 LP | Chastity | Submission +2, RES +1, orgasms denied | A locked steel belt humming with denial magic. Release is no longer yours to decide. |
+| **Chastity Belt** | groin | 25 LP | Chastity | Submission +2, RES +1, orgasms denied | A locked steel belt humming with denial magic. Release is no longer yours to decide. After 3 denied orgasms, each further denial can break it, and the chance rises with every denial. |
 
 ### Special weapon behavior
 

@@ -92,6 +92,13 @@ module Engine
     }.freeze
 
     DENIAL_LP = 3
+    BELT_NAME = 'Chastity Belt'
+    # The belt holds through this many denied orgasms. After that, each
+    # further denial can break it, and the chance climbs with the count.
+    SAFE_DENIALS = 3
+    BREAK_CHANCE_STEP = 0.15
+    BREAK_CHANCE_CAP = 0.75
+    DENIAL_TRACKER = 'chastity_belt_denials'
 
     module_function
 
@@ -110,7 +117,60 @@ module Engine
     end
 
     def description(player)
-      state(player)&.dig(:description)
+      text = state(player)&.dig(:description)
+      return text unless text && wearing_belt?(player)
+
+      denials = belt_denials(player)
+      chance = break_chance(denials)
+      if chance.positive?
+        "#{text} It has denied **#{denials}** orgasms. The next denial has a **#{(chance * 100).round}%** chance to break it."
+      else
+        left = SAFE_DENIALS - denials
+        "#{text} It has denied **#{denials}** orgasms. It holds firm for **#{left}** more, then it can break."
+      end
+    end
+
+    def wearing_belt?(player)
+      player.equipped_items.any? { |item| item.name.to_s == BELT_NAME }
+    end
+
+    def belt_denials(player)
+      player.tracker(DENIAL_TRACKER)
+    end
+
+    def break_chance(denials)
+      extra = denials.to_i - SAFE_DENIALS
+      return 0.0 if extra <= 0
+
+      [extra * BREAK_CHANCE_STEP, BREAK_CHANCE_CAP].min
+    end
+
+    def reset_belt_denials!(player)
+      player.set_tracker!(DENIAL_TRACKER, 0)
+    end
+
+    # Called when a worn belt is about to deny an orgasm. Returns true if
+    # the belt breaks instead of holding.
+    def belt_breaks?(player, roll: rand)
+      return false unless wearing_belt?(player)
+
+      denials = belt_denials(player) + 1
+      player.set_tracker!(DENIAL_TRACKER, denials)
+      chance = break_chance(denials)
+      chance.positive? && roll < chance
+    end
+
+    def break_belt!(player)
+      item = player.equipped_items.find { |piece| piece.name.to_s == BELT_NAME }
+      return nil unless item
+
+      DB[:player_equipment].where(player_id: player.discord_id, equipment_id: item.id).delete
+      player.clamp_defiance!
+      first_time = !player.cursed_shop_unlocked?(item.name)
+      player.remember!('mimics_removed', item.name)
+      reset_belt_denials!(player)
+      unlock = first_time ? " **#{item.name}** can be called back for free from the Cursed Shop." : ''
+      "The **#{item.name}** cracks and falls away. The lock gives out.#{unlock}"
     end
 
     def reminder(player)

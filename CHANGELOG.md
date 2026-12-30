@@ -6,6 +6,12 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-30
+
+### Changed
+
+- The **Chastity Belt** holds through the first **3** denied orgasms. From the 4th denial on, it can break, and the chance rises by **15%** with each further denial, up to **75%**. A break destroys the belt, unlocks a free reclaim at Covar's counter, and lets that orgasm happen unless something else is still denying you. `/status` shows how many orgasms the belt has denied and the current break chance.
+
 ## 2026-12-28
 
 ### Added
