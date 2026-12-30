@@ -6,6 +6,13 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-30
+
+### Changed
+
+- The hidden Drowned Saint story now opens after **3** talks at the glass, down from 5. The third talk is the one where she asks you to bring Syn. Saves that already sat through three or four of the old talks get that speaking line on the next Talk, and saves that already finished the fifth talk stay where they are.
+- Syn's developer gear now says what each piece does. The set bonus names its numbers: +8% satisfy chance, +3 LP per victory, and +3 LP when you submit. The Syn Fae form's buff says **satisfy chance** instead of seduction chance. That bonus was always the satisfy roll.
+
 ## 2026-12-28
 
 ### Added
