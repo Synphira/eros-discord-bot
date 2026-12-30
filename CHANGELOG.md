@@ -6,6 +6,13 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
+## 2026-12-30
+
+### Added
+
+- Defeating or satisfying a hallway monster adds to a hidden count. At **100**, the next hallway fight is a mini-boss. These fights are harder than a normal pest and weaker than a floor boss or relic. Each one has a hidden opening: after a few hits, or after one submit, the fight gets much easier.
+- Mini-bosses by kind: **Titania & Oberon** (Fae; fight or submit to either — Titania is hard to satisfy and has less HP, Oberon is easy to satisfy and has a lot of HP), **Nyarlathotep** (Eldritch), **Fenrir** (Beast), **Broodswarm** (Mimic; ten hits, nearly impossible to satisfy), **Loki** (Clown; 1 HP, one submit, 80% dodge), **Lilith** (Demon), **Charon** (Undead; cannot be satisfied), **Gaia** (Plant), and the **Slime King** (heals each turn).
+
 ## 2026-12-28
 
 ### Added
