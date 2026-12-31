@@ -59,6 +59,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - A hallway fight no longer crashes while drawing the satisfy chance. The encounter now carries the pliant bonus the readout was already trying to read.
 - Charming Amulet lists its bonuses once. The inventory was printing +1 Submission and +1 AGI in the description and again on the stats line.
 - Hybrid form scenes no longer paste the same trait line onto every sex scene.
+- Condition notices stay as condition notices. Hybrid trait beats no longer attach when a condition is applied.
 - Challenge counters now reset when a cycle starts. Kneeling Road, Steel Road, No Escape, Pure, and the styled tower clears no longer stay locked because a delver has not been defeated since an earlier cycle. A clear still scores the cycle that just ended, then the next cycle begins a clean attempt. Saves already on cycle 2 or later start that clean attempt the next time the delver is loaded.
 - Berry's aisle opens again while a matching form is worn. The pieces set aside for that form no longer reuse the same Buy button as the regular shelf.
 - Buying from Nerys returns you to the same counter page you bought from.

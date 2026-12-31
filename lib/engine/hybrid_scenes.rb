@@ -280,6 +280,7 @@ module Engine
     def annotate(player, text, sex: false, used: nil)
       text = text.to_s
       return text if player.nil? || text.empty?
+      return text if system_line?(text)
 
       form = TransformationSystem.active(player)
       return text unless form
@@ -295,7 +296,19 @@ module Engine
     end
 
     def sex_scene?(text)
-      text.to_s.match?(SEX)
+      line = text.to_s
+      return false if system_line?(line)
+
+      line.match?(SEX)
+    end
+
+    def system_line?(text)
+      line = text.to_s
+      line.match?(/\A\*\*Condition —/) ||
+        line.match?(/fades as your body changes size/i) ||
+        line.match?(/\A\*\*(New title unlocked|Achievement unlocked):/) ||
+        line.match?(/\AYou unlocked \*\*\d+\*\* achievements/) ||
+        line.match?(/LP on submit/i)
     end
 
     def dress_sex_scene(player, form, text, force: false, used: nil)
