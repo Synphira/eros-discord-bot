@@ -44,6 +44,7 @@ module Commands
       restored = defined?(Engine::Burdens) ? Engine::Burdens.rest_restore(player, missing) : missing
       player.update(lust: 0, defiance: player.defiance + restored)
       player.set_tracker!('last_rest_at', now)
+      player.bump_tracker!('run_rests')
       Engine::TowerLife.note_rest!(player) if defined?(Engine::TowerLife)
       threat = Engine::ThreatCalculator.calculate(player)
 

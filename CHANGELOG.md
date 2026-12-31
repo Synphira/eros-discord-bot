@@ -20,6 +20,8 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Added
 
+- Challenge achievements cover styled runs: kneeling or steel roads, and tower clears with no defeats, no submissions, no rests, no shop buys, no form, one unchanged form, or 3 burdens.
+- If more than 3 achievements unlock at once, the notice says how many unlocked instead of listing each one.
 - Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp.
 - `/achievements` shows a total that includes secret achievements. Secrets stay unnamed, and the page says how many unnamed secrets are in that total.
 - Climb panels now offer Status, Shop, and Climb beside Explore. Climb repeats the last combat choice. Rest cooldown shows on the status sheet. Defeat and cycle clears print a short ledger.
