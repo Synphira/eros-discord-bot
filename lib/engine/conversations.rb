@@ -36,7 +36,7 @@ module Engine
       'berry' => 'Berry', 'syn' => 'Syn', 'covar' => 'Covar',
       'vex' => 'Madame Vex', 'pip' => 'Pip',
       'nectar' => 'Sister Nectar', 'cartographer' => 'Fang',
-      'alraune' => 'The Alraune Witch',
+      'alraune' => 'Nerys',
       'broodmother' => 'Mimic Broodmother', 'queen' => 'Succubus Queen',
       'king' => 'Incubus King', 'dryad' => 'Verdant Dryad', 'lich' => 'Lich Lord',
       'alpha' => 'Alpha Beast', 'eros' => 'Eros'
@@ -96,11 +96,11 @@ module Engine
                'corner — or ask. I\'m mid-line."_'
       },
       'alraune' => {
-        name: 'The Alraune Witch',
+        name: 'Nerys',
         emoji: '🌿',
-        heading: 'Talking with the Alraune Witch',
-        intro: '_Roots in the floor, briar at her wrists, a robe open on purpose. "Ask. The books can wait. ' \
-               'The price will not."_'
+        heading: 'Talking with Nerys',
+        intro: '_Roots in the floor, briar at her wrists, a robe open on purpose. "Ask. I am an Alraune, and the ' \
+               'witchcraft can wait a breath. The price will not."_'
       },
       'trainers' => {
         name: 'Hibiki & Ruby',
@@ -1048,6 +1048,10 @@ module Engine
           cartographer: '"I wish she would wear pants. The maps deserve dignity."' }
       ],
       'alraune' => [
+        { key: 'what_she_is', label: 'What she is', category: 'general', unlock: :always,
+          question: 'Are you a witch, or an Alraune?',
+          alraune: '"Both, and not the same thing. Alraune is what I am. Witch is the work. Do not call the ' \
+                   'species a job, and do not call the job a flower."' },
         { key: 'the_books', label: 'Her books', category: 'general', unlock: :always,
           question: 'How do your books fight?',
           alraune: '"They do not wound. Each cast stacks a willingness to be satisfied. Kill with steel if you ' \

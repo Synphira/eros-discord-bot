@@ -44,7 +44,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/cursedshop` | `e,cursedshop` | Covar — reclaim living gear |
 | `/parlour` | `e,parlour` | Syn’s marks. While she is gone, marks cannot be added or removed, and the bench does not speak as her |
 | `/quests` | `e,quests` | Berry’s quest board |
-| `/residents` | `e,residents` | Vex, Pip, Sister Nectar, Pale Cartographer, Alraune Witch |
+| `/residents` | `e,residents` | Vex, Pip, Sister Nectar, Pale Cartographer, Nerys |
 
 ## Progress
 

@@ -123,18 +123,18 @@ Cheap scraps you can pick up while exploring.
 
 ## Legendary pieces
 
-Quest rewards. Lost on defeat unless the piece is living gear. The Alraune Witch sells them from her legendary tab after the story is done. Wear only one legendary at a time.
+Quest rewards. Lost on defeat unless the piece is living gear. Nerys sells them from her legendary tab after the story is done. Wear only one legendary at a time.
 
 | Name | Slot | Cost | Where | Effects | Description |
 | --- | --- | ---: | --- | --- | --- |
-| **Covar's Seam Ripper** | weapon | 160 LP | Alraune Witch, after the dress is restored onto Covar | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
-| **The Returned Needle** | trophy | 220 LP | Buy it from the Alraune Witch after the hidden Saint story is finished. | lust taken ×0.82, lust resist +3, max defiance +12, RES +2, Appearance +3 | Syn's needle, brought back with her. It still remembers the water, and it keeps your will from going under with it. |
-| **Vow of the Second Wedding** | accessory | 200 LP | Buy it from the Alraune Witch after Syn's second wedding. | +4 LP per fight ended, +2 LP on submit, lust resist +2, max defiance +8, Appearance +4 | A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise. |
-| **Listener's Mantle** | chest | 210 LP | Buy it from the Alraune Witch after Madame Vex keeps the Original. | RES +4, lust taken ×0.88, max defiance +12, Appearance +5 | A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds. |
+| **Covar's Seam Ripper** | weapon | 160 LP | Nerys, after the dress is restored onto Covar | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+| **The Returned Needle** | trophy | 220 LP | Buy it from Nerys after the hidden Saint story is finished. | lust taken ×0.82, lust resist +3, max defiance +12, RES +2, Appearance +3 | Syn's needle, brought back with her. It still remembers the water, and it keeps your will from going under with it. |
+| **Vow of the Second Wedding** | accessory | 200 LP | Buy it from Nerys after Syn's second wedding. | +4 LP per fight ended, +2 LP on submit, lust resist +2, max defiance +8, Appearance +4 | A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise. |
+| **Listener's Mantle** | chest | 210 LP | Buy it from Nerys after Madame Vex keeps the Original. | RES +4, lust taken ×0.88, max defiance +12, Appearance +5 | A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds. |
 
-## Alraune Witch
+## Nerys
 
-Costly lust magic from `/residents`. Spell books deal no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Vestments soften lust, raise satisfy chance, and pay a submit.
+Nerys is an Alraune who practices as a witch. Costly lust magic from `/residents`. Spell books deal no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Vestments soften lust, raise satisfy chance, and pay a submit.
 
 | Name | Slot | Cost | Rarity | Effects | Description |
 | --- | --- | ---: | --- | --- | --- |

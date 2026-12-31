@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 module Engine
-  # Quest-tied legendary pieces. The Alraune Witch sells them from her
-  # legendary tab, and only after the story that earns each piece.
+  # Quest-tied legendary pieces. Nerys, the Alraune witch, sells them from
+  # her legendary tab, and only after the story that earns each piece.
   module Legendaries
     ITEMS = [
       {
         name: 'The Returned Needle',
         vendor: :alraune,
         unlock: :saint,
-        hint: 'Buy it from the Alraune Witch after the hidden Saint story is finished.',
+        hint: 'Buy it from Nerys after the hidden Saint story is finished.',
         type: 'accessory',
         slot: 'trophy',
         cost: 220,
@@ -21,7 +21,7 @@ module Engine
         name: 'Vow of the Second Wedding',
         vendor: :alraune,
         unlock: :wedding,
-        hint: 'Buy it from the Alraune Witch after Syn\'s second wedding.',
+        hint: 'Buy it from Nerys after Syn\'s second wedding.',
         type: 'accessory',
         slot: 'accessory',
         cost: 200,
@@ -33,7 +33,7 @@ module Engine
         name: "Listener's Mantle",
         vendor: :alraune,
         unlock: :vex_keep,
-        hint: 'Buy it from the Alraune Witch after Madame Vex keeps the Original.',
+        hint: 'Buy it from Nerys after Madame Vex keeps the Original.',
         type: 'armor',
         slot: 'chest',
         cost: 210,
@@ -124,28 +124,28 @@ module Engine
     def locked_line(spec)
       case spec[:unlock]
       when :saint
-        'The Alraune Witch only sells that needle after the hidden Saint story is finished.'
+        'Nerys only sells that needle after the hidden Saint story is finished.'
       when :wedding
-        'The Alraune Witch only sells that vow after Syn\'s second wedding.'
+        'Nerys only sells that vow after Syn\'s second wedding.'
       when :vex_keep
-        'The Alraune Witch only sells that mantle after Madame Vex keeps the Original.'
+        'Nerys only sells that mantle after Madame Vex keeps the Original.'
       else
         'That piece is not for sale yet.'
       end
     end
 
     def seller_name(_spec)
-      'The Alraune Witch'
+      'Nerys'
     end
 
     def sale_line(spec)
       case spec[:name]
       when 'The Returned Needle'
-        'The Alraune Witch sets **The Returned Needle** in your palm. It is warm, and it does not drip. "Syn came back with this," she says. "Wear what the water returned."'
+        'Nerys sets **The Returned Needle** in your palm. It is warm, and it does not drip. "Syn came back with this," she says. "Wear what the water returned."'
       when 'Vow of the Second Wedding'
-        'The Alraune Witch slides **Vow of the Second Wedding** across the roots. "Berry cried. Syn pretended not to. The shelf keeps the matching piece."'
+        'Nerys slides **Vow of the Second Wedding** across the roots. "Berry cried. Syn pretended not to. The shelf keeps the matching piece."'
       when "Listener's Mantle"
-        'The Alraune Witch settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "Vex kept the Original," she says. "This lesser sister is yours to buy."'
+        'Nerys settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "Vex kept the Original," she says. "This lesser sister is yours to buy."'
       else
         "You buy **#{spec[:name]}**."
       end

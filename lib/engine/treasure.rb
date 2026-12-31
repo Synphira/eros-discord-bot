@@ -488,7 +488,7 @@ module Engine
       return { ok: false, message: 'That blade is not on the counter.' } unless item
 
       unless Engine::Residents.vex_restored?(player)
-        return { ok: false, message: 'The Alraune Witch only sells that blade after the dress is whole and on Covar.' }
+        return { ok: false, message: 'Nerys only sells that blade after the dress is whole and on Covar.' }
       end
       if player.owns_equipment?(item.id)
         return { ok: false, message: "You already own **#{item.name}**." }
@@ -502,7 +502,7 @@ module Engine
 
       price = covar_exclusive_price(player)
       unless player.spend_lp!(price, already_priced: true)
-        return { ok: false, message: "The Alraune Witch wants **#{price} LP** for **#{item.name}**. You have #{player.lp}." }
+        return { ok: false, message: "Nerys wants **#{price} LP** for **#{item.name}**. You have #{player.lp}." }
       end
 
       grant = player.grant_equipment!(item)
@@ -513,7 +513,7 @@ module Engine
 
       player.remember!('mimics_removed', item.name)
       { ok: true,
-        message: "The Alraune Witch lays **#{item.name}** in your hands. The edge shifts, pleased to be held. " \
+        message: "Nerys lays **#{item.name}** in your hands. The edge shifts, pleased to be held. " \
                  "\"Restoration special,\" she says. \"It only leaves this shelf for the delver who put the dress on him.\" " \
                  "_(**#{price} LP**.)_\n#{grant[:message]}" }
     end

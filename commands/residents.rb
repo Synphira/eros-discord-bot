@@ -25,7 +25,7 @@ module Commands
                      Engine::SaintQuest.shop_closed_line
                    else
                      '_Not every soul is hunting you. Some settled, took a trade, and keep hours — Vex, Pip, ' \
-                     'Nectar, Fang, and the Alraune Witch. Berry points them out the way she points out her counters: proudly, with ' \
+                     'Nectar, Fang, and Nerys. Berry points them out the way she points out her counters: proudly, with ' \
                      'opinions, and a *good girl* if you treat them right._'
                    end
         )
@@ -526,7 +526,7 @@ module Commands
       player = Player[event.user.id]
       next unless player
 
-      Commands::Residents.show(event, 'vex', notice: 'Legendary pieces are sold by the Alraune Witch, on her legendary tab.')
+      Commands::Residents.show(event, 'vex', notice: 'Legendary pieces are sold by Nerys, on her legendary tab.')
     end
 
     button(custom_id: /^eros:resident:vex:buy:\d+:\d+$/) do |event|
@@ -683,7 +683,7 @@ module Commands
       Commands::Residents.show(event, id, notice: "#{result[:ok] ? '' : '❌ '}#{result[:message]}")
     end
 
-    command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, the Alraune Witch") do |event|
+    command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, Nerys") do |event|
       Commands::Residents.hub(event)
     end
   end

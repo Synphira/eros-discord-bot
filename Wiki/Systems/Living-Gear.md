@@ -50,4 +50,4 @@ Living gear is **Rare**, except **Covar's Seam Ripper**, which is **Legendary**.
 | --- | --- |
 | **Dagger of Aching Desire** | Steals LP on hit; sometimes floods *you* with lust |
 | **Whip of Will-Breaking** | Makes the foe easier to satisfy; sometimes lashes *you* into a submissive urge |
-| **Covar's Seam Ripper** | Sold by the Alraune Witch only after the dress is restored onto Covar. Makes the foe easier to satisfy; sometimes turns on you and raises lust |
+| **Covar's Seam Ripper** | Sold by Nerys only after the dress is restored onto Covar. Makes the foe easier to satisfy; sometimes turns on you and raises lust |

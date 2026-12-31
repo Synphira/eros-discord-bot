@@ -1,13 +1,16 @@
 # frozen_string_literal: true
 
 module Engine
-  # The Alraune Witch keeps a costly counter of lust magic. Spell books
-  # do not cut a monster down. Each cast stacks a willingness to be
-  # satisfied. Vestments lean the same road: softer lust, easier kneels,
-  # and a better purse when you submit. Legendaries are sold here too,
-  # once the story that earned each piece is finished.
+  # Nerys is an Alraune who practices as a witch. She keeps a costly
+  # counter of lust magic. Spell books do not cut a monster down. Each
+  # cast stacks a willingness to be satisfied. Vestments lean the same
+  # road: softer lust, easier kneels, and a better purse when you submit.
+  # Legendaries are sold here too, once the story that earned each piece
+  # is finished.
   module Alraune
     ID = 'alraune'
+    NAME = 'Nerys'
+    TITLE = 'Alraune Witch'
     PAGE_SIZE = 6
 
     STOCK = [
@@ -101,7 +104,7 @@ module Engine
 
       cost = price(player, spec)
       unless player.spend_lp!(cost, already_priced: true)
-        return { ok: false, message: "The Alraune Witch wants **#{cost} LP** for **#{item.name}**. You have #{player.lp}." }
+        return { ok: false, message: "#{NAME} wants **#{cost} LP** for **#{item.name}**. You have #{player.lp}." }
       end
 
       grant = player.grant_equipment!(item)

@@ -243,11 +243,11 @@ shop_body << <<~MD
 
   ## Legendary pieces
 
-  Quest rewards. Lost on defeat unless the piece is living gear. The Alraune Witch sells them from her legendary tab after the story is done. Wear only one legendary at a time.
+  Quest rewards. Lost on defeat unless the piece is living gear. Nerys sells them from her legendary tab after the story is done. Wear only one legendary at a time.
 
   | Name | Slot | Cost | Where | Effects | Description |
   | --- | --- | ---: | --- | --- | --- |
-  | **Covar's Seam Ripper** | weapon | 160 LP | Alraune Witch, after the dress is restored onto Covar | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+  | **Covar's Seam Ripper** | weapon | 160 LP | Nerys, after the dress is restored onto Covar | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
 MD
 Engine::Legendaries::ITEMS.each do |item|
   shop_body << "| **#{item[:name]}** | #{item[:slot]} | #{item[:cost]} LP | #{item[:hint]} | #{fmt_mods(item[:stat_modifiers])} | #{item[:description]} |\n"
@@ -255,9 +255,9 @@ end
 
 shop_body << <<~MD
 
-  ## Alraune Witch
+  ## Nerys
 
-  Costly lust magic from `/residents`. Spell books deal no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Vestments soften lust, raise satisfy chance, and pay a submit.
+  Nerys is an Alraune who practices as a witch. Costly lust magic from `/residents`. Spell books deal no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Vestments soften lust, raise satisfy chance, and pay a submit.
 
   | Name | Slot | Cost | Rarity | Effects | Description |
   | --- | --- | ---: | --- | --- | --- |
@@ -322,7 +322,7 @@ living << <<~MD
   | --- | --- |
   | **Dagger of Aching Desire** | Steals LP on hit; sometimes floods *you* with lust |
   | **Whip of Will-Breaking** | Makes the foe easier to satisfy; sometimes lashes *you* into a submissive urge |
-  | **Covar's Seam Ripper** | Sold by the Alraune Witch only after the dress is restored onto Covar. Makes the foe easier to satisfy; sometimes turns on you and raises lust |
+  | **Covar's Seam Ripper** | Sold by Nerys only after the dress is restored onto Covar. Makes the foe easier to satisfy; sometimes turns on you and raises lust |
 MD
 
 write!('Systems/Living-Gear.md', living)

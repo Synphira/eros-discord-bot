@@ -40,13 +40,13 @@ module Engine
                'I take dictation."_'
       },
       'alraune' => {
-        name: 'The Alraune Witch', title: 'Seller of Lustful Magic', tag: nil,
-        blurb: 'A rooted witch who sells lust magic at a staggering price. Her books do not wound. They stack ' \
-               'a willingness to be satisfied. Her vestments soften lust, ease a kneel, and pay a submit. ' \
+        name: 'Nerys', title: 'Alraune Witch', tag: nil,
+        blurb: 'An Alraune who practices as a witch. She sells lust magic at a staggering price. Her books do not wound. ' \
+               'They stack a willingness to be satisfied. Her vestments soften lust, ease a kneel, and pay a submit. ' \
                'Legendaries wait on her special tab.',
-        intro: '_Roots in the floor, briar at her wrists, a robe open on purpose. The Alraune Witch looks up ' \
-               'from a book that is breathing. "Steel is Berry\'s habit. I sell the other road. Pay what it ' \
-               'costs, then kneel pretty."_'
+        intro: '_Roots in the floor, briar at her wrists, petal-pale skin, a robe open on purpose. Nerys looks up ' \
+               'from a book that is breathing. "Alraune is what I am. Witch is the work. Steel is Berry\'s habit. ' \
+               'I sell the other road. Pay what it costs, then kneel pretty."_'
       }
     }.freeze
 
@@ -116,6 +116,9 @@ module Engine
                 'The land does not honour yesterday\'s dreams, and neither do I."' }
       ],
       'alraune' => [
+        { key: 'what_she_is', label: 'What she is',
+          text: '"Alraune is the species. Witch is the trade." The roots under her shift, pleased to be named ' \
+                'properly. "I am not a flower that learned a trick. I am an Alraune, and I keep a witch\'s counter."' },
         { key: 'the_books', label: 'Her books',
           text: '"A blade ends a fight by emptying a body. My books end it by emptying a refusal." She turns ' \
                 'a page that sighs. "Each cast stacks. The foe grows easier to satisfy. You will not kill ' \
@@ -443,7 +446,7 @@ module Engine
                  "he wears the Original at the counter from now on. Across the tower, in a rundown room " \
                  "with a kettle and strong opinions, Madame Vex has put her sign back up — her fees are " \
                  "doubled now, and she will tell you exactly whose rent is responsible.\n" \
-                 "The Alraune Witch has set out **Covar's Seam Ripper** on her legendary tab — a living " \
+                 "Nerys has set out **Covar's Seam Ripper** on her legendary tab — a living " \
                  "tailor's blade she will sell only to the delver who put the dress on him.\n" \
                  '_Kept, for the shelf: a spare button off the restored Original._' }
     end

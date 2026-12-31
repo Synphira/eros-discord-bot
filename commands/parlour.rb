@@ -82,7 +82,7 @@ module Commands
         end
 
         attach_story(c, player, event.user.id)
-        c.text_display(content: '_Legendary pieces are sold by the Alraune Witch, on her legendary tab, once the story that earned them is finished._')
+        c.text_display(content: '_Legendary pieces are sold by the Nerys, on her legendary tab, once the story that earned them is finished._')
 
         c.row do |row|
           row.button(label: '🍓 Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
@@ -184,7 +184,7 @@ module Commands
 
       item_id = event.custom_id[/\Aeros:parlour:legend:(\d+):\d+\z/, 1]
       item = ::Equipment[item_id.to_i]
-      Commands::Parlour.show(event, notice: 'Legendary pieces are sold by the Alraune Witch, on her legendary tab.')
+      Commands::Parlour.show(event, notice: 'Legendary pieces are sold by the Nerys, on her legendary tab.')
     end
 
     button(custom_id: /^eros:parlour:view:\d+$/) do |event|

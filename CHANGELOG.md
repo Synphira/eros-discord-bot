@@ -15,7 +15,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Added
 
-- The Alraune Witch is a fifth resident. She sells costly spell books and slutty caster vestments. A spell book deals no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Her vestments soften lust, raise satisfy chance, and pay a submit.
+- **Nerys** is a fifth resident. She is an Alraune who practices as a witch. She sells costly spell books and slutty caster vestments. A spell book deals no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Her vestments soften lust, raise satisfy chance, and pay a submit.
 - Every legendary piece is sold from her legendary tab after the story that earns it: Covar's Seam Ripper, The Returned Needle, Vow of the Second Wedding, and Listener's Mantle. Syn, Vex, and Covar no longer sell those pieces. Covar still lets you call the Seam Ripper back for free once you own it.
 - Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.
 - Knight plate hits harder, and the full Knight set now also softens lust. Berry sells a ward charm for each monster type.

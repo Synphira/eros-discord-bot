@@ -171,7 +171,7 @@ module Engine
         ][deep]
       when 'alraune'
         [
-          '_The Alraune Witch closes the breathing book. "Syn is gone. I will not sell you a kneel while the parlour is empty."_',
+          '_Nerys closes the breathing book. "Syn is gone. I will not sell you a kneel while the parlour is empty."_',
           '_Briar tightens at her wrists. "The shelf stays shut. Come back when she is free, or do not come back to buy."_',
           '_She will not open the legendary tab. "At this depth I have nothing to sell the delver who left her there."_'
         ][deep]

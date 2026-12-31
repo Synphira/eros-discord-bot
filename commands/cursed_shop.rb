@@ -332,7 +332,7 @@ module Commands
       end
 
       show(event, player, category: 'weapon', page: 0,
-                         notice: 'The Alraune Witch sells that blade from her legendary tab.')
+                         notice: 'Nerys sells that blade from her legendary tab.')
     end
 
     def take(event, equipment_id, category: 'weapon', page: 0)
