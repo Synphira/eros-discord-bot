@@ -53,11 +53,23 @@ module Engine
     Encounter = Struct.new(
       :name, :type, :type_name, :color, :strength, :agility, :lust_damage, :hp, :max_hp,
       :special, :enraged, :is_boss, :elite, :relic, :roaming, :gender,
+      :phase, :satisfaction, :negation_used, :pliant, :tangled, :gaze_averted, :base_name,
       :miniboss, :miniboss_key, :satisfy_mod, :no_satisfy, :dodge, :heal,
       :hits_needed, :opening, :hits_landed, :submits, :court, :partners,
       :practice,
       keyword_init: true
     )
+
+    def self.encounter_value(enc, key)
+      return nil if enc.nil?
+      return enc[key] || enc[key.to_s] if enc.is_a?(Hash)
+      return enc[key] if enc.respond_to?(:members) && enc.members.include?(key.to_sym)
+      return enc[key] if enc.respond_to?(:[]) && !enc.is_a?(Struct)
+
+      nil
+    rescue NameError
+      nil
+    end
 
     def self.start_encounter(player, monster: nil)
       new(player).start_encounter(monster: monster)
@@ -110,9 +122,9 @@ module Engine
         roaming: h[:roaming] || h['roaming'],
         gender: h[:gender] || h['gender'],
         phase: h[:phase] || h['phase'],
-        satisfaction: (h[:satisfaction] || h['satisfaction']).to_i,
-        negation_used: h[:negation_used] || h['negation_used'],
-        pliant: (h[:pliant] || h['pliant']).to_f,
+        satisfaction: (encounter_value(encounter, :satisfaction) || h[:satisfaction] || h['satisfaction']).to_i,
+        negation_used: encounter_value(encounter, :negation_used) || h[:negation_used] || h['negation_used'],
+        pliant: (encounter_value(encounter, :pliant) || h[:pliant] || h['pliant']).to_f,
         tangled: h[:tangled] || h['tangled'],
         gaze_averted: h[:gaze_averted] || h['gaze_averted'],
         base_name: h[:base_name] || h['base_name'],
@@ -205,6 +217,7 @@ module Engine
       encounter.agility = snapshot[:agility]
       encounter.strength = snapshot[:strength]
       encounter.lust_damage = snapshot[:lust_damage]
+      encounter.pliant = snapshot[:pliant]
       @player.store_encounter!(snapshot)
       message = build_start_message(encounter)
       if snapshot[:tangled]
@@ -929,19 +942,20 @@ module Engine
     def monster_satisfy_chance(enc = {})
       # Submission still helps, but with diminishing returns, and each new
       # cycle makes the tower's creatures harder to please.
+      type = self.class.encounter_value(enc, :type)
       chance = 0.15 + (@player.effective_submission * 0.055) + @player.curse_effect_sum('satisfy_bonus') +
-               enc[:pliant].to_f + Engine::Elites.satisfy_bonus(enc) +
+               self.class.encounter_value(enc, :pliant).to_f + Engine::Elites.satisfy_bonus(enc) +
                Engine::ThreatCalculator.satisfy_bonus(@player)
-      chance += 0.08 if Engine::TransformationSystem.resonance?(@player, enc[:type])
+      chance += 0.08 if Engine::TransformationSystem.resonance?(@player, type)
       chance -= 0.05 * (@player.current_cycle.to_i - 1)
-      chance -= 0.05 if enc[:is_boss]
-      chance -= Engine::MonsterTypes.trait(enc[:type])&.fetch(:satisfy_penalty, 0).to_f
+      chance -= 0.05 if self.class.encounter_value(enc, :is_boss)
+      chance -= Engine::MonsterTypes.trait(type)&.fetch(:satisfy_penalty, 0).to_f
       cap = (0.70 - (0.02 * (@player.current_cycle.to_i - 1))).clamp(0.40, 0.70)
       chance = chance.clamp(0.05, cap)
       chance = Engine::Minibosses.satisfy_chance(enc, chance)
       chance = 1.0 if Engine::Dev.debug?(@player)
       chance = 0.0 if eros_wrath_fight?(enc)
-      chance = 0.0 if enc[:no_satisfy]
+      chance = 0.0 if self.class.encounter_value(enc, :no_satisfy)
       chance = Engine::HardMode.satisfy_chance(@player, chance) if defined?(Engine::HardMode) && !Engine::Dev.debug?(@player)
       chance
     end

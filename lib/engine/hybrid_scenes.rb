@@ -13,77 +13,271 @@ module Engine
       vagina: /\b(pussy|cunt|clit|folds|vagina)\b/i,
       breasts: /\b(breast|breasts|nipple|nipples|chest|milk|lactat\w*)\b/i,
       anus: /\b(ass|anus|rim|hole)\b/i,
-      body: /\b(body|skin|hips|thighs|tail|ears|horns|wings|fur|scales|belly)\b/i
+      body: /\b(body|skin|hips|thighs|tail|ears|horns|wings|fur|scales|belly|nose|paws?|claws?|fangs?|hair)\b/i
     }.freeze
 
-    SEX = /\b(cock|pussy|cunt|clit|fuck|fucks|fucking|cum|cums|knot|ass|breasts?|nipples?|submit|ride|riding|mouth|milked|milking)\b/i
+    SEX = /\b(cock|pussy|cunt|clit|fuck|fucks|fucking|cum|cums|knot|ass|breasts?|nipples?|submit|ride|riding|mouth|milked|milking|thrust|thrusts)\b/i
 
     # Extra scene traits that belong to a form even when the look list
     # does not spell them out. Puppy knots only show if the delver has a cock.
     EXTRA = {
-      'puppy' => { penis: ['knotted cock'] },
-      'hucow' => { breasts: ['heavier breasts', 'lactating'] },
-      'lamia' => { body: ['scaled hips', 'long serpent tail'] },
-      'bunny' => { body: ['powder-soft fur along the hips', 'cotton tail'] },
-      'centaur' => { body: ['sleek equine lower body'] },
-      'pig' => { body: ['plush belly'] }
+      'kitten' => { body: ['slit pupils', 'soft pawpads'] },
+      'puppy' => { penis: ['knotted cock'], body: ['warm fur', 'eager pant'] },
+      'hucow' => { breasts: ['heavier breasts', 'lactating'], body: ['wet cow nose'] },
+      'harpy' => { body: ['downy chest feathers'] },
+      'slimekin' => { body: ['cool gel skin'] },
+      'succubus' => { body: ['spade-tipped tail'] },
+      'incubus' => { body: ['spade-tipped tail'] },
+      'imp' => { body: ['barbed tail'] },
+      'dryad' => { body: ['sap-sweet scent'] },
+      'alraune' => { body: ['nectar-damp petals'] },
+      'living_doll' => { body: ['painted blush'] },
+      'furniture' => { body: ['polished grain'] },
+      'vampire' => { body: ['cool undead skin'] },
+      'ghost' => { body: ['faint grave-chill'] },
+      'latexdoll' => { body: ['painted latex shine'] },
+      'rubberslime' => { body: ['tacky stretch'] },
+      'angel' => { body: ['warm halo-light'] },
+      'eldritch_bride' => { body: ['slick suckers'] },
+      'weaver' => { body: ['silk-wet fingertips'] },
+      'lamia' => { body: ['scaled hips', 'long serpent tail', 'forked tongue'] },
+      'kitsune' => { body: ['foxfire at the tails'] },
+      'hoard_dragon' => { body: ['warm scales'] },
+      'gargoyle' => { body: ['cool stone hide'] },
+      'mycelian' => { body: ['sweet spore haze'] },
+      'centaur' => { body: ['sleek equine lower body', 'glossy tail'] },
+      'siren' => { body: ['salt-wet scales'] },
+      'minotaur' => { body: ['hot bovine breath'] },
+      'clockwork_maid' => { body: ['warm brass joints'] },
+      'porcelain_muse' => { body: ['cool glaze'] },
+      'bone_marionette' => { body: ['clicking joints'] },
+      'syn_fae' => { body: ['inked parlour skin'] },
+      'pig' => { body: ['plush belly', 'wet snout'] },
+      'bunny' => { body: ['powder-soft fur along the hips', 'cotton tail', 'twitching nose'] },
+      'jellyfish' => { body: ['cool trailing fronds'] },
+      'oni' => { body: ['hot crimson skin'] },
+      'gorgon' => { body: ['hissing serpent hair'] }
     }.freeze
 
     SEX_BEATS = {
-      'kitten' => 'Your cat ears flatten and your cat tail lashes while this body is used.',
-      'puppy' => 'Your floppy ears bounce and your wagging tail will not stay still.',
-      'hucow' => 'Your cow tail flicks and your small horns tip with every pull.',
-      'harpy' => 'Your feathered wings twitch and your clawed feet scrape the floor.',
-      'slimekin' => 'Your semi-translucent skin ripples and your amorphous limbs lose their shape around the touch.',
-      'succubus' => 'Your small wings shiver and your tail curls while the hunger answers.',
-      'incubus' => 'Your small wings flex and your small horns catch the light while you take it.',
-      'imp' => 'Your wings flick and your tail lashes, small stature writhing into the use.',
-      'dryad' => 'Your bark skin warms and the leaves in hair tremble.',
-      'alraune' => 'Your petal-like skin flushes and your vine hair reaches for more.',
-      'living_doll' => 'Your porcelain skin clicks at the joints and your glass eyes stay open.',
-      'furniture' => 'Your wood-like skin takes the use the way a made thing takes weight.',
-      'vampire' => 'Your fangs show and your red eyes stay locked while your pale skin heats.',
-      'ghost' => 'Your translucent body flickers and your cold touch still answers.',
-      'latexdoll' => 'Your rubber skin shines and your seamless body takes every mark.',
-      'rubberslime' => 'Your shiny translucent skin stretches and your amorphous shape gives around the touch.',
-      'angel' => 'Your feathered wings flare and your soft halo shakes while the light fails to keep you clean.',
-      'eldritch_bride' => 'Your tentacle hair reaches and your suckered fingertips clutch while the second shadow watches.',
-      'weaver' => 'Your eight dark eyes stay open and silk still clings to your fingertips.',
-      'lamia' => 'Your long serpent tail coils and your scaled hips roll into the use.',
-      'kitsune' => 'Your fox ears pin back and your three flourishing tails wrap around the body being used.',
-      'hoard_dragon' => 'Your curved horns tip and your scaled forearms clutch while smoke leaves your breath.',
-      'gargoyle' => 'Your smooth stone skin takes the touch and your small folded wings twitch.',
-      'mycelian' => 'Your mushroom-cap hair sheds a sweet haze and your spore-dusted skin glows.',
-      'centaur' => 'Your glossy tail lashes while your sleek equine lower body takes the use.',
-      'siren' => 'Your iridescent scale flecks flash and your hair that moves like water clings while the song breaks.',
-      'minotaur' => 'Your broad curved horns lower and the gold nose ring tugs while the heavy body is used.',
-      'clockwork_maid' => 'The brass key at your back keeps turning and your porcelain-smooth joints tick through the use.',
-      'porcelain_muse' => 'Your glazed porcelain skin takes the touch and the gold-healed cracks catch the light.',
-      'bone_marionette' => 'The strings at your joints jerk and your painted smile stays while the body is used.',
-      'syn_fae' => 'Your drooping smoked-glass black wings sag and your platinum hair falls into your face.',
-      'pig' => 'Your curly tail wags and your soft floppy ears flop while the plush belly is used.',
-      'bunny' => 'Your long ears tremble and your cotton tail pops while powder-soft fur along the hips is used.',
-      'jellyfish' => 'Your soft bell-dome crown pulses and your trailing oral arms glow faintly against the touch.',
-      'oni' => 'Your short thick horns dip and your tusks show while the crimson skin heats.',
-      'gorgon' => 'Your living serpent hair hisses and your slit-pupil eyes stay open.'
+      'kitten' => [
+        'Your cat ears flatten as the use goes on.',
+        'Your cat tail lashes once against the floor.',
+        'A rough purr catches in your throat.',
+        'Your slit pupils blow wide.',
+        'Soft pawpads flex and curl.'
+      ],
+      'puppy' => [
+        'Your floppy ears bounce with every push.',
+        'Your wagging tail thumps the stone, helpless and eager.',
+        'Your keen nose fills with the smell of the body using you.',
+        'Padded palms scrabble for purchase.',
+        'Your knot throbs, shameless and full.'
+      ],
+      'hucow' => [
+        'Your cow tail flicks while milk beads at your heavier breasts.',
+        'Your small horns tip with every pull.',
+        'Warm milk runs down the curve of your chest.',
+        'Your wet cow nose flares at the heat.'
+      ],
+      'harpy' => [
+        'Your feathered wings twitch and half-spread.',
+        'Clawed feet scrape the floor for balance.',
+        'Downy chest feathers lift with your breath.'
+      ],
+      'slimekin' => [
+        'Your semi-translucent skin ripples around the touch.',
+        'Amorphous limbs lose their shape and cling.',
+        'Cool gel skin takes every mark and slowly forgets it.'
+      ],
+      'succubus' => [
+        'Your small wings shiver.',
+        'Your spade-tipped tail curls around the nearest limb.',
+        'Supernatural beauty only makes the hunger look sweeter.'
+      ],
+      'incubus' => [
+        'Your small wings flex.',
+        'Your small horns catch the light while you take it.',
+        'Supernatural charm makes the surrender look invited.'
+      ],
+      'imp' => [
+        'Your wings flick.',
+        'Your barbed tail lashes.',
+        'Small stature writhes into the use.'
+      ],
+      'dryad' => [
+        'Your bark skin warms.',
+        'Leaves in your hair tremble.',
+        'Root-like feet dig into the stone.',
+        'A sap-sweet scent rises off you.'
+      ],
+      'alraune' => [
+        'Your petal-like skin flushes.',
+        'Vine hair reaches for more.',
+        'Sweet scent thickens in the air.',
+        'Nectar-damp petals cling to the touch.'
+      ],
+      'living_doll' => [
+        'Your porcelain skin clicks at the joints.',
+        'Glass eyes stay open.',
+        'Painted blush never quite hides the heat.'
+      ],
+      'furniture' => [
+        'Your wood-like skin takes the use the way a made thing takes weight.',
+        'Your functional shape holds still and lets it happen.',
+        'Polished grain warms under the hands on you.'
+      ],
+      'vampire' => [
+        'Your fangs show.',
+        'Red eyes stay locked while pale skin heats.',
+        'Cool undead skin drinks the warmth of the body on you.'
+      ],
+      'ghost' => [
+        'Your translucent body flickers.',
+        'Cold touch still answers.',
+        'You float a little higher, then sink back into the use.'
+      ],
+      'latexdoll' => [
+        'Rubber skin shines.',
+        'Your seamless body takes every mark.',
+        'The featureless face still somehow looks wrecked.'
+      ],
+      'rubberslime' => [
+        'Shiny translucent skin stretches.',
+        'Your amorphous shape gives around the touch.',
+        'Tacky stretch clings and then slowly lets go.'
+      ],
+      'angel' => [
+        'Feathered wings flare.',
+        'Your soft halo shakes.',
+        'Radiant skin fails to keep you clean.'
+      ],
+      'eldritch_bride' => [
+        'Tentacle hair reaches.',
+        'Suckered fingertips clutch.',
+        'Star-flecked eyes stay open while the second shadow watches.'
+      ],
+      'weaver' => [
+        'Eight dark eyes stay open.',
+        'Silk still clings to your fingertips.',
+        'Chitin-kissed forearms flex and hold.'
+      ],
+      'lamia' => [
+        'Your long serpent tail coils.',
+        'Scaled hips roll into the use.',
+        'A forked tongue tastes the air.',
+        'Heat-sensing gaze tracks every movement.'
+      ],
+      'kitsune' => [
+        'Fox ears pin back.',
+        'Three flourishing tails wrap around the body being used.',
+        'Quick golden eyes go soft and bright.'
+      ],
+      'hoard_dragon' => [
+        'Curved horns tip.',
+        'Scaled forearms clutch.',
+        'Smoke leaves your breath.',
+        'Gem-bright eyes stay greedy even like this.'
+      ],
+      'gargoyle' => [
+        'Smooth stone skin takes the touch.',
+        'Small folded wings twitch.',
+        'Chiseled features hold, then crack into want.'
+      ],
+      'mycelian' => [
+        'Mushroom-cap hair sheds a sweet haze.',
+        'Spore-dusted skin glows.',
+        'Glowing gill patterns pulse with your breath.'
+      ],
+      'centaur' => [
+        'Your glossy tail lashes.',
+        'Sleek equine lower body takes the use.',
+        'Hooves ring once on the stone and then go still.'
+      ],
+      'siren' => [
+        'Iridescent scale flecks flash.',
+        'Hair that moves like water clings.',
+        'The song in your throat breaks into a wet sound.'
+      ],
+      'minotaur' => [
+        'Broad curved horns lower.',
+        'The gold nose ring tugs.',
+        'Corded muscle under soft hide shudders.'
+      ],
+      'clockwork_maid' => [
+        'The brass key at your back keeps turning.',
+        'Porcelain-smooth joints tick through the use.',
+        'The frilled apron is the only modest thing left on you.'
+      ],
+      'porcelain_muse' => [
+        'Glazed porcelain skin takes the touch.',
+        'Painted lashes flutter.',
+        'Fine cracks healed with gold catch the light.'
+      ],
+      'bone_marionette' => [
+        'Strings at your joints jerk.',
+        'Ball-jointed wrists go slack.',
+        'The painted smile stays while the body is used.'
+      ],
+      'syn_fae' => [
+        'Drooping smoked-glass black wings sag.',
+        'Platinum hair falls into your face.',
+        'Heavy-lidded violet eyes stay knowing.',
+        'Inked and pierced skin takes every mark.'
+      ],
+      'pig' => [
+        'Your curly tail wags.',
+        'Soft floppy ears flop.',
+        'The plush belly is used without mercy.',
+        'Your wet snout huffs.'
+      ],
+      'bunny' => [
+        'Long ears tremble.',
+        'Your cotton tail pops.',
+        'Digitigrade calves shake.',
+        'Powder-soft fur along the hips is used.'
+      ],
+      'jellyfish' => [
+        'Your soft bell-dome crown pulses.',
+        'Trailing oral arms glow faintly against the touch.',
+        'Translucent fringe-hair drifts.',
+        'Faint bioluminescence brightens and then gutters.'
+      ],
+      'oni' => [
+        'Short thick horns dip.',
+        'Tusks show while crimson skin heats.',
+        'Iron club calluses scrape the stone.'
+      ],
+      'gorgon' => [
+        'Living serpent hair hisses.',
+        'Slit-pupil eyes stay open.',
+        'Scale-dusted cheekbones flush.',
+        'The gaze that pins goes soft and hungry.'
+      ]
     }.freeze
 
     module_function
 
     def annotate_log!(player, log)
-      Array(log).map! do |entry|
+      used = []
+      entries = Array(log)
+      sexual_log = entries.any? do |entry|
+        text = entry.is_a?(Hash) ? (entry[:scene] || entry['scene']) : entry
+        sex_scene?(text)
+      end
+      entries.map! do |entry|
         if entry.is_a?(Hash)
           key = entry.key?(:scene) ? :scene : (entry.key?('scene') ? 'scene' : nil)
           next entry unless key
 
-          entry.merge(key => annotate(player, entry[key]))
+          entry.merge(key => annotate(player, entry[key], sex: sexual_log, used: used))
         else
-          annotate(player, entry)
+          annotate(player, entry, used: used)
         end
       end
     end
 
-    def annotate(player, text, sex: false)
+    def annotate(player, text, sex: false, used: nil)
       text = text.to_s
       return text if player.nil? || text.empty?
 
@@ -97,26 +291,68 @@ module Engine
 
       traits = traits_for(player, form, mentioned)
       rewritten = traits.empty? ? text : weave(text, traits)
-      sexual ? dress_sex_scene(player, form, rewritten, force: true) : rewritten
+      sexual ? dress_sex_scene(player, form, rewritten, force: true, used: used) : rewritten
     end
 
     def sex_scene?(text)
       text.to_s.match?(SEX)
     end
 
-    def dress_sex_scene(player, form, text, force: false)
+    def dress_sex_scene(player, form, text, force: false, used: nil)
       return text unless force || sex_scene?(text)
-      key = player.active_transformation_key.to_s
-      beat = SEX_BEATS[key]
-      return text if beat.to_s.empty? || text.include?(beat)
-      return text if form_visible?(text, form)
+      return text if form_visible?(text, form, player.active_transformation_key)
 
+      beat = pick_beat(player, text, used)
+      return text if beat.to_s.empty? || text.include?(beat)
+
+      used << beat if used
       "#{text.rstrip} #{beat}"
     end
 
-    def form_visible?(text, form)
+    def pick_beat(player, text, used)
+      key = player.active_transformation_key.to_s
+      pool = Array(SEX_BEATS[key])
+      return nil if pool.empty?
+
+      parts = ChastitySystem.scene_parts(player).map(&:to_s)
+      pool = pool.reject { |beat| beat.match?(/cock|knot/i) } unless parts.include?('penis')
+      pool = pool.reject { |beat| beat.match?(/breast|milk|lactat/i) } unless parts.include?('breasts')
+      return nil if pool.empty?
+
+      used = Array(used)
+      regions = mentioned_regions(text)
+      preferred = pool.select { |beat| beat_fits?(beat, regions) }
+      preferred = pool if preferred.empty?
+      unused = preferred.reject { |beat| used.include?(beat) || text.include?(beat) }
+      unused = pool.reject { |beat| used.include?(beat) || text.include?(beat) } if unused.empty?
+      return unused.first if unused.size == 1
+
+      unused[text.hash.abs % unused.size] unless unused.empty?
+    end
+
+    def beat_fits?(beat, regions)
+      down = beat.to_s.downcase
+      regions.any? do |region|
+        case region
+        when :penis then down.match?(/cock|knot/)
+        when :vagina then down.match?(/pussy|cunt|hips/)
+        when :breasts then down.match?(/breast|milk|chest/)
+        when :anus then down.match?(/tail|hips/)
+        else down.match?(/tail|ears|wings|horns|skin|hair|fur|belly|eyes|nose/)
+        end
+      end
+    end
+
+    def form_visible?(text, form, key = nil)
       down = text.to_s.downcase
-      Array(form[:appearance]).any? do |trait|
+      extras = EXTRA.fetch(key.to_s, {})
+      extras = Array(form[:combo]).each_with_object({}) do |form_key, memo|
+        EXTRA.fetch(form_key.to_s, {}).each do |region, list|
+          memo[region] = (Array(memo[region]) + list).uniq
+        end
+      end if form[:chimera]
+      traits = Array(form[:appearance]) + extras.values.flatten
+      traits.any? do |trait|
         phrase = trait.to_s.downcase.strip
         !phrase.empty? && down.include?(phrase)
       end
@@ -166,6 +402,7 @@ module Engine
       return 'wings' if text.include?('wing')
       return 'skin' if text.include?('skin')
       return 'hair' if text.include?('hair')
+      return 'nose' if text.include?('nose')
       return 'body' if text.include?('body')
 
       nil

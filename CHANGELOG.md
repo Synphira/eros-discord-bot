@@ -50,11 +50,15 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Human hallway arrivals now name the person in front of you. Each human has their own look, a mortal trait line, and a closer that treats them as a person. Women no longer take a man's body in the scene text.
 - Floor moods, Berry contracts, practice bouts, the floor-1 camp, worn-form Talk lines, lore crumbs, and later resident stories read in the same tower voice as the rest of the climb.
 - Bot status lines are in Eros's voice. Off season they still rotate, and the count still appears sometimes. While a season is live, the status locks to that holiday's own line.
-- Trap, event, fight, Nectar shrine, and Covar bed scenes now name the worn hybrid form. If a sex scene never mentions ears, a tail, wings, or skin, it still adds a short beat from that form. A leftover chimera save uses the primary form for those scenes.
+- Trap, event, fight, Nectar shrine, and Covar bed scenes now name the worn hybrid form. If a sex scene never mentions ears, a tail, wings, or skin, it still adds a short beat from that form. Those beats now vary instead of repeating the same line, and each form has a fuller look list for the scenes to use. A leftover chimera save uses the primary form for those scenes.
 - Changing hybrid form drops the previous form's bond, including its chosen buffs. Only the form you are wearing keeps bond progress. Bonded Shape and Five Bonds still count every form that has reached stage 10.
 
 ### Fixed
 
+- Opening Mail from `/equipment` no longer crashes. The Mail tab and the mail page buttons no longer share the same button id.
+- A hallway fight no longer crashes while drawing the satisfy chance. The encounter now carries the pliant bonus the readout was already trying to read.
+- Charming Amulet lists its bonuses once. The inventory was printing +1 Submission and +1 AGI in the description and again on the stats line.
+- Hybrid form scenes no longer paste the same trait line onto every sex scene.
 - Challenge counters now reset when a cycle starts. Kneeling Road, Steel Road, No Escape, Pure, and the styled tower clears no longer stay locked because a delver has not been defeated since an earlier cycle. A clear still scores the cycle that just ended, then the next cycle begins a clean attempt. Saves already on cycle 2 or later start that clean attempt the next time the delver is loaded.
 - Berry's aisle opens again while a matching form is worn. The pieces set aside for that form no longer reuse the same Buy button as the regular shelf.
 - Buying from Nerys returns you to the same counter page you bought from.

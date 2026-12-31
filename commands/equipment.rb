@@ -11,10 +11,21 @@ module Commands
 
     module_function
 
+    def refresh_npc_gear!
+      Engine::NPCSystem::NPC_GEAR.each do |name, tpl|
+        item = ::Equipment.first(name: name)
+        next unless item
+
+        Engine::Treasure.apply_template!(item, tpl)
+        item.save_changes if item.modified?
+      end
+    end
+
     def run(event, view: :equipped, slot: nil, page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
       Engine::ItemRarity.note_owned!(player)
       player.enforce_one_legendary!
+      refresh_npc_gear!
       news = player.check_progress!
       notice = ([notice].compact + news).join("\n")
       notice = nil if notice.to_s.empty?
@@ -34,7 +45,7 @@ module Commands
           mail_n = Engine::Mail.unclaimed_count(player)
           mail_label = mail_n.positive? ? "Mail (#{mail_n})" : 'Mail'
           row.button(label: mail_label, style: view == :mail ? :primary : :secondary,
-                     custom_id: "eros:equip:mail:0:#{event.user.id}")
+                     custom_id: "eros:equip:view:mail:#{event.user.id}")
         end
         c.text_display(content: notice) if notice
         c.separator(divider: true, spacing: :small)
@@ -180,7 +191,7 @@ module Commands
                    custom_id: "eros:equip:mail:#{page - 1}:#{owner_id}",
                    disabled: page <= 0)
         row.button(label: "Page #{page + 1}/#{pages}", style: :secondary,
-                   custom_id: "eros:equip:mail:#{page}:#{owner_id}",
+                   custom_id: "eros:equip:mailpage:#{page}:#{owner_id}",
                    disabled: true)
         row.button(label: 'Next ▶', style: :secondary,
                    custom_id: "eros:equip:mail:#{page + 1}:#{owner_id}",
@@ -286,7 +297,7 @@ module Commands
       end
     end
 
-    button(custom_id: /^eros:equip:view:(equipped|inventory):\d+$/) do |event|
+    button(custom_id: /^eros:equip:view:(equipped|inventory|mail):\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
       view = event.custom_id[/\Aeros:equip:view:(\w+):\d+\z/, 1].to_sym
