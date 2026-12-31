@@ -832,7 +832,8 @@ module Engine
     def format_stat_changes(stats)
       return '_none_' if stats.nil? || stats.empty?
 
-      stats.map { |stat, amount| format_stat(stat.to_s, amount) }.join(', ')
+      stats.reject { |stat, _amount| stat.to_s == 'dev_only' }
+           .map { |stat, amount| format_stat(stat.to_s, amount) }.join(', ')
     end
 
     def format_stat(stat, amount)

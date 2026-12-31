@@ -24,6 +24,8 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 - Off season, the bot status rotates through tower lines and still shows the user and tower count sometimes. During a season it keeps the count and the season line. Friday the 13th still adds its tag.
 - The lore bible in `docs/lore/` and the `docs/lore.md` index are no longer gitignored, so the design lore can be read from the remote repo. Art briefs, generated prompts, and reference images stay local.
+- The hidden Drowned Saint story now opens after **3** talks at the glass, down from 5. The third talk is the one where she asks you to bring Syn. Saves that already sat through three or four of the old talks get that speaking line on the next Talk, and saves that already finished the fifth talk stay where they are.
+- Syn's developer gear now says what each piece does. The set bonus names its numbers: +8% satisfy chance, +3 LP per victory, and +3 LP when you submit. The Syn Fae form's buff says **satisfy chance** instead of seduction chance. That bonus was always the satisfy roll.
 
 ## 1.20 — 2026-12-28
 
