@@ -2,6 +2,8 @@
 
 Tracked in `/achievements`. Many grant a small LP reward and unlock a matching title when noted in-game.
 
+The page total includes secret achievements. Secrets stay unnamed until you earn them, and the page says how many unnamed secrets are still in that total.
+
 ## Categories
 
 ### Challenges
@@ -134,6 +136,15 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Feathered** | Survive the Feather Array through to the last turn 3 times | 40 LP |
 | **Tea Guest** | Finish 3 tea ceremonies | 40 LP |
 | **Wrong Door** | Open a false exit | 30 LP |
+| **Bestiary Hand** | Record 10 different monsters in the bestiary | 40 LP |
+| **Bestiary Shelf** | Record 25 different monsters in the bestiary | 90 LP |
+| **Scene Kept** | Pin a scene to the journal | 20 LP |
+| **Week Kept** | Be in the tower when a weekly goal is cleared | 40 LP |
+| **Season Kept** | Play through a shared season goal | 50 LP |
+| **Contract Hand** | Finish a Berry climb contract | 40 LP |
+| **Contract Regular** | Finish 10 Berry climb contracts | 120 LP |
+| **Practice Hand** | Finish a practice bout | 20 LP |
+| **Camp Begun** | Leave the floor-1 camp and start the next climb | 25 LP |
 
 ### Exploration
 
@@ -159,8 +170,10 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 
 | Name | How to earn | Reward |
 | --- | --- | --- |
-| **Chimera Born** | Retired. Chimera forms are gone | 150 LP |
 | **Shapeshifter** | Unlock 10 hybrid forms | 150 LP |
+| **Bonded Shape** | Raise one form bond to stage 10 | 120 LP |
+| **Five Bonds** | Raise 5 form bonds to stage 10 | 250 LP |
+| **Faced the Weakness** | Defeat or satisfy a monster of your form's weakness | 60 LP |
 | **Walking Menagerie** | Unlock 20 hybrid forms | 300 LP |
 | **The Whole Zoo** | Unlock all 30 hybrid forms | 500 LP |
 | **Shape Collector** | Unlock 15 hybrid forms | 200 LP |

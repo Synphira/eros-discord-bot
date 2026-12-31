@@ -161,6 +161,7 @@ module Engine
       paid = 0
       Player.each do |player|
         player.grant_weekly_goal_lp!(row[:reward].to_i)
+        player.bump_tracker!('weekly_goals_cleared')
         paid += 1
       end
       log << "The weekly goal is cleared. Every delver gains **#{row[:reward]} LP**." if log

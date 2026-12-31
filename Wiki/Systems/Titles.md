@@ -196,3 +196,15 @@ Seasonal titles from holiday achievements stay after the event.
 | **Glitter-Tongued** | Pride Glitter eaten: 8 | You saved the foil glitter and ate it when you wanted — season or not |
 | **Float Favourite** | Pride float / toast events: 3 | You marched. You toasted. Rainbow foil followed |
 | **Afterparty Mess** | pride_excess: 3 | You opted into the excess — and came back painted for more |
+| **Bonded Shape** | forms bonded to stage 10: 1 | You wore one form until the bond reached stage 10 |
+| **Five Bonds** | forms bonded to stage 10: 5 | Five forms stayed with you until the bond reached stage 10 |
+| **Faced the Weakness** | weakness fights cleared: 1 | You beat or satisfied the monster kind your form fears |
+| **Week Kept** | weekly goals cleared: 1 | You were in the tower when a weekly goal was cleared |
+| **Contract Hand** | climb contracts finished: 1 | You finished one of Berry's climb contracts |
+| **Contract Regular** | climb contracts finished: 10 | Berry keeps a pin with your name on it |
+| **Practice Hand** | practice bouts finished: 1 | You finished a practice bout and left with nothing but the lesson |
+| **Season Kept** | season goals kept: 1 | You played through a season goal until the tower marked you |
+| **Bestiary Hand** | monsters recorded: 10 | Ten different monsters have a line in your journal |
+| **Bestiary Shelf** | monsters recorded: 25 | Twenty-five monsters have a line in your journal |
+| **Scene Kept** | scenes pinned: 1 | You pinned a scene to the journal and kept it |
+| **Camp Begun** | camps left: 1 | You left the floor-1 camp and started the next climb |

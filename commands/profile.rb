@@ -86,7 +86,7 @@ module Commands
         )
         c.text_display(
           content: "**Titles** #{target.earned_titles.size}/#{Engine::TitleSystem.visible_titles(target).size} · " \
-                   "**Achievements** #{target.earned_achievements.size}/#{Engine::TitleSystem.visible_achievements(target).size} · " \
+                   "**Achievements** #{target.earned_achievements.size}/#{Engine::TitleSystem.countable_achievements(target).size} · " \
                    "**Hybrid forms** #{target.unlocked_transformations.size}/#{Engine::TransformationSystem.visible(target).size}"
         )
         Engine::Badges.grant_active!(target)
@@ -224,12 +224,14 @@ module Commands
       pages = [(list.size.to_f / ACHIEVEMENTS_PER_PAGE).ceil, 1].max
       page = page.to_i.clamp(0, pages - 1)
       done = player.earned_achievements
-      total = Engine::TitleSystem.visible_achievements(player).size
+      total = Engine::TitleSystem.countable_achievements(player).size
+      secrets = Engine::TitleSystem.unnamed_secrets(player)
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(
           content: "## Achievements — #{player.display_name}\n" \
-                   "_#{done.size}/#{total} unlocked · **#{cats[category]}**_"
+                   "_#{done.size}/#{total} unlocked · **#{cats[category]}**_\n" \
+                   "-# The total includes #{secrets} unnamed secret#{secrets == 1 ? '' : 's'}."
         )
         if category == 'kinks'
           c.text_display(content: '-# Kink achievements only show for themes enabled in `/options`.')

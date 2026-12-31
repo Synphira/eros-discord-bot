@@ -742,10 +742,14 @@ module Engine
     def finish_satisfied!(enc, log)
       if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
         @player.clear_encounter!
+        @player.bump_tracker!('practice_bouts')
         log << '_Practice ends. Nothing was earned, and nothing was lost._'
         return { ok: true, satisfied: true, encounter: enc, log: log }
       end
-      Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :satisfied) if defined?(Engine::TowerLife)
+      if defined?(Engine::TowerLife)
+        Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :satisfied)
+        Engine::TowerLife.note_weakness!(@player, enc[:type], satisfied: true)
+      end
       Engine::TransformationSystem.record_deepen!(@player, log)
       if defined?(Engine::WeeklyGoal)
         Engine::WeeklyGoal.note!(:satisfy, log, type: enc[:type], elite: Engine::Elites.elite?(enc))
@@ -871,11 +875,13 @@ module Engine
     def finish_victory!(enc, log, satisfied: false)
       if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
         @player.clear_encounter!
+        @player.bump_tracker!('practice_bouts')
         log << '_Practice ends. Nothing was earned, and nothing was lost._'
         return { ok: true, victory: true, encounter: enc, log: log }
       end
       if defined?(Engine::TowerLife)
         Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], satisfied ? :satisfied : :killed)
+        Engine::TowerLife.note_weakness!(@player, enc[:type], satisfied: satisfied)
         Engine::TowerLife.note_contract!(@player, :kills, log) unless satisfied
       end
       award_combat_end_bonus!(log)

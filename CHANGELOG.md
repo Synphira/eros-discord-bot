@@ -10,6 +10,8 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Added
 
+- Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp.
+- `/achievements` shows a total that includes secret achievements. Secrets stay unnamed, and the page says how many unnamed secrets are in that total.
 - Climb panels now offer Status, Shop, and Climb beside Explore. Climb repeats the last combat choice. Rest cooldown shows on the status sheet. Defeat and cycle clears print a short ledger.
 - Combat names dodge, satisfy, and form weakness. Status shows the worn form, bond, floor mood, and next unlocks. Form pages list unlock progress and required content options.
 - Inventory sorts by rarity. Shops say what a piece replaces. Codex gains a bestiary, unfinished stories, and a pinned scene.
