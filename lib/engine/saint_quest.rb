@@ -2,15 +2,14 @@
 
 module Engine
   # Hidden story on the Drowned Saint. Not listed on the quest board, and
-  # she is not a Talk person. Glass lines 1–4 are the real copy. Everything
+  # she is not a Talk person. Three glass talks open the story. Everything
   # after the glass is placeholder until it is rewritten.
   module SaintQuest
+    GLASS_TALKS = 3
     GLASS = [
       nil,
-      "Seems she won't talk to you.",
-      'She looks at you from behind the glass.',
-      'She leans against the glass watching you...',
-      'It looks like she might want to talk to you next time...',
+      "Seems she won't talk to you. She only looks at you from behind the glass.",
+      'She leans against the glass watching you. It looks like she might want to talk next time...',
       'She speaks, and the water does not. "Tell the inked one I am sorry I frightened her. ' \
       'Do not use my name. Bring her to the glass, and I will say the rest myself."'
     ].freeze
@@ -213,9 +212,20 @@ module Engine
         player.tracker('saint_warmth').positive?
     end
 
-    def glass_pending?(player)
+    # Saves from the old five-talk glass keep their place. Three or four
+    # talks with the story still closed are treated as ready for the
+    # speaking line, so nobody is left waiting on talks that no longer exist.
+    def glass_step(player)
       step = player.tracker('saint_glass_step')
-      step < 5 && player.tracker('drowned_saint_defeats') > step
+      return step if player.tracker('saint_quest_step').positive? || step < GLASS_TALKS
+      return GLASS_TALKS if step >= 5
+
+      GLASS_TALKS - 1
+    end
+
+    def glass_pending?(player)
+      step = glass_step(player)
+      step < GLASS_TALKS && player.tracker('drowned_saint_defeats') > step
     end
 
     def offer(player, enc, allow_pull:)
@@ -250,7 +260,7 @@ module Engine
       relic = (enc[:relic] || enc['relic']).to_s
       name = Engine::BossFights.canonical_name(enc[:name].to_s)
 
-      if relic == 'drowned_saint' && player.tracker('saint_glass_step') < 5
+      if relic == 'drowned_saint' && glass_step(player) < GLASS_TALKS
         player.bump_tracker!('drowned_saint_defeats')
       end
       if relic == 'drowned_saint' && player.tracker('saint_quest_step') == 4
@@ -372,9 +382,9 @@ module Engine
     def press_glass!(player)
       return 'The tank is shut. She is not looking at you.' unless glass_pending?(player)
 
-      step = player.tracker('saint_glass_step') + 1
+      step = glass_step(player) + 1
       player.set_tracker!('saint_glass_step', step)
-      player.set_tracker!('saint_quest_step', 1) if step == 5
+      player.set_tracker!('saint_quest_step', 1) if step == GLASS_TALKS
       GLASS[step]
     end
 
