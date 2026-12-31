@@ -53,6 +53,8 @@ module Commands
       player.update(lust: 0, defiance: player.defiance + restored)
       bonus = defined?(Engine::LoreLife) ? Engine::LoreLife.rest_bonus(player) : 0
       player.heal_defiance!(bonus) if bonus.positive?
+      pour = defined?(Engine::Legendaries) ? Engine::Legendaries.rest_bonus(player) : 0
+      player.gain_lp!(pour) if pour.positive?
       player.set_tracker!('last_rest_at', now)
       player.set_tracker!('rooms_since_rest', 0)
       player.bump_tracker!('run_rests')

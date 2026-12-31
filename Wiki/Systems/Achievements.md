@@ -40,6 +40,19 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Parlour Downstairs** | Defeat or satisfy Syn when she comes downstairs herself | 200 LP |
 | **Brought Her Back** | Finish the hidden Saint story | 250 LP |
 | **Adored by the New Courts** | Win a fae admirer and an eldritch admirer | 200 LP |
+| **Week Kept** | Be in the tower when a weekly goal is cleared | 40 LP |
+| **Season Kept** | Play through a shared season goal | 50 LP |
+| **Three Seasons Kept** | Keep 3 season goals | 150 LP |
+| **The Open Book** | Finish The Grove Counter and clear the tower without defeating a monster | 120 LP |
+| **The Framed Hinge** | Finish Pip's Frame and be caught by 100 traps | 120 LP |
+| **The Carried Page** | Finish The Blank Wing and buy 15 sketches | 120 LP |
+| **The Unanswered Petal** | Deliver the Queen's note, satisfy the Succubus Queen, and submit 40 times | 140 LP |
+| **The Kept Pour** | Finish Lacta's Frame and be milked 25 times | 120 LP |
+| **The Season Fruit** | Choose Nerys's grove ending and face the Verdant Dryad | 120 LP |
+| **The Corrected Page** | Satisfy the Lich Lord and acquire 15 different curses | 140 LP |
+| **The Borrowed Scent** | Satisfy the Alpha Beast and flee 25 fights | 120 LP |
+| **The Warm Chip** | Hear the First Altar story, draw Eros's attention, and face the First Altar Stone | 140 LP |
+| **The Returned Thread** | Face Eros and finish 3 cycles | 180 LP |
 
 ### Combat
 
@@ -73,6 +86,7 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Depth Scourge** | Defeat 15 eldritch hallway pests | 60 LP |
 | **Clown Hunter** | Defeat 5 clowns | 30 LP |
 | **Clown Scourge** | Defeat 15 clowns | 60 LP |
+| **Practice Hand** | Finish a practice bout | 20 LP |
 
 ### Cursed Shop
 
@@ -122,6 +136,7 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Fifteenfold** | Complete 15 full cycles | 800 LP |
 | **Endless Encore** | Complete 20 full cycles | 1000 LP |
 | **Quarter Century of Sin** | Complete 25 full cycles | 1500 LP |
+| **Camp Begun** | Leave the floor-1 camp and start the next climb | 25 LP |
 
 ### Events
 
@@ -145,15 +160,6 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Feathered** | Survive the Feather Array through to the last turn 3 times | 40 LP |
 | **Tea Guest** | Finish 3 tea ceremonies | 40 LP |
 | **Wrong Door** | Open a false exit | 30 LP |
-| **Bestiary Hand** | Record 10 different monsters in the bestiary | 40 LP |
-| **Bestiary Shelf** | Record 25 different monsters in the bestiary | 90 LP |
-| **Scene Kept** | Pin a scene to the journal | 20 LP |
-| **Week Kept** | Be in the tower when a weekly goal is cleared | 40 LP |
-| **Season Kept** | Play through a shared season goal | 50 LP |
-| **Contract Hand** | Finish a Berry climb contract | 40 LP |
-| **Contract Regular** | Finish 10 Berry climb contracts | 120 LP |
-| **Practice Hand** | Finish a practice bout | 20 LP |
-| **Camp Begun** | Leave the floor-1 camp and start the next climb | 25 LP |
 
 ### Exploration
 
@@ -174,15 +180,20 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Treasure Tracker** | Open 100 treasure chests | 75 LP |
 | **Trap Survivor** | Trigger 50 traps | 50 LP |
 | **Nimble Hands** | Sidestep 25 traps with your agility | 45 LP |
+| **Bestiary Hand** | Record 10 different monsters in the bestiary | 40 LP |
+| **Bestiary Shelf** | Record 25 different monsters in the bestiary | 90 LP |
+| **Scene Kept** | Pin a scene to the journal | 20 LP |
 
 ### Forms
 
 | Name | How to earn | Reward |
 | --- | --- | --- |
-| **Shapeshifter** | Unlock 10 hybrid forms | 150 LP |
+| **Chimera Born** | Fuse two hybrid forms into a chimera | 150 LP |
 | **Bonded Shape** | Raise one form bond to stage 10 | 120 LP |
 | **Five Bonds** | Raise 5 form bonds to stage 10 | 250 LP |
 | **Faced the Weakness** | Defeat or satisfy a monster of your form's weakness | 60 LP |
+| **Weakness Kept** | Satisfy your form's weakness 10 times | 80 LP |
+| **Shapeshifter** | Unlock 10 hybrid forms | 150 LP |
 | **Walking Menagerie** | Unlock 20 hybrid forms | 300 LP |
 | **The Whole Zoo** | Unlock all 30 hybrid forms | 500 LP |
 | **Shape Collector** | Unlock 15 hybrid forms | 200 LP |
@@ -363,6 +374,8 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Hired Help** | Meet Hibiki and Ruby in the halls | 40 LP |
 | **Retrained** | Buy a stance rewrite from Hibiki and Ruby | 50 LP |
 | **Discounted Climb** | Buy 5 discounted levels from Hibiki and Ruby | 80 LP |
+| **Contract Hand** | Finish a Berry climb contract | 40 LP |
+| **Contract Regular** | Finish 10 Berry climb contracts | 120 LP |
 
 ### Submission
 

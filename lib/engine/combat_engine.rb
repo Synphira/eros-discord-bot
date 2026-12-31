@@ -427,6 +427,7 @@ module Engine
       base *= @player.lust_damage_multiplier(monster_type: enc[:type])
       base *= Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
       base *= Engine::Residents.grove_plant_mult(@player, enc[:type]) if defined?(Engine::Residents)
+      base *= Engine::Legendaries.lust_taken_mult(@player, enc[:type]) if defined?(Engine::Legendaries)
       base = base.round
       # Resistance can blunt a lust hit, but never below this fraction of
       # raw strength — deep-cycle delvers still feel the tower's touch.
@@ -442,6 +443,7 @@ module Engine
       chance += 0.10 if Engine::Elites.elite?(enc)
       chance += Engine::MonsterTypes.trait(enc[:type])&.fetch(:curse_bonus, 0).to_f
       chance = [chance, CURSE_CHANCE_CAP].min
+      chance *= Engine::Legendaries.curse_chance_mult(@player) if defined?(Engine::Legendaries)
       defined?(Engine::HardMode) ? Engine::HardMode.curse_chance(@player, chance) : chance
     end
 
@@ -579,6 +581,7 @@ module Engine
       if rand(100) < flee_chance
         log << { scene: MonsterScenes.combat_line(@player, :flee, enc[:name], enc[:type]) }
         log << 'You successfully flee from combat!'
+        @player.bump_tracker!('flees_succeeded')
         :fled
       else
         log << { scene: MonsterScenes.combat_line(@player, :flee_fail, enc[:name], enc[:type]) }
@@ -812,10 +815,16 @@ module Engine
 
     def award_combat_end_bonus!(log)
       bonus = @player.curse_effect_sum('victory_lp_bonus').round
-      return unless bonus.positive?
+      return if bonus.zero?
 
-      @player.gain_lp!(bonus)
-      log << "_Your conditions reward the encounter's end: **+#{bonus} LP**._"
+      if bonus.positive?
+        @player.gain_lp!(bonus)
+        log << "_Your conditions reward the encounter's end: **+#{bonus} LP**._"
+      else
+        lost = [bonus.abs, @player.lp].min
+        @player.spend_lp!(lost, already_priced: true) if lost.positive?
+        log << "_The corrected page takes its due: **−#{lost} LP**._" if lost.positive?
+      end
     end
 
     def finish_satisfied!(enc, log)
@@ -836,6 +845,7 @@ module Engine
       Engine::Altars.gain_attention!(@player, enc[:is_boss] ? 12 : 3, log)
       Engine::Admirers.record_satisfaction!(@player, enc, log)
       award_combat_end_bonus!(log)
+      Engine::Legendaries.note_satisfy!(@player, log) if defined?(Engine::Legendaries)
       roll_curse!(enc, log, CURSE_CHANCE_SATISFIED,
                   "Satisfied, #{foe_name(enc, 'the')} leaves its mark on you")
       if Engine::Elites.elite?(enc)

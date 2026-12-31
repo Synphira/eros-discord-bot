@@ -305,6 +305,7 @@ module Engine
     def price_for(player, item)
       raw = [(item.cost.to_i * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
       raw = [(raw * Engine::TowerLife.shop_discount(player)).round, 1].max if defined?(Engine::TowerLife)
+      raw = [(raw * Engine::Legendaries.shop_price_mult(player)).round, 1].max if defined?(Engine::Legendaries)
       player.lp_price(raw)
     end
 

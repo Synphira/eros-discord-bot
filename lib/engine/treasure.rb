@@ -820,15 +820,23 @@ module Engine
       'damage' => 'damage', 'max_hp' => 'max defiance', 'defiance_regen' => 'defiance per combat round',
       'victory_lp_bonus' => 'LP per victory', 'explore_lp' => 'LP per room explored', 'treasure_lp' => 'LP from chests',
       'hit_lp' => 'LP when a monster gets its hands on you', 'submit_lp_bonus' => 'LP when you submit',
-      'appearance' => 'Appearance'
+      'appearance' => 'Appearance', 'satisfy_heal' => 'defiance after a satisfy',
+      'floor_clear_heal' => 'defiance after a floor', 'floor_clear_lp' => 'LP after a floor',
+      'attention_bonus' => 'Attention', 'sketch_rooms' => 'sketch rooms'
     }.freeze
     PERCENT_LABELS = {
       'flee_bonus' => 'flee chance', 'crit_chance' => 'surprise-hit chance (double damage)',
       'lifesteal' => 'of damage dealt returned as defiance', 'dodge_bonus' => 'dodge chance',
       'satisfy_bonus' => 'satisfy chance', 'trap_avoid_bonus' => 'trap avoidance',
-      'intimidate_chance' => 'chance a monster backs off without touching you'
+      'intimidate_chance' => 'chance a monster backs off without touching you',
+      'curse_chance_mult' => 'curse chance', 'shop_price_mult' => 'shop prices'
     }.freeze
-    FLAG_LABELS = { 'deny_climax' => 'orgasms denied', 'cheat_death' => 'survive defeat (charges per run)' }.freeze
+    FLAG_LABELS = { 'deny_climax' => 'orgasms denied', 'cheat_death' => 'survive defeat (charges per run)',
+                    'mantle_listen' => 'living gear effects +25%, Vex negotiations cost less',
+                    'hinge_spot' => 'first trap each floor shows itself',
+                    'sketch_keep' => 'sketches survive a descent',
+                    'kept_pour' => 'shrine returns more, rest pays LP, lust outside that care +10%',
+                    'season_fruit' => 'plants on floors 16–20 land softer, other foes land harder' }.freeze
     TYPE_NAMES = { 'beast' => 'beasts', 'demon' => 'demons', 'slime' => 'slimes', 'undead' => 'undead',
                    'plant' => 'plants', 'mimic' => 'mimics', 'clown' => 'clowns', 'fae' => 'fae',
                    'eldritch' => 'eldritch things' }.freeze
@@ -854,6 +862,8 @@ module Engine
       when stat == 'spell_cap' then "spell stacks up to #{(amount * 100).round}%"
       when stat == 'lust_resist' then "#{sign.call(-amount)} lust per hit"
       when stat == 'lust_mult' then "#{pct.call(amount - 1)} lust taken"
+      when stat == 'curse_chance_mult' then "#{pct.call(amount - 1)} curse chance"
+      when stat == 'shop_price_mult' then "#{pct.call(amount - 1)} shop prices"
       when stat == 'encounter_rate' then "#{pct.call(amount - 1)} monster rooms"
       when kind == 'thorns' then "#{sign.call(amount)} damage vs #{TYPE_NAMES[type]}"
       when kind == 'lust_mult' then "#{pct.call(amount - 1)} lust from #{TYPE_NAMES[type]}"

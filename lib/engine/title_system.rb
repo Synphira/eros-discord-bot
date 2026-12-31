@@ -267,6 +267,56 @@ module Engine
         requirement: { kneeling_clears: 1 },
         description: 'You cleared the tower without defeating a monster'
       },
+      'open_book_earned' => {
+        name: 'The Open Book',
+        requirement: { alraune_story_done: 1, kneeling_clears: 1 },
+        description: 'You finished The Grove Counter and cleared the tower without defeating a monster'
+      },
+      'framed_hinge_earned' => {
+        name: 'The Framed Hinge',
+        requirement: { pip_frame_done: 1, traps_triggered: 100 },
+        description: 'You finished Pip\'s Frame and were caught by 100 traps'
+      },
+      'carried_page_earned' => {
+        name: 'The Carried Page',
+        requirement: { cartographer_frame_done: 1, sketches_bought: 15 },
+        description: 'You finished The Blank Wing and bought 15 sketches'
+      },
+      'queen_petal_earned' => {
+        name: 'The Unanswered Petal',
+        requirement: { pip_note_delivered: 1, queen_satisfied: 1, submissions: 40 },
+        description: 'You delivered the Queen\'s note, satisfied her, and submitted 40 times'
+      },
+      'kept_pour_earned' => {
+        name: 'The Kept Pour',
+        requirement: { nectar_frame_done: 1, nectar_milkings: 25 },
+        description: 'You finished Lacta\'s Frame and were milked 25 times'
+      },
+      'season_fruit_earned' => {
+        name: 'The Season Fruit',
+        requirement: { grove_ending: 1, dryad_faced: 1 },
+        description: 'You chose the grove and faced the Verdant Dryad'
+      },
+      'corrected_page_earned' => {
+        name: 'The Corrected Page',
+        requirement: { lich_satisfied: 1, curses_acquired: 15 },
+        description: 'You satisfied the Lich Lord and acquired 15 different curses'
+      },
+      'borrowed_scent_earned' => {
+        name: 'The Borrowed Scent',
+        requirement: { alpha_satisfied: 1, flees_succeeded: 25 },
+        description: 'You satisfied the Alpha Beast and fled 25 fights'
+      },
+      'warm_chip_earned' => {
+        name: 'The Warm Chip',
+        requirement: { lore_altar_told: 1, altar_attention: 1, first_altar_faced: 1 },
+        description: 'You heard the First Altar story, drew Eros\'s attention, and faced the First Altar Stone'
+      },
+      'returned_thread_earned' => {
+        name: 'The Returned Thread',
+        requirement: { eros_faced: 1, cycles_completed: 3 },
+        description: 'You faced Eros and finished 3 cycles'
+      },
       'steel_clear' => {
         name: 'Steel Clear',
         requirement: { steel_clears: 1 },
@@ -1327,7 +1377,37 @@ module Engine
       { id: 'camp_begun', category: 'cycles', name: 'Camp Begun', description: 'Leave the floor-1 camp and start the next climb',
         requirement: { camps_left: 1 }, reward: { lp: 25 } },
       { id: 'three_seasons', category: 'challenges', name: 'Three Seasons Kept', description: 'Keep 3 season goals',
-        requirement: { seasons_kept: 3 }, reward: { lp: 150 }, hidden: true }
+        requirement: { seasons_kept: 3 }, reward: { lp: 150 }, hidden: true },
+      { id: 'open_book_earned', category: 'challenges', name: 'The Open Book',
+        description: 'Finish The Grove Counter and clear the tower without defeating a monster',
+        requirement: { alraune_story_done: 1, kneeling_clears: 1 }, reward: { lp: 120 } },
+      { id: 'framed_hinge_earned', category: 'challenges', name: 'The Framed Hinge',
+        description: 'Finish Pip\'s Frame and be caught by 100 traps',
+        requirement: { pip_frame_done: 1, traps_triggered: 100 }, reward: { lp: 120 } },
+      { id: 'carried_page_earned', category: 'challenges', name: 'The Carried Page',
+        description: 'Finish The Blank Wing and buy 15 sketches',
+        requirement: { cartographer_frame_done: 1, sketches_bought: 15 }, reward: { lp: 120 } },
+      { id: 'queen_petal_earned', category: 'challenges', name: 'The Unanswered Petal',
+        description: 'Deliver the Queen\'s note, satisfy the Succubus Queen, and submit 40 times',
+        requirement: { pip_note_delivered: 1, queen_satisfied: 1, submissions: 40 }, reward: { lp: 140 } },
+      { id: 'kept_pour_earned', category: 'challenges', name: 'The Kept Pour',
+        description: 'Finish Lacta\'s Frame and be milked 25 times',
+        requirement: { nectar_frame_done: 1, nectar_milkings: 25 }, reward: { lp: 120 } },
+      { id: 'season_fruit_earned', category: 'challenges', name: 'The Season Fruit',
+        description: 'Choose Nerys\'s grove ending and face the Verdant Dryad',
+        requirement: { grove_ending: 1, dryad_faced: 1 }, reward: { lp: 120 } },
+      { id: 'corrected_page_earned', category: 'challenges', name: 'The Corrected Page',
+        description: 'Satisfy the Lich Lord and acquire 15 different curses',
+        requirement: { lich_satisfied: 1, curses_acquired: 15 }, reward: { lp: 140 } },
+      { id: 'borrowed_scent_earned', category: 'challenges', name: 'The Borrowed Scent',
+        description: 'Satisfy the Alpha Beast and flee 25 fights',
+        requirement: { alpha_satisfied: 1, flees_succeeded: 25 }, reward: { lp: 120 } },
+      { id: 'warm_chip_earned', category: 'challenges', name: 'The Warm Chip',
+        description: 'Hear the First Altar story, draw Eros\'s attention, and face the First Altar Stone',
+        requirement: { lore_altar_told: 1, altar_attention: 1, first_altar_faced: 1 }, reward: { lp: 140 } },
+      { id: 'returned_thread_earned', category: 'challenges', name: 'The Returned Thread',
+        description: 'Face Eros and finish 3 cycles',
+        requirement: { eros_faced: 1, cycles_completed: 3 }, reward: { lp: 180 } }
     ].concat(KINK_ACHIEVEMENTS).freeze
 
     TRACKER_LABELS = {
@@ -1469,6 +1549,23 @@ module Engine
       tentacle_pit_survived: 'tentacle pits survived',
       glory_hole_encounters: 'glory hole uses',
       traps_triggered: 'traps triggered',
+      sketches_bought: 'sketches bought',
+      flees_succeeded: 'fights fled',
+      nectar_milkings: 'times milked',
+      alraune_story_done: 'Grove Counter finished',
+      pip_frame_done: 'Pip\'s Frame finished',
+      cartographer_frame_done: 'Blank Wing finished',
+      nectar_frame_done: 'Lacta\'s Frame finished',
+      pip_note_delivered: 'Queen\'s note delivered',
+      queen_satisfied: 'Succubus Queen satisfied',
+      lich_satisfied: 'Lich Lord satisfied',
+      alpha_satisfied: 'Alpha Beast satisfied',
+      dryad_faced: 'Verdant Dryad faced',
+      eros_faced: 'Eros faced',
+      grove_ending: 'grove ending chosen',
+      first_altar_faced: 'First Altar Stone faced',
+      altar_attention: 'Eros\'s attention drawn',
+      lore_altar_told: 'First Altar story heard',
       traps_avoided: 'traps avoided',
       events_escaped: 'events escaped early',
       dildo_traps_encountered: 'dildo traps sprung',

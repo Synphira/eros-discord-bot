@@ -46,6 +46,33 @@ Seasonal titles from holiday achievements stay after the event.
 | **Clicker-Trained** | stance rewrites bought: 1 | You paid Hibiki to rewrite your stance, and Ruby held still so you could watch |
 | **Feathered** | Feather Arrays survived: 3 | You lasted the Feather Array through to the last turn, more than once |
 | **Tea Guest** | tea ceremonies finished: 3 | You sat for the tower tea until the cup started pouring back |
+| **Bonded Shape** | forms bonded to stage 10: 1 | You wore one form until the bond reached stage 10 |
+| **Faced the Weakness** | weakness fights cleared: 1 | You beat or satisfied the monster kind your form fears |
+| **Week Kept** | weekly goals cleared: 1 | You were in the tower when a weekly goal was cleared |
+| **Contract Hand** | climb contracts finished: 1 | You finished one of Berry's climb contracts |
+| **Practice Hand** | practice bouts finished: 1 | You finished a practice bout and left with nothing but the lesson |
+| **Season Kept** | season goals kept: 1 | You played through a season goal until the tower marked you |
+| **Bestiary Hand** | monsters recorded: 10 | Ten different monsters have a line in your journal |
+| **Scene Kept** | scenes pinned: 1 | You pinned a scene to the journal and kept it |
+| **Camp Begun** | camps left: 1 | You left the floor-1 camp and started the next climb |
+| **Five Bonds** | forms bonded to stage 10: 5 | Five forms stayed with you until the bond reached stage 10 |
+| **Contract Regular** | climb contracts finished: 10 | Berry keeps a pin with your name on it |
+| **Bestiary Shelf** | monsters recorded: 25 | Twenty-five monsters have a line in your journal |
+| **Kneeling Clear** | tower clears with no defeats: 1 | You cleared the tower without defeating a monster |
+| **The Open Book** | Grove Counter finished: 1; tower clears with no defeats: 1 | You finished The Grove Counter and cleared the tower without defeating a monster |
+| **The Framed Hinge** | Pip\: 1; traps triggered: 100 | You finished Pip's Frame and were caught by 100 traps |
+| **The Carried Page** | Blank Wing finished: 1; sketches bought: 15 | You finished The Blank Wing and bought 15 sketches |
+| **The Unanswered Petal** | Queen\: 1; Succubus Queen satisfied: 1; submissions: 40 | You delivered the Queen's note, satisfied her, and submitted 40 times |
+| **The Kept Pour** | Lacta\: 1; times milked: 25 | You finished Lacta's Frame and were milked 25 times |
+| **The Season Fruit** | grove ending chosen: 1; Verdant Dryad faced: 1 | You chose the grove and faced the Verdant Dryad |
+| **The Corrected Page** | Lich Lord satisfied: 1; curses acquired: 15 | You satisfied the Lich Lord and acquired 15 different curses |
+| **The Borrowed Scent** | Alpha Beast satisfied: 1; fights fled: 25 | You satisfied the Alpha Beast and fled 25 fights |
+| **The Warm Chip** | First Altar story heard: 1; Eros\: 1; First Altar Stone faced: 1 | You heard the First Altar story, drew Eros's attention, and faced the First Altar Stone |
+| **The Returned Thread** | Eros faced: 1; cycles completed: 3 | You faced Eros and finished 3 cycles |
+| **Steel Clear** | tower clears with no submissions: 1 | You cleared the tower without submitting |
+| **Restless Clear** | tower clears with no rests: 1 | You cleared the tower without resting |
+| **Human Clear** | tower clears with no form worn: 1 | You cleared the tower in your own skin, with no hybrid form worn |
+| **Burdened Clear** | tower clears with 3 burdens: 1 | You cleared the tower while carrying all 3 burdens |
 | **Royal Consort** | demon royals cleared: 2; succubus submissions: 3; incubus submissions: 3 | You have known both the Succubus Queen and the Incubus King — and their kin |
 | **Pure** | floors cleared this run: 30; submissions this run ≤ 0 | Clear 30 floors in a single run without ever submitting |
 | **Broken** | submissions: 100 | You've completely surrendered to your desires |
@@ -196,15 +223,3 @@ Seasonal titles from holiday achievements stay after the event.
 | **Glitter-Tongued** | Pride Glitter eaten: 8 | You saved the foil glitter and ate it when you wanted — season or not |
 | **Float Favourite** | Pride float / toast events: 3 | You marched. You toasted. Rainbow foil followed |
 | **Afterparty Mess** | pride_excess: 3 | You opted into the excess — and came back painted for more |
-| **Bonded Shape** | forms bonded to stage 10: 1 | You wore one form until the bond reached stage 10 |
-| **Five Bonds** | forms bonded to stage 10: 5 | Five forms stayed with you until the bond reached stage 10 |
-| **Faced the Weakness** | weakness fights cleared: 1 | You beat or satisfied the monster kind your form fears |
-| **Week Kept** | weekly goals cleared: 1 | You were in the tower when a weekly goal was cleared |
-| **Contract Hand** | climb contracts finished: 1 | You finished one of Berry's climb contracts |
-| **Contract Regular** | climb contracts finished: 10 | Berry keeps a pin with your name on it |
-| **Practice Hand** | practice bouts finished: 1 | You finished a practice bout and left with nothing but the lesson |
-| **Season Kept** | season goals kept: 1 | You played through a season goal until the tower marked you |
-| **Bestiary Hand** | monsters recorded: 10 | Ten different monsters have a line in your journal |
-| **Bestiary Shelf** | monsters recorded: 25 | Twenty-five monsters have a line in your journal |
-| **Scene Kept** | scenes pinned: 1 | You pinned a scene to the journal and kept it |
-| **Camp Begun** | camps left: 1 | You left the floor-1 camp and started the next climb |

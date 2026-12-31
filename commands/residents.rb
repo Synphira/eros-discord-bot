@@ -53,7 +53,7 @@ module Commands
       end
     end
 
-    def show(event, id, notice: nil, rack_page: 0, tab: 'spells')
+    def show(event, id, notice: nil, rack_page: 0, tab: 'spells', legend_page: 0)
       player = ErosHelpers.require_player(event) or return
       spec = Engine::Residents.resident(id)
       return hub(event, notice: 'That resident has wandered off.') unless spec
@@ -136,7 +136,7 @@ module Commands
           when 'pip' then pip_services(c, player, owner)
           when 'nectar' then nectar_services(c, player, owner)
           when 'cartographer' then cartographer_services(c, player, owner)
-          when 'alraune' then alraune_counter(c, player, owner, tab: tab)
+          when 'alraune' then alraune_counter(c, player, owner, tab: tab, legend_page: legend_page)
           end
 
           story_block(c, player, id, owner)
@@ -342,7 +342,9 @@ module Commands
       end
     end
 
-    def alraune_counter(c, player, owner, tab: 'spells')
+    LEGEND_PAGE_SIZE = 3
+
+    def alraune_counter(c, player, owner, tab: 'spells', legend_page: 0)
       tab = %w[spells vestments legendaries].include?(tab.to_s) ? tab.to_s : 'spells'
       Engine::Alraune.sync_to_db!
       Engine::Legendaries.sync_to_db!
@@ -368,7 +370,7 @@ module Commands
       end
 
       if tab == 'legendaries'
-        alraune_legendaries(c, player, owner)
+        alraune_legendaries(c, player, owner, page: legend_page)
         return
       end
 
@@ -394,35 +396,65 @@ module Commands
       end
     end
 
-    def alraune_legendaries(c, player, owner)
-      Engine::Legendaries::ITEMS.each do |spec|
-        item = ::Equipment.first(name: spec[:name])
-        next unless item
+    def alraune_legendaries(c, player, owner, page: 0)
+      entries = Engine::Legendaries::ITEMS.map { |spec| { kind: :legend, spec: spec } }
+      entries << { kind: :seam }
+      pages = [(entries.size.to_f / LEGEND_PAGE_SIZE).ceil, 1].max
+      page = page.to_i.clamp(0, pages - 1)
+      slice = entries.slice(page * LEGEND_PAGE_SIZE, LEGEND_PAGE_SIZE) || []
 
-        owned = player.owns_equipment?(item.id)
-        cost = Engine::Legendaries.price(player, spec)
-        mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
-        unlocked = Engine::Legendaries.unlocked?(player, spec)
-        state = if owned
-                  ' _(already owned)_'
-                elsif unlocked
-                  " _(#{cost} LP)_"
-                else
-                  " _(locked — #{Engine::Legendaries.locked_line(spec)})_"
-                end
-        c.section do |section|
-          section.text_display(
-            content: "**#{item.name}**#{state} — _Legendary_\n_#{item.description}_\n#{mods}\n-# One legendary worn at a time."
-          )
-          section.button(
-            label: owned ? 'Owned' : (unlocked ? "Buy #{cost} LP" : 'Locked'),
-            style: owned || !unlocked ? :secondary : :success,
-            custom_id: "eros:resident:alraune:legend:#{item.id}:#{owner}",
-            disabled: owned || !unlocked || player.lp < cost
-          )
+      slice.each do |entry|
+        if entry[:kind] == :seam
+          alraune_seam_ripper(c, player, owner)
+        else
+          alraune_legend_row(c, player, owner, entry[:spec])
         end
       end
 
+      if pages > 1
+        c.row do |row|
+          row.button(label: 'Previous', style: :secondary,
+                     custom_id: "eros:resident:alraune:legendpage:#{page - 1}:#{owner}",
+                     disabled: page <= 0)
+          row.button(label: "Shelf #{page + 1}/#{pages}", style: :secondary,
+                     custom_id: "eros:resident:alraune:legendpage:#{page}:#{owner}",
+                     disabled: true)
+          row.button(label: 'Next', style: :secondary,
+                     custom_id: "eros:resident:alraune:legendpage:#{page + 1}:#{owner}",
+                     disabled: page >= pages - 1)
+        end
+      end
+    end
+
+    def alraune_legend_row(c, player, owner, spec)
+      item = ::Equipment.first(name: spec[:name])
+      return unless item
+
+      owned = player.owns_equipment?(item.id)
+      cost = Engine::Legendaries.price(player, spec)
+      mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+      unlocked = Engine::Legendaries.unlocked?(player, spec)
+      state = if owned
+                ' _(already owned)_'
+              elsif unlocked
+                " _(#{cost} LP)_"
+              else
+                " _(locked — #{Engine::Legendaries.locked_line(spec)})_"
+              end
+      c.section do |section|
+        section.text_display(
+          content: "**#{item.name}**#{state} — _Legendary_\n_#{item.description}_\n#{mods}\n-# One legendary worn at a time."
+        )
+        section.button(
+          label: owned ? 'Owned' : (unlocked ? "Buy #{cost} LP" : 'Locked'),
+          style: owned || !unlocked ? :secondary : :success,
+          custom_id: "eros:resident:alraune:legend:#{item.id}:#{owner}",
+          disabled: owned || !unlocked || player.lp < cost
+        )
+      end
+    end
+
+    def alraune_seam_ripper(c, player, owner)
       item = ::Equipment.first(name: Engine::Treasure::COVAR_SEAM_RIPPER[:name])
       return unless item
 
@@ -685,6 +717,13 @@ module Commands
       player.refresh
       Commands::Residents.show(event, 'alraune', tab: 'legendaries',
                                       notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
+    button(custom_id: /^eros:resident:alraune:legendpage:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      page = event.custom_id[/\Aeros:resident:alraune:legendpage:(\d+):\d+\z/, 1]
+      Commands::Residents.show(event, 'alraune', tab: 'legendaries', legend_page: page.to_i)
     end
 
     button(custom_id: /^eros:resident:alraune:seam:\d+$/) do |event|

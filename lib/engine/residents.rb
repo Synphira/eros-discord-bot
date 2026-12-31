@@ -1171,7 +1171,9 @@ module Engine
 
     def negotiate_cost(player, item)
       base = [Engine::Tower.price(NEGOTIATE_MIN), item.removal_cost.to_i * 2].max
-      vex_restored?(player) ? base * 2 : base
+      base *= 2 if vex_restored?(player)
+      base = (base * 0.75).round if defined?(Engine::Legendaries) && Engine::Legendaries.mantle_listen?(player)
+      [base, 1].max
     end
 
     def negotiate_off!(player, equipment_id)
@@ -1447,10 +1449,12 @@ module Engine
       player.gain_lp!(lp)
       player.gain_lust!(rite[:lust])
       extra_steady = defined?(Engine::LoreLife) ? Engine::LoreLife.shrine_bonus(player) : 0
-      player.heal_defiance!(rite[:defiance] + extra_steady)
+      pour = defined?(Engine::Legendaries) ? Engine::Legendaries.shrine_heal_bonus(player) : 0
+      player.heal_defiance!(rite[:defiance] + extra_steady + pour)
+      floors = rite[:floors] + (defined?(Engine::Legendaries) ? Engine::Legendaries.shrine_floors_bonus(player) : 0)
       Engine::FetishEvents.apply_condition!(
         player,
-        { key: 'milked_dry', name: 'Milked Dry', floors: rite[:floors], effects: rite[:effects] },
+        { key: 'milked_dry', name: 'Milked Dry', floors: floors, effects: rite[:effects] },
         []
       )
       player.bump_tracker!('being_milked_events')
@@ -1483,7 +1487,8 @@ module Engine
     end
 
     def sketch_rooms(player)
-      player.tracker_hash['cartographer_ending'].to_s == 'map' ? 4 : 3
+      base = player.tracker_hash['cartographer_ending'].to_s == 'map' ? 4 : 3
+      base + (defined?(Engine::Legendaries) ? Engine::Legendaries.sketch_room_bonus(player) : 0)
     end
 
     def active_sketch(player)
@@ -1495,11 +1500,13 @@ module Engine
     end
 
     def carry_sketch_on_descent!(player)
-      return unless player.tracker_hash['cartographer_ending'].to_s == 'knock'
+      knock = player.tracker_hash['cartographer_ending'].to_s == 'knock'
+      kept = defined?(Engine::Legendaries) && Engine::Legendaries.keeps_sketch?(player)
+      return unless knock || kept
 
       saved = player.tracker_hash['cartographer_sketch']
       return unless saved.is_a?(Hash)
-      return if saved['carried']
+      return if saved['carried'] && !kept
 
       queue = Array(saved['queue']).map(&:to_s)
       return if queue.empty?
