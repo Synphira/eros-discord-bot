@@ -10,6 +10,11 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Added
 
+- Climb panels now offer Status, Shop, and Climb beside Explore. Climb repeats the last combat choice. Rest cooldown shows on the status sheet. Defeat and cycle clears print a short ledger.
+- Combat names dodge, satisfy, and form weakness. Status shows the worn form, bond, floor mood, and next unlocks. Form pages list unlock progress and required content options.
+- Inventory sorts by rarity. Shops say what a piece replaces. Codex gains a bestiary, unfinished stories, and a pinned scene.
+- Berry climb contracts, practice bouts, floor moods, a floor-1 camp after a clear, resident lines for the worn form, and a shared season goal.
+- `/profile` compares form, title, cycle, and Hard Mode. The weekly board can rank deepest floor this week. `e,e`, `e,s`, and Help → Right now cover the actions people repeat.
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
 
 ### Changed

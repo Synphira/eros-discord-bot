@@ -20,12 +20,13 @@ module Commands
 
       enc = Eros.encounter_for(player)
       unless enc
-        ErosUI.reply_v2(event, ephemeral: true) do |c|
-          c.text_display(content: 'You are not in combat. Use `/explore` or `e,explore` first.')
+        ErosUI.reply_v2(event, ephemeral: true, with_actions: :explore) do |c|
+          c.text_display(content: 'That fight has moved on. You are not in combat now.')
         end
         return
       end
 
+      player.set_tracker!('last_combat_action', action.to_s)
       result = Engine::CombatEngine.act!(player, action, enc)
 
       unless result[:ok]
@@ -90,7 +91,8 @@ module Commands
         c.text_display(
           content: "**#{enc[:name]}** _(#{enc[:type_name]})_ HP `#{enc[:hp]}/#{enc[:max_hp]}` · " \
                    "STR `#{enc[:strength]}` · Your Defiance `#{player.defiance}/#{player.max_defiance}` · " \
-                   "Lust `#{player.lust}`"
+                   "Lust `#{player.lust}`\n" \
+                   "#{Engine::CombatEngine.new(player).combat_readout(enc)}"
         )
       end
     end

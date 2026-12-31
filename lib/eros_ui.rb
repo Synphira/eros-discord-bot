@@ -169,8 +169,11 @@ module ErosUI
     price = Engine::Shop.price_for(player, item)
     price_tag = price < item.cost.to_i ? "#{price} LP _(was #{item.cost})_" : "#{item.cost} LP"
     mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+    worn = player.equipment_for_slot(item.slot)
+    replace = worn && worn.id != item.id ? "\nReplaces **#{worn.name}**." : ''
     content = "**#{item.name}** (#{price_tag})#{tag} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_"
     content += "\n#{mods}" unless mods.to_s.empty? || mods == '_none_'
+    content += replace
 
     container.section do |section|
       section.text_display(content: content)
@@ -300,6 +303,11 @@ module ErosUI
     container.row do |row|
       row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{owner_id}")
       row.button(label: 'Rest', style: :secondary, custom_id: "eros:rest:#{owner_id}")
+      row.button(label: 'Status', style: :secondary, custom_id: "eros:status_path:#{owner_id}")
+      row.button(label: 'Shop', style: :secondary, custom_id: "eros:shop_path:#{owner_id}")
+      row.button(label: 'Climb', style: :success, custom_id: "eros:climb:#{owner_id}")
+    end
+    container.row do |row|
       row.button(label: 'Level Up', style: :success, custom_id: "eros:levelup_menu:#{owner_id}")
       row.button(label: 'Curses', style: :secondary, custom_id: "eros:curses:#{owner_id}")
     end
@@ -602,6 +610,22 @@ module ErosUI
                "**AGI** #{player.effective_agility} _(#{player.agility})_ · " \
                "**RES** #{player.effective_resistance} _(#{player.resistance})_"
     )
+    ready = Commands::Rest.ready_at(player)
+    container.text_display(content: ready > Time.now.to_i ? "-# Rest ready <t:#{ready}:R>." : '-# Rest is ready.')
+    if (form = Engine::TransformationSystem.active(player))
+      key = player.active_transformation_key
+      weak = Engine::TransformationSystem.weakness_for(key)
+      weak_label = Engine::TransformationSystem::MONSTER_LABELS[weak.to_s.to_sym] || weak
+      bond = Engine::TransformationSystem.deepen_stage(player, key)
+      container.text_display(
+        content: "**Form** #{form[:name]} — #{form[:buff_description]}\n" \
+                 "Weak to **#{weak_label}** · Bond **#{bond}**/10" \
+                 "#{Engine::TowerLife.bond_cosmetic(player) ? " · #{Engine::TowerLife.bond_cosmetic(player)}" : ''}"
+      )
+    end
+    container.text_display(content: Engine::TowerLife.floor_mod_line(player))
+    unlocks = Engine::TowerLife.next_unlocks(player)
+    container.text_display(content: "### Next unlocks\n#{unlocks.join("\n")}") if unlocks.any?
     if defined?(Engine::HardMode) && (hard = Engine::HardMode.status_line(player))
       container.text_display(content: hard)
     end
@@ -663,6 +687,10 @@ module ErosUI
     if defined?(Engine::WeeklyGoal) && (goal_line = Engine::WeeklyGoal.status_line)
       container.separator(divider: true, spacing: :small)
       container.text_display(content: goal_line)
+    end
+    if defined?(Engine::TowerLife) && (season_line = Engine::TowerLife.season_goal_line)
+      container.separator(divider: true, spacing: :small)
+      container.text_display(content: season_line)
     end
 
     if Engine::Seasons.friday_13?

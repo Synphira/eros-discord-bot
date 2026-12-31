@@ -61,6 +61,10 @@ module Commands
                  'way, loading tears it off and destroys it at its usual removal price — the cost is ' \
                  'listed on the slot before you commit. Your trophy is never part of an outfit.'
       )
+      container.row do |row|
+        row.button(label: 'Save look', style: :secondary, custom_id: "eros:look:save:#{owner_id}")
+        row.button(label: 'Wear look', style: :primary, custom_id: "eros:look:wear:#{owner_id}")
+      end
       (1..Player::OUTFIT_SLOT_COUNT).each do |slot|
         items = player.saved_outfit(slot)
         cost = items ? player.outfit_swap_cost(slot) : 0
@@ -130,7 +134,8 @@ module Commands
       slots = SLOTS | by_slot.keys
       slot = slot.to_s
       slot = slots.find { |s| by_slot[s]&.any? } unless slots.include?(slot)
-      items = by_slot[slot] || []
+      items = (by_slot[slot] || []).sort_by { |item| [-Engine::ItemRarity.rank(item), item.name.to_s] }
+      container.text_display(content: '-# Sorted by rarity, then name. Slot filter is the menu above.')
       pages = [(items.size.to_f / PAGE_SIZE).ceil, 1].max
       page = page.to_i.clamp(0, pages - 1)
       slice = items.slice(page * PAGE_SIZE, PAGE_SIZE) || []

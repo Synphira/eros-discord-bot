@@ -46,7 +46,31 @@ module Commands
         identity << "**Body:** #{target.gender}"
         form = target.active_transformation_name
         identity << "**Form:** #{form}" if form
+        identity << "**Hard Mode:** on" if defined?(Engine::HardMode) && Engine::HardMode.active?(target)
+        if (bond = Engine::TowerLife.bond_cosmetic(target))
+          identity << "**Bond:** #{bond}"
+        end
+        if (kept = Engine::TowerLife.season_cosmetic(target))
+          identity << "**Season:** #{kept}"
+        end
         c.text_display(content: identity.join("\n"))
+        unless own
+          viewer = Player[event.user.id]
+          if viewer
+            c.text_display(
+              content: "**Compare** — you: #{viewer.active_transformation_name || 'Human'} · " \
+                       "#{viewer.active_title_name || 'no title'} · cycle #{viewer.current_cycle}" \
+                       "#{Engine::HardMode.active?(viewer) ? ' · Hard Mode' : ''}\n" \
+                       "Them: #{form || 'Human'} · #{title || 'no title'} · cycle #{target.current_cycle}" \
+                       "#{Engine::HardMode.active?(target) ? ' · Hard Mode' : ''}"
+            )
+          end
+        end
+        bonded = target.unlocked_transformations.count { |key| Engine::TransformationSystem.deepen_stage(target, key) >= 10 }
+        c.text_display(
+          content: "**Shelves** bonded forms #{bonded} · bosses satisfied #{target.tracker('bosses_satisfied')} · " \
+                   "relics seen #{Array(target.tracker_hash['relic_bosses_seen']).size}"
+        )
         marks = Engine::Marks.profile_line(target)
         c.text_display(content: marks) if marks
         c.separator(divider: true, spacing: :small)
@@ -257,6 +281,16 @@ module Commands
 
     def show_leaderboard(event, stat = nil, page: nil)
       return if ErosHelpers.guard_channel!(event)
+
+      if stat.to_s == 'week'
+        rows = Engine::TowerLife.weekly_floors
+        ErosUI.reply_v2(event, colour: COLOUR) do |c|
+          c.text_display(content: '## This week — deepest floor')
+          lines = rows.each_with_index.map { |row, i| "**#{i + 1}.** #{row[:player].character_name} — floor #{row[:floor]}" }
+          c.text_display(content: lines.empty? ? '_No climbs recorded this week._' : lines.join("\n"))
+        end
+        return
+      end
 
       keys = Engine::ProfileSystem::STATS.keys
       # Paging wraps: Next on the last ranking cycles back to the first.

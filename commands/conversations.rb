@@ -62,6 +62,9 @@ module Commands
         notice = [Engine::Conversations::REVEAL_SCENE, notice].compact.join("\n\n")
       end
 
+      form_bits = [Engine::TowerLife.form_line(player, person), Engine::TowerLife.bond_scene(player, person), Engine::TowerLife.resident_arc(player, person)].compact
+      notice = [form_bits.join("\n"), notice].compact.join("\n\n") unless form_bits.empty?
+
       categories = Engine::Conversations.categories_for(player, person)
       if categories.size == 1
         return show_category(event, person, categories.first[:key], notice: notice)

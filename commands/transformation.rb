@@ -77,7 +77,8 @@ module Commands
             marker = key == active_key ? '**▶**' : '◆'
             "#{marker} **#{t[:name]}** _(#{t[:group]})_ — #{Engine::TransformationSystem.effect_lines(t).join(' · ')}"
           else
-            "◇ #{t[:name]} _(#{t[:group]})_ — _#{Engine::TitleSystem.progress_text(player, t[:requirement])}_"
+            checks = Engine::TowerLife.form_checklist(player, key).join('; ')
+            "◇ #{t[:name]} _(#{t[:group]})_ — _#{checks}_"
           end
         end
         c.text_display(content: lines.empty? ? '_No forms available with your current content options._' : lines.join("\n"))

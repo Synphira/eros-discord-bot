@@ -436,6 +436,7 @@ module Engine
           out[kind] = 0
         else
           scaled = (w * Engine::Seasons.room_weight_mult(kind)).round
+          scaled = Engine::TowerLife.room_weight(@player, kind, scaled) if defined?(Engine::TowerLife)
           out[kind] = [[scaled, 1].max, 90].min
         end
       end

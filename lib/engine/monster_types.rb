@@ -309,6 +309,7 @@ module Engine
           weight *= Engine::Biomes.monster_weight(player, type)
         end
         weight *= Engine::Weekly.monster_weight(type)
+        weight *= Engine::TowerLife.monster_weight(player, type) if player && defined?(Engine::TowerLife)
         # Appearance: the lustier kinds find a provocative — or
         # depraved — looking delver more often. Being seen is a lure.
         weight *= ThreatCalculator.encounter_weight(player, type) if player

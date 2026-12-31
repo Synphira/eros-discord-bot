@@ -49,6 +49,11 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: INTRO)
         c.text_display(content: notice) if notice
+        if (spec = Engine::TowerLife.contract(player))
+          c.text_display(content: "**Climb contract:** #{spec[:name]} — #{player.tracker('climb_contract_progress')}/#{spec[:need]}")
+        else
+          c.text_display(content: '-# Climb contracts: `e,contract demon_kneel`, `deep_twenty`, `eight_falls`, `three_chests`.')
+        end
         c.text_display(
           content: "#{Engine::Quests.board_lines(player).join("\n")}\n" \
                    "-# Quests completed for Berry: **#{Engine::Quests.completed(player)}** · **LP** #{player.lp}"

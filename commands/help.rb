@@ -95,12 +95,27 @@ module Commands
       end.join("\n\n")
     end
 
+    def now_lines(player)
+      return ['Create a delver with `/create`.'] unless player
+      return ['You are in combat. Fight, Flee, or Submit.'] if Eros.encounter_for(player)
+      return ['A scene still has you. Finish it before exploring.'] if player.active_event?
+      return ['Camp is open on floor 1. Talk, shop, or begin the climb.'] if Engine::TowerLife.camp?(player)
+
+      lines = ['Explore the next room.', 'Rest if lust or defiance needs it.', 'Check status, shop, or curses.']
+      lines << 'Burdens can still be changed on floor 1.' if player.current_floor.to_i == 1
+      lines << 'Shops are shut while Syn is gone.' if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      lines
+    end
+
     def run(event, page: 'start', ephemeral: false)
       return if ErosHelpers.guard_channel!(event)
 
       owner = event.user.id
       ErosUI.reply_v2(event, colour: COLOUR, ephemeral: ephemeral) do |c|
-        if page == 'tutorial'
+        if page == 'now'
+          player = Player[event.user.id]
+          c.text_display(content: "## Right now\n#{now_lines(player).join("\n")}")
+        elsif page == 'tutorial'
           c.text_display(content: "## How to Play\n#{TUTORIAL}")
         else
           spec = PAGES.fetch(page)
@@ -118,6 +133,8 @@ module Commands
           end
         end
         c.row do |row|
+          row.button(label: 'Right now', style: :success, custom_id: "eros:help:now:#{owner}",
+                     disabled: page == 'now')
           row.button(label: 'Tutorial', style: :primary, emoji: { name: '📖' }, custom_id: "eros:help:tutorial:#{owner}",
                      disabled: page == 'tutorial')
           row.button(label: 'Support', style: :link, emoji: { name: '💬' }, url: SUPPORT_URL)
@@ -139,6 +156,10 @@ module Commands
 
     button(custom_id: /^eros:help:tutorial:\d+$/) do |event|
       Commands::Help.show_from_component(event, 'tutorial')
+    end
+
+    button(custom_id: /^eros:help:now:\d+$/) do |event|
+      Commands::Help.show_from_component(event, 'now')
     end
 
     application_command(:help) { |event| Commands::Help.run(event) }

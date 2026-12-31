@@ -159,7 +159,7 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 
 | Name | How to earn | Reward |
 | --- | --- | --- |
-| **Chimera Born** | Fuse two hybrid forms into a chimera | 150 LP |
+| **Chimera Born** | Retired. Chimera forms are gone | 150 LP |
 | **Shapeshifter** | Unlock 10 hybrid forms | 150 LP |
 | **Walking Menagerie** | Unlock 20 hybrid forms | 300 LP |
 | **The Whole Zoo** | Unlock all 30 hybrid forms | 500 LP |

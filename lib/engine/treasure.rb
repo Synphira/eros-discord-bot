@@ -615,6 +615,7 @@ module Engine
       sync_to_db!
       level = [player.current_floor, 1].max
       Engine::WeeklyGoal.note!(:chest) if defined?(Engine::WeeklyGoal)
+      Engine::TowerLife.note_contract!(player, :chests) if defined?(Engine::TowerLife)
       lines = ['You pry open the chest and find:']
 
       mimic = rand <= mimic_chance(level) if mimic.nil?
