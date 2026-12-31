@@ -38,6 +38,7 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: intro)
         c.text_display(content: notice) if notice
+        Commands::LoreLife.attach(c, player, 'parlour', event.user.id)
         unless Engine::SaintQuest.syn_gone?(player)
           if (regard = Engine::Regard.line(player, :parlour))
             c.text_display(content: regard)

@@ -96,7 +96,9 @@ class Player < Sequel::Model(:players)
     'a torn corner from the blank wing of Fang\'s map',
     'a dried fruit from the Dryad\'s grove, still sweet',
     'a runaway ring that came home and stayed',
-    'a brass tag from Sister Lacta\'s blessed station'
+    'a brass tag from Sister Lacta\'s blessed station',
+    'a high-shelf tag that kept Needlekin from marking you',
+    'a chip of warmth from the First Altar story'
   ].freeze
 
   def character_story_tracker_key?(key)
@@ -105,6 +107,7 @@ class Player < Sequel::Model(:players)
     return true if k.start_with?('saint_') || k == 'syn_taken' || k == 'drowned_saint_defeats'
     return true if k.match?(/\Aresident_(?:met_)?[a-z]+\z/)
     return true if k.match?(/\Aresident_[a-z]+_(?:step|start)\z/)
+    return true if k.start_with?('lore_')
 
     false
   end
@@ -860,6 +863,7 @@ class Player < Sequel::Model(:players)
     set_tracker!('rooms_floor_stamp', "#{current_cycle}:#{current_floor}")
     set_tracker!('rooms_on_floor', 0)
     Engine::Residents.carry_sketch_on_descent!(self) if defined?(Engine::Residents)
+    Engine::LoreLife.tick_blessing!(self) if defined?(Engine::LoreLife)
     expired
   end
 

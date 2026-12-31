@@ -91,6 +91,7 @@ module Commands
             end
           end
           c.separator(divider: true, spacing: :small)
+          Commands::LoreLife.attach(c, player, 'covar', event.user.id)
           Commands::Residents.story_block(c, player, 'covar', event.user.id)
         end
         c.text_display(

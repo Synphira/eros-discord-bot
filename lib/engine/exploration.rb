@@ -458,6 +458,9 @@ module Engine
       if result && (strip = Engine::Residents.sketch_strip(@player))
         result.message = [result.message, strip].compact.join("\n")
       end
+      if result && defined?(Engine::LoreLife) && (pack = Engine::LoreLife.pack_greeting(@player))
+        result.message = [pack, result.message].compact.join("\n")
+      end
       if result && @departed_admirers&.any?
         goodbyes = @departed_admirers.flat_map do |entry|
           lines = ["_#{Engine::Admirers.farewell_line(entry)}_"]
