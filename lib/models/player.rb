@@ -445,6 +445,10 @@ class Player < Sequel::Model(:players)
     Engine::Tower.cycle_multiplier(current_cycle)
   end
 
+  def lp_cycle_multiplier
+    Engine::Tower.lp_cycle_multiplier(current_cycle)
+  end
+
   def depth_for(cycle, floor)
     ((cycle.to_i - 1) * Engine::Tower::FINAL_BOSS_FLOOR) + [floor.to_i, Engine::Tower::FINAL_BOSS_FLOOR].min
   end
@@ -1181,7 +1185,7 @@ class Player < Sequel::Model(:players)
   LEVEL_DISCOUNT = 0.8
 
   def stat_upgrade_cost(stat)
-    5 + public_send(stat.to_sym).to_i
+    Engine::Tower.price(5 + public_send(stat.to_sym).to_i)
   end
 
   def level_upgrade_cost
@@ -1377,8 +1381,9 @@ class Player < Sequel::Model(:players)
     update(defiance: [[defiance + delta, 0].max, max_defiance].min)
   end
 
-  CURSE_REMOVE_COST = 50
-  CURSE_SUPPRESS_COST = CURSE_REMOVE_COST / 2
+  CURSE_REMOVE_COST = 75
+  CURSE_SUPPRESS_COST = 120
+  CURSE_UNSUPPRESS_COST = 40
 
   def active_curses_ordered
     active_curses.sort_by { |c| [Engine::CurseCatalog.type_for(c.name).to_s, c.name] }
@@ -1497,6 +1502,8 @@ class Player < Sequel::Model(:players)
     message =
       if result[:error] == :insufficient_lp
         "You don't have enough Lust Points! You need #{lp_price(CURSE_SUPPRESS_COST)} LP."
+      elsif result[:error] == :ink_unbound
+        result[:message]
       else
         'That curse is already suppressed.'
       end
@@ -1510,7 +1517,7 @@ class Player < Sequel::Model(:players)
     curse = suppressed_curses.find { |c| c.id.to_i == curse_id.to_i }
     return { ok: false, error: :stale, message: 'That curse is not smothered.' } unless curse
 
-    priced = lp_price(CURSE_SUPPRESS_COST)
+    priced = lp_price(CURSE_UNSUPPRESS_COST)
     unless spend_lp!(priced, already_priced: true)
       return {
         ok: false,
@@ -1558,6 +1565,13 @@ class Player < Sequel::Model(:players)
 
   def suppress_curse!(curse_id, cost:)
     return curse_ledger_locked_result if curse_ledger_locked_result
+    if condition?('ink_unbound')
+      return {
+        ok: false,
+        error: :ink_unbound,
+        message: 'The ink will not hold. **Ink Unbound** keeps every curse awake, and Syn cannot smother one until it wears off.'
+      }
+    end
 
     priced = lp_price(cost)
     return { ok: false, error: :insufficient_lp } unless spend_lp!(priced, already_priced: true)
