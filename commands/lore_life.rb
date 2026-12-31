@@ -6,16 +6,23 @@ module Commands
 
     module_function
 
-    def attach(c, player, place, owner)
+    def attach(c, player, place, owner, quests: false)
       return unless defined?(Engine::LoreLife)
 
       if (line = Engine::LoreLife.maybe_cameo!(player, place))
         c.text_display(content: line)
       end
+      attach_quests(c, player, place, owner) if quests
+    end
 
+    def attach_quests(c, player, place, owner)
+      return unless defined?(Engine::LoreLife)
+
+      shown = false
       Engine::LoreLife.quests_for(place).each_key do |id|
         next unless Engine::LoreLife.quest_available?(player, id) || Engine::LoreLife.quest_done?(player, id)
 
+        shown = true
         spec = Engine::LoreLife::QUESTS[id]
         if Engine::LoreLife.quest_done?(player, id)
           ending = Engine::LoreLife::ENDINGS.dig(id, player.tracker_hash["lore_#{id}_ending"].to_s)
@@ -46,14 +53,15 @@ module Commands
                      custom_id: "eros:lore:claim:#{id}:#{owner}", disabled: !ready)
         end
       end
+      shown
     end
 
     def refresh(event, player, place, notice)
       case place.to_s
-      when 'covar' then Commands::CursedShop.show(event, player, notice: notice)
-      when 'parlour' then Commands::Parlour.show(event, notice: notice)
-      when 'residents' then Commands::Residents.hub(event, notice: notice)
-      when 'nectar', 'pip', 'alraune' then Commands::Residents.show(event, place, notice: notice)
+      when 'covar' then Commands::CursedShop.quests(event, player, notice: notice)
+      when 'parlour' then Commands::Parlour.quests(event, notice: notice)
+      when 'residents' then Commands::Residents.quests(event, notice: notice)
+      when 'nectar', 'pip', 'alraune' then Commands::Residents.show(event, place, notice: notice, view: 'quests')
       else Commands::Shop.menu(event, notice: notice)
       end
     end

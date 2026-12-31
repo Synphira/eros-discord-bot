@@ -39,6 +39,13 @@ module Commands
         c.text_display(content: intro)
         c.text_display(content: notice) if notice
         Commands::LoreLife.attach(c, player, 'parlour', event.user.id)
+        if offers.any? && !Engine::SaintQuest.syn_gone?(player)
+          designs = offers.map do |_key, m|
+            kind = m[:kind] == :tattoo ? 'Tattoo' : 'Piercing'
+            "**#{m[:name]}** — #{kind}, #{m[:place]}\n#{m[:perk]}"
+          end
+          c.text_display(content: "**Designs**\n#{designs.join("\n\n")}")
+        end
         unless Engine::SaintQuest.syn_gone?(player)
           if (regard = Engine::Regard.line(player, :parlour))
             c.text_display(content: regard)
@@ -61,7 +68,7 @@ module Commands
               offers.first(25).each do |key, m|
                 kind = m[:kind] == :tattoo ? 'Tattoo' : 'Piercing'
                 menu.option(label: "#{m[:name]} — #{Engine::Tower.price(m[:cost])} LP"[0, 100], value: key,
-                            description: "#{kind}, #{m[:place]} · #{m[:perk]}"[0, 100])
+                            description: "#{kind} · #{m[:place]}"[0, 100])
               end
             end
           end
@@ -82,7 +89,6 @@ module Commands
           end
         end
 
-        attach_story(c, player, event.user.id)
         c.text_display(content: '_Legendary pieces are sold by the Nerys, on her legendary tab, once the story that earned them is finished._')
 
         c.row do |row|
@@ -92,12 +98,32 @@ module Commands
           else
             row.button(label: 'Talk to Syn', style: :primary, custom_id: "eros:talk:syn:#{event.user.id}")
           end
+          row.button(label: 'Quests', style: :secondary, custom_id: "eros:parlour:quests:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
         end
         if Engine::SaintQuest.needle_ready?(player)
           c.row do |row|
             row.button(label: 'Ask Berry for the needle', style: :danger, custom_id: "eros:saint:needle:#{event.user.id}")
           end
+        end
+      end
+    end
+
+    def quests(event, notice: nil)
+      player = ErosHelpers.require_player(event) or return
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: '## Syn — Quests')
+        c.text_display(content: notice) if notice
+        lore = Commands::LoreLife.attach_quests(c, player, 'parlour', owner)
+        attach_story(c, player, owner)
+        story_open = Engine::Quests.story_offered?(player) || Engine::Quests.story_current(player)
+        unless lore || story_open
+          c.text_display(content: '_No errands from Syn right now._')
+        end
+        c.row do |row|
+          row.button(label: 'Parlour', style: :primary, custom_id: "eros:parlour:view:#{owner}")
+          row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
         end
       end
     end
@@ -163,7 +189,7 @@ module Commands
       next unless player
 
       result = Engine::Quests.accept_story!(player)
-      Commands::Parlour.show(event, notice: result[:message])
+      Commands::Parlour.quests(event, notice: result[:message])
     end
 
     button(custom_id: /^eros:parlour:story_claim:\d+$/) do |event|
@@ -174,7 +200,7 @@ module Commands
 
       result = Engine::Quests.claim_story!(player)
       lines = [result[:message]] + Array(result[:news])
-      Commands::Parlour.show(event, notice: lines.join("\n"))
+      Commands::Parlour.quests(event, notice: lines.join("\n"))
     end
 
     button(custom_id: /^eros:parlour:legend:\d+:\d+$/) do |event|
@@ -186,6 +212,12 @@ module Commands
       item_id = event.custom_id[/\Aeros:parlour:legend:(\d+):\d+\z/, 1]
       item = ::Equipment[item_id.to_i]
       Commands::Parlour.show(event, notice: 'Legendary pieces are sold by the Nerys, on her legendary tab.')
+    end
+
+    button(custom_id: /^eros:parlour:quests:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Parlour.quests(event)
     end
 
     button(custom_id: /^eros:parlour:view:\d+$/) do |event|

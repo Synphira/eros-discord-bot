@@ -41,10 +41,10 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/equipment` | `e,equipment` | Gear, trophy, paged inventory with Equip and Unequip, saved outfits, and Mail with Claim and Claim all |
 | `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear or remove gear. One trophy at a time, and one legendary at a time |
 | `/remove` | `e,remove [item]` | Tear off living gear |
-| `/cursedshop` | `e,cursedshop` | Covar — reclaim living gear |
-| `/parlour` | `e,parlour` | Syn’s marks. While she is gone, marks cannot be added or removed, and the bench does not speak as her |
+| `/cursedshop` | `e,cursedshop` | Covar — reclaim living gear. His **Quests** tab holds his errands |
+| `/parlour` | `e,parlour` | Syn’s marks. Her **Quests** tab holds her errands. While she is gone, marks cannot be added or removed, and the bench does not speak as her |
 | `/quests` | `e,quests` | Berry’s quest board |
-| `/residents` | `e,residents` | Vex, Pip, Sister Nectar, Pale Cartographer, Nerys |
+| `/residents` | `e,residents` | Vex, Pip, Sister Nectar, Pale Cartographer, Nerys. Each has a **Quests** tab |
 
 ## Progress
 

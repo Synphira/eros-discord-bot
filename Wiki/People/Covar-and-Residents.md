@@ -2,13 +2,13 @@
 
 ## Covar Zephyren
 
-Keeper of the **Cursed Shop**. Living gear, free reclaim of pieces you’ve torn off, Talk, and more intimate options if you want them. If the dress restoration ends with him wearing the Original, Nerys sells **Covar's Seam Ripper**. Covar still lets you call it back for free once you own it. After you have heard 5 of his conversations, **The Runaway Rings** opens at his counter. Finishing it lets you tear one living piece free for free, once.
+Keeper of the **Cursed Shop**. Living gear, free reclaim of pieces you’ve torn off, Talk, and more intimate options if you want them. If the dress restoration ends with him wearing the Original, Nerys sells **Covar's Seam Ripper**. Covar still lets you call it back for free once you own it. After you have heard 5 of his conversations, **The Runaway Rings** opens on his **Quests** tab. Finishing it lets you tear one living piece free for free, once.
 
 `/cursedshop`
 
 ## Settled residents
 
-Open `/residents` for their panels, errands, and services.
+Open `/residents` for their panels and services. Each resident has a **Quests** tab for the errands and stories they offer. Shared resident errands sit on the Residents **Quests** tab.
 
 | Name | Title | What they offer |
 | --- | --- | --- |

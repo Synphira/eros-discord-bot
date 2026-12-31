@@ -8,14 +8,14 @@ Open `/shop` for the hub, or jump straight to a counter with the commands below.
 | --- | --- | --- |
 | Gear & potions | Berry | `/shop`, `/buy`, `/sell` |
 | Quest board | Berry | `/quests` |
-| Parlour | Syn | `/parlour` — marks |
+| Parlour | Syn | `/parlour` — marks. Her **Quests** tab holds her errands |
 | Curse ledger | Syn | `/curses` |
 
 You can **Talk** with Syn and Berry from the shop and quest panels (General, Clergy, Residents, Temple — clergy Talk is mainly from boss victory).
 
 ## Covar’s Cursed Shop
 
-**Covar Zephyren** reclaims **living gear**. Torn pieces come back for free. If you already own **Covar's Seam Ripper**, you can call it back here. Nerys sells that blade after the dress is restored onto him. You can Talk with him — or take him to bed. After 5 conversations, his runaway-rings story can earn one free tear-free.
+**Covar Zephyren** reclaims **living gear**. Torn pieces come back for free. If you already own **Covar's Seam Ripper**, you can call it back here. Nerys sells that blade after the dress is restored onto him. You can Talk with him — or take him to bed. His **Quests** tab holds his errands. After 5 conversations, his runaway-rings story can earn one free tear-free.
 
 `/cursedshop`
 
@@ -25,7 +25,7 @@ Wandering trainers, not a counter. From floor 26 they are guaranteed once per cy
 
 ## Residents
 
-`/residents` — settled folk with their own services and errands:
+`/residents` — settled folk with their own services. Each one has a **Quests** tab:
 
 | Resident | Known for |
 | --- | --- |

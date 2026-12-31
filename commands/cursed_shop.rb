@@ -93,7 +93,6 @@ module Commands
           end
           c.separator(divider: true, spacing: :small)
           Commands::LoreLife.attach(c, player, 'covar', event.user.id)
-          Commands::Residents.story_block(c, player, 'covar', event.user.id)
         end
         c.text_display(
           content: "Your Lust Points: **#{player.lp}** · Unlocked **#{unlocked_total}/#{stock_names.size}** · " \
@@ -147,12 +146,40 @@ module Commands
 
         c.row do |row|
           row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Quests', style: :secondary, custom_id: "eros:cshop:quests:#{event.user.id}")
           row.button(label: 'Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
           row.button(label: 'Equipment', style: :secondary, custom_id: "eros:cshop:equipment:#{event.user.id}")
         end
 
         c.text_display(content: '-# Category tabs · Take per piece · Prev/Next')
+      end
+    end
+
+    def quests(event, player = nil, notice: nil)
+      player ||= ErosHelpers.require_player(event) or return
+      return covar_shut(event, player, notice: notice) if shop_closed?(player)
+
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: '## Covar — Quests')
+        c.text_display(content: notice) if notice
+        if Engine::Residents.vex_exiled?(player)
+          c.text_display(content: '_The dress is still unfinished. Restore it from his counter._')
+          c.row do |row|
+            row.button(label: 'Restore the Dress', style: :danger, custom_id: "eros:cshop:dress:#{owner}")
+          end
+        end
+        lore = Commands::LoreLife.attach_quests(c, player, 'covar', owner)
+        Commands::Residents.story_block(c, player, 'covar', owner)
+        has_story = Engine::Residents.chain('covar') || Engine::Residents.followup('covar')
+        unless lore || has_story || Engine::Residents.vex_exiled?(player)
+          c.text_display(content: '_No errands from Covar right now._')
+        end
+        c.row do |row|
+          row.button(label: 'Cursed Shop', style: :primary, custom_id: "eros:cshop:open:#{owner}")
+          row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+        end
       end
     end
 
@@ -413,6 +440,15 @@ module Commands
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::CursedShop.run(event)
+    end
+
+    button(custom_id: /^eros:cshop:quests:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      Commands::CursedShop.quests(event, player)
     end
 
     button(custom_id: /^eros:cshop:cat:(weapon|armor|accessory):\d+$/) do |event|

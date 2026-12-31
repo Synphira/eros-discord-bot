@@ -48,12 +48,34 @@ module Commands
           end
         end
         c.row do |row|
+          unless defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+            row.button(label: 'Quests', style: :primary, custom_id: "eros:residents:quests:#{event.user.id}")
+          end
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
         end
       end
     end
 
-    def show(event, id, notice: nil, rack_page: 0, tab: 'spells', stock_page: 0)
+    def quests(event, notice: nil)
+      player = ErosHelpers.require_player(event) or return
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        return hub(event, notice: notice || Engine::SaintQuest.shop_closed_line)
+      end
+
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: '## Resident Quests')
+        c.text_display(content: notice) if notice
+        shown = Commands::LoreLife.attach_quests(c, player, 'residents', owner)
+        c.text_display(content: '_No shared resident errands are open right now._') unless shown
+        c.row do |row|
+          row.button(label: 'Residents', style: :primary, custom_id: "eros:residents:view:#{owner}")
+          row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+        end
+      end
+    end
+
+    def show(event, id, notice: nil, rack_page: 0, tab: 'spells', stock_page: 0, view: 'visit')
       player = ErosHelpers.require_player(event) or return
       spec = Engine::Residents.resident(id)
       return hub(event, notice: 'That resident has wandered off.') unless spec
@@ -89,6 +111,7 @@ module Commands
       Engine::Residents.mark_met!(player, id)
       owner = event.user.id
       shut = defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return show_quests(event, player, id, spec, notice: notice) if view.to_s == 'quests' && !shut
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## #{spec[:name]} — #{spec[:title]}")
@@ -120,6 +143,7 @@ module Commands
 
         c.row do |row|
           row.button(label: '💬 Talk', style: :primary, custom_id: "eros:talk:#{id}:#{owner}")
+          row.button(label: 'Quests', style: :secondary, custom_id: "eros:resident:quests:#{id}:#{owner}") unless shut
         end
         if shut && Engine::SaintQuest.thread_ready?(player) && id.to_s == 'vex'
           c.row do |row|
@@ -138,13 +162,29 @@ module Commands
           when 'cartographer' then cartographer_services(c, player, owner)
           when 'alraune' then alraune_counter(c, player, owner, tab: tab, page: stock_page)
           end
-
-          story_block(c, player, id, owner)
         end
 
         c.row do |row|
           row.button(label: 'Residents', style: :primary, custom_id: "eros:residents:view:#{owner}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+        end
+      end
+    end
+
+    def show_quests(event, player, id, spec, notice: nil)
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "## #{spec[:name]} — Quests")
+        c.text_display(content: notice) if notice
+        lore = Commands::LoreLife.attach_quests(c, player, id, owner)
+        story_block(c, player, id, owner)
+        has_story = Engine::Residents.chain(id) || Engine::Residents.followup(id)
+        unless lore || has_story
+          c.text_display(content: '_No errands from this resident right now._')
+        end
+        c.row do |row|
+          row.button(label: spec[:name], style: :primary, custom_id: "eros:resident:show:#{id}:#{owner}")
+          row.button(label: 'Residents', style: :secondary, custom_id: "eros:residents:view:#{owner}")
         end
       end
     end
@@ -208,6 +248,14 @@ module Commands
           end
         end
       end
+    end
+
+    def alraune_tab_page_for(item)
+      tab = item.slot.to_s == 'weapon' ? 'spells' : 'vestments'
+      stock = Engine::Alraune.stock(tab)
+      index = stock.index { |spec| spec[:name] == item.name }
+      page = index ? index / Engine::Alraune::PAGE_SIZE : 0
+      [tab, page]
     end
 
     def rack_page_for(player, item_id)
@@ -690,8 +738,9 @@ module Commands
 
       result = Engine::Alraune.buy!(player, item.name)
       player.refresh
-      tab = item.slot.to_s == 'weapon' ? 'spells' : 'vestments'
-      Commands::Residents.show(event, 'alraune', tab: tab, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+      tab, page = Commands::Residents.alraune_tab_page_for(item)
+      Commands::Residents.show(event, 'alraune', tab: tab, stock_page: page,
+                                      notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
     end
 
     button(custom_id: /^eros:resident:alraune:legend:\d+:\d+$/) do |event|
@@ -747,9 +796,9 @@ module Commands
       player.refresh
       notice = "#{result[:ok] ? '✅' : '❌'} #{result[:message]}"
       if id.to_s == 'covar'
-        Commands::CursedShop.show(event, player, notice: notice)
+        Commands::CursedShop.quests(event, player, notice: notice)
       else
-        Commands::Residents.show(event, id, notice: notice)
+        Commands::Residents.show(event, id, notice: notice, view: 'quests')
       end
     end
 
@@ -762,7 +811,19 @@ module Commands
       id, ending = event.custom_id.match(/\Aeros:resident:ending:([a-z_]+):([a-z_]+):\d+\z/).captures
       result = Engine::Residents.choose_ending!(player, id, ending)
       player.refresh
-      Commands::Residents.show(event, id, notice: "#{result[:ok] ? '' : '❌ '}#{result[:message]}")
+      Commands::Residents.show(event, id, notice: "#{result[:ok] ? '' : '❌ '}#{result[:message]}", view: 'quests')
+    end
+
+    button(custom_id: /^eros:residents:quests:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Residents.quests(event)
+    end
+
+    button(custom_id: /^eros:resident:quests:[a-z_]+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Residents.show(event, event.custom_id[/\Aeros:resident:quests:([a-z_]+):\d+\z/, 1], view: 'quests')
     end
 
     command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, Nerys") do |event|

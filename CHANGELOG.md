@@ -56,6 +56,9 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 ### Fixed
 
 - Berry's aisle opens again while a matching form is worn. The pieces set aside for that form no longer reuse the same Buy button as the regular shelf.
+- Buying from Nerys returns you to the same counter page you bought from.
+- Resident, Covar, and Syn errands now live on a **Quests** tab for the person who offers them, instead of sitting above Talk, above the Residents menu, or under the counter.
+- Syn's parlour lists each available mark's full perk. The design menu no longer cuts those effects off.
 - Form weakness now deals ×2 lust damage once. It was being applied twice, so a weakness hit landed at ×4. Stage 10 still eases that to ×1.3.
 - Winning or satisfying a boss, roaming boss, or the tower clear now raises the worn form's bond. Hallway wins and hallway satisfies already did.
 - HuCow lactation LP and Pig weight-gain LP now apply on Nectar's shrine, the milking shrine event, and themed lactation or weight-gain rooms, matching the form buffs.
