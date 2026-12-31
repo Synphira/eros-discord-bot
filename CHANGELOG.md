@@ -22,6 +22,8 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 - The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
 - Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
+- Talk answers no longer reuse the same seasonal closers. Repeated resident lines were rewritten.
+- Boss arrivals are shorter. Eros's introduction no longer recites her whole appearance; ask her about her shape in Talk instead.
 
 ### Added
 

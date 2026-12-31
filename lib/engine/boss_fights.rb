@@ -46,10 +46,7 @@ module Engine
         name: 'Verdant Dryad',
         type: 'plant',
         type_name: 'Plant',
-        description: 'A towering dryad steps out of the great tree at the chamber\'s heart — a voluptuous woman with ' \
-                     'smooth bark-brown skin, long leaf-green hair crowned with blooming flowers, and a lush body ' \
-                     'barely draped in vines and petals. Her garden catches anyone who wanders close, and her vines ' \
-                     'are already reaching for you.',
+        description: 'A towering dryad steps out of the great tree, vines already reaching. Her garden keeps whoever wanders close.',
         color: 0x228b22,
         strength: 20,
         agility: 6,
@@ -89,17 +86,8 @@ module Engine
         title: 'Eros, Goddess of Lust',
         type: 'eldritch',
         type_name: 'Goddess of Lust',
-        description: 'The goddess for whom this tower was raised — its temple, its clergy, and its cycles all ' \
-                     'answering to her — towers over her throne of gold and silk — pale ' \
-                     'ash-grey hair in bangs marked with crimson hearts, massive pitch-black horns sweeping from her ' \
-                     'crown, and deep red eyes glowing above a cruel, confident smile. A thick black choker hugs her ' \
-                     'throat, and where a cape should fall, enormous smooth white tentacles coil and writhe behind ' \
-                     'her, their undersides a wet crimson-magenta lined with glistening suckers that move with lives ' \
-                     'of their own. She wears a glossy white high-cut bodysuit with puff sleeves, dark piping, a ' \
-                     'red heart over her chest, a split mantle flaring white outside and dark red within, heavy black ' \
-                     'cuffs on her wrists, and sheer white thigh-highs bound in tattered wraps above bare feet that ' \
-                     'fade into purplish-pink. Every sin below flows up into her. "There you are, pet. Did you really ' \
-                     'think the top was a door?"',
+        description: 'The goddess the tower was raised for sits the throne as if the climb were a courtesy. ' \
+                     'Red eyes, black horns, white tentacles. "There you are, pet."',
         color: 0x5c0a2e,
         strength: 28,
         agility: 16,
@@ -932,8 +920,7 @@ module Engine
     # she has to say before a single blow is struck.
     def eros_dialogue(player, floor, boss)
       parts = [
-        "**Floor #{floor} — The Temple of Eros.** Silk, gold and candlelight surround a throne at the very top of the tower.",
-        "You stand before **#{boss[:title] || boss[:name]}**!",
+        "**Floor #{floor} — The Temple of Eros.**",
         "_#{boss[:description]}_"
       ]
       if (dress = Engine::Seasons.dress_line(boss[:name]))
@@ -1176,12 +1163,7 @@ module Engine
               'ruin that feels like being finished as a piece she meant to keep.'
       },
       'The Drowned Sin' => {
-        intro: 'She stops, and the tank-water runs off all of her at once: Syn\'s ruined waist-length platinum hair and ' \
-               'inked, pierced skin poured into Eros\'s towering shape — ash-grey bangs marked with crimson hearts, ' \
-               'pitch-black horns through a smudged tiara, heavy-lidded violet eyes burning deep red, a glossy white ' \
-               'bodysuit split over black lace with the red heart on her chest. Smoked-glass wings droop. Behind them ' \
-               'the goddess\'s white tentacles spread, crimson-magenta suckers glistening, one coiled around a needle. ' \
-               '*"Kneel,"* she says, parlour and throne in the same mouth. *"You fed me both of them. Open."*',
+        intro: 'She stops, tank-water running off a shape that is Syn and Eros at once. *"Kneel,"* she says. *"You fed me both of them. Open."*',
         resist_label: 'Refuse the shape', give_label: 'Open to both of them',
         resist: 'You strike at the offered tentacle — and the inked hand catches your wrist, horns lowering, ' \
                 'red-violet eyes delighted. She comes in anyway, lace and glossy white and suckers, insulted that ' \
@@ -1445,60 +1427,42 @@ module Engine
     def eros_regard_lines(player)
       lines = []
       if Engine::Altars.attention(player) >= 40
-        lines << '_Eros\'s smile softens — a fraction, and only for you. "My attentive little devotee. I have ' \
-                 'been watching you almost as much as you have been pleasing me."_'
+        lines << '_Her smile softens. "My attentive little devotee. I have been watching."_'
       end
 
       form = Engine::TransformationSystem.active(player)
       if form
-        lines << "_Eros's red eyes rake over the changed body the tower made of you, and her cruel smile widens. " \
-                 "\"A **#{form[:name]}**, climbing all this way to me? The tower marked you well, pet. Let's see " \
-                 'how this body begs."_'
+        lines << "_Her smile widens. \"A **#{form[:name]}**, all this way? Let's see how this body begs.\"_"
       end
 
       if eros_form_keys(player).include?('syn_fae')
-        lines << "_Eros goes still. One great white tentacle rises, very slowly, and brushes a lock of platinum " \
-                 'hair from your violet eyes. "Those wings," she murmurs. "That ink. That tired little smirk." ' \
-                 'Her cruel smile softens into something almost reverent. "You are wearing the shape of the ' \
-                 'one who dreamed this whole temple into being, little architect. Syn is the reflection, pet. ' \
-                 '**You** are the source she was poured from."_'
+        lines << '_She goes still. "Those wings. That ink." A softer smile. "You are wearing the shape that dreamed this temple, little architect."_'
       end
 
       if eros_form_keys(player).include?('eldritch_bride')
         if form && form[:chimera]
-          lines << "_Then her smile sharpens. Her great white tentacles stir — answering the tentacle hair " \
-                   'woven through your fused shape, suckers tasting the air toward you. "Even fused into ' \
-                   "something new, the **Eldritch Bride** in you knows me,\" she purrs. \"The deep dressed you " \
-                   'as a bride, little one. It should have known whose altar you\'d end up on."_'
+          lines << '_Her smile sharpens. "Even fused, the **Eldritch Bride** in you knows me. Kneel."_'
         else
-          lines << "_Then her smile sharpens, and something in her glowing red eyes goes possessive. Her great " \
-                   'white tentacles uncoil toward your tentacle hair, suckers kissing along it in open ' \
-                   'recognition. "An **Eldritch Bride**," she breathes. "The deep places claimed you, dressed ' \
-                   'you in suckers and star-flecked hunger, and kept whispering my name. Brides belong at ' \
-                   'their goddess\'s feet, pet. Kneel prettily."_'
+          lines << '_Her eyes go possessive. "An **Eldritch Bride**. Brides belong at my feet, pet."_'
         end
       end
 
       marks = Engine::Marks.owned(player)
       if marks.any?
         names = marks.map { |k| Engine::Marks::MARKS[k][:name] }
-        lines << "_One of Eros's great white tentacles uncoils behind her, its crimson, suckered underside " \
-                 "glistening as the tip traces your **#{name_list(names)}**. \"Syn's work,\" she purrs. \"She " \
-                 'always did have a weakness for marking my pets before I got to them."_'
+        lines << "_A tentacle traces your **#{name_list(names)}**. \"Syn's work. She likes marking my pets first.\"_"
       end
 
       curses = player.active_curses
       if curses.any?
         names = curses.first(3).map(&:name)
         more = curses.size > 3 ? " — and #{curses.size - 3} more besides" : ''
-        lines << "_Eros inhales slowly, horns catching the candlelight. \"I can smell the curses on you, pet. " \
-                 "**#{name_list(names)}**#{more}. You brought me quite the bouquet.\"_"
+        lines << "_\"I can smell the curses on you, pet. **#{name_list(names)}**#{more}.\"_"
       end
 
       living = player.equipped_items.select(&:cursed).map(&:name)
       if living.any?
-        lines << "_Your **#{name_list(living)}** writhes toward Eros like a pet recognising its true mistress, " \
-                 'and she laughs, low and pleased. "Even your living gear knows who it belongs to."_'
+        lines << "_Your **#{name_list(living)}** leans toward her. \"Even your living gear knows who it belongs to.\"_"
       end
       lines
     end

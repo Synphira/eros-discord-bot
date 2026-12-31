@@ -71,8 +71,7 @@ module Engine
         name: 'Madame Vex',
         emoji: '🪡',
         heading: 'Talking with Madame Vex',
-        intro: '_Vex sits very still, Listener-calm, pins and tape within reach. "Easy. You don\'t have to ' \
-               'perform — just talk. I\'m listening."_'
+        intro: '_Vex sits very still, pins and tape within reach. "Easy. I\'m listening."_'
       },
       'pip' => {
         name: 'Pip',
@@ -162,8 +161,7 @@ module Engine
         name: 'Eros',
         emoji: '❤️',
         heading: 'Talking with Eros',
-        intro: '_Red eyes. Tentacle warmth. She already counted your kneels. "I read your skin. Ask — then ' \
-               'climb, break, and bring it to my mouth again."_',
+        intro: '_Red eyes. Tentacle warmth. "Ask. I already counted your kneels."_',
         victory_only: true
       }
     }.freeze
@@ -700,72 +698,59 @@ module Engine
         category: 'temple', unlock: :thanksgiving,
         unlock_text: 'Ask during Feast of the Willing (Nov 23–30), or after hearing it once',
         berry: '"Syn put a turkey hat on her pupper and pretended it was dignified." Berry\'s laugh is soft. ' \
-               '"Eat the leftovers. Wear the basting lace if Vex talks you into it. And if the King tries to claim ' \
-               'he brought the wine — he didn\'t. I checked the ledger."',
-        syn: 'Syn has flour on one cheek and does not wipe it. "Because hospitality is a leash that looks like ' \
-             'kindness." Fond. Dangerous. "Plants and beasts throng. Guests get carved. I buckled a ridiculous hat ' \
-             'onto my pupper and he *preened*. Ask Eros for theology. Ask me for seconds. Ask the King nothing — ' \
-             'he will lie about the wine."'
+               '"Eat the leftovers. Wear the basting lace if Vex talks you into it. The wine on the table is mine."',
+        syn: 'Syn has flour on one cheek and does not wipe it. "Because a full table is how this temple asks you to stay." Fond. Dangerous. "Plants and beasts throng. Guests get carved. I buckled a ridiculous hat ' \
+             'onto my pupper and he *preened*. Come back hungry."'
       },
       {
         key: 'christmas', label: 'Yule', question: 'Why all the ribbon and mistletoe?',
         category: 'temple', unlock: :christmas,
         unlock_text: 'Ask during Yule of Surrender (Dec 20–26), or after hearing it once',
         berry: '"She hung mistletoe like a trap and called it hospitality." Berry\'s smile is soft. "Eat the ' \
-               'stocking candy. Wear the antlers if you want to be hunted. And if the King claims he bought gifts — ' \
-               'check the receipts. There aren\'t any."',
+               'stocking candy. Wear the antlers if you want to be hunted. The gifts under the tree are not his."',
         syn: 'Syn has pine-needle ink at the corner of one eye. "Because gifts are bindings that look like ' \
              'kindness." Fond. Sharp. "Undead and demons throng. Guests get wrapped. I buckled jingle bells on my ' \
-             'pupper and he *shook* like the whole tower should hear him. Ask Eros for theology. Ask me for ribbon. ' \
-             'Ask the King nothing — he will lie about the shopping."'
+             'pupper and he *shook* like the whole tower should hear him. Keep the ribbon. Leave the King his story."'
       },
       {
         key: 'new_year', label: 'Midnight', question: 'What happens when the clock strikes?',
         category: 'temple', unlock: :new_year,
         unlock_text: 'Ask during Midnight Oath (Dec 31–Jan 2), or after hearing it once',
         berry: '"Syn put a party hat on her pupper and pretended the glitter was dignified." Berry laughs. "Drink ' \
-               'the bubbles. Wear the countdown lace. And if the King says he planned the toast — he didn\'t. I ' \
-               'have the cork inventory."',
+               'the bubbles. Wear the countdown lace. I kept the corks. He did not plan the toast."',
         syn: 'Syn has glitter she will not wipe off. "Because midnights are for swearing things you will break ' \
              'beautifully." A smile with teeth. "Lust runs hotter. Guests get toasted. I buckled a ridiculous hat ' \
-             'onto my pupper and he *preened* in confetti. Ask Eros for theology. Ask me for a vow. Ask the King ' \
-             'nothing — he will lie about the sparkler."'
+             'onto my pupper and he *preened* in confetti. Swear something small. Mean it until morning."'
       },
       {
         key: 'valentines', label: 'Heartstring', question: 'Why are there arrows everywhere?',
         category: 'temple', unlock: :valentines,
         unlock_text: 'Ask during Heartstring Claim (Feb 12–15), or after hearing it once',
         berry: '"Syn put a heart collar on her pupper and called it subtle." Berry\'s smile is soft. "Eat the ' \
-               'chocolate. Wear the rose circlet if you want to be aimed at. And if the King claims he wrote ' \
-               'everyone a letter — he didn\'t. I checked the ink."',
-        syn: 'Syn has rose-petal ink she will not wipe. "Because affection is a leash that looks like a gift." ' \
+               'chocolate. Wear the rose circlet if you want to be aimed at. The letters on the counter are not his hand."',
+        syn: 'Syn has rose-petal ink she will not wipe. "Because a gift is easier to accept than a claim." ' \
              'Fond. Sharp. "Demons throng. Guests get claimed. I buckled a heart onto my pupper and he *clinked* ' \
-             'like the whole tower should hear him. Ask Eros for theology. Ask me for an arrow. Ask the King ' \
-             'nothing — he will lie about the poetry."'
+             'like the whole tower should hear him. If you want poetry, bring your own."'
       },
       {
         key: 'mardi_gras', label: 'Carnival', question: 'Why all the beads and masks?',
         category: 'temple', unlock: :mardi_gras,
         unlock_text: 'Ask during Carnival of Beads (Fat Tuesday weekend), or after hearing it once',
         berry: '"Syn put a feathered mask on her pupper and called it dignified." Berry laughs. "Eat the king ' \
-               'cake. Wear the beads if you want to be thrown at. And if the King claims he throws the best ' \
-               'strings — he doesn\'t. I checked the inventory."',
-        syn: 'Syn has glitter she will not wipe. "Because revelry is a leash that looks like a party." Fond. ' \
+               'cake. Wear the beads if you want to be thrown at. His throw is loud. Mine is counted."',
+        syn: 'Syn has glitter she will not wipe. "Because a party is how a crowd agrees to be watched." Fond. ' \
              'Dangerous. "Clowns and demons throng. Guests get flashed for. I buckled feathers onto my pupper and ' \
-             'he *bounced* like the whole parade should hear him. Ask Eros for theology. Ask me for beads. Ask the ' \
-             'King nothing — he will lie about the throw."'
+             'he *bounced* like the whole parade should hear him. Catch what you can. The rest is noise."'
       },
       {
         key: 'easter', label: "Hare's Hunt", question: 'Why the eggs and bunny ears?',
         category: 'temple', unlock: :easter,
         unlock_text: 'Ask during Hare\'s Hunt (Good Friday–Easter Monday), or after hearing it once',
         berry: '"Syn put bunny ears on her pupper and pretended it was subtle." Berry\'s smile is soft. "Eat the ' \
-               'chocolate eggs. Wear the nest lace if you want to be hunted. And if the King claims he hid every ' \
-               'egg — he hid three. I counted."',
-        syn: 'Syn has pollen-ink she will not wipe. "Because spring is a leash that looks like a hunt." Fond. Sharp. ' \
+               'chocolate eggs. Wear the nest lace if you want to be hunted. Three eggs went missing. I counted."',
+        syn: 'Syn has pollen-ink she will not wipe. "Because spring makes hiding look like play." Fond. Sharp. ' \
              '"Beasts and plants throng. Guests get nested. I buckled ears onto my pupper and he *flopped* like the ' \
-             'whole garden should hear him. Ask Eros for theology. Ask me for an egg. Ask the King nothing — he will ' \
-             'lie about the hiding."'
+             'whole garden should hear him. Find what you can. Leave the rest in the grass."'
       },
       {
         key: 'april_fools', label: "Fool's Trap", question: 'Why does Pip look so happy?',
@@ -777,43 +762,37 @@ module Engine
         syn: 'Syn\'s jaw tightens, then softens into a reluctant smirk. "Because Pip gets one day where the temple ' \
              'agrees with her sense of humour." Dry. Fond. Doomed. "Mimics and clowns throng. Traps lean harder. I ' \
              'buckled a jester collar onto my pupper and he *jingled*. I am not fixing every whoopee cushion today. ' \
-             'Ask Eros for theology. Ask me after midnight. Ask Pip for a rating — she will give you one."'
+             'Pip will rate the damage. I will not."'
       },
       {
         key: 'may_day', label: 'Maypole', question: 'Why the ribbons and the pole?',
         category: 'temple', unlock: :may_day,
         unlock_text: 'Ask during Maypole Raising (May 1–2), or after hearing it once',
         berry: '"Syn put a flower crown on her pupper and called it subtle." Berry\'s smile is soft. "Drink the May ' \
-               'wine. Wear the ribbons if you want to be wound. And if the King claims he raised the pole — he ' \
-               'didn\'t. Syn did."',
-        syn: 'Syn has petal-ink she will not wipe. "Because dancing is a leash that looks like a celebration." Fond. ' \
+               'wine. Wear the ribbons if you want to be wound. Syn raised the pole. He arrived for the dancing."',
+        syn: 'Syn has petal-ink she will not wipe. "Because a dance keeps you turning until you forget the door." Fond. ' \
              'Sharp. "Plants and beasts throng. Guests get wound. I buckled blooms onto my pupper and he *shook* ' \
-             'petals everywhere. Ask Eros for theology. Ask me for a ribbon. Ask the King nothing — he will lie about ' \
-             'the pole."'
+             'petals everywhere. Dance if you must. I already raised the pole."'
       },
       {
         key: 'midsummer', label: 'Longest Day', question: 'Why does the sun feel closer?',
         category: 'temple', unlock: :midsummer,
         unlock_text: 'Ask during Longest Day (June 20–22), or after hearing it once',
         berry: '"Syn put a sunburst collar on her pupper and called it subtle." Berry\'s smile is soft. "Eat the sun ' \
-               'honey. Wear the halo if you want to be circled. And if the King claims he hung the solstice — he ' \
-               'didn\'t. Syn did."',
-        syn: 'Syn has gold-ink she will not wipe. "Because the longest day is a leash that looks like daylight." Fond. ' \
+               'honey. Wear the halo if you want to be circled. Syn hung the light. He only stood under it."',
+        syn: 'Syn has gold-ink she will not wipe. "Because daylight this long leaves nowhere polite to hide." Fond. ' \
              'Sharp. "Plants and demons throng. Guests get gilded. I buckled a sunburst onto my pupper and he *thinks* ' \
-             'the sun follows him. Ask Eros for theology. Ask me for a ring. Ask the King nothing — he will lie about ' \
-             'the solstice."'
+             'the sun follows him. Stay in the light a little longer."'
       },
       {
         key: 'pride', label: 'Pride Parade', question: 'Why all the glitter and flags?',
         category: 'temple', unlock: :pride,
         unlock_text: 'Ask during Pride Parade (Jun 25–Jul 1), or after hearing it once',
         berry: '"Syn put a rainbow bandana on her pupper and pretended it was inventory." Berry laughs. "Eat the ' \
-               'glitter. Wear the flag if you want to be cheered. And if the King claims he invented the parade — he ' \
-               'didn\'t. Syn hung every banner."',
-        syn: 'Syn has glitter she will not wipe. "Because celebration is a leash that looks like a float." Fond. ' \
+               'glitter. Wear the flag if you want to be cheered. Syn hung every banner before he found a speech."',
+        syn: 'Syn has glitter she will not wipe. "Because a parade lets the temple cheer what it usually whispers." Fond. ' \
              'Dangerous. "Slimes and demons throng. Guests get painted. I buckled rainbow onto my pupper and he ' \
-             '*marched* like the whole temple should cheer. Ask Eros for theology. Ask me for a flag. Ask the King ' \
-             'nothing — he will lie about who decorated."'
+             '*marched* like the whole temple should cheer. I hung the banners. That is the whole confession."'
       },
       {
         key: 'cycles', label: 'The cycles', question: 'What happens after the top?',
@@ -999,16 +978,13 @@ module Engine
                'into retirement. So am I, some mornings."' },
         { key: 'the_language', label: 'Gear language', category: 'general', unlock: :always,
           question: 'How do you hear living gear?',
-          vex: '"Creaks are complaints. Tugs are requests. Quiet is planning. Yours hum near what they want. ' \
-               'Most call that a curse. I call it a conversation they weren\'t invited to."' },
+          vex: '"Quiet gear is planning, not contentment. Ask the piece what it wants before you call it a curse."' },
         { key: 'about_covar', label: 'Covar', category: 'residents', unlock: :always,
           question: 'What about Covar?',
-          vex: '"The boy collects strays and calls it a shop." Something almost fond. "Difficult pieces come ' \
-               'to my bench. I am the Cursed Shop\'s conscience. It pays terribly."' },
+          vex: '"Difficult pieces come to my bench after Covar pretends he has not noticed them. Conscience pays badly."' },
         { key: 'listening', label: 'The Listener', category: 'general', unlock: :always,
           question: 'Why do they call you Listener?',
-          vex: '"Because sitting still is a skill, and gear prefers an audience that doesn\'t flinch. Easy. ' \
-               'You don\'t have to perform — just talk."' },
+          vex: '"Because sitting still is a skill, and gear prefers an audience that doesn\'t flinch."' },
         { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
           question: 'What about Nerys?',
           vex: '"I like her." Quiet, certain. "She does not perform for the room. The room leans toward her ' \
@@ -1275,8 +1251,11 @@ module Engine
           eros: '"Not keeping. Not service. Not even company, pretty as you are." A tentacle tips your chin. ' \
                 '"The giving-in. That\'s the offering. Again."' },
         { key: 'returnee', label: 'Sending you back', category: 'temple', unlock: :always,
-          eros: '"I sent you back full of me." Amused hunger. "Climb. Break. Bring it to my mouth once more — ' \
-                'and look at me when you do."' }
+          eros: '"I sent you back full of me." Amused hunger. "Come up again. Look at me when you do."' },
+        { key: 'shape', label: 'Your shape', category: 'general', unlock: :always,
+          eros: '"Ash-grey bangs, black horns, red eyes." A tentacle lifts, suckers bright. "White bodysuit, ' \
+                'a heart on the chest, sheer thigh-highs, bare feet fading pink. Look as long as you like, pet. ' \
+                'The throne is not the only thing here worth staring at."' }
       ]
     }.freeze
 
