@@ -98,7 +98,7 @@ module Engine
     end
 
     def submission_price(player)
-      player.lp_price(SUBMISSION_COST)
+      player.lp_price(Engine::Tower.price(SUBMISSION_COST))
     end
 
     def level_price(player)

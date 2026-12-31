@@ -242,7 +242,7 @@ module Engine
       record.slot = item[:slot]
       record.description = item[:description]
       record.stat_modifiers = item[:stat_modifiers] || {}
-      record.cost = item[:cost]
+      record.cost = Engine::Tower.price(item[:cost])
       record.rarity = item[:rarity]
       record.cursed = false
       record.violation_type = nil
