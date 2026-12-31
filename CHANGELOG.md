@@ -8,6 +8,12 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ---
 
+## 1.22 — 2026-12-31
+
+### Fixed
+
+- Choosing a Talk subject, and asking about a topic, now edits the same message instead of posting a new one.
+
 ## 1.21 — 2026-12-30
 
 ### Changed
