@@ -55,6 +55,10 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 - The status burden screen now lists only the burdens and oaths you are carrying. Burdens and Oaths open the full lists with descriptions, and Back returns to that screen.
 
+
+### Fixed
+
+- Choosing a Talk subject, and asking about a topic, now edits the same message instead of posting a new one.
 ## 1.21 — 2026-12-30
 
 ### Changed

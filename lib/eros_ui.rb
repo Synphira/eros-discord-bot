@@ -92,14 +92,67 @@ module ErosUI
   end
 
   def update_v2(event, owner_id:, colour: ACCENT, with_actions: false, attachments: nil)
-    with_attachment_files(attachments) do |files|
-      event.update_message(has_components: true, attachments: files) do |_builder, view|
-        view.container(colour: colour) do |container|
-          yield container
-          attach_action_buttons(container, with_actions, owner_id)
-        end
+    view = Discordrb::Webhooks::View.new
+    view.container(colour: colour) do |container|
+      yield container
+      attach_action_buttons(container, with_actions, owner_id)
+    end
+
+    wanted = Array(attachments).select { |path| path.is_a?(String) && File.file?(path) }
+    if wanted.empty?
+      event.update_message(has_components: true, components: view)
+      return
+    end
+
+    keep, upload = attachment_plan(event, wanted)
+    files = upload.map { |path| File.open(path, 'rb') }
+    begin
+      send_component_update(event, view.to_a, keep + upload_attachment_meta(upload), files)
+    ensure
+      files.each { |file| file.close unless file.closed? }
+    end
+  end
+
+  # Keep a portrait that is already on the message. Re-uploading it on every
+  # Talk click makes Discord reject the edit, and the panel falls back to a new message.
+  def attachment_plan(event, paths)
+    existing = Array(event.respond_to?(:message) ? event.message&.attachments : nil)
+    keep = []
+    upload = []
+    paths.each do |path|
+      name = File.basename(path)
+      found = existing.find { |attachment| attachment.filename.to_s == name }
+      if found
+        keep << { id: found.id, filename: name }
+      else
+        upload << path
       end
     end
+    [keep, upload]
+  end
+
+  def upload_attachment_meta(paths)
+    paths.each_with_index.map { |path, index| { id: index, filename: File.basename(path) } }
+  end
+
+  def send_component_update(event, components, attachments, files)
+    interaction = event.interaction
+    data = { flags: (1 << 15), components: components, attachments: attachments }
+    body = if files.empty?
+             { type: 7, data: data }.to_json
+           else
+             file_fields = files.each_with_index.to_h { |file, index| [index.to_s, file] }
+             file_fields.merge(payload_json: { type: 7, data: data }.to_json)
+           end
+    headers = files.empty? ? { content_type: :json } : {}
+    Discordrb::API.request(
+      :interactions_iid_token_callback,
+      interaction.id,
+      :post,
+      "#{Discordrb::API.api_base}/interactions/#{interaction.id}/#{interaction.token}/callback",
+      body,
+      headers
+    )
   end
 
   def respond_v2(event, owner_id:, ephemeral: false, colour: ACCENT, with_actions: false, wait: false, attachments: nil)
