@@ -660,6 +660,10 @@ module ErosUI
     container.text_display(
       content: "### #{label} — #{mod[:name]}\n#{mod[:description]}\n-# Changes <t:#{ends}:R>."
     )
+    if defined?(Engine::WeeklyGoal) && (goal_line = Engine::WeeklyGoal.status_line)
+      container.separator(divider: true, spacing: :small)
+      container.text_display(content: goal_line)
+    end
 
     if Engine::Seasons.friday_13?
       container.separator(divider: true, spacing: :small)

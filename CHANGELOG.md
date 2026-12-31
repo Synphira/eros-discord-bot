@@ -14,6 +14,10 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 - Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
 
+### Added
+
+- Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
+
 ### Changed
 
 - The status burden screen now lists only the burdens and oaths you are carrying. Burdens and Oaths open the full lists with descriptions, and Back returns to that screen.
