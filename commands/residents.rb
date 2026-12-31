@@ -20,6 +20,7 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: '## The Residents')
         c.text_display(content: notice) if notice
+        Commands::LoreLife.attach(c, player, 'residents', event.user.id) unless defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
         c.text_display(
           content: if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
                      Engine::SaintQuest.shop_closed_line
@@ -92,6 +93,7 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## #{spec[:name]} — #{spec[:title]}")
         c.text_display(content: notice) if notice
+        Commands::LoreLife.attach(c, player, id, event.user.id) unless shut
         c.text_display(content: shut ? Engine::SaintQuest.refusal(player, id) : Engine::Residents.resident_intro(id, player))
         unless shut
           case Engine::ThreatCalculator.calculate(player).category

@@ -1220,10 +1220,12 @@ module Engine
       if refitted_names(player).include?(item.name)
         return { ok: false, message: "The **#{item.name}** has already renegotiated once. Pride, again." }
       end
-      refit_price = player.lp_price(Engine::Tower.price(REFIT_COST))
+      free_refit = defined?(Engine::LoreLife) && Engine::LoreLife.free_refit?(player)
+      refit_price = free_refit ? 0 : player.lp_price(Engine::Tower.price(REFIT_COST))
       unless player.spend_lp!(refit_price, already_priced: true)
         return { ok: false, message: "A refit costs **#{refit_price} LP** — you have #{player.lp}." }
       end
+      Engine::LoreLife.consume_free_refit!(player) if free_refit
 
       mods = player.gear_effects_for(item).transform_keys(&:to_s).dup
       numeric = mods.select { |_, v| v.is_a?(Numeric) }
@@ -1444,7 +1446,8 @@ module Engine
       lp = 15 + player.current_floor.to_i + rite[:lp_bonus]
       player.gain_lp!(lp)
       player.gain_lust!(rite[:lust])
-      player.heal_defiance!(rite[:defiance])
+      extra_steady = defined?(Engine::LoreLife) ? Engine::LoreLife.shrine_bonus(player) : 0
+      player.heal_defiance!(rite[:defiance] + extra_steady)
       Engine::FetishEvents.apply_condition!(
         player,
         { key: 'milked_dry', name: 'Milked Dry', floors: rite[:floors], effects: rite[:effects] },
@@ -1465,7 +1468,8 @@ module Engine
           'works you over until you are drained, flushed, and entirely hers until the humming stops.'
         end
       extra = rite[:note] ? "\n_#{rite[:note]}_" : ''
-      { ok: true, message: "#{scene}\n**+#{lp} LP** · Lust **+#{rite[:lust]}** · Defiance **+#{rite[:defiance]}** · **Milked Dry** for #{rite[:floors]} floors.#{extra}" }
+      steady = extra_steady.positive? ? " · Mira's no left you steadier (**+#{extra_steady}**)" : ''
+      { ok: true, message: "#{scene}\n**+#{lp} LP** · Lust **+#{rite[:lust]}** · Defiance **+#{rite[:defiance] + extra_steady}**#{steady} · **Milked Dry** for #{rite[:floors]} floors.#{extra}" }
     end
 
     # --- The Pale Cartographer: sketches ----------------------------------

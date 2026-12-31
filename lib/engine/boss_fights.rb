@@ -1035,6 +1035,9 @@ module Engine
         HP #{hp}/#{hp} · STR #{strength} · AGI #{agility} · Lust hit #{lust_damage}
       MSG
       message += "\n#{start_lines.join("\n")}" if start_lines.any?
+      if relic_key == 'first_altar_stone' && defined?(Engine::LoreLife) && (whisper = Engine::LoreLife.altar_whisper(player))
+        message = "#{message}\n#{whisper}"
+      end
 
       { ok: true, encounter: encounter, message: message, is_boss: true, relic: relic_key }
     end

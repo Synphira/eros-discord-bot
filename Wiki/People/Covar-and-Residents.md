@@ -20,4 +20,6 @@ Open `/residents` for their panels, errands, and services.
 
 During holidays they dress for the occasion — Covar included.
 
+Named delvers whose floor stories are finished can randomly turn up when you visit a shop or resident. Talk with Syn and Berry also has short topics for Lacta, relics, the named pack, and named living minds.
+
 → [Living gear](../Systems/Living-Gear.md) · [Shops](../Places/Shops.md)

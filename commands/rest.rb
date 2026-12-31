@@ -51,6 +51,8 @@ module Commands
       missing = player.max_defiance - player.defiance
       restored = defined?(Engine::Burdens) ? Engine::Burdens.rest_restore(player, missing) : missing
       player.update(lust: 0, defiance: player.defiance + restored)
+      bonus = defined?(Engine::LoreLife) ? Engine::LoreLife.rest_bonus(player) : 0
+      player.heal_defiance!(bonus) if bonus.positive?
       player.set_tracker!('last_rest_at', now)
       player.set_tracker!('rooms_since_rest', 0)
       player.bump_tracker!('run_rests')
@@ -61,7 +63,8 @@ module Commands
         c.text_display(
           content: "You curl up in a quiet corner and sleep until the ache fades.\n" \
                    "**−#{old_lust - player.lust} Lust** (now `#{player.lust}`) · " \
-                   "**+#{player.defiance - old_def} Defiance** (now `#{player.defiance}/#{player.max_defiance}`)\n" \
+                   "**+#{player.defiance - old_def} Defiance** (now `#{player.defiance}/#{player.max_defiance}`)" \
+                   "#{bonus.positive? ? " · apiary blessing **+#{bonus}**" : ''}\n" \
                    "Threat **#{ErosUI.threat_label(threat.category)}** #{ErosUI.threat_bar(threat.percent)}\n" \
                    '-# Rest again after 5 explored rooms.'
         )

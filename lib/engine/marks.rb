@@ -222,9 +222,12 @@ module Engine
         return { ok: false, message: "You have no room left for more marks (#{max_marks(player)} max). Remove one first." }
       end
       price = player.lp_price(Engine::Tower.price(mark[:cost]))
+      discount = defined?(Engine::LoreLife) ? Engine::LoreLife.mark_discount(player) : 0
+      price = [price - discount, 1].max if discount.positive? && price.positive?
       unless player.spend_lp!(price, already_priced: true)
         return { ok: false, message: "The **#{mark[:name]}** costs **#{price} LP** — you have #{player.lp}." }
       end
+      Engine::LoreLife.consume_mark_discount!(player) if discount.positive?
 
       player.update(trackers: player.tracker_hash.merge(TRACKER => owned(player) + [key.to_s]))
       visit_lines = []

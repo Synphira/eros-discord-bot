@@ -87,6 +87,7 @@ module Commands
                    end
         )
         c.text_display(content: notice) if notice
+        Commands::LoreLife.attach(c, player, 'shop', event.user.id) unless shut
         c.text_display(content: "Your Lust Points: **#{player.lp}**")
         shops.each do |name, blurb, custom_id|
           c.section do |section|

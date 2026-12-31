@@ -49,6 +49,7 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: INTRO)
         c.text_display(content: notice) if notice
+        Commands::LoreLife.attach(c, player, 'quests', event.user.id)
         if (spec = Engine::TowerLife.contract(player))
           c.text_display(content: "**Climb contract:** #{spec[:name]} — #{player.tracker('climb_contract_progress')}/#{spec[:need]}")
         else

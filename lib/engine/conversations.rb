@@ -1342,6 +1342,9 @@ module Engine
       return Engine::MayDay.syn_maypole_unlocked?(player) if unlock == :may_day
       return Engine::Midsummer.syn_midsummer_unlocked?(player) if unlock == :midsummer
       return Engine::Pride.syn_pride_unlocked?(player) if unlock == :pride
+      if unlock[:relic]
+        return Array(player.tracker_hash['relic_bosses_seen']).map(&:to_s).include?(unlock[:relic].to_s)
+      end
       return Engine::TitleSystem.met?(player, unlock[:requirement]) if unlock[:requirement]
       if unlock[:any]
         return unlock[:any].any? { |key, need| player.tracker(key) >= need.to_i }
@@ -1408,8 +1411,11 @@ module Engine
         elsif CLERGY_PEOPLE.include?(person)
           CLERGY_SELF_TOPICS.fetch(person, [])
         else
-          return fairy_topics(player)
+          list = fairy_topics(player)
+          list += Engine::LoreLife.topics_for(person) if defined?(Engine::LoreLife)
+          return list.map { |topic| present(player, topic) }
         end
+      list += Engine::LoreLife.topics_for(person) if defined?(Engine::LoreLife)
       list.map { |topic| present(player, topic) }
     end
 
