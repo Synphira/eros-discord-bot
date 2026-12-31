@@ -29,6 +29,7 @@ These do not need a content option.
 | **Afterglow Exhaustion** | 2 | STR -1, AGI -1 | Orgasm in combat, unless you are an Orgasm Addict | None |
 | **Orgasm High** | 2 | STR +1, satisfy +5%, +2 LP on submit | Orgasm after you become an Orgasm Addict (10 orgasms in one run) | None |
 | **Honey-Slowed** | 1 | AGI -2, beast encounters ×1.5 | Honey Floor trap | None |
+| **Ink Unbound** | 3 | Wakes smothered curses, and Syn cannot suppress a curse | Unbinding Seal trap | None |
 | **Clinging Breastplate** | 3 | RES +1, lust taken ×1.1 | Thomas — Give him LP | None |
 | **Bee-Warm** | 2 | lust taken ×1.1 | Tobin — Tease a forager | None |
 | **Hive-Sweet** | 4 | lust taken vs beasts ×0.85, +2 LP submitting vs beasts | Tobin — Eat the black honey | None |
@@ -50,7 +51,7 @@ These do not need a content option.
 | **Red Milk Heat** | 3 | lust taken ×1.2, +3 LP on submit | Milking Station — Red milk | **Lactation & Milking** (`lactation`) |
 | **Blue Milk Clarity** | 3 | lust taken ×0.85, RES +1 | Milking Station — Blue milk | **Lactation & Milking** (`lactation`) |
 | **Green Milk Sensitivity** | 3 | lust taken ×1.15, satisfy +10% | Milking Station — Green milk | **Lactation & Milking** (`lactation`) |
-| **Milked Dry** | 2 | Submission +1, +2 LP on submit | Milking Station — Be milked | **Lactation & Milking** (`lactation`) |
+| **Milked Dry** | 2 | Submission +1, +2 LP on submit | Milking Station — Be milked. Sister Nectar's shrine uses the same condition; after her story, worship lasts 3 floors and adds lust resist, while plenty raises submission and submit LP. After Lacta's Frame, the station keeps a smaller version of that ending | **Lactation & Milking** (`lactation`) |
 | **Overwhelming Arousal** | 2 | lust taken ×1.15 | Dagger of Aching Desire backlash | **Aphrodisiacs** (`aphrodisiacs`) to find the dagger |
 | **Submissive Urge** | 2 | Submission +2, STR -1, flee -15% | Whip of Will-Breaking backlash | **Spanking & Discipline** (`spanking`) to find the whip |
 | **Opened Seam** | 2 | lust taken ×1.1 | Covar's Seam Ripper backlash | None for the weapon itself; Covar sells it after the dress is restored |

@@ -46,7 +46,32 @@ module Commands
         identity << "**Body:** #{target.gender}"
         form = target.active_transformation_name
         identity << "**Form:** #{form}" if form
+        identity << "**Hard Mode:** on" if defined?(Engine::HardMode) && Engine::HardMode.active?(target)
+        if (bond = Engine::TowerLife.bond_cosmetic(target))
+          identity << "**Bond:** #{bond}"
+        end
+        if (kept = Engine::TowerLife.season_cosmetic(target))
+          identity << "**Season:** #{kept}"
+        end
         c.text_display(content: identity.join("\n"))
+        unless own
+          viewer = Player[event.user.id]
+          if viewer
+            c.text_display(
+              content: "**Compare** — you: #{viewer.active_transformation_name || 'Human'} · " \
+                       "#{viewer.active_title_name || 'no title'} · cycle #{viewer.current_cycle}" \
+                       "#{Engine::HardMode.active?(viewer) ? ' · Hard Mode' : ''}\n" \
+                       "Them: #{form || 'Human'} · #{title || 'no title'} · cycle #{target.current_cycle}" \
+                       "#{Engine::HardMode.active?(target) ? ' · Hard Mode' : ''}"
+            )
+          end
+        end
+        bonded = target.unlocked_transformations.count { |key| Engine::TransformationSystem.deepen_stage(target, key) >= 10 }
+        c.text_display(
+          content: "**Shelves** bonded forms #{bonded} · bosses satisfied #{target.tracker('bosses_satisfied')} · " \
+                   "relics seen #{Array(target.tracker_hash['relic_bosses_seen']).size} · " \
+                   "seasonal outfits #{target.holiday_outfits.size}"
+        )
         marks = Engine::Marks.profile_line(target)
         c.text_display(content: marks) if marks
         c.separator(divider: true, spacing: :small)
@@ -61,7 +86,7 @@ module Commands
         )
         c.text_display(
           content: "**Titles** #{target.earned_titles.size}/#{Engine::TitleSystem.visible_titles(target).size} · " \
-                   "**Achievements** #{target.earned_achievements.size}/#{Engine::TitleSystem.visible_achievements(target).size} · " \
+                   "**Achievements** #{target.earned_achievements.size}/#{Engine::TitleSystem.countable_achievements(target).size} · " \
                    "**Hybrid forms** #{target.unlocked_transformations.size}/#{Engine::TransformationSystem.visible(target).size}"
         )
         Engine::Badges.grant_active!(target)
@@ -199,12 +224,14 @@ module Commands
       pages = [(list.size.to_f / ACHIEVEMENTS_PER_PAGE).ceil, 1].max
       page = page.to_i.clamp(0, pages - 1)
       done = player.earned_achievements
-      total = Engine::TitleSystem.visible_achievements(player).size
+      total = Engine::TitleSystem.countable_achievements(player).size
+      secrets = Engine::TitleSystem.unnamed_secrets(player)
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(
           content: "## Achievements — #{player.display_name}\n" \
-                   "_#{done.size}/#{total} unlocked · **#{cats[category]}**_"
+                   "_#{done.size}/#{total} unlocked · **#{cats[category]}**_\n" \
+                   "-# The total includes #{secrets} unnamed secret#{secrets == 1 ? '' : 's'}."
         )
         if category == 'kinks'
           c.text_display(content: '-# Kink achievements only show for themes enabled in `/options`.')
@@ -257,6 +284,16 @@ module Commands
 
     def show_leaderboard(event, stat = nil, page: nil)
       return if ErosHelpers.guard_channel!(event)
+
+      if stat.to_s == 'week'
+        rows = Engine::TowerLife.weekly_floors
+        ErosUI.reply_v2(event, colour: COLOUR) do |c|
+          c.text_display(content: '## This week — deepest floor')
+          lines = rows.each_with_index.map { |row, i| "**#{i + 1}.** #{row[:player].character_name} — floor #{row[:floor]}" }
+          c.text_display(content: lines.empty? ? '_No climbs recorded this week._' : lines.join("\n"))
+        end
+        return
+      end
 
       keys = Engine::ProfileSystem::STATS.keys
       # Paging wraps: Next on the last ranking cycles back to the first.

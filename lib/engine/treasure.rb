@@ -10,7 +10,7 @@ module Engine
         description: 'Delicate lace undergarments that enhance your allure but may have a mind of their own.',
         type: 'armor',
         slot: 'legs',
-        stat_modifiers: { 'agility' => 1, 'lust_resist' => -1 },
+        stat_modifiers: { 'agility' => 1, 'lust_resist' => -1, 'appearance' => 3, 'satisfy_bonus' => 0.03, 'lust_mult' => 1.04 },
         violation_type: 'tease',
         requires: 'breast_play',
         removal_cost: 10,
@@ -21,7 +21,7 @@ module Engine
         description: 'A tight corset that restricts your movement but enhances your curves.',
         type: 'armor',
         slot: 'chest',
-        stat_modifiers: { 'resistance' => 2, 'agility' => -1 },
+        stat_modifiers: { 'resistance' => 3, 'agility' => -1, 'max_hp' => 6 },
         violation_type: 'binding',
         requires: 'bondage',
         removal_cost: 15,
@@ -32,7 +32,7 @@ module Engine
         description: 'Stylish heels that make you taller and more confident but seem to move on their own.',
         type: 'armor',
         slot: 'feet',
-        stat_modifiers: { 'agility' => 1, 'lust_resist' => -1 },
+        stat_modifiers: { 'agility' => 2, 'lust_resist' => -1, 'appearance' => 3, 'dodge_bonus' => 0.03 },
         violation_type: 'positioning',
         requires: 'feet',
         removal_cost: 8,
@@ -43,7 +43,7 @@ module Engine
         description: 'A beautiful necklace that tightens when you are aroused.',
         type: 'accessory',
         slot: 'head',
-        stat_modifiers: { 'resistance' => 1, 'lust_resist' => -1 },
+        stat_modifiers: { 'resistance' => 2, 'lust_resist' => -1, 'intimidate_chance' => 0.04 },
         violation_type: 'choking',
         requires: 'choking',
         removal_cost: 12,
@@ -54,7 +54,7 @@ module Engine
         description: 'A throne-shaped buttplug that makes sitting interesting — and may take control.',
         type: 'accessory',
         slot: 'accessory',
-        stat_modifiers: { 'resistance' => 2, 'submission' => 1 },
+        stat_modifiers: { 'resistance' => 2, 'submission' => 2, 'submit_lp_bonus' => 1 },
         violation_type: 'anal',
         requires: 'anal',
         part: 'anus',
@@ -66,7 +66,7 @@ module Engine
         description: 'A wicked dagger that throbs with inner heat. Each wound it deals pulls pleasure out of the victim and into the wielder.',
         type: 'weapon',
         slot: 'weapon',
-        stat_modifiers: { 'damage' => 6, 'lust_resist' => -1 },
+        stat_modifiers: { 'damage' => 6, 'lust_resist' => -1, 'hit_lp' => 1 },
         violation_type: 'heat',
         requires: 'aphrodisiacs',
         removal_cost: 20,
@@ -77,7 +77,7 @@ module Engine
         description: 'A whip that moves on its own. Each strike leaves the target more willing to submit to its wielder.',
         type: 'weapon',
         slot: 'weapon',
-        stat_modifiers: { 'damage' => 4, 'submission' => 1 },
+        stat_modifiers: { 'damage' => 4, 'submission' => 1, 'satisfy_bonus' => 0.04 },
         violation_type: 'whip',
         requires: 'spanking',
         removal_cost: 18,
@@ -88,7 +88,7 @@ module Engine
         description: 'A belt of glossy living vines that never stop exploring what they hold.',
         type: 'armor',
         slot: 'groin',
-        stat_modifiers: { 'resistance' => 1, 'submission' => 1 },
+        stat_modifiers: { 'resistance' => 2, 'submission' => 1, 'lust_mult' => 1.03 },
         violation_type: 'tentacle',
         requires: 'tentacles',
         removal_cost: 18,
@@ -99,7 +99,7 @@ module Engine
         description: 'A soft harness bra that kneads, squeezes and collects whatever you leak.',
         type: 'armor',
         slot: 'chest',
-        stat_modifiers: { 'resistance' => 1, 'lust_resist' => -1 },
+        stat_modifiers: { 'resistance' => 2, 'lust_resist' => -1, 'defiance_regen' => 1 },
         violation_type: 'milk',
         requires: 'lactation',
         part: 'breasts',
@@ -111,7 +111,7 @@ module Engine
         description: 'A thick plug with a swelling knot that loves to lodge itself deep and stay.',
         type: 'accessory',
         slot: 'accessory',
-        stat_modifiers: { 'submission' => 1, 'resistance' => 1 },
+        stat_modifiers: { 'submission' => 2, 'resistance' => 1, 'submit_lp_bonus' => 1 },
         violation_type: 'knot',
         requires: 'knotting',
         part: 'anus',
@@ -123,7 +123,7 @@ module Engine
         description: 'A pendant with something old inside it, whispering suggestions your body obeys first.',
         type: 'accessory',
         slot: 'head',
-        stat_modifiers: { 'submission' => 1, 'lust_resist' => -1 },
+        stat_modifiers: { 'submission' => 2, 'lust_resist' => -1, 'satisfy_bonus' => 0.03 },
         violation_type: 'possess',
         requires: 'possession',
         removal_cost: 16,
@@ -134,7 +134,7 @@ module Engine
         description: 'Spectacles etched with slow spirals. Looking through them makes obedience feel restful.',
         type: 'armor',
         slot: 'head',
-        stat_modifiers: { 'agility' => 1, 'submission' => 1 },
+        stat_modifiers: { 'agility' => 1, 'submission' => 2, 'satisfy_bonus' => 0.03 },
         violation_type: 'hypno',
         requires: 'mind_control',
         removal_cost: 16,
@@ -145,7 +145,7 @@ module Engine
         description: 'A cloak that turns transparent exactly when someone is looking.',
         type: 'armor',
         slot: 'chest',
-        stat_modifiers: { 'agility' => 1, 'satisfy_bonus' => 0.03 },
+        stat_modifiers: { 'agility' => 1, 'satisfy_bonus' => 0.05, 'appearance' => 4, 'lust_mult' => 1.04 },
         violation_type: 'tease',
         requires: 'exhibitionism',
         removal_cost: 14,
@@ -156,7 +156,7 @@ module Engine
         description: 'A harness of humming little toys pressed against everything that makes you squirm.',
         type: 'armor',
         slot: 'groin',
-        stat_modifiers: { 'submission' => 1, 'lust_resist' => -1 },
+        stat_modifiers: { 'submission' => 2, 'lust_resist' => -1, 'hit_lp' => 1 },
         violation_type: 'tease',
         requires: 'toys',
         removal_cost: 18,
@@ -167,7 +167,7 @@ module Engine
         description: 'A plush collar with a bell and a tag engraved GOOD PET. It adores being led.',
         type: 'accessory',
         slot: 'head',
-        stat_modifiers: { 'submission' => 2 },
+        stat_modifiers: { 'submission' => 2, 'satisfy_bonus' => 0.04, 'submit_lp_bonus' => 1 },
         violation_type: 'binding',
         requires: 'petplay',
         removal_cost: 15,
@@ -178,7 +178,7 @@ module Engine
         description: 'A crisp little uniform that keeps smoothing itself — and you — into perfect service.',
         type: 'armor',
         slot: 'chest',
-        stat_modifiers: { 'resistance' => 1, 'submission' => 1 },
+        stat_modifiers: { 'resistance' => 2, 'submission' => 1, 'explore_lp' => 1 },
         violation_type: 'squeeze',
         requires: 'maid_service',
         removal_cost: 18,
@@ -189,7 +189,7 @@ module Engine
         description: 'Soft leather straps and a polished bit that make your posture proud and obedient.',
         type: 'armor',
         slot: 'head',
-        stat_modifiers: { 'strength' => 1, 'submission' => 1 },
+        stat_modifiers: { 'strength' => 2, 'submission' => 1, 'max_hp' => 4 },
         violation_type: 'binding',
         requires: 'pony_play',
         removal_cost: 16,
@@ -200,7 +200,7 @@ module Engine
         description: 'Gloves sprouting soft feathers that brush every ticklish inch they can reach.',
         type: 'accessory',
         slot: 'accessory',
-        stat_modifiers: { 'agility' => 2, 'lust_resist' => -1 },
+        stat_modifiers: { 'agility' => 2, 'lust_resist' => -1, 'dodge_bonus' => 0.04 },
         violation_type: 'tickle',
         requires: 'tickling',
         removal_cost: 14,
@@ -211,7 +211,7 @@ module Engine
         description: 'A scarf heavy with a heady, animal musk that keeps your body warm and wanting.',
         type: 'armor',
         slot: 'head',
-        stat_modifiers: { 'resistance' => 1, 'lust_resist' => -1 },
+        stat_modifiers: { 'resistance' => 1, 'lust_resist' => -1, 'beast_lust_mult' => 0.92, 'lust_mult' => 1.03 },
         violation_type: 'heat',
         requires: 'musk',
         removal_cost: 12,
@@ -222,7 +222,7 @@ module Engine
         description: 'A smooth plug that swells warm and heavy inside your ass, pulsing like something about to hatch.',
         type: 'accessory',
         slot: 'accessory',
-        stat_modifiers: { 'submission' => 1, 'lust_resist' => -1 },
+        stat_modifiers: { 'submission' => 2, 'lust_resist' => -1, 'submit_lp_bonus' => 1 },
         violation_type: 'egg',
         requires: 'oviposition',
         part: 'anus',
@@ -266,7 +266,7 @@ module Engine
         description: 'A second skin of glossy, breathing fabric that squeezes wherever you are most sensitive.',
         type: 'armor',
         slot: 'chest',
-        stat_modifiers: { 'resistance' => 2, 'lust_resist' => -1 },
+        stat_modifiers: { 'resistance' => 3, 'lust_resist' => -1, 'max_hp' => 6 },
         violation_type: 'squeeze',
         requires: 'living_clothing',
         removal_cost: 18,
@@ -277,7 +277,7 @@ module Engine
         description: 'Sheer stockings that crawl higher on their own, stroking your thighs with every step.',
         type: 'armor',
         slot: 'legs',
-        stat_modifiers: { 'agility' => 2, 'lust_resist' => -1 },
+        stat_modifiers: { 'agility' => 3, 'lust_resist' => -1, 'dodge_bonus' => 0.04 },
         violation_type: 'squeeze',
         requires: 'living_clothing',
         removal_cost: 14,
@@ -288,7 +288,7 @@ module Engine
         description: 'Silken gloves that sometimes decide where your hands should wander.',
         type: 'accessory',
         slot: 'accessory',
-        stat_modifiers: { 'strength' => 2, 'lust_resist' => -1 },
+        stat_modifiers: { 'strength' => 2, 'lust_resist' => -1, 'crit_chance' => 0.04 },
         violation_type: 'squeeze',
         requires: 'living_clothing',
         removal_cost: 14,
@@ -296,10 +296,11 @@ module Engine
       },
       {
         name: 'Chastity Belt',
-        description: 'A locked steel belt humming with denial magic. Release is no longer yours to decide.',
+        description: 'A locked steel belt humming with denial magic. Release is no longer yours to decide. ' \
+                     'After 3 denied orgasms, each further denial can break it, and the chance rises with every denial.',
         type: 'armor',
         slot: 'groin',
-        stat_modifiers: { 'submission' => 2, 'resistance' => 1, 'deny_climax' => true },
+        stat_modifiers: { 'submission' => 2, 'resistance' => 2, 'lust_resist' => 2, 'deny_climax' => true },
         violation_type: 'denial',
         requires: 'chastity',
         removal_cost: 25,
@@ -320,7 +321,7 @@ module Engine
       description: 'A tailor\'s blade Covar kept from the restoration. The edge is alive, and it remembers the dress it helped re-teach.',
       type: 'weapon',
       slot: 'weapon',
-      stat_modifiers: { 'damage' => 5, 'agility' => 1, 'appearance' => 3 },
+      stat_modifiers: { 'damage' => 5, 'agility' => 2, 'satisfy_bonus' => 0.04, 'appearance' => 3 },
       violation_type: 'seam',
       removal_cost: 22,
       rarity: 5,
@@ -401,8 +402,8 @@ module Engine
         name: 'Cracked Buckler',
         type: 'armor',
         slot: 'accessory',
-        description: 'A battered shield fragment that still turns a blow.',
-        stat_modifiers: { 'resistance' => 1 },
+        description: 'A battered shield fragment that still turns a blow, and takes a little of the heat out of a grab.',
+        stat_modifiers: { 'resistance' => 1, 'lust_resist' => 1 },
         cost: 0,
         rarity: 1
       },
@@ -410,8 +411,8 @@ module Engine
         name: 'Traveler\'s Boots',
         type: 'armor',
         slot: 'feet',
-        description: 'Worn leather boots. Better than bare stone.',
-        stat_modifiers: { 'agility' => 1 },
+        description: 'Worn leather boots. Better than bare stone, and easier to run in.',
+        stat_modifiers: { 'agility' => 1, 'flee_bonus' => 0.05 },
         cost: 0,
         rarity: 1
       },
@@ -419,8 +420,8 @@ module Engine
         name: 'Reinforced Bracers',
         type: 'armor',
         slot: 'accessory',
-        description: 'Simple bracers that steady your grip.',
-        stat_modifiers: { 'strength' => 1 },
+        description: 'Simple bracers that steady your grip and put a little more weight behind the hit.',
+        stat_modifiers: { 'strength' => 1, 'damage' => 1 },
         cost: 0,
         rarity: 1
       },
@@ -428,8 +429,8 @@ module Engine
         name: 'Padded Vest',
         type: 'armor',
         slot: 'chest',
-        description: 'Light padding — better than nothing.',
-        stat_modifiers: { 'resistance' => 1, 'appearance' => -1 },
+        description: 'Light padding that keeps you standing a little longer. Better than nothing.',
+        stat_modifiers: { 'resistance' => 1, 'max_hp' => 3, 'appearance' => -1 },
         cost: 0,
         rarity: 1
       },
@@ -437,8 +438,8 @@ module Engine
         name: 'Short Blade',
         type: 'weapon',
         slot: 'weapon',
-        description: 'A plain iron short blade from some forgotten delver.',
-        stat_modifiers: { 'strength' => 1 },
+        description: 'A plain iron short blade from some forgotten delver. It still finds the odd gap.',
+        stat_modifiers: { 'strength' => 1, 'crit_chance' => 0.03 },
         cost: 0,
         rarity: 1
       }
@@ -449,25 +450,25 @@ module Engine
 
     CHEST_FINDS = [
       { name: "Old Champion's Sword", type: 'weapon', slot: 'weapon', cost: 60, rarity: 3,
-        description: 'A notched blade from a delver who made it further than most.',
-        stat_modifiers: { 'strength' => 4, 'damage' => 2, 'crit_chance' => 0.05, 'appearance' => 1 } },
+        description: 'A notched blade from a delver who made it further than most. The tower still pays for a clean kill.',
+        stat_modifiers: { 'strength' => 5, 'damage' => 3, 'crit_chance' => 0.08, 'victory_lp_bonus' => 1, 'appearance' => 1 } },
       { name: 'Ghostsilk Gloves', type: 'accessory', slot: 'accessory', cost: 60, rarity: 3,
-        description: 'Gloves so light they seem to move a moment before you do.',
-        stat_modifiers: { 'agility' => 2, 'dodge_bonus' => 0.06, 'appearance' => 1 } },
+        description: 'Gloves so light they seem to move a moment before you do, and they find a gap when they land.',
+        stat_modifiers: { 'agility' => 3, 'dodge_bonus' => 0.09, 'crit_chance' => 0.04, 'appearance' => 1 } },
       { name: "Sister's Veil", type: 'armor', slot: 'head', cost: 60, rarity: 3,
         description: 'A blessed veil left behind by some devout delver. Touches feel distant through it. ' \
                      'The tower, unfortunately, reads devotion as an invitation.',
-        stat_modifiers: { 'resistance' => 2, 'lust_resist' => 2, 'appearance' => 5 } },
+        stat_modifiers: { 'resistance' => 2, 'lust_resist' => 3, 'lust_mult' => 0.94, 'appearance' => 5 } },
       { name: "Delver's Lucky Boots", type: 'armor', slot: 'feet', cost: 60, rarity: 3,
-        description: 'Scuffed boots with a knack for kicking open loose floorboards.',
-        stat_modifiers: { 'agility' => 2, 'treasure_lp' => 3, 'explore_lp' => 1 } },
+        description: 'Scuffed boots with a knack for kicking open loose floorboards and stepping around a bad one.',
+        stat_modifiers: { 'agility' => 2, 'treasure_lp' => 4, 'explore_lp' => 2, 'trap_avoid_bonus' => 0.06 } },
       { name: 'Moonlit Mail', type: 'armor', slot: 'chest', cost: 60, rarity: 3,
         description: 'Fine silvered mail that stays cool no matter how hot things get.',
-        stat_modifiers: { 'resistance' => 4, 'max_hp' => 10, 'lust_resist' => 1, 'appearance' => 1 } }
+        stat_modifiers: { 'resistance' => 5, 'max_hp' => 14, 'lust_resist' => 2, 'lust_mult' => 0.96, 'appearance' => 1 } }
     ].freeze
 
     def covar_exclusive_price(player)
-      raw = [(COVAR_SEAM_RIPPER[:cost] * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      raw = [(Engine::Tower.price(COVAR_SEAM_RIPPER[:cost]) * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
       player.lp_price(raw)
     end
 
@@ -480,7 +481,7 @@ module Engine
     end
 
     def buy_covar_exclusive!(player)
-      return Engine::SaintQuest.shop_closed_result(player, 'covar') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'alraune') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       sync_to_db!
       tpl = COVAR_SEAM_RIPPER
@@ -488,7 +489,7 @@ module Engine
       return { ok: false, message: 'That blade is not on the counter.' } unless item
 
       unless Engine::Residents.vex_restored?(player)
-        return { ok: false, message: 'Covar only sells that blade after the dress is whole and on him.' }
+        return { ok: false, message: 'Nerys only sells that blade after the dress is whole and on Covar.' }
       end
       if player.owns_equipment?(item.id)
         return { ok: false, message: "You already own **#{item.name}**." }
@@ -502,7 +503,7 @@ module Engine
 
       price = covar_exclusive_price(player)
       unless player.spend_lp!(price, already_priced: true)
-        return { ok: false, message: "Covar wants **#{price} LP** for **#{item.name}**. You have #{player.lp}." }
+        return { ok: false, message: "Nerys wants **#{price} LP** for **#{item.name}**. You have #{player.lp}." }
       end
 
       grant = player.grant_equipment!(item)
@@ -513,8 +514,8 @@ module Engine
 
       player.remember!('mimics_removed', item.name)
       { ok: true,
-        message: "Covar lays **#{item.name}** in your hands. The edge shifts, pleased to be held. " \
-                 "\"Restoration special,\" he says. \"It only leaves this counter for the delver who put the dress on me.\" " \
+        message: "Nerys lays **#{item.name}** in your hands. The edge shifts, pleased to be held. " \
+                 "\"Restoration special,\" she says. \"It only leaves this shelf for the delver who put the dress on him.\" " \
                  "_(**#{price} LP**.)_\n#{grant[:message]}" }
     end
 
@@ -533,11 +534,11 @@ module Engine
       record.slot = tpl[:slot]
       record.description = tpl[:description]
       record.stat_modifiers = tpl[:stat_modifiers] || {}
-      record.cost = tpl[:cost] || 0
+      record.cost = Engine::Tower.price(tpl[:cost] || 0)
       record.rarity = tpl[:rarity] || 1
       record.cursed = tpl.key?(:violation_type)
       record.violation_type = tpl[:violation_type]
-      record.removal_cost = tpl[:removal_cost] || 0
+      record.removal_cost = Engine::Tower.price(tpl[:removal_cost] || 0)
     end
     module_function :apply_template!
 
@@ -614,6 +615,8 @@ module Engine
     def open_chest(player, mimic: nil)
       sync_to_db!
       level = [player.current_floor, 1].max
+      Engine::WeeklyGoal.note!(:chest) if defined?(Engine::WeeklyGoal)
+      Engine::TowerLife.note_contract!(player, :chests) if defined?(Engine::TowerLife)
       lines = ['You pry open the chest and find:']
 
       mimic = rand <= mimic_chance(level) if mimic.nil?
@@ -827,12 +830,14 @@ module Engine
     }.freeze
     FLAG_LABELS = { 'deny_climax' => 'orgasms denied', 'cheat_death' => 'survive defeat (charges per run)' }.freeze
     TYPE_NAMES = { 'beast' => 'beasts', 'demon' => 'demons', 'slime' => 'slimes', 'undead' => 'undead',
-                   'plant' => 'plants', 'mimic' => 'mimics', 'clown' => 'clowns' }.freeze
+                   'plant' => 'plants', 'mimic' => 'mimics', 'clown' => 'clowns', 'fae' => 'fae',
+                   'eldritch' => 'eldritch things' }.freeze
 
     def format_stat_changes(stats)
       return '_none_' if stats.nil? || stats.empty?
 
-      stats.map { |stat, amount| format_stat(stat.to_s, amount) }.join(', ')
+      stats.reject { |stat, _amount| stat.to_s == 'dev_only' }
+           .map { |stat, amount| format_stat(stat.to_s, amount) }.join(', ')
     end
 
     def format_stat(stat, amount)
@@ -841,10 +846,12 @@ module Engine
 
       sign = ->(n) { n.negative? ? "−#{n.abs}" : "+#{n}" }
       pct = ->(n) { sign.call((n * 100).round) + '%' }
-      type, kind = stat.match(/\A(beast|demon|slime|undead|plant|mimic)_(thorns|lust_mult|dodge_bonus)\z/)&.captures
+      type, kind = stat.match(/\A(beast|demon|slime|undead|plant|mimic|clown|fae|eldritch)_(thorns|lust_mult|dodge_bonus)\z/)&.captures
       case
       when FLAT_LABELS.key?(stat) then "#{sign.call(amount)} #{FLAT_LABELS[stat]}"
       when PERCENT_LABELS.key?(stat) then "#{pct.call(amount)} #{PERCENT_LABELS[stat]}"
+      when stat == 'spell_stack' then "#{pct.call(amount)} satisfy per cast"
+      when stat == 'spell_cap' then "spell stacks up to #{(amount * 100).round}%"
       when stat == 'lust_resist' then "#{sign.call(-amount)} lust per hit"
       when stat == 'lust_mult' then "#{pct.call(amount - 1)} lust taken"
       when stat == 'encounter_rate' then "#{pct.call(amount - 1)} monster rooms"

@@ -38,8 +38,8 @@ module Engine
       'knight_of_the_tower' => {
         name: 'Knight of the Tower', bonus_name: 'Oathbound Plate',
         pieces: ["Knight's Helm", "Knight's Cuirass", "Knight's Greaves", "Knight's Sabatons"],
-        effects: { 'max_hp' => 15, 'resistance' => 1 },
-        blurb: 'A full harness of tower plate, vow and all: you simply endure more.'
+        effects: { 'max_hp' => 20, 'resistance' => 2, 'lust_mult' => 0.92 },
+        blurb: 'A full harness of tower plate, vow and all: you endure more, and lust lands softer.'
       },
       'holy_orders' => {
         name: 'Holy Orders', bonus_name: 'Unbroken Vows',
@@ -53,8 +53,9 @@ module Engine
         pieces: ["Syn's Smudged Tiara", "Syn's Lace Scraps", "Syn's Garter of Vials",
                  "Syn's Smoked-Glass Wings", "Syn's Belled Heels", "Syn's Tower-Script Thong"],
         effects: { 'satisfy_bonus' => 0.08, 'victory_lp_bonus' => 3, 'submit_lp_bonus' => 3 },
-        blurb: 'Tiara, lace, garter, and wings, worn as their maker wears them: the tower ' \
-               'recognises its first seamstress, and everything in it behaves accordingly.'
+        blurb: 'Wear the tiara, lace, garter, wings, heels, and thong together. Hand of the Maker ' \
+               'adds +8% satisfy chance, +3 LP per victory, and +3 LP when you submit. The needle ' \
+               'is not part of this set.'
       },
       'all_hallows_masque' => {
         name: "All Hallows' Masque", bonus_name: 'Night of Masks',
@@ -153,34 +154,32 @@ module Engine
     # but the developer.
     DEV_GEAR = [
       { name: "Syn's Cursed Ink Needle", type: 'weapon', slot: 'weapon', rarity: 5,
-        description: 'The first needle. Its ink is cursed the slow way: whatever it writes on ' \
-                     'skin, flesh remembers — monsters come away marked and strangely willing.',
+        description: 'The first needle. Its ink marks skin, and marked monsters are easier to ' \
+                     'satisfy. It also hits harder and lands more surprise hits.',
         stat_modifiers: { 'damage' => 6, 'strength' => 3, 'crit_chance' => 0.15, 'appearance' => 10,
                           'satisfy_bonus' => 0.05, 'dev_only' => true } },
       { name: "Syn's Smudged Tiara", type: 'armor', slot: 'head', rarity: 5,
-        description: 'The tiara that survived whatever happened to the tiara. Covar tells that ' \
-                     'story in whispers and will not be hurried.',
+        description: 'The tiara that survived whatever happened to the tiara. Worn, it makes ' \
+                     'monsters a little easier to satisfy.',
         stat_modifiers: { 'appearance' => 9, 'satisfy_bonus' => 0.03, 'dev_only' => true } },
       { name: "Syn's Lace Scraps", type: 'armor', slot: 'chest', rarity: 5,
-        description: 'Barely-there black lace over ink-covered skin. Her body is the catalogue; ' \
-                     'this is just the frame.',
+        description: 'Barely-there black lace over ink-covered skin. It makes monsters easier to ' \
+                     'satisfy, and it makes every touch land hotter.',
         stat_modifiers: { 'appearance' => 12, 'lust_mult' => 1.10, 'satisfy_bonus' => 0.03, 'dev_only' => true } },
       { name: "Syn's Garter of Vials", type: 'armor', slot: 'legs', rarity: 5,
-        description: 'A garter belt hung with a needle-case and little ink vials, worn over ' \
-                     'tally-marked thighs. Tools of the trade, kept close.',
+        description: 'A garter belt hung with a needle-case and little ink vials. Victories pay ' \
+                     'a little more LP while it is worn.',
         stat_modifiers: { 'appearance' => 10, 'victory_lp_bonus' => 2, 'dev_only' => true } },
       { name: "Syn's Smoked-Glass Wings", type: 'accessory', slot: 'accessory', rarity: 5,
-        description: 'Drooping wings of smoked glass that catch candlelight like held breath. ' \
-                     'Heavy-lidded, like their owner.',
+        description: 'Drooping wings of smoked glass. They make you quicker, and harder to catch.',
         stat_modifiers: { 'appearance' => 9, 'agility' => 2, 'dodge_bonus' => 0.05, 'dev_only' => true } },
       { name: "Syn's Belled Heels", type: 'armor', slot: 'feet', rarity: 5,
-        description: 'Impossibly tall heels with a small bell at each ankle strap, matching the ' \
-                     'one in her ear. Every step announces her; the parlour hears its slut coming ' \
-                     'and starts smiling early.',
+        description: 'Impossibly tall heels with a small bell at each ankle strap. They add a ' \
+                     'little speed, and submitting pays a little more LP.',
         stat_modifiers: { 'appearance' => 9, 'agility' => 1, 'submit_lp_bonus' => 1, 'dev_only' => true } },
       { name: "Syn's Tower-Script Thong", type: 'armor', slot: 'groin', rarity: 5,
-        description: 'A scrap of black lace scripted where only the tower and its favourites will ' \
-                     'ever read it: property, claimed and catalogued. She wears her own label.',
+        description: 'A scrap of black lace scripted as a claim. Lust builds a little faster in it, ' \
+                     'and submitting pays a little more LP.',
         stat_modifiers: { 'appearance' => 11, 'lust_mult' => 1.05, 'submit_lp_bonus' => 1, 'dev_only' => true } }
     ].freeze
 

@@ -13,6 +13,8 @@ require_relative 'lib/engine/tower'
 require_relative 'lib/engine/hard_mode'
 require_relative 'lib/engine/seasons'
 require_relative 'lib/engine/weekly'
+require_relative 'lib/engine/weekly_goal'
+require_relative 'lib/engine/tower_life'
 require_relative 'lib/engine/halloween'
 require_relative 'lib/engine/labor_day'
 require_relative 'lib/engine/thanksgiving'
@@ -28,6 +30,7 @@ require_relative 'lib/engine/pride'
 require_relative 'lib/engine/elites'
 require_relative 'lib/engine/title_system'
 require_relative 'lib/engine/transformation_system'
+require_relative 'lib/engine/hybrid_scenes'
 require_relative 'lib/engine/chastity_system'
 require_relative 'lib/engine/corruption'
 require_relative 'lib/engine/marks'
@@ -35,7 +38,9 @@ require_relative 'lib/engine/quests'
 require_relative 'lib/engine/saint_quest'
 require_relative 'lib/engine/talk_portraits'
 require_relative 'lib/engine/conversations'
+require_relative 'lib/engine/lore_life'
 require_relative 'lib/engine/residents'
+require_relative 'lib/engine/alraune'
 require_relative 'lib/engine/wardrobe'
 require_relative 'lib/engine/codex'
 require_relative 'lib/engine/regard'
@@ -50,6 +55,8 @@ require_relative 'lib/engine/monster_types'
 require_relative 'lib/engine/monster_scenes'
 require_relative 'lib/engine/curse_catalog'
 require_relative 'lib/engine/roaming_bosses'
+require_relative 'lib/engine/minibosses'
+require_relative 'lib/engine/sin_quest'
 require_relative 'lib/engine/exploration'
 require_relative 'lib/engine/combat_engine'
 require_relative 'lib/engine/item_rarity'
@@ -146,6 +153,7 @@ bot.ready do |_event|
     Engine::Shop.sync_to_db!
     Engine::Treasure.sync_to_db!
     Engine::Legendaries.sync_to_db!
+    Engine::Alraune.sync_to_db!
     Engine::BossFights.sync_trophies!
     Engine::Wardrobe.sync_dev_gear!
     puts "Shop / treasure inventory synced (#{Equipment.count} items)."

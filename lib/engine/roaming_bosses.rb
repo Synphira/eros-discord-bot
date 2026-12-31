@@ -22,6 +22,9 @@ module Engine
       return nil unless player
       return start_syn!(player) if syn_eligible?(player) && rand < SYN_CHANCE
       return start_lingering!(player) if lingering_eligible?(player) && rand < LINGERING_CHANCE
+      if defined?(Engine::SinQuest) && (sin = Engine::SinQuest.maybe_roam!(player))
+        return sin
+      end
 
       nil
     end
@@ -67,7 +70,7 @@ module Engine
     def reward_lp(player, encounter)
       name = (encounter[:name] || encounter['name']).to_s
       base = name == 'Syn' ? 180 : 90
-      (base * player.cycle_multiplier * [player.current_floor.to_i, 1].max / 10.0).round
+      (base * player.lp_cycle_multiplier * [player.current_floor.to_i, 1].max / 10.0).round
     end
 
     def start_lingering!(player)
