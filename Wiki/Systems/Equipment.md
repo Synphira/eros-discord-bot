@@ -17,75 +17,73 @@ Effects below use Berry's listed base stats. Threat and support discounts change
 
 Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Legendary** pieces are quest rewards. You can wear only **one legendary at a time**.
 
-`/equipment` inventory lists one slot at a time, three pieces to a page. Each piece has **Equip** or **Unequip**. Living gear that is already worn still has to be torn free with `/remove`. Saved outfits on the Outfits tab can be deleted; the gear stays in your pack.
-
 ## Weapons
 
 | Name | Slot | Cost | Rarity | Effects | Description |
 | --- | --- | ---: | --- | --- | --- |
-| **Rusty Dagger** | weapon | 20 LP | Common | STR +2 | A slightly rusty but still sharp dagger. |
-| **Enchanted Whip** | weapon | 35 LP | Uncommon | AGI +3, crit chance +5%, Appearance +1 | A whip that glows with faint magical energy. Quick hands land the odd surprise hit. |
-| **Delver's Shortsword** | weapon | 45 LP | Uncommon | STR +3, damage 1 | Honest steel, well balanced. Nothing fancy, nothing missing. |
-| **Riding Crop of Mastery** | weapon | 55 LP | Uncommon | damage 2, satisfy +5%, Appearance +2 | Every flick reminds a monster who is in charge, and leaves it eager to be satisfied. |
-| **Soul-Draining Blade** | weapon | 60 LP | Rare | STR +4, damage 2, lifesteal 0.2, Appearance +1 | A dark blade that drinks the will of whatever it cuts and pours it into you. |
-| **Silvered Rapier** | weapon | 75 LP | Rare | AGI +2, damage 1, crit chance +12% | A needle-thin blade that finds every gap. Often lands a double-damage surprise hit. |
-| **Beastbane Spear** | weapon | 75 LP | Rare | STR +3, beast thorns 4, lust taken vs beasts ×0.85 | A long hunting spear. Keeps snouts and claws at arm's length. |
-| **Exorcist's Censer** | weapon | 85 LP | Rare | damage 2, demon thorns 3, undead thorns 3, lust taken vs demons ×0.9, lust taken vs undeads ×0.9, Appearance +3 | A swinging censer of holy smoke. Demons and the dead recoil from it. |
-| **Sinbreaker Maul** | weapon | 150 LP | Rare | STR +6, damage 4, AGI -1 | A huge two-handed hammer. Slow, but whatever it hits stays hit. |
+| **Rusty Dagger** | weapon | 40 LP | Common | STR +2 | A slightly rusty but still sharp dagger. |
+| **Enchanted Whip** | weapon | 70 LP | Uncommon | AGI +3, crit chance +5%, Appearance +1 | A whip that glows with faint magical energy. Quick hands land the odd surprise hit. |
+| **Delver's Shortsword** | weapon | 90 LP | Uncommon | STR +3, damage 1 | Honest steel, well balanced. Nothing fancy, nothing missing. |
+| **Riding Crop of Mastery** | weapon | 110 LP | Uncommon | damage 2, satisfy +5%, Appearance +2 | Every flick reminds a monster who is in charge, and leaves it eager to be satisfied. |
+| **Soul-Draining Blade** | weapon | 120 LP | Rare | STR +4, damage 2, lifesteal 0.2, Appearance +1 | A dark blade that drinks the will of whatever it cuts and pours it into you. |
+| **Silvered Rapier** | weapon | 150 LP | Rare | AGI +2, damage 1, crit chance +12% | A needle-thin blade that finds every gap. Often lands a double-damage surprise hit. |
+| **Beastbane Spear** | weapon | 150 LP | Rare | STR +3, beast thorns 4, lust taken vs beasts ×0.85 | A long hunting spear. Keeps snouts and claws at arm's length. |
+| **Exorcist's Censer** | weapon | 170 LP | Rare | damage 2, demon thorns 3, undead thorns 3, lust taken vs demons ×0.9, lust taken vs undeads ×0.9, Appearance +3 | A swinging censer of holy smoke. Demons and the dead recoil from it. |
+| **Sinbreaker Maul** | weapon | 300 LP | Rare | STR +6, damage 4, AGI -1 | A huge two-handed hammer. Slow, but whatever it hits stays hit. |
 
 ## Armor
 
 | Name | Slot | Cost | Rarity | Effects | Description |
 | --- | --- | ---: | --- | --- | --- |
-| **Leather Harness** | chest | 25 LP | Common | RES +2, lust resist 1, Appearance +3 | Minimal leather protection that allows for maximum mobility. |
-| **Iron Circlet** | head | 30 LP | Common | RES +2, lust resist 1, Appearance +1 | A plain band of cold iron that keeps your head clear. |
-| **Reinforced Chaps** | legs | 35 LP | Common | RES +2, flee +10%, Appearance +2 | Thick leather leggings that are hard to grab hold of. |
-| **Enchanted Loincloth** | legs | 40 LP | Uncommon | RES +3, lust resist 1, Appearance +4 | A magically reinforced loincloth that provides surprising protection. |
-| **Brigandine Vest** | chest | 45 LP | Uncommon | RES +3, max hp 8, Appearance -1 | Steel plates riveted inside a padded vest. |
-| **Silent Slippers** | feet | 45 LP | Uncommon | AGI +2, dodge +5%, Appearance +1 | Soft-soled slippers that let you twist away at the last moment. |
-| **Warded Greaves** | legs | 60 LP | Rare | RES +3, trap avoidance +12% | Rune-etched shin guards that tingle a warning before you step on a trap. |
-| **Wayfinder Boots** | feet | 65 LP | Rare | AGI +1, +2 LP per floor, trap avoidance +5% | Boots that always seem to find something worth picking up. |
-| **Hood of the Unseen** | head | 90 LP | Rare | AGI +1, monster rooms ×0.85, Appearance -3 | A shadowy hood. Monsters have a harder time noticing you at all. |
-| **Abyssal Plate** | chest | 80 LP | Rare | RES +5, max hp 15, Appearance +1 | Armor forged in the deepest parts of the abyss. |
-| **Chaste Plate** | chest | 120 LP | Rare | RES +4, lust taken ×0.88, AGI -1, Appearance -4 | Cold, heavy steel that dulls every touch that reaches you. |
-| **Crown of Defiance** | head | 160 LP | Rare | max hp 10, RES +2, intimidate +10%, Appearance +2 | A crown of black iron. Some monsters lose their nerve and back off without touching you. |
-| **Knight's Helm** | head | 70 LP | Rare | RES +2, max hp 5, Appearance +1 | A polished helm with the visor permanently raised. The tower prefers to see your face. |
-| **Knight's Cuirass** | chest | 95 LP | Rare | RES +4, max hp 8, Appearance +1 | Bright plate fitted close and polished to a mirror shine. It reflects whoever is looking. |
-| **Knight's Greaves** | legs | 65 LP | Rare | RES +3, Appearance +1 | Articulated steel for the legs, engraved with a vow nobody remembers taking. |
-| **Knight's Sabatons** | feet | 55 LP | Uncommon | RES +2, Appearance +1 | Steel shoes that ring on the tower stone like small bells announcing you. |
+| **Leather Harness** | chest | 50 LP | Common | RES +2, lust resist 1, Appearance +3 | Minimal leather protection that allows for maximum mobility. |
+| **Iron Circlet** | head | 60 LP | Common | RES +2, lust resist 1, Appearance +1 | A plain band of cold iron that keeps your head clear. |
+| **Reinforced Chaps** | legs | 70 LP | Common | RES +2, flee +10%, Appearance +2 | Thick leather leggings that are hard to grab hold of. |
+| **Enchanted Loincloth** | legs | 80 LP | Uncommon | RES +3, lust resist 1, Appearance +4 | A magically reinforced loincloth that provides surprising protection. |
+| **Brigandine Vest** | chest | 90 LP | Uncommon | RES +3, max hp 8, Appearance -1 | Steel plates riveted inside a padded vest. |
+| **Silent Slippers** | feet | 90 LP | Uncommon | AGI +2, dodge +5%, Appearance +1 | Soft-soled slippers that let you twist away at the last moment. |
+| **Warded Greaves** | legs | 120 LP | Rare | RES +3, trap avoidance +12% | Rune-etched shin guards that tingle a warning before you step on a trap. |
+| **Wayfinder Boots** | feet | 130 LP | Rare | AGI +1, +2 LP per floor, trap avoidance +5% | Boots that always seem to find something worth picking up. |
+| **Hood of the Unseen** | head | 180 LP | Rare | AGI +1, monster rooms ×0.85, Appearance -3 | A shadowy hood. Monsters have a harder time noticing you at all. |
+| **Abyssal Plate** | chest | 160 LP | Rare | RES +5, max hp 15, Appearance +1 | Armor forged in the deepest parts of the abyss. |
+| **Chaste Plate** | chest | 240 LP | Rare | RES +4, lust taken ×0.88, AGI -1, Appearance -4 | Cold, heavy steel that dulls every touch that reaches you. |
+| **Crown of Defiance** | head | 320 LP | Rare | max hp 10, RES +2, intimidate +10%, Appearance +2 | A crown of black iron. Some monsters lose their nerve and back off without touching you. |
+| **Knight's Helm** | head | 140 LP | Rare | RES +2, max hp 5, Appearance +1 | A polished helm with the visor permanently raised. The tower prefers to see your face. |
+| **Knight's Cuirass** | chest | 190 LP | Rare | RES +4, max hp 8, Appearance +1 | Bright plate fitted close and polished to a mirror shine. It reflects whoever is looking. |
+| **Knight's Greaves** | legs | 130 LP | Rare | RES +3, Appearance +1 | Articulated steel for the legs, engraved with a vow nobody remembers taking. |
+| **Knight's Sabatons** | feet | 110 LP | Uncommon | RES +2, Appearance +1 | Steel shoes that ring on the tower stone like small bells announcing you. |
 
 ## Accessories
 
 | Name | Slot | Cost | Rarity | Effects | Description |
 | --- | --- | ---: | --- | --- | --- |
-| **Lust Ward Amulet** | accessory | 30 LP | Uncommon | lust resist 3, Appearance +2 | An amulet that helps ward off unwanted arousal. |
-| **Talisman of Escape** | accessory | 35 LP | Uncommon | flee +25% | A talisman that makes it much easier to slip away. |
-| **Lucky Coin** | accessory | 50 LP | Uncommon | +5 LP from treasure, +1 LP per fight ended | Flip it before you open anything. It is never wrong. |
-| **Ring of Sustenance** | accessory | 45 LP | Rare | defiance regen 3 | A ring that slowly restores your vitality every combat round. |
-| **Sacred Rosary** | accessory | 90 LP | Rare | lust resist 2, lust taken ×0.92, Appearance +4 | Prayer beads that cool your blood whenever a monster touches you. |
-| **Trophy Hunter's Charm** | accessory | 110 LP | Rare | +4 LP per fight ended, crit chance +5%, Appearance +1 | A string of claws and fangs. The tower pays well for every kill you add to it. |
+| **Lust Ward Amulet** | accessory | 60 LP | Uncommon | lust resist 3, Appearance +2 | An amulet that helps ward off unwanted arousal. |
+| **Talisman of Escape** | accessory | 70 LP | Uncommon | flee +25% | A talisman that makes it much easier to slip away. |
+| **Lucky Coin** | accessory | 100 LP | Uncommon | +5 LP from treasure, +1 LP per fight ended | Flip it before you open anything. It is never wrong. |
+| **Ring of Sustenance** | accessory | 90 LP | Rare | defiance regen 3 | A ring that slowly restores your vitality every combat round. |
+| **Sacred Rosary** | accessory | 180 LP | Rare | lust resist 2, lust taken ×0.92, Appearance +4 | Prayer beads that cool your blood whenever a monster touches you. |
+| **Trophy Hunter's Charm** | accessory | 220 LP | Rare | +4 LP per fight ended, crit chance +5%, Appearance +1 | A string of claws and fangs. The tower pays well for every kill you add to it. |
 
 ## Potions
 
 | Name | Cost | What it does |
 | --- | ---: | --- |
-| **Defiance Draught** | 30 LP | Drink on the spot: restores 40% of your max defiance. |
-| **Cooling Elixir** | 25 LP | Drink on the spot: −40 lust. |
-| **Bottled Sanctuary** | 75 LP | Your next exploration is safe: no monsters, traps, or events. |
-| **Bottled Ceremony** | 60 LP | Carry it (up to 3): your next monster starts charmed by the tea — far easier to satisfy. Berry also bottles what delvers decant at tea ceremonies. |
-| **Potion of Purity** | 500 LP | Drink on the spot: washes away all of your corruption. |
-| **Potion of Depravity** | 10 LP | Drink on the spot: deepens your corruption by 25, toward Fully Corrupted. |
-| **Male Becoming Draught** | 100 LP | Drink on the spot: permanently become male (penis, anus). Also washes away any condition that changed your gender. |
-| **FtM Becoming Draught** | 100 LP | Drink on the spot: permanently become male (FtM: vagina, anus). Also washes away any condition that changed your gender. |
-| **Female Becoming Draught** | 100 LP | Drink on the spot: permanently become female (vagina, anus, breasts). Also washes away any condition that changed your gender. |
-| **MtF Becoming Draught** | 100 LP | Drink on the spot: permanently become female (MtF: penis, anus, breasts). Also washes away any condition that changed your gender. |
-| **Hermaphrodite Becoming Draught** | 100 LP | Drink on the spot: permanently become a hermaphrodite (penis, vagina, anus, breasts). Also washes away any condition that changed your gender. |
-| **Breast Growth Tonic** | 40 LP | Drink on the spot: your breasts grow one size. |
-| **Breast Shrinking Tonic** | 40 LP | Drink on the spot: your breasts shrink one size. |
-| **Cock Growth Tonic** | 40 LP | Drink on the spot: your cock grows one size. |
-| **Cock Shrinking Tonic** | 40 LP | Drink on the spot: your cock shrinks one size. |
-| **Butt Growth Tonic** | 40 LP | Drink on the spot: your butt grows one size. |
-| **Butt Shrinking Tonic** | 40 LP | Drink on the spot: your butt shrinks one size. |
+| **Defiance Draught** | 60 LP | Drink on the spot: restores 40% of your max defiance. |
+| **Cooling Elixir** | 50 LP | Drink on the spot: −40 lust. |
+| **Bottled Sanctuary** | 150 LP | Your next exploration is safe: no monsters, traps, or events. |
+| **Bottled Ceremony** | 120 LP | Carry it (up to 3): your next monster starts charmed by the tea — far easier to satisfy. Berry also bottles what delvers decant at tea ceremonies. |
+| **Potion of Purity** | 1000 LP | Drink on the spot: washes away all of your corruption. |
+| **Potion of Depravity** | 20 LP | Drink on the spot: deepens your corruption by 25, toward Fully Corrupted. |
+| **Male Becoming Draught** | 200 LP | Drink on the spot: permanently become male (penis, anus). Also washes away any condition that changed your gender. |
+| **FtM Becoming Draught** | 200 LP | Drink on the spot: permanently become male (FtM: vagina, anus). Also washes away any condition that changed your gender. |
+| **Female Becoming Draught** | 200 LP | Drink on the spot: permanently become female (vagina, anus, breasts). Also washes away any condition that changed your gender. |
+| **MtF Becoming Draught** | 200 LP | Drink on the spot: permanently become female (MtF: penis, anus, breasts). Also washes away any condition that changed your gender. |
+| **Hermaphrodite Becoming Draught** | 200 LP | Drink on the spot: permanently become a hermaphrodite (penis, vagina, anus, breasts). Also washes away any condition that changed your gender. |
+| **Breast Growth Tonic** | 80 LP | Drink on the spot: your breasts grow one size. |
+| **Breast Shrinking Tonic** | 80 LP | Drink on the spot: your breasts shrink one size. |
+| **Cock Growth Tonic** | 80 LP | Drink on the spot: your cock grows one size. |
+| **Cock Shrinking Tonic** | 80 LP | Drink on the spot: your cock shrinks one size. |
+| **Butt Growth Tonic** | 80 LP | Drink on the spot: your butt grows one size. |
+| **Butt Shrinking Tonic** | 80 LP | Drink on the spot: your butt shrinks one size. |
 
 ## Chest finds
 
@@ -117,10 +115,10 @@ Quest rewards. Lost on defeat unless the piece is living gear. Buy them again fr
 
 | Name | Slot | Cost | Where | Effects | Description |
 | --- | --- | ---: | --- | --- | --- |
-| **Covar's Seam Ripper** | weapon | 160 LP | Covar, after the dress is restored onto him | damage 5, AGI +1, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
-| **The Returned Needle** | trophy | 220 LP | Syn, after the hidden Saint story is finished | lust taken −18%, −3 lust per hit, max defiance +12, RES +2, Appearance +3 | Syn's needle, brought back with her. It still remembers the water, and it keeps your will from going under with it. |
-| **Vow of the Second Wedding** | accessory | 200 LP | Syn, after her second wedding | +4 LP per victory, +2 LP when you submit, −2 lust per hit, max defiance +8, Appearance +4 | A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise. |
-| **Listener's Mantle** | chest | 210 LP | Vex, after she keeps the Original | RES +4, lust taken −12%, max defiance +12, Appearance +5 | A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds. |
+| **Covar's Seam Ripper** | weapon | 320 LP | Covar, after the dress is restored onto him | damage 5, AGI +1, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+| **The Returned Needle** | trophy | 440 LP | Syn — the hidden Saint story is finished. | lust taken ×0.82, lust resist 3, max hp 12, RES +2, Appearance +3 | Syn's needle, brought back with her. It still remembers the water, and it keeps your will from going under with it. |
+| **Vow of the Second Wedding** | accessory | 400 LP | Syn — her second wedding. | +4 LP per fight ended, +2 LP on submit, lust resist 2, max hp 8, Appearance +4 | A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise. |
+| **Listener's Mantle** | chest | 420 LP | Vex — she keeps the Original. | RES +4, lust taken ×0.88, max hp 12, Appearance +5 | A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds. |
 
 ## Hidden outfit sets
 

@@ -17,7 +17,7 @@ module Engine
       'puppy' => PETKIN.merge(
         name: 'Puppy', group: 'Beast',
         description: "You've developed canine features — floppy ears, a wagging tail, and an eager-to-please heart",
-        appearance: ['floppy ears', 'wagging tail', 'keen nose', 'padded palms'],
+        appearance: ['floppy ears', 'wagging tail', 'keen nose', 'padded palms', 'knotted cock'],
         buff: 'Canine Loyalty', buff_description: 'take 38% less lust damage, submit LP ×1.225',
         effects: { 'damage_reduction' => 0.625, 'submit_lp_mult' => 1.225 }
       ),
@@ -25,7 +25,7 @@ module Engine
         name: 'HuCow', group: 'Beast',
         description: "You've developed bovine features — heavy, leaking breasts and a docile, milkable body",
         requirement: { being_milked_events: 3, lactation_events: 3, weight_gain_events: 3 },
-        appearance: ['multiple breasts', 'udder', 'small horns', 'cow tail'],
+        appearance: ['heavier breasts', 'lactating', 'small horns', 'cow tail'],
         events: { 'lactation' => 35, 'weight_gain' => 25 },
         buff: 'Bovine Endurance', buff_description: 'take 45% less lust damage, +30% LP from being milked',
         effects: { 'damage_reduction' => 0.55, 'lactation_event_lp_mult' => 1.3 }
