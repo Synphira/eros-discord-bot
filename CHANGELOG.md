@@ -10,6 +10,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Changed
 
+- Sister Nectar's shrine ending now changes the visit. A place of worship gives less lust, more defiance back, and a longer Milked Dry that also resists lust. A place of plenty pays more LP, raises more lust, leaves a stronger Milked Dry, and allows a second shrine visit each floor.
 - Nerys's talk fits the rest of the tower. She is sultry and sweet. She is the Dryad's daughter. Syn and Berry treat her as a niece, and Syn is close to her. Vex, Nectar, and Covar like her. Pip and the Cartographer are weirded out by her.
 - Syn's marks each do more when worn. Every mark now carries a second effect that fits its job: a kneel, a slip, a kill, a softer touch, or a fuller purse.
 - Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.

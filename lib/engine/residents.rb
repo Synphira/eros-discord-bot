@@ -1097,6 +1097,37 @@ module Engine
       "#{player.current_cycle}:#{player.current_floor}"
     end
 
+    def nectar_ending(player)
+      player.tracker_hash['nectar_ending'].to_s
+    end
+
+    def shrine_visit_limit(player)
+      nectar_ending(player) == 'plenty' ? 2 : 1
+    end
+
+    def shrine_visits_used(player)
+      return 0 unless player.tracker_hash['nectar_stamp'].to_s == shrine_stamp(player)
+
+      [player.tracker('nectar_shrine_visits'), 1].max
+    end
+
+    def shrine_rite(player)
+      case nectar_ending(player)
+      when 'worship'
+        { lp_bonus: 0, lust: 15, defiance: 20, floors: 3,
+          effects: { 'submission' => 1, 'submit_lp_bonus' => 1, 'lust_resist' => 1 },
+          note: 'Worship keeps the pour slow. Less lust, more defiance back, and Milked Dry holds for 3 floors.' }
+      when 'plenty'
+        { lp_bonus: 10, lust: 35, defiance: 10, floors: 2,
+          effects: { 'submission' => 2, 'submit_lp_bonus' => 4 },
+          note: 'Plenty pays more and takes more. Milked Dry leans harder into submission, and the shrine allows a second visit this floor.' }
+      else
+        { lp_bonus: 0, lust: 25, defiance: 10, floors: 2,
+          effects: { 'submission' => 1, 'submit_lp_bonus' => 2 },
+          note: nil }
+      end
+    end
+
     def shrine_visit!(player)
       return Engine::SaintQuest.shop_closed_result(player, 'nectar') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
@@ -1108,20 +1139,29 @@ module Engine
       unless (parts & %w[breasts penis]).any?
         return { ok: false, message: 'Nectar looks you over kindly. "The shrine provides, darling, but it needs something to provide *to* — breasts or a cock. Come back shaped for it."' }
       end
-      if player.tracker_hash['nectar_stamp'].to_s == shrine_stamp(player)
-        return { ok: false, message: 'Nectar shakes her head, fond. "Once a floor, darling. The shrine provides; it does not spoil."' }
+      used = shrine_visits_used(player)
+      limit = shrine_visit_limit(player)
+      if used >= limit
+        line = if limit > 1
+                 'Nectar shakes her head, fond. "Twice a floor, darling. Plenty is not the same as endless."'
+               else
+                 'Nectar shakes her head, fond. "Once a floor, darling. The shrine provides; it does not spoil."'
+               end
+        return { ok: false, message: line }
       end
 
       mark_met!(player, 'nectar')
       regular = player.tracker('nectar_milkings') >= 3
+      rite = shrine_rite(player)
       player.set_tracker!('nectar_stamp', shrine_stamp(player))
-      lp = 15 + player.current_floor.to_i
+      player.set_tracker!('nectar_shrine_visits', used + 1)
+      lp = 15 + player.current_floor.to_i + rite[:lp_bonus]
       player.gain_lp!(lp)
-      player.gain_lust!(25)
-      player.heal_defiance!(10)
+      player.gain_lust!(rite[:lust])
+      player.heal_defiance!(rite[:defiance])
       Engine::FetishEvents.apply_condition!(
         player,
-        { key: 'milked_dry', name: 'Milked Dry', floors: 2, effects: { 'submission' => 1, 'submit_lp_bonus' => 2 } },
+        { key: 'milked_dry', name: 'Milked Dry', floors: rite[:floors], effects: rite[:effects] },
         []
       )
       player.bump_tracker!('being_milked_events')
@@ -1138,7 +1178,8 @@ module Engine
           'when it pulls," she instructs, and the cups seal and begin: a slow, rhythmic insistence that ' \
           'works you over until you are drained, flushed, and entirely hers until the humming stops.'
         end
-      { ok: true, message: "#{scene}\n**+#{lp} LP** · Lust **+25** · Defiance **+10** · **Milked Dry** for 2 floors." }
+      extra = rite[:note] ? "\n_#{rite[:note]}_" : ''
+      { ok: true, message: "#{scene}\n**+#{lp} LP** · Lust **+#{rite[:lust]}** · Defiance **+#{rite[:defiance]}** · **Milked Dry** for #{rite[:floors]} floors.#{extra}" }
     end
 
     # --- The Pale Cartographer: sketches ----------------------------------
