@@ -805,6 +805,7 @@ class Player < Sequel::Model(:players)
 
   def advance_floor!
     bump_tracker!('floors_cleared')
+    Engine::WeeklyGoal.note!(:floor) if defined?(Engine::WeeklyGoal)
     bump_tracker!('run_floors_cleared')
     bump_tracker!('floors_since_climax')
     streak = tracker('floors_since_climax')
@@ -1036,6 +1037,14 @@ class Player < Sequel::Model(:players)
 
     update(lp: lp - amount) if amount.positive?
     true
+  end
+
+  # A shared weekly-goal gift. Flat LP, without climb multipliers.
+  def grant_weekly_goal_lp!(amount)
+    amount = amount.to_i
+    return if amount <= 0
+
+    update(lp: lp + amount, trackers: tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount))
   end
 
   def gain_lp!(amount)

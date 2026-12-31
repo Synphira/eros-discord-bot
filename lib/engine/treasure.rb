@@ -614,6 +614,7 @@ module Engine
     def open_chest(player, mimic: nil)
       sync_to_db!
       level = [player.current_floor, 1].max
+      Engine::WeeklyGoal.note!(:chest) if defined?(Engine::WeeklyGoal)
       lines = ['You pry open the chest and find:']
 
       mimic = rand <= mimic_chance(level) if mimic.nil?

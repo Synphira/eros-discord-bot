@@ -532,6 +532,7 @@ module Engine
       lp_reward = [lp_reward, 1].max
       @player.gain_lp!(lp_reward)
       @player.bump_tracker!('submissions')
+      Engine::WeeklyGoal.note!(:submit, log, type: enc[:type]) if defined?(Engine::WeeklyGoal)
       @player.bump_tracker!('run_submissions')
       @player.bump_tracker!("#{enc[:type]}_submissions")
       Engine::Seasons.note_submit!(@player)
@@ -735,6 +736,9 @@ module Engine
 
     def finish_satisfied!(enc, log)
       Engine::TransformationSystem.record_deepen!(@player, log)
+      if defined?(Engine::WeeklyGoal)
+        Engine::WeeklyGoal.note!(:satisfy, log, type: enc[:type], elite: Engine::Elites.elite?(enc))
+      end
       Engine::Altars.gain_attention!(@player, enc[:is_boss] ? 12 : 3, log)
       Engine::Admirers.record_satisfaction!(@player, enc, log)
       award_combat_end_bonus!(log)
@@ -855,6 +859,10 @@ module Engine
 
     def finish_victory!(enc, log, satisfied: false)
       award_combat_end_bonus!(log)
+      if defined?(Engine::WeeklyGoal)
+        action = satisfied ? :satisfy : :victory
+        Engine::WeeklyGoal.note!(action, log, type: enc[:type], elite: Engine::Elites.elite?(enc))
+      end
       @player.clear_encounter!
 
       is_boss = enc[:is_boss] || (@player.current_floor % 5).zero?

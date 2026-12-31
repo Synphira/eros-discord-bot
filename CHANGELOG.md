@@ -8,6 +8,10 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ## 2026-12-30
 
+### Added
+
+- Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
+
 ### Changed
 
 - Chimera forms are gone. A delver wears one hybrid form. The Chimera button and menu are off the form page, and `e,transformation fuse` no longer fuses.

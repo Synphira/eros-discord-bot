@@ -169,6 +169,7 @@ module Engine
       key = (key || sample_key(player)).to_s
       reset_longing!(player, key)
       note_seen!(player, key)
+      Engine::WeeklyGoal.note!(:event) if defined?(Engine::WeeklyGoal)
       level = player.current_floor
       Array(LEGACY_TRACKERS[key]).each { |t| player.bump_tracker!(t) }
       case key
