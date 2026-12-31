@@ -8,6 +8,10 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ## 2026-12-30
 
+### Changed
+
+- Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
+
 ### Added
 
 - Talk now carries short lore crumbs: Sister Lacta, relic gossip, named pack and living minds, extras after the later resident stories, who made the temple after the reveal, a cycle-5 regular line, Berry's festival stall, and the First Altar story.

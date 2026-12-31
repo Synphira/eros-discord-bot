@@ -86,11 +86,11 @@ module Commands
         c.text_display(content: '_Legendary pieces are sold by the Nerys, on her legendary tab, once the story that earned them is finished._')
 
         c.row do |row|
-          row.button(label: '🍓 Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
+          row.button(label: 'Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
           if Engine::SaintQuest.syn_gone?(player)
             row.button(label: 'Empty stool', style: :secondary, custom_id: "eros:saint:stool:#{event.user.id}")
           else
-            row.button(label: '🖤 Talk to Syn', style: :primary, custom_id: "eros:talk:syn:#{event.user.id}")
+            row.button(label: 'Talk to Syn', style: :primary, custom_id: "eros:talk:syn:#{event.user.id}")
           end
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
         end

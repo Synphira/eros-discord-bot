@@ -28,7 +28,7 @@ module Commands
         c.text_display(content: notice) if notice
         c.text_display(content: Engine::SaintQuest.refusal(player, 'berry'))
         c.row do |row|
-          row.button(label: '🍓 Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{owner}")
+          row.button(label: 'Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{owner}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
         end
         if Engine::SaintQuest.needle_ready?(player)
