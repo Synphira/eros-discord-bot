@@ -190,6 +190,8 @@ shop_body = +<<~MD
 
   Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Legendary** pieces are quest rewards. You can wear only **one legendary at a time**.
 
+  Common gear is a small, real lean: a first kill, a cleaner head, a faster escape. Uncommon and rare pieces push that lean harder. Each piece is meant to change how you fight, flee, kneel, or get paid.
+
 MD
 
 %w[weapon armor accessory special].each do |cat|
@@ -244,7 +246,7 @@ shop_body << <<~MD
 
   | Name | Slot | Cost | Where | Effects | Description |
   | --- | --- | ---: | --- | --- | --- |
-  | **Covar's Seam Ripper** | weapon | 160 LP | Covar, after the dress is restored onto him | damage 5, AGI +1, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+  | **Covar's Seam Ripper** | weapon | 160 LP | Covar, after the dress is restored onto him | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
 MD
 Engine::Legendaries::ITEMS.each do |item|
   where =

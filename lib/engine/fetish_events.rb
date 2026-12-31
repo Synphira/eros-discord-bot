@@ -1554,10 +1554,16 @@ module Engine
     def describe_effect(key, value)
       pct = ->(v) { "#{v.positive? ? '+' : ''}#{(v * 100).round}%" }
       signed = ->(v) { "#{v.positive? ? '+' : ''}#{v}" }
-      type = key[/\A(beast|demon|slime|undead|plant|mimic)_/, 1]
-      label = type ? "vs #{type}s" : nil
+      type = key[/\A(beast|demon|slime|undead|plant|mimic|clown|fae|eldritch)_/, 1]
+      type_label = { 'undead' => 'undead', 'fae' => 'fae', 'eldritch' => 'eldritch things' }[type] || (type && "#{type}s")
+      label = type_label ? "vs #{type_label}" : nil
       case key
       when *EFFECT_LABELS.keys then "#{EFFECT_LABELS[key]} #{signed.(value)}"
+      when 'damage' then "damage #{signed.(value)}"
+      when 'max_hp' then "max defiance #{signed.(value)}"
+      when 'defiance_regen' then "defiance per round #{signed.(value)}"
+      when 'lust_resist' then "lust resist #{signed.(value)}"
+      when 'lifesteal' then "lifesteal #{pct.(value)}"
       when 'lust_mult' then "lust taken ×#{value}"
       when /_lust_mult\z/ then "lust taken #{label} ×#{value}"
       when 'satisfy_bonus' then "satisfy #{pct.(value)}"

@@ -8,6 +8,10 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ## 2026-12-30
 
+### Changed
+
+- Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
+
 ### Added
 
 - Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.

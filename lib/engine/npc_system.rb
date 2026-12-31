@@ -12,8 +12,8 @@ module Engine
     NPC_GEAR = {
       'Charming Amulet' => {
         name: 'Charming Amulet', type: 'accessory', slot: 'accessory',
-        description: "Marcus's lucky charm. It never caught him a succubus, but it might help you. +1 Submission, +1 AGI.",
-        stat_modifiers: { 'submission' => 1, 'agility' => 1 }, cost: 0, rarity: 2
+        description: "Marcus's lucky charm. It never caught him a succubus, but it might help you. +1 Submission, +1 AGI, and monsters are a little easier to satisfy.",
+        stat_modifiers: { 'submission' => 1, 'agility' => 1, 'satisfy_bonus' => 0.03 }, cost: 0, rarity: 2
       }
     }.freeze
 

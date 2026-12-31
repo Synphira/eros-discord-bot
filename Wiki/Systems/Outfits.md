@@ -138,11 +138,11 @@ Wear every piece of a named set for an extra passive (also listed on [Equipment]
 
 | Set | Bonus | Pieces | Effects |
 | --- | --- | --- | --- |
-| **Naughty Nurse** | *Bedside Manner* | Nurse's Cap, Naughty Nurse Uniform, Nurse's Stockings | defiance regen 3, +1 LP on submit |
+| **Naughty Nurse** | *Bedside Manner* | Nurse's Cap, Naughty Nurse Uniform, Nurse's Stockings | defiance per round +3, +1 LP on submit |
 | **Tower Maid** | *In Service* | Maid's Lace Cap, Satin Maid Dress, Service Heels | +2 LP per fight ended, +1 LP per floor |
 | **Fallen Nun** | *Broken Vows* | Fallen Nun's Veil, Penitent Habit, Confession Garter | satisfy +6%, +2 LP on submit |
 | **Velvet Bunny** | *Warren Ways* | Velvet Bunny Ears, Velvet Bunny Suit, Fishnet Tights | AGI +1, dodge +3% |
-| **Knight of the Tower** | *Oathbound Plate* | Knight's Helm, Knight's Cuirass, Knight's Greaves, Knight's Sabatons | max hp 20, RES +2, lust taken ×0.92 |
+| **Knight of the Tower** | *Oathbound Plate* | Knight's Helm, Knight's Cuirass, Knight's Greaves, Knight's Sabatons | max defiance +20, RES +2, lust taken ×0.92 |
 | **Holy Orders** | *Unbroken Vows* | Exorcist's Censer, Sacred Rosary, Chaste Plate | lust taken ×0.92, satisfy +3% |
 | **All Hallows' Masque** | *Night of Masks* | Masquerade Domino, Pumpkin-Cut Bodice, Cobweb Stockings | Appearance +6, +2 LP on submit, satisfy +4% |
 | **Field Sample** | *Catalogue Bait* | Askew Field Goggles, Trapwright's Open Harness, Seatless Tool Chaps, Catalogue Crotch Window | Appearance +5, lust taken ×1.05, +2 LP on submit, trap avoidance -5% |
@@ -150,7 +150,7 @@ Wear every piece of a named set for an extra passive (also listed on [Equipment]
 | **Yule of Surrender** | *Gift-Wrapped* | Antler Circlet, Ribbon-Wrapped Bodice, Mistletoe Stockings | Appearance +6, +2 LP on submit, satisfy +4%, +1 LP submitting vs demons |
 | **Midnight Oath** | *First Toast* | Countdown Tiara, Midnight Lace Bodice, Champagne Sheer Hose | Appearance +6, +2 LP on submit, satisfy +4%, +1 LP per floor |
 | **Heartstring Claim** | *Be Mine* | Rose Circlet, Heart-Cut Bodice, Arrow-Silk Stockings | Appearance +6, +2 LP on submit, satisfy +5%, +1 LP submitting vs demons |
-| **Carnival of Beads** | *Throw Me Beads* | Feathered Domino, Bead-Draped Bodice, Parade Sheer Hose | Appearance +6, +2 LP on submit, satisfy +4%, +1 LP submitting  |
+| **Carnival of Beads** | *Throw Me Beads* | Feathered Domino, Bead-Draped Bodice, Parade Sheer Hose | Appearance +6, +2 LP on submit, satisfy +4%, +1 LP submitting vs clowns |
 | **Hare's Hunt** | *Nest Ready* | Bunny-Ear Circlet, Pastel Nest Bodice, Spring-Silk Stockings | Appearance +6, +2 LP on submit, satisfy +4%, +1 LP submitting vs beasts |
 | **Fool's Trap** | *Gotcha* | Askew Jester Cap, Whoopee Harness, Striped Fool Hose | Appearance +5, +2 LP on submit, +1 LP per floor, trap avoidance -5% |
 | **Maypole Raising** | *Wound Pretty* | Flower Crown, Maypole Ribbon Bodice, Petal-Silk Stockings | Appearance +6, +2 LP on submit, satisfy +4%, +1 LP submitting vs plants |
