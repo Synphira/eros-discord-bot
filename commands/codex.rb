@@ -60,7 +60,7 @@ module Commands
         beasts = Engine::TowerLife.bestiary(player)
         c.section do |section|
           section.text_display(
-            content: "**Bestiary** — monsters met, killed, and satisfied.\n-# Recorded: **#{beasts.size}**"
+            content: "**Bestiary** — foes met, killed, and satisfied.\n-# Recorded: **#{beasts.size}**"
           )
           section.button(label: 'Browse Bestiary', style: :primary, custom_id: "eros:codex:bestiary:0:#{event.user.id}")
         end

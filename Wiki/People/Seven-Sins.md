@@ -4,12 +4,12 @@ After you have cleared the tower **3** times, beating Eros again lets her offer 
 
 | Floor | Sin | Form |
 | --- | --- | --- |
-| 5 | **Pride** | A golden minotaur man |
+| 5 | **Pride** | A golden minotaur man, bright from horn to hoof |
 | 10 | **Gluttony** | A mass of mouths and tentacles |
-| 15 | **Sloth** | A lustful satyr woman |
+| 15 | **Sloth** | A satyr woman, lounging and slow to rise |
 | 20 | **Envy** | A fallen angel woman with black and red hair |
-| 25 | **Greed** | A goblin king |
-| 30 | **Wrath** | A half-dragon man |
+| 25 | **Greed** | A goblin king on a heap of stolen victories |
+| 30 | **Wrath** | A half-dragon man, scales bright and patience gone |
 | 35 | **Lust** | Eros, in a more erotic pink outfit, with pink highlights in her hair and heart tattoos |
 
 These fights are harder than the usual floor bosses. Relics do not take those thrones while the climb is underway.

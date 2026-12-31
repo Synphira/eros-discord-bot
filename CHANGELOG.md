@@ -14,9 +14,9 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 - Humans now walk the halls: delvers, rogues, bandits, and other people, rolled as a man or a woman. Humans leave no curse. Beating one pays ×1.5 LP. Losing to one still restarts the run, and they take 20% of your LP.
 - Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
-- Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
+- Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once, waiting in `/equipment` → Mail. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
 - Berry climb contracts, practice bouts, floor moods, a floor-1 camp after a clear, resident lines for the worn form, and a shared season goal.
-- While a season is running, the tower posts a shared season goal. Submits, events, treats, traps, and stairs all feed one community meter. Clearing it pays every delver **1,000–3,000 LP**, scaled to how long the season lasts. Delvers who played receive that same purse again, so a participant takes home **2,000–5,000 LP**, plus seasonal treats where that season has them, and the Season Kept mark. Treats that do not fit a full stash wait in `/equipment` → Mail. `/status` → Events shows the count. `e,dev seasongoal` shows it, and `e,dev seasongoal add <n>` advances it.
+- While a season is running, the tower posts a shared season goal. Submits, events, treats, traps, and stairs all feed one community meter. Clearing it posts **1,000–3,000 LP** to every delver's mail, scaled to how long the season lasts. Delvers who played receive that same purse again in mail, so a participant takes home **2,000–5,000 LP**, plus seasonal treats where that season has them, and the Season Kept mark. Treats that do not fit a full stash also wait in `/equipment` → Mail. `/status` → Events shows the count. `e,dev seasongoal` shows it, and `e,dev seasongoal add <n>` advances it.
 - `/equipment` has a Mail tab. Parcels wait there until claimed, a page at a time, with Claim on each parcel and Claim all. Run `bundle exec rake db:migrate` so mail can be stored.
 - The owner can post mail to every delver, or to one delver, with `e,dev mail`. Parcels can carry LP, seasonal treats, equipment, titles, achievements, curses, hybrid forms, a tracker value, or a Purity Token. The command is locked to the same owner id as the Syn set.
 - A **Purity Token** is an unobtainable gift. It is not sold, dropped, or found. Tokens stack with no cap. Each loss in the tower spends one: defiance returns to full, lust clears, and the fight or climb continues. `/status` and `/equipment` show how many tokens a delver holds.
@@ -46,6 +46,10 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
 - Talk answers no longer reuse the same seasonal closers. Repeated resident lines were rewritten.
 - Boss arrivals are shorter. Eros's introduction no longer recites her whole appearance; ask her about her shape in Talk instead.
+- The seven sin bosses describe the body on the throne. Lust reads as Eros given a pinker hunger, not as a stranger wearing her name.
+- Human hallway arrivals now name the person in front of you. Each human has their own look, a mortal trait line, and a closer that treats them as a person. Women no longer take a man's body in the scene text.
+- Floor moods, Berry contracts, practice bouts, the floor-1 camp, worn-form Talk lines, lore crumbs, and later resident stories read in the same tower voice as the rest of the climb.
+- Bot status lines are in Eros's voice. Off season they still rotate, and the count still appears sometimes. While a season is live, the status locks to that holiday's own line.
 
 ### Fixed
 
@@ -64,7 +68,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Covar's front counter and Nerys's vestment tab stay under Discord's component cap when lore errands and later stories are also on the panel.
 - Loading an outfit honours Covar's one free tear. The defeat ledger's **LP this climb** resets with the run.
 - Season goals key by year, so a later year's season can fill the meter again. Midnight Oath keeps one key across New Year's Eve and New Year's Day.
-- Season badges unlock from play during the live season: exploring, submitting, finishing a seasonal event, eating a treat, or buying a holiday outfit. Eating a leftover treat after the season ends no longer grants the badge. Run `bundle exec rake db:migrate` so the season goal can pay its reward and mail can hold overflow treats.
+- Season badges unlock from play during the live season: exploring, submitting, finishing a seasonal event, eating a treat, or buying a holiday outfit. Eating a leftover treat after the season ends no longer grants the badge. Run `bundle exec rake db:migrate` so the season goal can pay its reward and mail can hold goal LP and overflow treats.
 - Help lists rest as 5 explored rooms, matching the cooldown.
 
 ## 1.21 — 2026-12-30

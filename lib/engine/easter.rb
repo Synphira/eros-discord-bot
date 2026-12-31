@@ -420,8 +420,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :playing, text: "the Hare's Hunt. Nest if you must. I still find you." }
+    end
+
     def presence_suffix
-      ' — spring hunt running; nest carefully.'
+      presence_status[:text]
     end
 
     def costume_stock?

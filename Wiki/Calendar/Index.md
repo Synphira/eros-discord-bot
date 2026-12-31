@@ -6,11 +6,11 @@ Only one season runs at a time.
 
 ## Weekly goal
 
-When no season is running, the tower posts a shared goal that fits that week's modifier. Every delver's matching deeds count toward the same total. When the goal clears, every delver receives the LP reward once. `/status` → Events shows the goal and the count.
+When no season is running, the tower posts a shared goal that fits that week's modifier. Every delver's matching deeds count toward the same total. When the goal clears, every delver receives the LP reward once, waiting in `/equipment` → Mail. `/status` → Events shows the goal and the count.
 
 ## Season goal
 
-While a season is running, the weekly goal rests and the tower posts a shared season goal instead. Submits, events, seasonal treats, traps, and stairs from every delver feed one meter. When it clears, every delver receives **1,000–3,000 LP**, scaled to how long the season lasts. Delvers who played that season receive that purse again, so a participant takes home **2,000–5,000 LP**, plus a handful of that season's treats where the season has them, and the Season Kept mark. Treats that do not fit a full stash wait in `/equipment` → Mail. `/status` → Events shows the goal and the count.
+While a season is running, the weekly goal rests and the tower posts a shared season goal instead. Submits, events, seasonal treats, traps, and stairs from every delver feed one meter. When it clears, every delver receives **1,000–3,000 LP**, scaled to how long the season lasts, waiting in `/equipment` → Mail. Delvers who played that season receive that purse again in mail, so a participant takes home **2,000–5,000 LP**, plus a handful of that season's treats where the season has them, and the Season Kept mark. Treats that do not fit a full stash also wait in that mail. `/status` → Events shows the goal and the count.
 
 A season badge unlocks from play during that live window: exploring, submitting, finishing a seasonal event, eating a treat, or buying a holiday outfit. The badge stays after the season ends.
 

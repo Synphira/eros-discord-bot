@@ -412,8 +412,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :listening, text: 'the Midnight Oath. Swear something filthy before the clock turns.' }
+    end
+
     def presence_suffix
-      ' — countdown running; swear carefully.'
+      presence_status[:text]
     end
 
     def costume_stock?

@@ -417,8 +417,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :watching, text: "Fool's Trap. Trust nothing, pet. Especially the floor." }
+    end
+
     def presence_suffix
-      ' — April 1; trust nothing, especially Pip.'
+      presence_status[:text]
     end
 
     def costume_stock?

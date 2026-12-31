@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
+require_relative 'mail'
+
 module Engine
   # Shared season goal. While a calendar season is running, the weekly goal
   # rests and the tower fills one community meter instead. Progress is
-  # tower-wide. Clearing it pays every delver, and delvers who played the
-  # season receive a larger purse and a handful of that season's treats.
-  # Treats that do not fit a full stash wait in the equipment mail.
+  # tower-wide. Clearing it posts LP to every delver's mail, and delvers who
+  # played the season receive a larger purse and a handful of that season's
+  # treats. Treats that do not fit a full stash also wait in the mail.
   module SeasonGoal
     module_function
 
@@ -67,7 +69,7 @@ module Engine
       },
       'new_year' => {
         name: 'Midnight Offering',
-        description: 'Submit, finish events, drink bubbles, and take the stairs while Midnight Oath lasts.',
+        description: 'Submit, finish events, drink bubbles, and take the stairs while Midnight Oath lasts. The whole tower fills the count.',
         target: 140, reward: 1500, bonus: 1500, treats: 3
       }
     }.freeze
@@ -130,8 +132,13 @@ module Engine
       row = ensure_row!(now)
       progress = [row[:progress].to_i, row[:target].to_i].min
       if paid?(row)
-        "### Season goal — #{goal[:name]}\nCleared. Every delver received **#{row[:reward]} LP**. " \
-          "Delvers who played also received **#{row[:bonus]} LP**#{treat_clause(goal)}."
+        if Engine::Mail.supported?
+          "### Season goal — #{goal[:name]}\nCleared. Every delver has **#{row[:reward]} LP** waiting in `/equipment` → Mail. " \
+            "Delvers who played also have **#{row[:bonus]} LP**#{treat_clause(goal)}."
+        else
+          "### Season goal — #{goal[:name]}\nCleared. Every delver received **#{row[:reward]} LP**. " \
+            "Delvers who played also received **#{row[:bonus]} LP**#{treat_clause(goal)}."
+        end
       else
         "### Season goal — #{goal[:name]}\n#{goal[:description]}\n" \
           "**#{progress}/#{row[:target]}** shared deeds · clear pays **#{row[:reward]} LP** to every delver, " \
@@ -233,18 +240,35 @@ module Engine
 
       key = row[:season_key].to_s
       Player.each do |player|
-        player.grant_weekly_goal_lp!(row[:reward].to_i)
+        Engine::Mail.deliver_lp!(
+          player, row[:reward].to_i,
+          subject: 'Season goal',
+          note: "#{goal[:name]} cleared.",
+          source: 'season_goal'
+        )
         next unless played?(player, pack)
 
-        player.grant_weekly_goal_lp!(row[:bonus].to_i)
+        Engine::Mail.deliver_lp!(
+          player, row[:bonus].to_i,
+          subject: 'Season goal',
+          note: "#{goal[:name]} — played bonus.",
+          source: 'season_goal'
+        )
         grant_treats!(player, pack, goal[:treats].to_i)
         player.set_tracker!("season_kept_#{key}", 1)
         player.bump_tracker!('season_goals_cleared')
         Engine::Badges.note_play!(player) if defined?(Engine::Badges)
       end
       extra = treat_clause(goal)
-      log << "The season goal is cleared. Every delver gains **#{row[:reward]} LP**. " \
-             "Delvers who played gain **#{row[:bonus]} LP** more#{extra}." if log
+      if log
+        log << if Engine::Mail.supported?
+                 "The season goal is cleared. Every delver has **#{row[:reward]} LP** waiting in `/equipment` → Mail. " \
+                   "Delvers who played also have **#{row[:bonus]} LP**#{extra}."
+               else
+                 "The season goal is cleared. Every delver gains **#{row[:reward]} LP**. " \
+                   "Delvers who played gain **#{row[:bonus]} LP** more#{extra}."
+               end
+      end
     end
 
     def grant_treats!(player, pack, amount)

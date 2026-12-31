@@ -33,7 +33,7 @@ Defeating or satisfying hallway monsters fills a hidden count. At 100, the next 
 | **Clown** | Carnival pests | Only if **Clowns** is on in `/options` |
 | **Fae** | Glamoured court pests | From **cycle 5** onward |
 | **Eldritch** | Lesser wrong-angled pests | From **cycle 5** onward |
-| **Human** | Delvers, rogues, bandits | Man or woman. No curses. Win pays more LP; a loss takes LP |
+| **Human** | Other people in the halls | Man or woman. No curses. Win pays more LP; a loss takes LP |
 
 ## Roster by type
 

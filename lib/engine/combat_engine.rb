@@ -1436,12 +1436,12 @@ module Engine
       who = foe_name(enc, 'the')
       return "#{who.capitalize} searches you and finds no LP worth taking." if lost <= 0
 
-      "#{who.capitalize} takes **#{lost} LP** off you before leaving you on the floor. (now #{@player.lp})"
+      "#{who.capitalize} takes **#{lost} LP** off you before leaving you on the floor. You still have **#{@player.lp}**."
     end
 
     def human_reset_line(enc)
       if human_foe?(enc)
-        'Floor, defiance, and lust reset — curses and living (cursed) gear persist. The LP they took does not.'
+        'Floor, defiance, and lust reset. Curses and living gear stay. The LP they took does not come back with the run.'
       else
         'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
       end
@@ -1500,7 +1500,7 @@ module Engine
         **#{encounter.name}** _(#{encounter.type_name})_ — HP `#{encounter.hp}/#{encounter.max_hp}` · STR `#{encounter.strength}` · AGI `#{encounter.agility}` · Lust hit `#{encounter.lust_damage}`
         Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{fight_strength(encounter)} · AGI #{fight_agility(encounter)} · RES #{fight_resistance(encounter)}
 
-        This monster wants you whatever you choose. Choose **Fight**, **Flee**, or **Submit** — or type `e,fight` / `e,flee` / `e,submit`.
+        #{encounter.type.to_s == 'human' ? 'This person wants you whatever you choose.' : 'This monster wants you whatever you choose.'} Choose **Fight**, **Flee**, or **Submit** — or type `e,fight` / `e,flee` / `e,submit`.
         #{combat_readout(encounter)}
       MSG
     end

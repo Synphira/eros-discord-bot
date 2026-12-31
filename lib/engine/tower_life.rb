@@ -7,22 +7,22 @@ module Engine
     module_function
 
     FLOOR_MODS = [
-      { key: 'beast_hall', name: 'Beast Hall', blurb: 'Beasts crowd this floor.', monsters: { beast: 2.2 } },
-      { key: 'trap_floor', name: 'Trap Floor', blurb: 'The floor is thick with traps.', rooms: { trap: 1.8 } },
-      { key: 'quiet_floor', name: 'Quiet Floor', blurb: 'Fewer fights, more strange rooms.', rooms: { monster: 0.7, event: 1.5 } },
-      { key: 'slime_hall', name: 'Slime Hall', blurb: 'Slimes seep from the walls.', monsters: { slime: 2.2 } },
-      { key: 'demon_hall', name: 'Demon Hall', blurb: 'Demons linger on this floor.', monsters: { demon: 2.0 } }
+      { key: 'beast_hall', name: 'Beast Hall', blurb: 'Beasts crowd this floor, musk already in the air.', monsters: { beast: 2.2 } },
+      { key: 'trap_floor', name: 'Trap Floor', blurb: 'The floor is thick with traps, and the hinges sound pleased.', rooms: { trap: 1.8 } },
+      { key: 'quiet_floor', name: 'Quiet Floor', blurb: 'Fewer fights wait here. The strange rooms do not stay quiet.', rooms: { monster: 0.7, event: 1.5 } },
+      { key: 'slime_hall', name: 'Slime Hall', blurb: 'Slimes seep from the walls, warm and already reaching.', monsters: { slime: 2.2 } },
+      { key: 'demon_hall', name: 'Demon Hall', blurb: 'Demons linger on this floor, heat sitting in the stone.', monsters: { demon: 2.0 } }
     ].freeze
 
     CONTRACTS = {
       'demon_kneel' => { name: 'Demon Kneeling', need: 3, reward: 45, kind: :satisfy_demon,
-                         text: 'Satisfy 3 demons this climb.' },
+                         text: 'Satisfy 3 demons this climb, sugar. Kneel pretty and come back paid.' },
       'deep_twenty' => { name: 'No Rest to Twenty', need: 20, reward: 55, kind: :floor_no_rest,
-                         text: 'Reach floor 20 without resting.' },
+                         text: 'Reach floor 20 without resting. I want you tired, not tucked in.' },
       'eight_falls' => { name: 'Eight Falls', need: 8, reward: 40, kind: :kills,
-                         text: 'Defeat 8 monsters this climb.' },
+                         text: 'Defeat 8 of them this climb. Leave the halls a little quieter.' },
       'three_chests' => { name: 'Three Lids', need: 3, reward: 35, kind: :chests,
-                          text: 'Open 3 chests this climb.' }
+                          text: 'Open 3 chests this climb. If one bites, that still counts as a lid.' }
     }.freeze
 
     PRACTICE_BOSSES = {
@@ -157,7 +157,7 @@ module Engine
       return { ok: false, message: 'That practice bout could not be staged.' } unless boss
 
       player.store_encounter!(boss)
-      { ok: true, encounter: boss, message: "**Practice** — #{name}. No LP, no curse, no defeat. Fight, flee, or submit." }
+      { ok: true, encounter: boss, message: "**Practice** — #{name} is only a lesson. No LP, no curse, no defeat. Fight, flee, or submit, then walk away." }
     end
 
     def camp?(player)
@@ -221,6 +221,14 @@ module Engine
       end
     end
 
+    FORM_WHO = {
+      'berry' => 'Berry', 'syn' => 'Syn', 'covar' => 'Covar',
+      'vex' => 'Madame Vex', 'pip' => 'Pip', 'nectar' => 'Sister Nectar',
+      'cartographer' => 'Fang', 'alraune' => 'Nerys', 'eros' => 'Eros',
+      'broodmother' => 'The Broodmother', 'queen' => 'The Queen', 'king' => 'The King',
+      'dryad' => 'The Dryad', 'lich' => 'The Lich', 'alpha' => 'The Alpha'
+    }.freeze
+
     def form_line(player, who)
       form = Engine::TransformationSystem.active(player)
       return nil unless form
@@ -230,7 +238,24 @@ module Engine
       when ['berry', 'Kitsune'] then 'Berry squints at your tails. "If those illusions steal from my counter, I am billing the fox."'
       when ['covar', 'HuCow'] then 'Covar snorts. "Soft body, loud appetite. Living gear likes a cow that stands still."'
       when ['syn', 'Kitsune'] then 'Syn watches your tails and smirks. "Trick me and I will ink the lie where everyone can read it."'
-      else "#{who.to_s.capitalize} notices the #{form[:name]} you are wearing."
+      when ['berry', 'Kitten'] then 'Berry scratches under your chin without asking. "Paws on the counter, sugar. Not in the sweets."'
+      when ['syn', 'Succubus'] then 'Syn looks you over and taps her needle. "Wings, hunger, and still coming back to me. Cute."'
+      when ['nectar', 'HuCow'] then 'Sister Nectar smiles at your heavier breasts. "The shrine knows that shape, darling. So does the station."'
+      when ['pip', 'Puppy'] then 'Pip\'s ears tip toward you. "The hinges like a loyal step. Try not to wag at the plates."'
+      else
+        name = FORM_WHO[who.to_s] || who.to_s.split('_').map(&:capitalize).join(' ')
+        case who.to_s
+        when 'berry' then "Berry looks you over in the #{form[:name]}. \"Cute, sugar. The tower dressed you, and I am keeping the picture.\""
+        when 'syn' then "Syn studies the #{form[:name]} on you. \"Hold still. I want to see how it sits.\""
+        when 'covar' then "Covar glances at the #{form[:name]}. \"Living gear will notice that shape. So will I.\""
+        when 'vex' then "Madame Vex eyes the #{form[:name]}. \"A body like that wants cloth that knows what it is.\""
+        when 'pip' then "Pip's ears tip toward the #{form[:name]}. \"The hinges will remember you like this.\""
+        when 'nectar' then "Sister Nectar smiles at the #{form[:name]}. \"The shrine can bless a shape as well as a soul, darling.\""
+        when 'cartographer' then "Fang looks up from the page. \"A #{form[:name]}. I should sketch that before the floor forgets.\""
+        when 'alraune' then "Nerys's briars lean toward the #{form[:name]}. \"Sweet thing. The grove would know you.\""
+        when 'eros' then "Eros looks at the #{form[:name]} you are wearing and smiles like a lock turning."
+        else "#{name} notices the #{form[:name]} you are wearing."
+        end
       end
     end
 
@@ -268,7 +293,7 @@ module Engine
         lines << 'Drowned Saint — Syn is still in that story.'
       end
       lines << 'A climb contract is still pinned at Berry\'s board.' if contract(player)
-      lines << 'Floor 1 camp is waiting. Talk, spend, then begin the climb.' if camp?(player)
+      lines << 'Floor 1 camp is waiting. Talk, spend, then begin the next climb.' if camp?(player)
       if defined?(Engine::Residents)
         Engine::Residents::RESIDENTS.each_key do |id|
           next unless Engine::Residents.chain(id) && Engine::Residents.story_unlocked?(player, id)

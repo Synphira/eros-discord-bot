@@ -1,21 +1,23 @@
 # frozen_string_literal: true
 
+require_relative 'mail'
+
 module Engine
   # Shared weekly goal for quiet weeks. A season replaces the weekly
   # modifier, and the goal rests until the season ends. Progress is
-  # tower-wide. Clearing it pays every delver once.
+  # tower-wide. Clearing it posts the LP reward to every delver's mail.
   module WeeklyGoal
     module_function
 
     GOALS = {
       'heat_week' => {
         name: 'Heat Week Offering',
-        description: 'Submit in fights across the tower.',
+        description: 'Submit in fights across the tower. The halls keep count.',
         action: :submit, target: 120, reward: 40, unit: 'submits'
       },
       'hunting_season' => {
         name: 'Hunt the Elites',
-        description: 'Defeat or satisfy elite monsters.',
+        description: 'Defeat or satisfy elite monsters. The tower wants the proud ones spent.',
         action: :elite, target: 40, reward: 50, unit: 'elites'
       },
       'full_moon' => {
@@ -75,7 +77,7 @@ module Engine
       row = ensure_row!(now)
       progress = [row[:progress].to_i, row[:target].to_i].min
       state = if row[:paid]
-                "Cleared. Every delver received **#{row[:reward]} LP**."
+                Engine::Mail.supported? ? "Cleared. Every delver has **#{row[:reward]} LP** waiting in `/equipment` → Mail." : "Cleared. Every delver received **#{row[:reward]} LP**."
               else
                 "**#{progress}/#{row[:target]}** #{goal[:unit]}"
               end
@@ -160,11 +162,22 @@ module Engine
 
       paid = 0
       Player.each do |player|
-        player.grant_weekly_goal_lp!(row[:reward].to_i)
+        Engine::Mail.deliver_lp!(
+          player, row[:reward].to_i,
+          subject: 'Weekly goal',
+          note: "#{goal[:name]} cleared.",
+          source: 'weekly_goal'
+        )
         player.bump_tracker!('weekly_goals_cleared')
         paid += 1
       end
-      log << "The weekly goal is cleared. Every delver gains **#{row[:reward]} LP**." if log
+      if log
+        log << if Engine::Mail.supported?
+                 "The weekly goal is cleared. Every delver has **#{row[:reward]} LP** waiting in `/equipment` → Mail."
+               else
+                 "The weekly goal is cleared. Every delver gains **#{row[:reward]} LP**."
+               end
+      end
       paid
     end
   end

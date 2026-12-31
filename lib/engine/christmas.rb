@@ -409,8 +409,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :watching, text: 'Yule of Surrender. Mistletoe hung. Unwrap yourself for me.' }
+    end
+
     def presence_suffix
-      ' — mistletoe hung; unwrap carefully.'
+      presence_status[:text]
     end
 
     def costume_stock?

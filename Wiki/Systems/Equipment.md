@@ -1,6 +1,6 @@
 # Equipment
 
-Ordinary gear you can wear. Living (cursed) gear is listed separately under [Living gear](Living-Gear.md). Outfit pieces from Madame Vex are under [Outfits](Outfits.md). `/equipment` also has a **Mail** tab: parcels wait there until you Claim one or Claim all. Treats that did not fit when a season goal paid sit in that mail until your stash has room. A **Purity Token** can arrive the same way. It is not sold or dropped. The next time you would lose in the tower, the token spends itself: defiance returns to full, lust clears, and you continue.
+Ordinary gear you can wear. Living (cursed) gear is listed separately under [Living gear](Living-Gear.md). Outfit pieces from Madame Vex are under [Outfits](Outfits.md). `/equipment` also has a **Mail** tab: parcels wait there until you Claim one or Claim all. Weekly and season goal LP wait there until claimed. Treats that did not fit when a season goal paid sit in that mail until your stash has room. A **Purity Token** can arrive the same way. It is not sold or dropped. The next time you would lose in the tower, the token spends itself: defiance returns to full, lust clears, and you continue.
 
 ## Where to get it
 

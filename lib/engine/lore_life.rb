@@ -72,7 +72,7 @@ module Engine
           { name: 'Ask after the shelf', action: true, reward: 30,
             text: 'Covar taps a high shelf. "Wander came home. Velvet and Click still sulk when a delver tears them free. Bring me one living piece, properly, and I will shelve the rest of the sulk."' },
           { name: 'A piece that remembers', tracker: 'mimics_removed_count', target: 1, reward: 50,
-            text: 'Tear free 1 living piece and bring Covar the memory of it.' }
+            text: 'Covar waits with the high shelf open. "Tear one piece free, properly. Bring me the memory. The rings will hear that."' }
         ],
         finish: 'Covar shelves the memory with a sibling sigh. "One refit at Vex, on me. After that, pride still costs."'
       },
@@ -131,7 +131,7 @@ module Engine
           { name: 'Walk one trap', action: true, reward: 30,
             text: 'Pip will not discuss her past. She will walk you to one trap and name the work: Syn\'s patience, or the Queen\'s hinge. Get caught once more, for the catalogue.' },
           { name: 'Name the work', tracker: 'traps_triggered', target: 1, reward: 40,
-            text: 'Get caught by 1 more trap, then come back and let Pip name the hinge.' }
+            text: 'Let one more trap catch you, then come back and let Pip name the hinge.' }
         ],
         finish: 'Pip names the hinge and does not name herself. Your next trap will be spotted.'
       },
@@ -372,7 +372,7 @@ module Engine
     def fairy_topics
       [
         topic('lacta', 'Sister Lacta', 'residents', { resident_met_nectar: 1 }, 'Meet Sister Nectar',
-              '"Lacta keeps the station," Berry says. "Cheerful. Clinical. Nectar\'s spare, if you need a name for it. I nod. That is enough."',
+              '"Lacta keeps the station," Berry says. "Cheerful. Clinical. Nectar\'s spare, if you need a name for it. That is enough."',
               '"Nectar\'s spare," Syn says. "Lab coat, bright voice, holy dairy manners. I like her. I do not volunteer for the frame."'),
         topic('relics', 'The relics', 'clergy', { unique_relic_bosses: 1 }, 'Face a relic holding a throne',
               '"Empty thrones wake old things," Berry says. "A bride, a mirror, a cup, a stone. I do not like the glass one. Syn will not talk about it."',
@@ -397,7 +397,7 @@ module Engine
               '"Nectar blessed Lacta\'s frames the way she blessed the shrine. I kept the jokes for after service. Mostly."'),
         topic('runaway_rings', 'The runaway rings', 'residents', { covar_story_done: 1 }, 'Finish Covar\'s Runaway Rings',
               '"Wander came home," Berry says. "I wanted those rings stopped. I am also glad they are gone from my shelves. Both can be true."',
-              '"They sulk when I stop looking. Covar shelves them. I file a complaint and make more attention, sometimes."'),
+              '"They sulk when I stop looking. Covar shelves them. I notice. I always notice."'),
         topic('who_made', 'Who made the temple', 'temple', { temple_revealed: 1 }, 'Hear Syn name the temple',
               '"They built it together," Berry says. "Syn and the Queen made the traps. The Dryad dreamed the vines. Syn and the King made the spawning. The Lich taught the lust-work. Syn gave her pupper room to run."',
               '"I can say it plainly now. Queen and I made the traps. Dryad dreamed the vines. King and I made the spawning. Lich taught me the lust-work. I gave Alpha the wide floors. The rest of the clergy built the stone."'),

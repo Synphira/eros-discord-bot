@@ -415,8 +415,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :playing, text: "All Hallows' Heat. Masks on. I still know your mouth." }
+    end
+
     def presence_suffix
-      ' — masked delvers in the temple for All Hallows.'
+      presence_status[:text]
     end
 
     def presence_text(users, towers)

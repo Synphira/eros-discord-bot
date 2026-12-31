@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 module Engine
-  # Inbox for delayed rewards. Season-goal treats that do not fit a full
-  # stash wait here, and the owner can post LP or other grants to claim.
+  # Inbox for delayed rewards. Weekly and season goal LP waits here, season
+  # treats that do not fit a full stash wait here, and the owner can post
+  # LP or other grants to claim.
   module Mail
     module_function
 
@@ -113,6 +114,17 @@ module Engine
         source: source,
         created_at: Time.now
       )
+    end
+
+    def deliver_lp!(player, amount, subject:, note: nil, source: nil)
+      amount = amount.to_i
+      return if amount <= 0 || player.nil?
+
+      if supported?
+        deliver!(player, kind: 'lp', amount: amount, subject: subject, note: note, source: source)
+      else
+        player.grant_weekly_goal_lp!(amount)
+      end
     end
 
     def deliver_treat_overflow!(player, season_key, leftover, source: 'season_goal')

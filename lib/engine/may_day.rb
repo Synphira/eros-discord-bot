@@ -410,8 +410,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :playing, text: 'Maypole Raising. Wind yourself around it for me.' }
+    end
+
     def presence_suffix
-      ' — maypole raised; wind carefully.'
+      presence_status[:text]
     end
 
     def costume_stock?

@@ -148,7 +148,7 @@ module Commands
 
       parcels = Engine::Mail.unclaimed(player)
       if parcels.empty?
-        container.text_display(content: '_Your mail is empty._')
+        container.text_display(content: '_Nothing is waiting. The tower will leave a parcel when it owes you one._')
         return
       end
 

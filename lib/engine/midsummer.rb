@@ -411,8 +411,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :watching, text: 'the Longest Day. The rings are open. Step in.' }
+    end
+
     def presence_suffix
-      ' — longest day; step carefully into the rings.'
+      presence_status[:text]
     end
 
     def costume_stock?

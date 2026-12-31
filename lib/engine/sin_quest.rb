@@ -17,38 +17,39 @@ module Engine
     SINS = {
       5 => {
         key: 'pride', name: 'Pride', type: 'beast', type_name: 'Sin · Pride', color: 0xd4af37,
-        description: 'A golden minotaur fills the threshold, horn to hoof bright as a throne. Pride does not rush. ' \
-                     'He expects the floor to kneel first, and his hands are already reaching to make that true.'
+        description: 'A golden minotaur fills the threshold, hide bright as a throne from horn to hoof. Heavy chest, heavier hands, ' \
+                     'and a cock already out as if the floor were his by right. Pride does not rush. He expects you to kneel first, ' \
+                     'and he is already reaching to make that true.'
       },
       10 => {
         key: 'gluttony', name: 'Gluttony', type: 'eldritch', type_name: 'Sin · Gluttony', color: 0x6b2d5b,
-        description: 'Gluttony is a mass of mouths and tentacles, every mouth wet and smiling, every tentacle tasting the air for you. ' \
-                     'It does not hunt so much as open, and the chamber smells like a feast that intends to eat the guest.'
+        description: 'Gluttony is a mass of mouths and tentacles, every mouth wet and smiling, every tentacle tasting the air for the shape of you. ' \
+                     'Tongues slide where a face should be. It does not hunt so much as open, and the chamber smells like a feast that means to eat the guest.'
       },
       15 => {
         key: 'sloth', name: 'Sloth', type: 'beast', type_name: 'Sin · Sloth', color: 0xc4a574,
-        description: 'A lustful satyr woman lounges across the threshold as if the fight were a bed she has not decided to leave. ' \
-                     'Her smile is lazy. Her hands are not. She wants you close, slow, and unwilling to get back up.'
+        description: 'A satyr woman lounges across the threshold as if the fight were a bed she has not decided to leave. Soft belly, heavy breasts, ' \
+                     'goat-legs kicked wide, smile lazy and wet. Her hands are not lazy. She wants you close, slow, and too spent to get back up.'
       },
       20 => {
         key: 'envy', name: 'Envy', type: 'demon', type_name: 'Sin · Envy', color: 0x4a1020,
-        description: 'A fallen angel waits with black and red hair and wings that remember a brighter hall. ' \
+        description: 'A fallen angel waits with black and red hair, wings that remember a brighter hall, and a body made to be looked at. ' \
                      'Envy looks at what you are and wants it ruined into something she can wear.'
       },
       25 => {
         key: 'greed', name: 'Greed', type: 'beast', type_name: 'Sin · Greed', color: 0xb8860b,
-        description: 'The goblin king sits on a heap of other people\'s victories and grins like the heap is still growing. ' \
-                     'Greed wants your breath, your LP, and the climb itself, and he means to keep all three.'
+        description: 'The goblin king sits on a heap of stolen victories, gold rings in his ears, grin wide, cock out against the pile as if it belonged to the hoard. ' \
+                     'Greed wants your breath, your purse, and the climb itself, and he means to keep all three.'
       },
       30 => {
         key: 'wrath', name: 'Wrath', type: 'beast', type_name: 'Sin · Wrath', color: 0x8b1a1a,
-        description: 'A half-dragon man stands in the heat of his own temper, scales bright, wings half-spread, patience already gone. ' \
-                     'Wrath does not bargain. He hits, and the chamber hits with him.'
+        description: 'A half-dragon man stands in the heat of his own temper, scales bright, wings half-spread, cock hard and patience already gone. ' \
+                     'Wrath does not bargain. He hits, and he means to take you in the same motion.'
       },
       35 => {
         key: 'lust', name: 'Lust', type: 'eldritch', type_name: 'Sin · Lust', color: 0xff4fa3,
-        description: 'Eros, and not the goddess you climbed for. Lust wears a more erotic pink, her hair streaked with pink highlights, ' \
-                     'heart tattoos bright on her body. She smiles like the tower was only ever a bed. "Come here, pet. Let me show you the last sin properly."'
+        description: 'Lust wears Eros\'s face and a pinker hunger. Pink-streaked hair, heart tattoos bright on her body, a more erotic pink cut of the goddess\'s own clothes, ' \
+                     'horns and tentacles still hers. She smiles like the tower was only ever a bed. "Come here, pet. Let me show you the last sin properly."'
       }
     }.freeze
 

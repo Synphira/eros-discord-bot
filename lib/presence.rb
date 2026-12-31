@@ -7,30 +7,42 @@ module Presence
   MIN_INTERVAL = 30
   DEBOUNCE_SECONDS = 15
   ACTIVITY_LIMIT = 128
-  FRIDAY_TAG = ' — unlucky Friday the 13th in the temple'
+  FRIDAY_TAG = ' — Friday the 13th is mine.'
 
   # Off-season lines. Discord supplies the verb: Playing, Watching, or
-  # Listening to. Seasonal presence stays the count plus the season line.
+  # Listening to. Every line is Eros speaking. A live season locks to
+  # that holiday's own line.
   OFF_SEASON = [
     { type: :playing, text: :count },
-    { type: :watching, text: 'delvers take the stairs down.' },
-    { type: :listening, text: 'the temple breathe.' },
-    { type: :playing, text: 'in Syn\'s parlour.' },
-    { type: :watching, text: 'Berry\'s counter.' },
-    { type: :listening, text: 'Covar\'s living shelves.' },
-    { type: :watching, text: 'Pip set a trap.' },
-    { type: :listening, text: 'Nectar\'s shrine.' },
-    { type: :playing, text: 'at Nerys\'s grove counter.' },
-    { type: :watching, text: 'the clergy wait below.' },
-    { type: :listening, text: 'Eros on floor 35.' },
-    { type: :playing, text: 'with curses that remember you.' },
-    { type: :watching, text: 'living gear listen.' },
-    { type: :listening, text: 'altars fill with Attention.' },
+    { type: :watching, text: 'you take my stairs down.' },
+    { type: :listening, text: 'my temple breathe around you.' },
+    { type: :playing, text: 'in Syn\'s parlour while you kneel.' },
+    { type: :watching, text: 'Berry feed whoever looks hungry.' },
+    { type: :listening, text: 'Covar\'s living shelves sulk for a body.' },
+    { type: :watching, text: 'Pip set a trap and call it science.' },
+    { type: :listening, text: 'Nectar take an offering at the shrine.' },
+    { type: :playing, text: 'in Nerys\'s grove, where the fruit watches back.' },
+    { type: :watching, text: 'my clergy wait below for you.' },
+    { type: :listening, text: 'you beg on the way to my throne.' },
+    { type: :playing, text: 'with curses that remember your name.' },
+    { type: :watching, text: 'living gear listen for someone to keep.' },
+    { type: :listening, text: 'my altars fill with Attention.' },
     { type: :playing, text: :weekly },
-    { type: :watching, text: 'Fang sketch the next rooms.' },
-    { type: :listening, text: 'Vex and the Original.' },
-    { type: :watching, text: 'the First Altar stone.' }
+    { type: :watching, text: 'Fang sketch rooms you have not survived.' },
+    { type: :listening, text: 'Vex talk a gown into staying.' },
+    { type: :watching, text: 'the First Altar stone claim what is mine.' }
   ].freeze
+
+  WEEKLY_LINES = {
+    'Heat Week' => 'in Heat Week. The halls are wet for me.',
+    'Hunting Season' => 'Hunting Season with me. The proud ones are out. Bring them down.',
+    'Full Moon' => 'under the Full Moon. My beasts are rutting.',
+    'Mimic Season' => 'Mimic Season. Every lid wants a mouth on you.',
+    'Week of Temptation' => 'the Week of Temptation. Open the door. I dare you.',
+    'Generous Tower' => 'a Generous Tower. Take the gift. Then kneel for it.',
+    'Slime Tide' => 'Slime Tide. Let them cling. I want you shining.',
+    'Spring Bloom' => 'Spring Bloom. The plants are open. So are you.'
+  }.freeze
 
   @counts = {}
   @last_key = nil
@@ -49,7 +61,7 @@ module Presence
   end
 
   def count_text(users, towers)
-    "with #{users} #{users == 1 ? 'user' : 'users'} in #{towers} #{towers == 1 ? 'tower' : 'towers'}."
+    "with #{users} #{users == 1 ? 'delver' : 'delvers'} in #{towers} #{towers == 1 ? 'tower' : 'towers'}."
   end
 
   def season_active?(now = Time.now)
@@ -87,7 +99,7 @@ module Presence
            when :count then count_text(users, towers)
            when :weekly
              mood = weekly_mood(now)
-             mood ? "under #{mood}." : 'under this week\'s tower mood.'
+             WEEKLY_LINES[mood] || 'this week\'s hunger. Come down and feed it.'
            else
              line[:text]
            end
@@ -95,8 +107,9 @@ module Presence
   end
 
   def status_for(users, towers, now = Time.now)
-    if season_active?(now) && Engine::Seasons.respond_to?(:presence_text)
-      { type: :playing, text: clip(Engine::Seasons.presence_text(users, towers, now)) }
+    if season_active?(now) && Engine::Seasons.respond_to?(:presence_status)
+      line = Engine::Seasons.presence_status(now)
+      { type: line[:type] || :playing, text: clip(line[:text]) }
     else
       off_season_status(users, towers, now)
     end

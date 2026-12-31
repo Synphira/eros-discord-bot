@@ -209,7 +209,7 @@ module Engine
                 'and lets the Queen keep her silence. Will you help me hang it?"' },
         { name: 'A Favourite Mechanism', tracker: 'traps_triggered', target: 3, reward: 60,
           text: '"The frame wants a wall that already sings." She points you back into the works. "Get caught ' \
-                'three more times. For the catalogue. Then we pick the hinge." Get caught by 3 more traps.' },
+                'three more times. For the catalogue. Then we pick the hinge."' },
         { name: 'The Frame', choice: true, reward: 140,
           text: '"Two ways to keep it," Pip says, ears pink and chin up. "Frame the note where I can see it, ' \
                 'and I will Queen-watch for you more often. Or leave the catalogue first, and my wedges stay ' \
@@ -222,7 +222,7 @@ module Engine
                 'true thing except draw it."' },
         { name: 'The Blank Wing', tracker: 'sketches_bought', target: 2, reward: 60,
           text: '"The margin will not hold it." His pen hovers. "Buy two more sketches. Let me see whether the ' \
-                'land leans toward the blank, or only toward you." Buy 2 more sketches.' },
+                'land leans toward the blank, or only toward you."' },
         { name: 'The Almost', action: true, reward: 50,
           text: 'He walks you as far as Covar\'s door and stops. The map is under his arm. His ears are pink. ' \
                 '"Purely cartographic," he says, and does not knock. "Tell me what the page is for."' },
@@ -254,8 +254,7 @@ module Engine
                 'walk them home before they start a family in the accessory drawer."' },
         { name: 'A Piece That Remembers', tracker: 'mimics_removed_count', target: 1, reward: 60,
           text: '"Living things listen to living things." He nods at your gear. "Tear one piece free, properly, ' \
-                'and bring me the memory of a seam that still wants a home. The rings will hear that." Tear free ' \
-                '1 living piece.' },
+                'and bring me the memory of a seam that still wants a home. The rings will hear that."' },
         { name: 'Bring Them Home', action: true, reward: 120,
           text: 'The rings come back sulky and shining. Covar shelves them with a sibling sigh. "One free tear, ' \
                 'once," he says. "Call it thanks. After that, the pieces still cost what leaving costs."' }
@@ -270,8 +269,7 @@ module Engine
                 'worship or plenty, the station should know which prayer it is keeping."' },
         { name: 'The Station Frame', tracker: 'being_milked_events', target: 1, reward: 60,
           text: '"Be milked at Sister Lacta\'s station once, properly." Nectar\'s voice stays professional. ' \
-                '"Then come back and tell me whether the pour felt like the shrine." Be milked at the Milking ' \
-                'Station 1 time.' },
+                '"Then come back and tell me whether the pour felt like the shrine."' },
         { name: "Lacta's Frame", action: true, reward: 120,
           text: 'Nectar blesses the station the way she blessed the shrine: slowly, with both hands on the ' \
                 'brass. "Same liturgy, smaller room. Worship will steady them. Plenty will pay them. Lacta ' \

@@ -102,7 +102,7 @@ module Engine
       # take LP with them if they put you down.
       human: {
         name: 'Human',
-        description: 'Other delvers, rogues, and bandits working the same halls',
+        description: 'Another person in the halls, armed, hungry, and not here to share the climb',
         common_monsters: ['Delver', 'Rogue', 'Bandit', 'Cutpurse', 'Sellsword', 'Hedge Witch',
                           'Fallen Knight', 'Camp Thief', 'Toll Taker', 'Deserter',
                           'Bounty Hunter', 'Shrine Robber'],
@@ -129,7 +129,23 @@ module Engine
       'mimic' => { name: 'Tougher', line: 'Mimics are tougher than they look.', hp_mult: 1.3, strength_mult: 1.15 },
       'clown' => { name: 'Slippery', line: 'Clowns slip aside, and their mess runs hot.', lust_mult: 1.1, dodge: 0.12 },
       'fae' => { name: 'Glamour', line: 'Fae have a natural chance to slip your blows.', dodge: 0.2 },
-      'eldritch' => { name: 'Wrong', line: 'Eldritch things hit harder, and their lust lands worse.', strength_mult: 1.1, lust_mult: 1.25 }
+      'eldritch' => { name: 'Wrong', line: 'Eldritch things hit harder, and their lust lands worse.', strength_mult: 1.1, lust_mult: 1.25 },
+      'human' => { name: 'Mortal', line: 'They leave no curse. Beat one and the purse is richer. Lose, and they take a cut on the way out.' }
+    }.freeze
+
+    HUMAN_LOOKS = {
+      'Delver' => 'A fellow delver, kit scuffed, eyes already measuring your purse and your body.',
+      'Rogue' => 'A rogue in close leather, smile easy, hands never far from a blade or a belt.',
+      'Bandit' => 'A bandit blocks the hall, weapon loose, looking at you like loot that might also kneel.',
+      'Cutpurse' => 'A cutpurse slips out of the dark, fingers quick, gaze already on your hips and your coin.',
+      'Sellsword' => 'A sellsword waits with a hired blade and a hired hunger, paid to stop whoever climbs.',
+      'Hedge Witch' => 'A hedge witch watches from the edge of the hall, charms clicking, mouth already deciding what you are worth.',
+      'Fallen Knight' => 'A fallen knight still wears the armour, and none of the vows. The visor is up. The want is not.',
+      'Camp Thief' => 'A camp thief grins like your bedroll is already theirs, and so is the rest of you.',
+      'Toll Taker' => 'A toll taker holds the passage and names a price that is never only coin.',
+      'Deserter' => 'A deserter has nowhere left to run. They look at you like the last warm thing in the tower.',
+      'Bounty Hunter' => 'A bounty hunter has your measure on a scrap of paper, and a second hunger that is not on the contract.',
+      'Shrine Robber' => 'A shrine robber still smells of stolen offerings, and looks ready to take a living one.'
     }.freeze
 
     def trait(type)
@@ -299,7 +315,7 @@ module Engine
         type: type.to_s,
         type_name: type_name,
         gender: gender,
-        type_description: info[:description],
+        type_description: HUMAN_LOOKS[base_name] || info[:description],
         color: info[:color],
         strength: strength,
         agility: agility,

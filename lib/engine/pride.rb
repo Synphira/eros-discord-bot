@@ -425,8 +425,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :playing, text: 'the Pride Parade. Wear what you are. I want to see it.' }
+    end
+
     def presence_suffix
-      ' — parade rolling; wave carefully.'
+      presence_status[:text]
     end
 
     def costume_stock?

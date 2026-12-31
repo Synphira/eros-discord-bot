@@ -415,8 +415,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :watching, text: 'the Carnival of Beads strip my halls. Flash for me.' }
+    end
+
     def presence_suffix
-      ' — carnival running; flash carefully.'
+      presence_status[:text]
     end
 
     def costume_stock?

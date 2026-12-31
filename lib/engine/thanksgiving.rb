@@ -411,8 +411,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :playing, text: 'the Feast of the Willing. Bring an appetite. I intend to use it.' }
+    end
+
     def presence_suffix
-      ' — the temple is feasting; bring an appetite.'
+      presence_status[:text]
     end
 
     def costume_stock?

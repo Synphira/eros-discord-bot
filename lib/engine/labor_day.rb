@@ -325,8 +325,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :watching, text: "Pip's Slow Spell. Fewer beasts. More traps. She is working." }
+    end
+
     def presence_suffix
-      ' — fewer monsters, more traps; Pip is "working."'
+      presence_status[:text]
     end
 
     def costume_stock?

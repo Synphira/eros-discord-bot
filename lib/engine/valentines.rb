@@ -408,8 +408,12 @@ module Engine
       end
     end
 
+    def presence_status
+      { type: :playing, text: 'Heartstring Claim. Hearts on every stair. Bring me a pulse.' }
+    end
+
     def presence_suffix
-      ' — hearts strung; aim carefully.'
+      presence_status[:text]
     end
 
     def costume_stock?

@@ -849,14 +849,14 @@ module Engine
         colour: colour,
         with_actions: true,
         message: <<~MSG.strip
-          **Floor #{@player.current_floor}** — something stirs.
+          **Floor #{@player.current_floor}** — #{monster[:type].to_s == 'human' ? 'someone is waiting.' : 'something stirs.'}
           #{Engine::Biomes.line(@player)}#{domain_suffix}
           #{monster[:name].to_s.include?('Door Mimic') ? 'The door ahead of you opens its eyes. The exit was the monster, and it has been waiting with its handle politely still for someone to try to leave.' : ''}
           You encounter a **#{monster[:name]}** _(#{monster[:type_name]})_!
           _#{monster[:type_description]}_
           #{monster[:trait_line] ? "_#{monster[:trait]} — #{monster[:trait_line]}_" : ''}
           #{Engine::ThreatCalculator.monster_opener(@player)}
-          It looks hungry...
+          #{monster[:type].to_s == 'human' ? 'They look like they mean to have you.' : 'It looks hungry...'}
           HP #{monster[:hp]}/#{monster[:max_hp]} · STR #{monster[:strength]} · AGI #{monster[:agility]} · Lust hit #{monster[:lust_damage]}
           _Threat #{Engine::ThreatCalculator.calculate(@player).category.to_s.upcase} warps this foe._
         MSG

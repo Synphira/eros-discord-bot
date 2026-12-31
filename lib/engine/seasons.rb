@@ -197,17 +197,16 @@ module Engine
       merged
     end
 
-    def presence_text(users, towers, now = Time.now)
-      base = "with #{users} #{users == 1 ? 'user' : 'users'} in #{towers} #{towers == 1 ? 'tower' : 'towers'}"
+    def presence_status(now = Time.now)
       pack = active(now)
-      suffix = pack.respond_to?(:presence_suffix) ? pack.presence_suffix : nil
-      if friday_13?(now)
-        extra = ' — unlucky Friday the 13th in the temple'
-        return suffix ? "#{base}#{suffix.sub(/\.\z/, '')}#{extra}." : "#{base}#{extra}."
-      end
-      return "#{base}." unless suffix
+      return pack.presence_status if pack&.respond_to?(:presence_status)
 
-      "#{base}#{suffix}"
+      suffix = pack.respond_to?(:presence_suffix) ? pack.presence_suffix.to_s.sub(/\A — /, '') : nil
+      { type: :playing, text: suffix.to_s.empty? ? 'in my halls. Come down.' : suffix }
+    end
+
+    def presence_text(_users = nil, _towers = nil, now = Time.now)
+      presence_status(now)[:text]
     end
 
     def chest_bonus!(player, now = Time.now)

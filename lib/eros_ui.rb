@@ -762,7 +762,7 @@ module ErosUI
     tokens = player.purity_token_count
     if tokens.positive?
       container.text_display(
-        content: "-# Purity Token#{tokens == 1 ? '' : 's'}: **#{tokens}**. The next loss restores full defiance and clears lust."
+        content: "-# Purity Token#{tokens == 1 ? '' : 's'}: **#{tokens}**. The next loss spends one, restores full defiance, and clears lust."
       )
     end
     if (form = Engine::TransformationSystem.active(player))

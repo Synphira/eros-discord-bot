@@ -117,7 +117,7 @@ module Commands
 
     def show_camp(event, player)
       ErosUI.reply_v2(event, colour: 0xd4af37) do |c|
-        c.text_display(content: "## Camp — Floor 1\nThe climb is cleared. Talk, spend, change burdens, then begin.")
+        c.text_display(content: "## Camp — Floor 1\nThe climb is cleared. The halls let you breathe. Talk, spend, change burdens, then begin the next descent.")
         c.row do |row|
           row.button(label: 'Talk', style: :secondary, custom_id: "eros:camp:talk:#{event.user.id}")
           row.button(label: 'Shop', style: :secondary, custom_id: "eros:shop_path:#{event.user.id}")
