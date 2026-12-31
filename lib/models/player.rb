@@ -71,7 +71,7 @@ class Player < Sequel::Model(:players)
   end
 
   RUN_TRACKERS = %w[run_flee_attempts run_submissions run_floors_cleared run_climaxes climax_addicted floors_since_climax
-                    corruption].freeze
+                    corruption run_kills run_rests run_shop_buys run_form_changes].freeze
 
   # Dropped on /restart (legacy save), kept through defeat. berry_quests_completed stays.
   CHARACTER_STORY_TRACKERS = %w[
@@ -351,6 +351,16 @@ class Player < Sequel::Model(:players)
 
   # Records the highest level ever reached (level resets each run, so the
   # lifetime best lives in trackers). Feeds the Highest Level leaderboard.
+  def note_styled_clear!
+    bump_tracker!('kneeling_clears') if tracker('run_kills').zero?
+    bump_tracker!('steel_clears') if tracker('run_submissions').zero?
+    bump_tracker!('restless_clears') if tracker('run_rests').zero?
+    bump_tracker!('empty_purse_clears') if tracker('run_shop_buys').zero?
+    bump_tracker!('human_clears') if active_transformation_key.nil?
+    bump_tracker!('burdened_clears') if progress_value(:burdens_carried) >= 3
+    bump_tracker!('unshifted_clears') if active_transformation_key && tracker('run_form_changes').zero?
+  end
+
   def note_highest_level!
     set_tracker!('highest_level', level.to_i) if level.to_i > tracker('highest_level')
   end
@@ -377,11 +387,21 @@ class Player < Sequel::Model(:players)
       new_titles.each_value do |t|
         lines << "**New title unlocked:** #{t[:name]} — _#{t[:description]}_ (equip with `/titles`)"
       end
-      new_achievements.each do |a|
-        reward = a.dig(:reward, :lp).to_i
-        gain_lp!(reward) if reward.positive?
+      if new_achievements.size > 3
+        reward = new_achievements.sum { |a| a.dig(:reward, :lp).to_i }
+        new_achievements.each do |a|
+          gained = a.dig(:reward, :lp).to_i
+          gain_lp!(gained) if gained.positive?
+        end
         bonus = reward.positive? ? " · **+#{reward} LP**" : ''
-        lines << "**Achievement unlocked:** #{a[:name]} — _#{a[:description]}_#{bonus}"
+        lines << "You unlocked **#{new_achievements.size}** achievements#{bonus}."
+      else
+        new_achievements.each do |a|
+          reward = a.dig(:reward, :lp).to_i
+          gain_lp!(reward) if reward.positive?
+          bonus = reward.positive? ? " · **+#{reward} LP**" : ''
+          lines << "**Achievement unlocked:** #{a[:name]} — _#{a[:description]}_#{bonus}"
+        end
       end
     end
     lines.concat(check_transformations!)
@@ -443,6 +463,7 @@ class Player < Sequel::Model(:players)
     return { ok: false, message: 'Unknown transformation.' } unless entry
     return { ok: false, message: "You haven't unlocked **#{entry[:name]}** yet." } unless unlocked_transformations.include?(key.to_s)
 
+    bump_tracker!('run_form_changes') if active_transformation_key.to_s != key.to_s
     update(active_transformation: key.to_s)
     { ok: true, message: "Your body shifts — you are now a **#{entry[:name]}** hybrid." }
   end
@@ -477,6 +498,7 @@ class Player < Sequel::Model(:players)
     expired = tick_conditions!
 
     hard_clear = defined?(Engine::HardMode) && Engine::HardMode.active?(self)
+    note_styled_clear!
     data = tracker_hash.dup
     data['cycles_completed'] = data['cycles_completed'].to_i + 1
     data['hard_mode_cycles'] = data['hard_mode_cycles'].to_i + 1 if hard_clear
