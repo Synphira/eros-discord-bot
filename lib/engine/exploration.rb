@@ -254,7 +254,8 @@ module Engine
     # Resolves a spotted trap the player chose not to dodge automatically.
     # Returns [detail_line, broken].
     def self.trap_lust_amount(player, amount)
-      defined?(Engine::HardMode) ? Engine::HardMode.trap_lust(player, amount) : amount.to_i
+      raw = defined?(Engine::HardMode) ? Engine::HardMode.trap_lust(player, amount) : amount.to_i
+      defined?(Engine::Legendaries) ? Engine::Legendaries.scale_lust(player, raw) : raw
     end
 
     def self.apply_trap_effect(player, trap)
@@ -832,8 +833,10 @@ module Engine
     def trap_room
       trap = self.class.generate_trap(@player)
       pip_spotted = @player.tracker('pip_spotting').positive?
-      if pip_spotted || rand < @player.trap_avoid_chance
+      hinge = defined?(Engine::Legendaries) && Engine::Legendaries.spots_first_trap?(@player)
+      if pip_spotted || hinge || rand < @player.trap_avoid_chance
         @player.set_tracker!('pip_spotting', 0) if pip_spotted
+        Engine::Legendaries.mark_hinge_spot!(@player) if hinge
         @player.store_event!(
           type: 'trap',
           mode: 'choice',

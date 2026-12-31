@@ -22,6 +22,46 @@ module Engine
       {
         name: "Listener's Mantle",
         hint: 'Buy it from Nerys after Madame Vex keeps the Original.'
+      },
+      {
+        name: "Nerys's Open Book",
+        hint: 'Finish The Grove Counter and clear the tower without defeating a monster.'
+      },
+      {
+        name: "Pip's Framed Hinge",
+        hint: 'Finish Pip\'s Frame and be caught by 100 traps.'
+      },
+      {
+        name: "Fang's Carried Page",
+        hint: 'Finish The Blank Wing and buy 15 of Fang\'s sketches.'
+      },
+      {
+        name: "The Queen's Unanswered Petal",
+        hint: 'Deliver the Queen\'s signed note, satisfy the Succubus Queen, and submit 40 times.'
+      },
+      {
+        name: "Nectar's Kept Pour",
+        hint: 'Finish Lacta\'s Frame and be milked 25 times.'
+      },
+      {
+        name: "The Dryad's Season Fruit",
+        hint: 'Choose the grove ending and face the Verdant Dryad.'
+      },
+      {
+        name: "The Lich's Corrected Page",
+        hint: 'Satisfy the Lich Lord and acquire 15 different curses.'
+      },
+      {
+        name: "Alpha's Borrowed Scent",
+        hint: 'Satisfy the Alpha Beast and flee 25 fights.'
+      },
+      {
+        name: "The First Altar's Warm Chip",
+        hint: 'Hear who made the First Altar, draw Eros\'s attention, and face the First Altar Stone.'
+      },
+      {
+        name: "Eros's Returned Thread",
+        hint: 'Face Eros and finish 3 cycles.'
       }
     ].freeze
 

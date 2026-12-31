@@ -1581,7 +1581,7 @@ module Engine
       when /_damage_mult\z/ then "lust taken #{label} ×#{value}"
       when 'intimidate_chance' then "intimidate #{pct.(value)}"
       when 'crit_chance' then "crit chance #{pct.(value)}"
-      when 'victory_lp_bonus' then "+#{value} LP per fight ended"
+      when 'victory_lp_bonus' then "#{value.negative? ? '' : '+'}#{value} LP per fight ended"
       when 'hit_lp' then "+#{value} LP per hit taken"
       when 'explore_lp' then "+#{value} LP per floor"
       when 'treasure_lp' then "+#{value} LP from treasure"
@@ -1591,6 +1591,18 @@ module Engine
       when 'deny_climax' then 'orgasms denied'
       when 'spell_stack' then "satisfy #{pct.(value)} per cast"
       when 'spell_cap' then "spell stacks up to #{(value * 100).round}%"
+      when 'mantle_listen' then 'living gear effects +25%, Vex negotiations cost less'
+      when 'hinge_spot' then 'first trap each floor shows itself'
+      when 'sketch_keep' then 'sketches survive a descent'
+      when 'sketch_rooms' then "+#{value} sketch rooms"
+      when 'kept_pour' then 'shrine returns more, rest pays LP, lust outside that care +10%'
+      when 'season_fruit' then 'plants on floors 16–20 land softer, other foes land harder'
+      when 'satisfy_heal' then "+#{value} defiance after a satisfy"
+      when 'floor_clear_heal' then "+#{value} defiance after a floor"
+      when 'floor_clear_lp' then "+#{value} LP after a floor"
+      when 'attention_bonus' then "+#{value} Attention"
+      when 'curse_chance_mult' then "curse chance ×#{value}"
+      when 'shop_price_mult' then "shop prices ×#{value}"
       else
         # Never leak a raw snake_case key into player-facing text.
         human = key.tr('_', ' ')

@@ -10,11 +10,13 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Changed
 
+- Listener's Mantle now listens to living gear: worn living pieces hit 25% harder, submits pay more, and Vex's negotiations cost less. The Returned Needle stays the stronger raw lust ward.
 - The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
 - Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
 
 ### Added
 
+- Nerys's legendary shelf now holds ten more pieces, each sold only after a long story or a hard clear: Nerys's Open Book, Pip's Framed Hinge, Fang's Carried Page, The Queen's Unanswered Petal, Nectar's Kept Pour, The Dryad's Season Fruit, The Lich's Corrected Page, Alpha's Borrowed Scent, The First Altar's Warm Chip, and Eros's Returned Thread. The shelf is paged. Matching challenge achievements and titles mark each unlock.
 - Talk now carries short lore crumbs: Sister Lacta, relic gossip, named pack and living minds, extras after the later resident stories, who made the temple after the reveal, a cycle-5 regular line, Berry's festival stall, and the First Altar story.
 - After a wandering delver's floor story ends, that person can randomly appear when you visit a shop or resident. Lillia and Elara stay parlour echoes.
 - Short lore errands open from those beats: Wander's shelf, Needlekin stays high, Tobin's blessing, Mira's no, names in the dens, who made the hinge, and the First Altar. Each one leaves a small climb change.

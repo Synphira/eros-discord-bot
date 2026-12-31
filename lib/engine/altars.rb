@@ -22,7 +22,8 @@ module Engine
     end
 
     def gain_attention!(player, amount, log = nil)
-      total = attention(player) + amount.to_i
+      extra = defined?(Engine::Legendaries) ? Engine::Legendaries.attention_bonus(player) : 0
+      total = attention(player) + amount.to_i + extra
       if total >= MAX_ATTENTION
         player.set_tracker!(ATTENTION_TRACKER, VISIT_KEEP)
         visit!(player, log) if log

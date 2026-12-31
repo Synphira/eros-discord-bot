@@ -321,6 +321,23 @@ class Player < Sequel::Model(:players)
       tracker_hash['pinned_scene'].to_s.empty? ? 0 : 1
     when :seasons_kept
       tracker_hash.keys.count { |key| key.to_s.start_with?('season_kept_') && tracker(key).positive? }
+    when :queen_satisfied
+      Engine::Legendaries.boss_named?(self, 'bosses_satisfied_names', 'Succubus Queen') ? 1 : 0
+    when :lich_satisfied
+      Engine::Legendaries.boss_named?(self, 'bosses_satisfied_names', 'Lich Lord') ? 1 : 0
+    when :alpha_satisfied
+      Engine::Legendaries.boss_named?(self, 'bosses_satisfied_names', 'Alpha Beast') ? 1 : 0
+    when :dryad_faced
+      Engine::Legendaries.boss_named?(self, 'bosses_seen', 'Verdant Dryad') ? 1 : 0
+    when :eros_faced
+      Engine::Legendaries.boss_named?(self, 'bosses_seen', 'Eros') ? 1 : 0
+    when :grove_ending
+      tracker_hash['alraune_ending'].to_s == 'grove' ? 1 : 0
+    when :first_altar_faced
+      Engine::Legendaries.boss_named?(self, 'relic_bosses_seen', 'First Altar Stone') ||
+        Engine::Legendaries.boss_named?(self, 'bosses_seen', 'First Altar Stone') ? 1 : 0
+    when :altar_attention
+      tracker('eros_visits').positive? || tracker('eros_attention') >= 40 ? 1 : 0
     else tracker(key)
     end
   end
@@ -580,7 +597,9 @@ class Player < Sequel::Model(:players)
 
   # Gear keys not already read through equipment_effect_sum/product.
   GEAR_BAG_KEYS = %w[crit_chance lifesteal dodge_bonus satisfy_bonus victory_lp_bonus explore_lp treasure_lp
-                     trap_avoid_bonus intimidate_chance hit_lp submit_lp_bonus].freeze
+                     trap_avoid_bonus intimidate_chance hit_lp submit_lp_bonus
+                     satisfy_heal floor_clear_heal floor_clear_lp attention_bonus
+                     curse_chance_mult shop_price_mult].freeze
   GEAR_TYPED_KEY = /\A(beast|demon|slime|undead|plant|mimic|clown|fae|eldritch)_(thorns|lust_mult|dodge_bonus)\z/
 
   def gear_bag_key?(key)
@@ -863,6 +882,7 @@ class Player < Sequel::Model(:players)
     set_tracker!('rooms_floor_stamp', "#{current_cycle}:#{current_floor}")
     set_tracker!('rooms_on_floor', 0)
     Engine::Residents.carry_sketch_on_descent!(self) if defined?(Engine::Residents)
+    Engine::Legendaries.note_floor_clear!(self) if defined?(Engine::Legendaries)
     Engine::LoreLife.tick_blessing!(self) if defined?(Engine::LoreLife)
     expired
   end
@@ -1954,12 +1974,15 @@ class Player < Sequel::Model(:players)
   # temperament, stored per-player — the shared template keeps its own.
   def gear_effects_for(item)
     base = item.stat_modifiers
-    return base unless item.cursed
+    effects = base
+    if item.cursed
+      overrides = tracker_hash['gear_refits']
+      effects = overrides[item.name] if overrides.is_a?(Hash) && overrides[item.name].is_a?(Hash)
+    end
+    return effects unless defined?(Engine::Legendaries) && Engine::Legendaries.mantle_listen?(self)
+    return effects unless item.cursed
 
-    overrides = tracker_hash['gear_refits']
-    return base unless overrides.is_a?(Hash) && overrides[item.name].is_a?(Hash)
-
-    overrides[item.name]
+    effects.transform_values { |value| value.is_a?(Numeric) ? value * 1.25 : value }
   end
 
   def equipment_effect_values(key)
