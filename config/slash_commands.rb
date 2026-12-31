@@ -18,7 +18,7 @@ module SlashCommands
     { name: 'start', description: 'Alias of /create — begin character creation' },
     { name: 'status', description: 'Show character sheet, curses, and Threat' },
     { name: 'explore', description: 'Step deeper into the endless dungeon' },
-    { name: 'rest', description: 'Clear all lust and fully restore defiance (5-minute cooldown)' },
+    { name: 'rest', description: 'Clear all lust and fully restore defiance (5 explored rooms)' },
     { name: 'parlour', description: "Syn & Berry's: Syn's tattoos and piercings" },
     { name: 'quests', description: "Berry's quest board: errands for Lust Points" },
     { name: 'fight', description: 'Attack the monster you are fighting' },

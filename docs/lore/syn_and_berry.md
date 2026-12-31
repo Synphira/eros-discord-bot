@@ -145,6 +145,8 @@ The Dryad is a long-time friend of the fairies.
 
 She provides Syn and Berry with plenty of fruit, and Berry's view of her is warm and uncomplicated compared with most of the other bosses.
 
+Berry treats Nerys, the Dryad's daughter, as a niece and feeds her like family.
+
 ### Lich Lord
 
 Berry is creeped out by the Lich Lord because he is undead.
@@ -188,6 +190,8 @@ Despite that, they created together the spell that helps spawn monsters into the
 Syn and the Dryad are friends.
 
 The Dryad came up with the ideas for the temple's tentacle and vine traps. Her influence can be seen in the plant-like forms of temptation used throughout the floors.
+
+Syn treats Nerys as a niece when company is listening. The bond is closer than that word. Syn is the nearest thing Nerys has to a second mother, and Nerys is the one who makes Syn drink water.
 
 ### Lich Lord
 

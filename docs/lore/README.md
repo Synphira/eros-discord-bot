@@ -13,7 +13,7 @@ The former monolithic `docs/lore.md` is a short pointer here. Prefer these files
 | [syn_and_berry.md](syn_and_berry.md) | Berry’s place; young Syn; marriage; parlour arc; soft-favourite rules; marks; day-in-the-life; fairy views on bosses |
 | [temple.md](temple.md) | Temple design & who-made-what; dungeon rules; Floor 35; altars & Attention; monsters / traps / living gear; strange rooms; theology & cycles |
 | [conversations.md](conversations.md) | Temple reveal & language rule; Ask-about bosses; Residents Ask checklist; post-Eros expansion |
-| [residents.md](residents.md) | Covar; Vex, Pip, Nectar, Fang; settling rules; day-in-the-life; resident voice samples |
+| [residents.md](residents.md) | Covar; Vex, Pip, Nectar, Fang, Nerys; settling rules; day-in-the-life; resident voice samples |
 | [wandering_npcs.md](wandering_npcs.md) | Mira, Lillia, Elara, Marcus, Thomas, Alex, Tobin, Lacta; afterlives; Trapped Delver rules |
 | [relics.md](relics.md) | Seven relic bosses; gossip; voice whispers; Syn’s glass visit |
 | [meta.md](meta.md) | Future implementation notes; open questions; ideas to build on later |

@@ -46,7 +46,7 @@ module Commands
         ErosUI.reply_v2(event, colour: colour_for('berry')) do |c|
           c.text_display(content: "## Empty stool — #{player.display_name}\n#{Engine::SaintQuest.press!(player, 'stool')}")
           c.row do |row|
-            row.button(label: '🍓 Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
+            row.button(label: 'Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
             row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
           end
         end
@@ -61,6 +61,9 @@ module Commands
         Engine::Conversations.note_revealed!(player)
         notice = [Engine::Conversations::REVEAL_SCENE, notice].compact.join("\n\n")
       end
+
+      form_bits = [Engine::TowerLife.form_line(player, person), Engine::TowerLife.bond_scene(player, person), Engine::TowerLife.resident_arc(player, person)].compact
+      notice = [form_bits.join("\n"), notice].compact.join("\n\n") unless form_bits.empty?
 
       categories = Engine::Conversations.categories_for(player, person)
       if categories.size == 1
@@ -153,7 +156,7 @@ module Commands
           if person == 'covar' && !was_unlocked && Engine::Conversations.covar_sex_unlocked?(player)
             text += "\n\n_Covar's grin turns slow and certain. \"There it is. You know me now, delver — " \
                     'well enough. If that lust ever gets too loud, my bed is behind the curtain. Press ' \
-                    '**🛏️ Go to bed with Covar** and I\'ll take care of it. All of it."_'
+                    '**Go to bed with Covar** and I\'ll take care of it. All of it."_'
           end
           text
         else
@@ -235,7 +238,7 @@ module Commands
       uid = event.user.id
       if person == 'covar'
         c.row do |row|
-          row.button(label: '🛏️ Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{uid}")
+          row.button(label: 'Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{uid}")
           row.button(label: '◀ Cursed Shop', style: :secondary, custom_id: "eros:cshop:open:#{uid}")
           row.button(label: 'Shop', style: :secondary, custom_id: "eros:shop:cat:weapon:#{uid}")
         end
@@ -258,12 +261,12 @@ module Commands
         end
       else
         c.row do |row|
-          row.button(label: '🍓 Talk to Berry', style: person == 'berry' ? :primary : :secondary,
+          row.button(label: 'Talk to Berry', style: person == 'berry' ? :primary : :secondary,
                      custom_id: "eros:talk:berry:#{uid}", disabled: person == 'berry')
           if Engine::SaintQuest.syn_gone?(player)
             row.button(label: 'Empty stool', style: :secondary, custom_id: "eros:saint:stool:#{uid}")
           else
-            row.button(label: '🖤 Talk to Syn', style: person == 'syn' ? :primary : :secondary,
+            row.button(label: 'Talk to Syn', style: person == 'syn' ? :primary : :secondary,
                        custom_id: "eros:talk:syn:#{uid}", disabled: person == 'syn')
           end
         end

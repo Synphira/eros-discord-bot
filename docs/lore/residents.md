@@ -19,6 +19,7 @@ Relationships:
 - **Madame Vex** worked out of his back room and loved him like a son. He did **not** return that maternal bond: she was someone nice who worked well with him and the living gear. He cared more about her dress — Syn's Original — than about her. The exile after the mannequin ending is grief for the *dress* and for the disruption of his shop, not a son's rage at losing a mother. When the dress is restored, **he wears it** — peace with Vex (if it comes) does not mean giving the Original back; it lives on him now.
 - **Fang** (the Cartographer) has a crush on him; Covar does not know. Covar finds Fang cute and would date him if asked. Only Covar knows Fang's real name. **In-game text must never name the crush** — hint only (extra surveys of the counter, pink ears). Save **“Purely cartographic”** for the one counter Ask-about; do not spam it.
 - **Sister Nectar** gets along with him; he likes visiting her shrine for milking and will not admit it.
+- **Nerys** he likes. He gets careful when Syn is listening.
 
 Covar proves his trust gradually: after a delver has genuinely conversed with him (five different topics), he will take them to bed for free, draining their lust to zero without costing defiance. His cock is for everyone and he is dominant with it; fucking his breasts (dominant) or his ass (submissive) requires the delver to have a penis.
 
@@ -50,7 +51,7 @@ The tower's settled souls — not clergy, not bosses — who keep trades and sto
 
 Common pattern (both, not either/or): the tower **remade** them into someone who fits (Covar's incubus hybrid; Nectar's milky faith), *and/or* they **fell in love with a system** (living gear, traps, milk, maps) hard enough that leaving stopped making sense. Jobs follow desire — Listener, Trapwright, shrine-keeper, Cartographer — more than recruitment.
 
-**Hard line vs clergy:** no domain, no priesthood, no floor claim. Soft exceptions: **Nectar** feels clerical-adjacent; **Covar** is almost clergy by Syn's affection alone.
+**Hard line vs clergy:** no domain, no priesthood, no floor claim. Soft exceptions: **Nectar** feels clerical-adjacent; **Covar** is almost clergy by Syn's affection alone. **Nerys** is the Dryad's daughter and still not clergy: no priesthood, no floor 20.
 
 **Exile** (Vex cast from Covar's back room) proves residents can be thrown out by whoever's space they use — settled is not sacred.
 
@@ -152,6 +153,50 @@ Pins today’s lies over yesterday’s. Almost knocks on Covar’s door; doesn�
 2. *“Covar’s counter is on this sheet. Purely cartographic.”*
 3. *“Syn said the hinge faces— never mind. I’ll mark both.”*
 
+### Nerys — the Alraune Witch
+
+**Nerys** is an **Alraune**. Witch is the trade, not the species. She is the **Verdant Dryad's daughter**, grown in the grove and later rooted at a counter upstairs, because a girl who sells kneeling could not stay planted. She is not a high priestess, claims no domain, and does not keep floor 20. The Dryad still sends fruit and still asks if she ate.
+
+Voice: **sultry and sweet**. She charges what a kneel is worth and smiles like she already likes you.
+
+Relationships:
+
+- **The Dryad** is her mother. Soft, proud, a little homesick. Fruit goes both ways.
+- **Syn** is the closest thing she has to a second mother. They call her niece when company is listening. The bond is closer than that word. Nerys makes Syn drink water.
+- **Berry** feeds her like family and also calls her niece.
+- **Vex** likes her. **Nectar** loves her. **Covar** likes her and gets careful when Syn is listening.
+- **Pip** is weirded out and polite. **Fang** files her under weather, because her roots move a room while he is drawing it.
+
+Her books do not wound. They stack a willingness to be satisfied. Her vestments soften lust, ease a kneel, and pay a submit. Legendaries sit on her shelf after the stories that earn them.
+
+#### Day-in-the-life — Nerys (three scenes)
+
+Tone: **cozy domestic under tower filth** + **work comedy**. Must-haves: Syn or Berry (niece orbit), books/roots as the system, and one alone beat. Delver note: if a regular walks in, they are a customer at the counter — never the spine of the day. Hard lines: not clergy, not floor 20, Dryad still asks if she ate.
+
+**Morning — roots and water**  
+Opens the counter by checking the books that breathe. Sends a vine upstairs if Syn has not drunk water. Berry may arrive with food and a complaint about the prices. Alone beat: she eats the fruit her mother sent and does not write home yet.
+
+**Peak — the kneeling counter**  
+Sells a road that pays when you submit, and charges like the tower taught her. Sweet does not mean cheap. Syn may drop by; the niece word is used if anyone else is listening. Alone beat: a root shifts a floorboard Fang has just drawn, and she apologises to the room rather than to him.
+
+**Wind-down — grove and counter**  
+Closes the books. Either the counter stays lit, or she spends the evening smelling of the grove and comes back. Sleeps rooted, still a resident.
+
+**Ambient lines (sample):**
+1. *"Alraune is what I am. Witch is the work."*
+2. *"Tell Mother I ate. She asks."*
+3. *"Sweet does not mean cheap, darling."*
+
+### Unlockable resident stories
+
+These sit after a beat the climb already has. Endings change a service the player already uses. Pip's origin stays sealed. Fang's crush is never named. Vex's peace with Covar is not this chapter.
+
+- **Nerys — The Grove Counter.** Opens after meeting Nerys and defeating or satisfying the Dryad. Fruit home, water for Syn, then a choice: stay at the counter (her prices climb more slowly on later cycles) or spend a season in the grove (plant lust lands softer on floors 16–20). She remains a resident either way.
+- **Pip — The Frame.** Opens after the signed note is delivered. The Queen left petals and no words. Pip frames the note beside a trap she loves. Choice: frame it (Queen-watching free twice a floor) or keep the catalogue first (wedges stay at the scholar price). Nobody explains the petals.
+- **Fang — The Blank Wing.** Opens after 5 sketches. Syn gives him one real floor secret. He files it and almost knocks on Covar's door. Choice: tell him to knock (the next sketch survives one descent) or tell him the map is enough (each sketch shows 4 rooms). The crush is never named.
+- **Nectar — Lacta's Frame.** Opens after the shrine choice. Sister Lacta wants the station blessed the same way. The milking station then keeps a smaller version of the shrine ending.
+- **Covar — The Runaway Rings.** Opens after 5 of Covar's conversations. Syn's runaway rings nest in his bins again. Reward: one free tear-free, once.
+
 ### Voice samples — Residents (pass 1)
 
 One signature line each. Register: **suggestive / in-character**, safe for polite UI. Softer slate. (Pip’s origin redirect stays canon separately.)
@@ -164,5 +209,6 @@ One signature line each. Register: **suggestive / in-character**, safe for polit
 | **Fang** | *“Covar’s counter is on this sheet. Purely cartographic.”* |
 | **Covar** | *“Syn would call this enabling. I call it good husbandry.”* |
 | **Sister Lacta** | *“Right this way — red if you’re eager, blue if you’re shy, green if you’re not sure yet.”* |
+| **Nerys** | *“Alraune is what I am. Witch is the work.”* |
 
 Clergy signatures: see Voice samples — Clergy (pass 2). Relic whispers: see Voice samples — Relics (pass 3).

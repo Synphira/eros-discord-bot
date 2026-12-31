@@ -16,7 +16,7 @@ Who you’ll meet in the tower.
 
 | Page | Who |
 | --- | --- |
-| [Covar & residents](Covar-and-Residents.md) | Covar, Vex, Pip, Sister Nectar, the Pale Cartographer |
+| [Covar & residents](Covar-and-Residents.md) | Covar, Vex, Pip, Sister Nectar, the Pale Cartographer, Nerys |
 | [Hibiki & Ruby](Trainers.md) | Wandering trainers on the Alpha Beast’s floors |
 
 Wandering delvers and other travellers appear in events as you climb — keep an eye on `/codex` for fragments you earn.

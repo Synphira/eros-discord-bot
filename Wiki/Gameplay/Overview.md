@@ -38,11 +38,11 @@ Every `/options` theme has choice rooms. Most themes also have a timed ordeal, a
 
 ## Between rooms
 
-- `/rest` — clear lust and fully restore Defiance (5-minute cooldown)
+- `/rest` — clear lust and fully restore Defiance, then explore 5 rooms before resting again
 - `/levelup` — spend LP on STR, AGI, RES, or a whole level
 - Hibiki & Ruby — from floor 26, once per cycle guaranteed: paid stance retraining, and levels at a discount
 - `/shop` — Berry’s gear and potions, Covar’s living gear, Syn’s parlour, Berry’s quests
-- `/status` — sheet, Threat, burdens, support bonuses, [conditions](../Systems/Conditions.md), seasonal treats
+- `/status` — sheet, Threat, burdens, support bonuses, [conditions](../Systems/Conditions.md), seasonal treats, and the weekly goal
 - `/options` — content themes, and **Hard Mode** on floor 1 after a cleared cycle
 
 ## What survives a break

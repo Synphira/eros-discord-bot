@@ -17,15 +17,17 @@ module Commands
 
       stage = Engine::TransformationSystem.deepen_stage(player, active_key)
       chosen = Engine::TransformationSystem.mutations_for(player, active_key)
+      reward = Engine::TransformationSystem.bond_stage_reward(stage + 1)
       container.text_display(
-        content: "🧬 **Deepening** — Stage **#{stage}**/3" \
-                 "#{chosen.any? ? " · mutations: #{chosen.map { |m| Engine::TransformationSystem::MUTATIONS[m][:name] }.join(', ')}" : ''}\n" \
-                 '-# Win fights or satisfy monsters in this form to deepen it.'
+        content: "🧬 **Form bond** — Stage **#{stage}**/10" \
+                 "#{chosen.any? ? " · buffs: #{chosen.map { |m| Engine::TransformationSystem::MUTATIONS[m][:name] }.join(', ')}" : ''}\n" \
+                 "#{reward ? "-# Next: #{reward}\n" : ''}" \
+                 '-# Win fights or satisfy monsters in this form to raise the bond.'
       )
       return unless Engine::TransformationSystem.pending_mutations(player, active_key).positive?
 
       container.row do |row|
-        row.string_select(custom_id: "eros:mutation:pick:#{owner_id}", placeholder: 'Your form stirs — choose a mutation…',
+        row.string_select(custom_id: "eros:mutation:pick:#{owner_id}", placeholder: 'Your form stirs — choose a bond buff…',
                           min_values: 1, max_values: 1) do |menu|
           Engine::TransformationSystem.mutation_choices(player, active_key).each do |m|
             spec = Engine::TransformationSystem::MUTATIONS[m]
@@ -52,11 +54,7 @@ module Commands
       page = page.to_i.clamp(0, pages - 1)
       slice = forms.slice(page * PER_PAGE, PER_PAGE) || []
 
-      current_form = if active_key == Engine::TransformationSystem::CHIMERA_KEY
-                       'Chimera'
-                     else
-                       player.active_transformation_name || 'Human'
-                     end
+      current_form = player.active_transformation_name || 'Human'
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(
@@ -64,14 +62,14 @@ module Commands
                    "_#{owned.size}/#{forms.size} unlocked · current form: **#{current_form}**_"
         )
         c.text_display(content: notice) if notice
-        if active_key != Engine::TransformationSystem::CHIMERA_KEY && (form = Engine::TransformationSystem.active(player))
+        if (form = Engine::TransformationSystem.active(player))
           c.text_display(
             content: "**#{form[:name]}** — _#{form[:description]}_\n" \
                      "**Appearance** #{form[:appearance].join(' · ')}\n" \
                      "**Effects** #{Engine::TransformationSystem.effect_lines(form).join(' · ')}"
           )
         end
-        attach_deepening(c, player, event.user.id) if active_key && active_key != Engine::TransformationSystem::CHIMERA_KEY
+        attach_deepening(c, player, event.user.id) if active_key
         c.separator(divider: true, spacing: :small)
 
         lines = slice.map do |key, t|
@@ -79,7 +77,8 @@ module Commands
             marker = key == active_key ? '**▶**' : '◆'
             "#{marker} **#{t[:name]}** _(#{t[:group]})_ — #{Engine::TransformationSystem.effect_lines(t).join(' · ')}"
           else
-            "◇ #{t[:name]} _(#{t[:group]})_ — _#{Engine::TitleSystem.progress_text(player, t[:requirement])}_"
+            checks = Engine::TowerLife.form_checklist(player, key).join('; ')
+            "◇ #{t[:name]} _(#{t[:group]})_ — _#{checks}_"
           end
         end
         c.text_display(content: lines.empty? ? '_No forms available with your current content options._' : lines.join("\n"))
@@ -110,19 +109,16 @@ module Commands
           c.text_display(content: '-# No forms unlocked on this page yet. Forms are earned through events and submissions.')
         end
 
-        if Engine::TransformationSystem.chimera_combo(player) || owned.size >= 2
-          c.row do |row|
-            row.button(label: '🧬 Chimera…', style: :primary,
-                       custom_id: "eros:chimera:open:#{event.user.id}")
-          end
-        end
-
         Commands::Profile.attach_pager(c, 'eros:hybrid:page', page, pages, event.user.id) if pages > 1
         Commands::Profile.attach_nav(c, event.user.id, :hybrids)
       end
     end
 
     def show_chimera(event, notice: nil)
+      show(event, notice: notice || 'Chimera fusion is gone. Take one hybrid form.')
+    end
+
+    def show_chimera_removed(event, notice: nil)
       player = ErosHelpers.require_player(event) or return
       unless player.transformations_supported?
         ErosUI.reply_v2(event, ephemeral: true) do |c|
@@ -218,15 +214,8 @@ module Commands
       return show(event) if query.empty?
 
       if query.downcase.start_with?('fuse')
-        names = query[4..].to_s.split(/\s*(?:\+|,|\band\b)\s*/).map(&:strip).reject(&:empty?)
-        keys = names.map { |n| Engine::TransformationSystem.find(n) }
-        if keys.size == 2 && keys.all?
-          result = Engine::TransformationSystem.fuse!(player, keys[0], keys[1])
-          return show_chimera(event, notice: result[:message])
-        end
-
         ErosUI.reply_v2(event, ephemeral: true) do |c|
-          c.text_display(content: 'Fuse two unlocked forms: `e,transformation fuse Kitten + Slimekin`.')
+          c.text_display(content: 'Chimera fusion is gone. Take one hybrid form with `/transformation`.')
         end
         return
       end
@@ -240,7 +229,6 @@ module Commands
           return
         end
         result = player.select_transformation!(key)
-        return show_chimera(event, notice: result[:message]) if key == Engine::TransformationSystem::CHIMERA_KEY
       end
       show(event, notice: result[:message])
     end
@@ -252,25 +240,22 @@ module Commands
       next unless player
 
       result = Engine::TransformationSystem.choose_mutation!(player, Array(event.values).first.to_s)
-      if player.active_transformation_key == Engine::TransformationSystem::CHIMERA_KEY
-        Commands::Transformation.show_chimera(event, notice: result[:message])
-      else
-        Commands::Transformation.show(event, notice: result[:message])
-      end
+      Commands::Transformation.show(event, notice: result[:message])
     end
 
     string_select(custom_id: /^eros:chimera:(primary|secondary):\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
-      player = Player[event.user.id]
-      next unless player
-
-      which = event.custom_id[/\Aeros:chimera:(primary|secondary):\d+\z/, 1]
-      player.set_tracker!("chimera_pick_#{which}", Array(event.values).first.to_s)
-      Commands::Transformation.show_chimera(event, notice: "#{which.capitalize} form chosen. Pick the other half, then **Fuse them**.")
+      Commands::Transformation.show(event, notice: 'Chimera fusion is gone. Take one hybrid form.')
     end
 
-    button(custom_id: /^eros:chimera:open:\d+$/) do |event|
+    button(custom_id: /^eros:chimera:(open|fuse|take|human|back|primary|secondary|pickpage):\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Transformation.show(event, notice: 'Chimera fusion is gone. Take one hybrid form.')
+    end
+
+    button(custom_id: /^eros:chimera:removed-open:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Transformation.show_chimera(event)
@@ -285,38 +270,7 @@ module Commands
       page = event.custom_id[/\Aeros:chimera:pickpage:(-?\d+):\d+\z/, 1].to_i
       pages = [(player.unlocked_transformations.size.to_f / 25).ceil, 1].max
       player.set_tracker!('chimera_pick_page', page.clamp(0, pages - 1))
-      Commands::Transformation.show_chimera(event)
-    end
-
-    button(custom_id: /^eros:chimera:fuse:\d+$/) do |event|
-      next unless ErosHelpers.assert_button_owner!(event)
-
-      player = Player[event.user.id]
-      next unless player
-
-      result = Engine::TransformationSystem.fuse!(player, player.tracker_hash['chimera_pick_primary'].to_s,
-                                                  player.tracker_hash['chimera_pick_secondary'].to_s)
-      Commands::Transformation.show_chimera(event, notice: result[:message])
-    end
-
-    button(custom_id: /^eros:chimera:take:\d+$/) do |event|
-      next unless ErosHelpers.assert_button_owner!(event)
-
-      player = Player[event.user.id]
-      next unless player
-
-      result = player.select_transformation!(Engine::TransformationSystem::CHIMERA_KEY)
-      Commands::Transformation.show_chimera(event, notice: result[:message])
-    end
-
-    button(custom_id: /^eros:chimera:human:\d+$/) do |event|
-      next unless ErosHelpers.assert_button_owner!(event)
-
-      player = Player[event.user.id]
-      next unless player
-
-      result = player.select_transformation!(nil)
-      Commands::Transformation.show_chimera(event, notice: result[:message])
+      Commands::Transformation.show(event, notice: 'Chimera fusion is gone. Take one hybrid form.')
     end
 
     button(custom_id: /^eros:hybrid:view:\d+$/) do |event|

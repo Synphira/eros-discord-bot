@@ -52,6 +52,8 @@ The Dryad did not join for power, and she already had permanence. She joined for
 
 **Build chapter:** Years of thinking-naps and fruit, then Syn asked. Offer that landed: a **grove grown inside stone** that would never be lonely. First contributions: vine/tentacle trap ideas sketched in sap, *and* teaching Syn that patience is structure (refusing to hurry the build). Soft tension only — she disliked the King's visits. Berry loved her immediately (fruit bribes). Locked image: first vine-trap test — Syn laughing, sticky.
 
+**Daughter:** Nerys is the Dryad's daughter — an Alraune, not a clergy title. Witch is the work. She was grown in the grove and later rooted at a counter upstairs, because a girl who sells kneeling could not stay planted. The Dryad still sends fruit and still asks if she ate. Nerys is not a high priestess, claims no floor, and does not keep floor 20.
+
 **Private takes (clergy grid):** Broodmother = worries Syn still smells like her sometimes. Queen = likes drinks nights and watches Syn for dehydration/overstimulation. King = dislikes his visits; protective of Berry around him. Lich = respects Syn's teacher, doesn't visit. Alpha = loves him (grove picnics, shade on purpose, healthiest of Syn's collection).
 
 ### Lich Lord
