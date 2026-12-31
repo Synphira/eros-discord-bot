@@ -69,7 +69,8 @@ module Commands
         bonded = target.unlocked_transformations.count { |key| Engine::TransformationSystem.deepen_stage(target, key) >= 10 }
         c.text_display(
           content: "**Shelves** bonded forms #{bonded} · bosses satisfied #{target.tracker('bosses_satisfied')} · " \
-                   "relics seen #{Array(target.tracker_hash['relic_bosses_seen']).size}"
+                   "relics seen #{Array(target.tracker_hash['relic_bosses_seen']).size} · " \
+                   "seasonal outfits #{target.holiday_outfits.size}"
         )
         marks = Engine::Marks.profile_line(target)
         c.text_display(content: marks) if marks

@@ -5,7 +5,7 @@ module Commands
     module Fight
       extend Discordrb::EventContainer
 
-      button(custom_id: /^eros:fight:\d+$/) do |event|
+      button(custom_id: /^eros:fight:(?:\d+:)?\d+$/) do |event|
         next unless ErosHelpers.assert_button_owner!(event)
 
         Commands::Combat.run_action(event, :fight)

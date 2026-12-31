@@ -841,7 +841,9 @@ class Player < Sequel::Model(:players)
 
   def store_encounter!(snapshot)
     payload = snapshot.is_a?(Hash) ? snapshot : snapshot.to_h
-    update(in_combat: true, active_encounter: JSON.generate(payload))
+    stamp = tracker('combat_stamp') + 1
+    update(in_combat: true, active_encounter: JSON.generate(payload),
+           trackers: tracker_hash.merge('combat_stamp' => stamp))
   end
 
   def clear_encounter!

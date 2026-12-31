@@ -35,6 +35,29 @@ module Engine
       'eros' => 'Eros'
     }.freeze
 
+    FORM_STOCK = {
+      'kitten' => ['Enchanted Whip', 'Silvered Rapier'],
+      'puppy' => ['Beastbane Spear', 'Reinforced Chaps'],
+      'hucow' => ['Leather Harness', 'Breast Growth Tonic'],
+      'succubus' => ['Riding Crop of Mastery', 'Soul-Draining Blade'],
+      'kitsune' => ['Enchanted Whip', 'Silvered Rapier']
+    }.freeze
+
+    def build_score(item)
+      Hash(item.stat_modifiers).sum do |key, value|
+        next 0 unless value.is_a?(Numeric)
+
+        %w[strength agility resistance damage lust_resist].include?(key.to_s) ? value.to_f : value.to_f * 10
+      end
+    end
+
+    def form_stock(player, category)
+      names = FORM_STOCK[player.active_transformation_key.to_s]
+      return [] unless names
+
+      ::Equipment.where(name: names, cursed: false).all.select { |item| item.type.to_s == category.to_s || (category.to_s == 'armor' && item.type.to_s == 'armor') || (category.to_s == 'special' && item.type.to_s == 'special') }
+    end
+
     def floor_mod(player)
       stamp = "#{player.current_cycle}:#{player.current_floor}"
       if player.tracker_hash['floor_mod_stamp'].to_s != stamp

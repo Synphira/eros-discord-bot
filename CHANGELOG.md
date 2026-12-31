@@ -14,6 +14,9 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - Combat names dodge, satisfy, and form weakness. Status shows the worn form, bond, floor mood, and next unlocks. Form pages list unlock progress and required content options.
 - Inventory sorts by rarity. Shops say what a piece replaces. Codex gains a bestiary, unfinished stories, and a pinned scene.
 - Berry climb contracts, practice bouts, floor moods, a floor-1 camp after a clear, resident lines for the worn form, and a shared season goal.
+- Inventory can filter by rarity and sort by what fits the current build. Shops show the stat change against the piece a purchase replaces, including Covar's counter. Wearing a form puts a few matching pieces at the top of Berry's aisle.
+- A satisfied monster offers **Pin this scene**. Stale fight buttons reopen the current fight instead of acting on an old panel.
+- Profile shelves also count seasonal outfits kept.
 - `/profile` compares form, title, cycle, and Hard Mode. The weekly board can rank deepest floor this week. `e,e`, `e,s`, and Help → Right now cover the actions people repeat.
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
 

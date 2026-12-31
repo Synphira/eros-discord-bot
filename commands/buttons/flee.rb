@@ -5,7 +5,7 @@ module Commands
     module Flee
       extend Discordrb::EventContainer
 
-      button(custom_id: /^eros:flee:\d+$/) do |event|
+      button(custom_id: /^eros:flee:(?:\d+:)?\d+$/) do |event|
         next unless ErosHelpers.assert_button_owner!(event)
 
         Commands::Combat.run_action(event, :flee)

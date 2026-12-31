@@ -10,6 +10,21 @@ module Commands
     def run_action(event, action)
 
       player = ErosHelpers.require_player(event) or return
+      stamp = event.respond_to?(:custom_id) ? event.custom_id.to_s[/\Aeros:(?:fight|flee|submit):(\d+):\d+\z/, 1] : nil
+      if stamp && player.tracker('combat_stamp').to_i != stamp.to_i
+        enc = Eros.encounter_for(player)
+        if enc
+          ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
+            c.text_display(content: 'That fight has moved on. This is the current fight.')
+            c.text_display(content: "**#{enc[:name]}** · HP `#{enc[:hp]}/#{enc[:max_hp]}`")
+          end
+        else
+          ErosUI.reply_v2(event, ephemeral: true, with_actions: :explore) do |c|
+            c.text_display(content: 'That fight has moved on. You are not in combat now.')
+          end
+        end
+        return
+      end
 
       if player.tracker('eros_intro_pending').positive?
         ErosUI.reply_v2(event, ephemeral: true) do |c|
@@ -57,6 +72,7 @@ module Commands
         ErosUI.reply_v2(event, colour: 0x4a7c59, with_actions: :explore) do |c|
           ErosUI.append_action_log(c, result[:log])
           dress_ask_button(c, player, result[:encounter], event.user.id)
+          pin_button(c, event.user.id)
           # Boss satisfy finishes as :victory; this :satisfied path is non-boss. No clergy Talk.
         end
         return
@@ -68,6 +84,7 @@ module Commands
           ErosUI.append_action_log(c, result[:log])
           dress_ask_button(c, player, result[:encounter], event.user.id)
           victory_talk_button(c, result[:encounter], event.user.id)
+          pin_button(c, event.user.id) if result[:satisfied] || result.dig(:encounter, :satisfied)
           saint_button(c, player, result[:encounter], event.user.id, allow_pull: true)
         end
         return
@@ -100,6 +117,12 @@ module Commands
     # While Vex is exiled, two of the clergy can be asked about the
     # dress — but only here, on the screen where they have just been
     # defeated or satisfied.
+    def pin_button(container, owner_id)
+      container.row do |row|
+        row.button(label: 'Pin this scene', style: :secondary, custom_id: "eros:pin:#{owner_id}")
+      end
+    end
+
     def dress_ask_button(container, player, enc, owner_id)
       return unless enc && Engine::Residents.dress_counsel_available?(player, enc[:name].to_s)
 

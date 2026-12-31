@@ -59,6 +59,35 @@ module Commands
       Commands::Equipment.run(event, view: :outfits, notice: result[:message])
     end
 
+    button(custom_id: /^eros:pin:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      scene = player.tracker_hash['last_admirer_scene'].to_s
+      if scene.empty?
+        ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'No scene is waiting to be pinned.') }
+      else
+        Engine::TowerLife.pin_scene!(player, scene)
+        ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'Pinned to your journal.') }
+      end
+    end
+
+    command(:pin, description: 'Pin the last admirer scene to the journal') do |event|
+      player = ErosHelpers.require_player(event)
+      next unless player
+
+      scene = player.tracker_hash['last_admirer_scene'].to_s
+      if scene.empty?
+        ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'No scene is waiting to be pinned.') }
+      else
+        Engine::TowerLife.pin_scene!(player, scene)
+        ErosUI.reply_v2(event) { |c| c.text_display(content: 'Pinned to your journal.') }
+      end
+      nil
+    end
+
     command(:e, description: 'Explore') do |event|
       Commands::Explore.run(event)
       nil

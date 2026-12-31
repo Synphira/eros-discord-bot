@@ -220,7 +220,7 @@ module Engine
     end
 
     def record_satisfaction!(player, enc, log)
-      Engine::TowerLife.pin_scene!(player, "You satisfied #{enc[:name]}.") if defined?(Engine::TowerLife)
+      player.set_tracker!('last_admirer_scene', "You satisfied #{enc[:name]}.") if defined?(Engine::TowerLife)
       type = enc[:type].to_s
       return if type.empty?
 

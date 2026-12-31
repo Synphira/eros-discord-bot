@@ -143,6 +143,13 @@ module Commands
           aisle = "**#{label} · #{theme}** — page **#{page + 1}/#{pages}** · Your Lust Points: **#{player.lp}**"
         end
         c.text_display(content: aisle)
+        form_items = Engine::TowerLife.form_stock(player, category)
+        if form_items.any?
+          c.text_display(content: "**For your #{player.active_transformation_name}** — Berry set these aside.")
+          form_items.each do |item|
+            ErosUI.attach_shop_item_section(c, item, player: player, category: category, page: page, owner_id: event.user.id)
+          end
+        end
 
         if items.empty?
           c.text_display(content: '_Nothing in this aisle._')

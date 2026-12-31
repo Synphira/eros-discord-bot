@@ -134,8 +134,30 @@ module Commands
       slots = SLOTS | by_slot.keys
       slot = slot.to_s
       slot = slots.find { |s| by_slot[s]&.any? } unless slots.include?(slot)
-      items = (by_slot[slot] || []).sort_by { |item| [-Engine::ItemRarity.rank(item), item.name.to_s] }
-      container.text_display(content: '-# Sorted by rarity, then name. Slot filter is the menu above.')
+      rarity = player.tracker_hash['inv_rarity'].to_s
+      sort = player.tracker_hash['inv_sort'].to_s
+      items = (by_slot[slot] || []).select do |item|
+        rarity.empty? || rarity == 'all' || Engine::ItemRarity.label(item).downcase == rarity
+      end
+      items = if sort == 'build'
+                items.sort_by { |item| -Engine::TowerLife.build_score(item) }
+              else
+                items.sort_by { |item| [-Engine::ItemRarity.rank(item), item.name.to_s] }
+              end
+      container.text_display(content: '-# Slot, rarity, and sort menus filter this page.')
+      container.row do |row|
+        row.string_select(custom_id: "eros:equip:rarity:#{owner_id}", placeholder: 'Rarity…', min_values: 1, max_values: 1) do |menu|
+          %w[all common uncommon rare legendary].each do |key|
+            menu.option(label: key.capitalize, value: key, default: (rarity.empty? ? 'all' : rarity) == key)
+          end
+        end
+      end
+      container.row do |row|
+        row.string_select(custom_id: "eros:equip:sort:#{owner_id}", placeholder: 'Sort…', min_values: 1, max_values: 1) do |menu|
+          menu.option(label: 'Rarity', value: 'rarity', default: sort != 'build')
+          menu.option(label: 'Fits this build', value: 'build', default: sort == 'build')
+        end
+      end
       pages = [(items.size.to_f / PAGE_SIZE).ceil, 1].max
       page = page.to_i.clamp(0, pages - 1)
       slice = items.slice(page * PAGE_SIZE, PAGE_SIZE) || []
@@ -258,6 +280,26 @@ module Commands
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Equipment.run(event, view: :inventory, slot: Array(event.values).first, page: 0)
+    end
+
+    string_select(custom_id: /^eros:equip:rarity:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      player.set_tracker!('inv_rarity', Array(event.values).first.to_s)
+      Commands::Equipment.run(event, view: :inventory, page: 0)
+    end
+
+    string_select(custom_id: /^eros:equip:sort:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      player.set_tracker!('inv_sort', Array(event.values).first.to_s)
+      Commands::Equipment.run(event, view: :inventory, page: 0)
     end
 
     def equip(event, item_name)

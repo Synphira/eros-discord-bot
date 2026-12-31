@@ -174,6 +174,7 @@ module ErosUI
     content = "**#{item.name}** (#{price_tag})#{tag} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_"
     content += "\n#{mods}" unless mods.to_s.empty? || mods == '_none_'
     content += replace
+    content += stat_delta_line(player, item)
 
     container.section do |section|
       section.text_display(content: content)
@@ -212,6 +213,7 @@ module ErosUI
         "**#{item.name}** (Free)#{owned ? ' _(already bound)_' : ''} — _#{Engine::ItemRarity.label(item)}_\n" \
           "_#{item.description}_\n" \
           "#{mods} · removal #{player.cursed_removal_cost(item)} LP" \
+          "#{worn_replace_line(player, item)}" \
           "#{block_reason ? "\n_Sealed: #{block_reason}._" : ''}"
       else
         "**???** (#{item.slot}) — _find it in a chest, wear it, and tear it free to unlock it_"
@@ -333,11 +335,38 @@ module ErosUI
   end
 
   def attach_combat_buttons(container, owner_id)
+    stamp = Player[owner_id]&.tracker('combat_stamp').to_i
     container.row do |row|
-      row.button(label: 'Fight', style: :danger, custom_id: "eros:fight:#{owner_id}")
-      row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{owner_id}")
-      row.button(label: 'Submit', style: :primary, custom_id: "eros:submit:#{owner_id}")
+      row.button(label: 'Fight', style: :danger, custom_id: "eros:fight:#{stamp}:#{owner_id}")
+      row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{stamp}:#{owner_id}")
+      row.button(label: 'Submit', style: :primary, custom_id: "eros:submit:#{stamp}:#{owner_id}")
     end
+  end
+
+  def worn_replace_line(player, item)
+    worn = player.equipment_for_slot(item.slot)
+    return '' unless worn && worn.id != item.id
+
+    "\nReplaces **#{worn.name}**.#{stat_delta_line(player, item)}"
+  end
+
+  def stat_delta_line(player, item)
+    worn = player.equipment_for_slot(item.slot)
+    return '' unless worn && worn.id != item.id
+
+    keys = (Hash(worn.stat_modifiers).keys + Hash(item.stat_modifiers).keys).map(&:to_s).uniq
+    bits = keys.filter_map do |key|
+      before = Hash(worn.stat_modifiers)[key]
+      after = Hash(item.stat_modifiers)[key]
+      next if before == after
+      next unless before.is_a?(Numeric) || after.is_a?(Numeric)
+
+      delta = after.to_f - before.to_f
+      next if delta.zero?
+
+      "#{key.tr('_', ' ')} #{delta.positive? ? '+' : ''}#{delta.round(2)}"
+    end
+    bits.empty? ? '' : "\nChange vs **#{worn.name}**: #{bits.join(', ')}"
   end
 
   def attach_levelup_buttons(container, owner_id)
