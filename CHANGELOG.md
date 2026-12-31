@@ -8,6 +8,16 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ---
 
+## 1.22 — 2026-12-31
+
+### Added
+
+- Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
+
+### Changed
+
+- The status burden screen now lists only the burdens and oaths you are carrying. Burdens and Oaths open the full lists with descriptions, and Back returns to that screen.
+
 ## 1.21 — 2026-12-30
 
 ### Changed
