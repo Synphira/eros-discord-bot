@@ -104,6 +104,7 @@ module ErosPrefixGate
   def execute_command(name, event, arguments, chained = false, check_permissions = true)
     # Mail is answered in the log channel, so the owner can send it
     # outside an NSFW channel. The command message is deleted either way.
+    ErosHelpers.note_support_play!(event)
     mail = Commands::Dev.mail_command?(name, arguments, event)
     if ErosHelpers.channel_blocked?(event) && !mail
       ErosHelpers.log_blocked!(event, "prefix command #{name}")
