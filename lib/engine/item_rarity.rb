@@ -53,6 +53,10 @@ module Engine
       end
     end
 
+    def rank(item)
+      legendary?(item.name) ? 9 : item.rarity.to_i
+    end
+
     def label(item_or_name, rarity = nil)
       name, rank =
         if item_or_name.respond_to?(:name)

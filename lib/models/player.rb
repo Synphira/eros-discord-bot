@@ -804,6 +804,8 @@ class Player < Sequel::Model(:players)
     depth = depth_for(current_cycle, floor)
     attrs[:trackers] = tracker_hash.merge('deepest_depth' => depth) if depth > tracker('deepest_depth')
     update(attrs) unless attrs.empty?
+    Engine::TowerLife.note_week_floor!(self) if defined?(Engine::TowerLife)
+    Engine::TowerLife.note_contract!(self, :floor_no_rest, nil, amount: 20) if defined?(Engine::TowerLife) && floor >= 20
     current_floor
   end
 
@@ -843,7 +845,9 @@ class Player < Sequel::Model(:players)
 
   def store_encounter!(snapshot)
     payload = snapshot.is_a?(Hash) ? snapshot : snapshot.to_h
-    update(in_combat: true, active_encounter: JSON.generate(payload))
+    stamp = tracker('combat_stamp') + 1
+    update(in_combat: true, active_encounter: JSON.generate(payload),
+           trackers: tracker_hash.merge('combat_stamp' => stamp))
   end
 
   def clear_encounter!
@@ -1063,7 +1067,12 @@ class Player < Sequel::Model(:players)
       amount = Engine::HardMode.lp_gain(self, amount) if defined?(Engine::HardMode)
     end
     attrs = { lp: lp + amount }
-    attrs[:trackers] = tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount) if amount.positive?
+    if amount.positive?
+      attrs[:trackers] = tracker_hash.merge(
+        'lp_earned' => tracker('lp_earned') + amount,
+        'run_lp_gained' => tracker('run_lp_gained') + amount
+      )
+    end
     update(attrs)
   end
 

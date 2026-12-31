@@ -573,6 +573,11 @@ module Engine
       demon_kind = demon_kind(enc)
       @player.bump_tracker!("#{demon_kind}_submissions") if demon_kind
       log << "You submit to #{foe_name(enc, 'the')}, gaining **#{lp_reward}** Lust Points for your willingness."
+      log << "_Satisfy chance this turn: **#{(monster_satisfy_chance(enc) * 100).round}%**._"
+      if defined?(Engine::TowerLife)
+        Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :satisfied)
+      Engine::TowerLife.note_contract!(@player, :satisfy_demon, log) if enc[:type].to_s == 'demon'
+      end
 
       boss_scene = enc[:is_boss] && Engine::BossFights.scene(@player, enc[:name], :willing)
       if boss_scene
@@ -777,6 +782,12 @@ module Engine
     end
 
     def finish_satisfied!(enc, log)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        log << '_Practice ends. Nothing was earned, and nothing was lost._'
+        return { ok: true, satisfied: true, encounter: enc, log: log }
+      end
+      Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :satisfied) if defined?(Engine::TowerLife)
       Engine::TransformationSystem.record_deepen!(@player, log)
       if defined?(Engine::WeeklyGoal)
         Engine::WeeklyGoal.note!(:satisfy, log, type: enc[:type], elite: Engine::Elites.elite?(enc))
@@ -885,7 +896,7 @@ module Engine
       if weak > 1.0
         log << "Your form's weakness answers — lust damage ×#{weak}."
       end
-      log << "Your lust rises by **#{lust_hit}**. (now #{@player.lust})"
+      log << "Lust hit **#{lust_hit}** after resistance, stance, and form weakness. (now #{@player.lust})"
       hit_lp = @player.curse_effect_sum('hit_lp').round
       if hit_lp.positive?
         @player.gain_lp!(hit_lp)
@@ -910,6 +921,15 @@ module Engine
     end
 
     def finish_victory!(enc, log, satisfied: false)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        log << '_Practice ends. Nothing was earned, and nothing was lost._'
+        return { ok: true, victory: true, encounter: enc, log: log }
+      end
+      if defined?(Engine::TowerLife)
+        Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], satisfied ? :satisfied : :killed)
+        Engine::TowerLife.note_contract!(@player, :kills, log) unless satisfied
+      end
       award_combat_end_bonus!(log)
       if defined?(Engine::WeeklyGoal)
         action = satisfied ? :satisfy : :victory
@@ -1081,6 +1101,7 @@ module Engine
       clear = @player.complete_cycle!(deepen: !granted_warmth)
       Engine::SinQuest.finish_lust!(@player, log) if sin_clear
       Engine::SinQuest.note_clear!(@player, log) if defined?(Engine::SinQuest) && !sin_clear
+      Engine::TowerLife.open_camp!(@player) if defined?(Engine::TowerLife)
       log << "**#{enc[:name]} yields!** The Endless Ruins shudder — you have conquered the goddess's tower!"
       log << "Tower clear reward: **+#{clear[:lp]} LP**."
       log << "The ruins twist and reset around you. You awaken on **Floor 1** of **Cycle #{clear[:new_cycle]}** — " \
@@ -1089,10 +1110,18 @@ module Engine
              "at ×#{@player.lp_cycle_multiplier.round(2)}. Fall, and you return to Cycle 1._"
       worn = Player.worn_off_line(clear[:conditions_expired])
       log << worn if worn
+      log.concat(Engine::TowerLife.ledger_lines(@player, 'Clear')) if defined?(Engine::TowerLife)
+      log << '_Camp is open on floor 1. Talk, spend, then begin the next climb._' if defined?(Engine::TowerLife)
       { ok: true, victory: true, tower_cleared: true, encounter: enc, log: log }
     end
 
     def finish_defeat!(enc, log)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        @player.update(defiance: [@player.defiance, 1].max)
+        log << '_Practice ends. The fall does not count._'
+        return { ok: true, defeated: true, encounter: enc, log: log }
+      end
       if spared_by_phylactery?(log)
         @player.store_encounter!(enc)
         return { ok: true, ongoing: true, encounter: enc, log: log }
@@ -1126,10 +1155,19 @@ module Engine
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
       log << 'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
+      if defined?(Engine::TowerLife)
+        log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
+      end
       { ok: true, defeated: true, encounter: enc, log: log, curse: result[:curse] }
     end
 
     def finish_broken!(enc, log)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        @player.update(defiance: [@player.defiance, 1].max)
+        log << '_Practice ends. The fall does not count._'
+        return { ok: true, defeated: true, encounter: enc, log: log }
+      end
       if spared_by_phylactery?(log)
         @player.store_encounter!(enc)
         return { ok: true, ongoing: true, encounter: enc, log: log }
@@ -1153,6 +1191,9 @@ module Engine
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
       log << 'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
+      if defined?(Engine::TowerLife)
+        log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
+      end
       { ok: true, broken: true, encounter: enc, log: log, curse: result[:curse] }
     end
 
@@ -1187,6 +1228,16 @@ module Engine
       end
     end
 
+    def combat_readout(encounter)
+      weak = Engine::TransformationSystem.weakness_lust_mult(@player, encounter[:type])
+      bits = [
+        "Dodge **#{(dodge_chance(encounter) * 100).round}%**",
+        "Satisfy **#{(monster_satisfy_chance(encounter) * 100).round}%**"
+      ]
+      bits << "Weakness **×#{weak}** lust" if weak > 1.0
+      bits.join(' · ')
+    end
+
     def build_start_message(encounter)
       elite = Engine::Elites.intro(encounter)
       <<~MSG.strip
@@ -1196,6 +1247,7 @@ module Engine
         Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{fight_strength(encounter)} · AGI #{fight_agility(encounter)} · RES #{fight_resistance(encounter)}
 
         This monster wants you whatever you choose. Choose **Fight**, **Flee**, or **Submit** — or type `e,fight` / `e,flee` / `e,submit`.
+        #{combat_readout(encounter)}
       MSG
     end
   end

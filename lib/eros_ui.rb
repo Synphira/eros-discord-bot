@@ -169,8 +169,12 @@ module ErosUI
     price = Engine::Shop.price_for(player, item)
     price_tag = price < item.cost.to_i ? "#{price} LP _(was #{item.cost})_" : "#{item.cost} LP"
     mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+    worn = player.equipment_for_slot(item.slot)
+    replace = worn && worn.id != item.id ? "\nReplaces **#{worn.name}**." : ''
     content = "**#{item.name}** (#{price_tag})#{tag} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_"
     content += "\n#{mods}" unless mods.to_s.empty? || mods == '_none_'
+    content += replace
+    content += stat_delta_line(player, item)
 
     container.section do |section|
       section.text_display(content: content)
@@ -209,6 +213,7 @@ module ErosUI
         "**#{item.name}** (Free)#{owned ? ' _(already bound)_' : ''} — _#{Engine::ItemRarity.label(item)}_\n" \
           "_#{item.description}_\n" \
           "#{mods} · removal #{player.cursed_removal_cost(item)} LP" \
+          "#{worn_replace_line(player, item)}" \
           "#{block_reason ? "\n_Sealed: #{block_reason}._" : ''}"
       else
         "**???** (#{item.slot}) — _find it in a chest, wear it, and tear it free to unlock it_"
@@ -300,6 +305,11 @@ module ErosUI
     container.row do |row|
       row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{owner_id}")
       row.button(label: 'Rest', style: :secondary, custom_id: "eros:rest:#{owner_id}")
+      row.button(label: 'Status', style: :secondary, custom_id: "eros:status_path:#{owner_id}")
+      row.button(label: 'Shop', style: :secondary, custom_id: "eros:shop_path:#{owner_id}")
+      row.button(label: 'Climb', style: :success, custom_id: "eros:climb:#{owner_id}")
+    end
+    container.row do |row|
       row.button(label: 'Level Up', style: :success, custom_id: "eros:levelup_menu:#{owner_id}")
       row.button(label: 'Curses', style: :secondary, custom_id: "eros:curses:#{owner_id}")
     end
@@ -325,11 +335,38 @@ module ErosUI
   end
 
   def attach_combat_buttons(container, owner_id)
+    stamp = Player[owner_id]&.tracker('combat_stamp').to_i
     container.row do |row|
-      row.button(label: 'Fight', style: :danger, custom_id: "eros:fight:#{owner_id}")
-      row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{owner_id}")
-      row.button(label: 'Submit', style: :primary, custom_id: "eros:submit:#{owner_id}")
+      row.button(label: 'Fight', style: :danger, custom_id: "eros:fight:#{stamp}:#{owner_id}")
+      row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{stamp}:#{owner_id}")
+      row.button(label: 'Submit', style: :primary, custom_id: "eros:submit:#{stamp}:#{owner_id}")
     end
+  end
+
+  def worn_replace_line(player, item)
+    worn = player.equipment_for_slot(item.slot)
+    return '' unless worn && worn.id != item.id
+
+    "\nReplaces **#{worn.name}**.#{stat_delta_line(player, item)}"
+  end
+
+  def stat_delta_line(player, item)
+    worn = player.equipment_for_slot(item.slot)
+    return '' unless worn && worn.id != item.id
+
+    keys = (Hash(worn.stat_modifiers).keys + Hash(item.stat_modifiers).keys).map(&:to_s).uniq
+    bits = keys.filter_map do |key|
+      before = Hash(worn.stat_modifiers)[key]
+      after = Hash(item.stat_modifiers)[key]
+      next if before == after
+      next unless before.is_a?(Numeric) || after.is_a?(Numeric)
+
+      delta = after.to_f - before.to_f
+      next if delta.zero?
+
+      "#{key.tr('_', ' ')} #{delta.positive? ? '+' : ''}#{delta.round(2)}"
+    end
+    bits.empty? ? '' : "\nChange vs **#{worn.name}**: #{bits.join(', ')}"
   end
 
   def attach_levelup_buttons(container, owner_id)
@@ -602,6 +639,22 @@ module ErosUI
                "**AGI** #{player.effective_agility} _(#{player.agility})_ · " \
                "**RES** #{player.effective_resistance} _(#{player.resistance})_"
     )
+    ready = Commands::Rest.ready_at(player)
+    container.text_display(content: ready > Time.now.to_i ? "-# Rest ready <t:#{ready}:R>." : '-# Rest is ready.')
+    if (form = Engine::TransformationSystem.active(player))
+      key = player.active_transformation_key
+      weak = Engine::TransformationSystem.weakness_for(key)
+      weak_label = Engine::TransformationSystem::MONSTER_LABELS[weak.to_s.to_sym] || weak
+      bond = Engine::TransformationSystem.deepen_stage(player, key)
+      container.text_display(
+        content: "**Form** #{form[:name]} — #{form[:buff_description]}\n" \
+                 "Weak to **#{weak_label}** · Bond **#{bond}**/10" \
+                 "#{Engine::TowerLife.bond_cosmetic(player) ? " · #{Engine::TowerLife.bond_cosmetic(player)}" : ''}"
+      )
+    end
+    container.text_display(content: Engine::TowerLife.floor_mod_line(player))
+    unlocks = Engine::TowerLife.next_unlocks(player)
+    container.text_display(content: "### Next unlocks\n#{unlocks.join("\n")}") if unlocks.any?
     if defined?(Engine::HardMode) && (hard = Engine::HardMode.status_line(player))
       container.text_display(content: hard)
     end
@@ -663,6 +716,10 @@ module ErosUI
     if defined?(Engine::WeeklyGoal) && (goal_line = Engine::WeeklyGoal.status_line)
       container.separator(divider: true, spacing: :small)
       container.text_display(content: goal_line)
+    end
+    if defined?(Engine::TowerLife) && (season_line = Engine::TowerLife.season_goal_line)
+      container.separator(divider: true, spacing: :small)
+      container.text_display(content: season_line)
     end
 
     if Engine::Seasons.friday_13?
