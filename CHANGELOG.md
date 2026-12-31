@@ -12,6 +12,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Changed
 
+- Off season, the bot status rotates through tower lines and still shows the user and tower count sometimes. During a season it keeps the count and the season line. Friday the 13th still adds its tag.
 - The lore bible in `docs/lore/` and the `docs/lore.md` index are no longer gitignored, so the design lore can be read from the remote repo. Art briefs, generated prompts, and reference images stay local.
 
 ## 1.20 — 2026-12-28
