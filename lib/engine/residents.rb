@@ -1088,7 +1088,7 @@ module Engine
         record.slot = spec[:slot]
         record.description = spec[:description]
         record.stat_modifiers = spec[:stat_modifiers]
-        record.cost = spec[:cost]
+        record.cost = Engine::Tower.price(spec[:cost])
         record.rarity = 3
         record.cursed = false
         record.violation_type = nil
@@ -1109,7 +1109,7 @@ module Engine
         return 0
       end
 
-      raw = [(spec[:cost] * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      raw = [(Engine::Tower.price(spec[:cost]) * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
       player.lp_price(raw)
     end
 
@@ -1170,7 +1170,7 @@ module Engine
     end
 
     def negotiate_cost(player, item)
-      base = [NEGOTIATE_MIN, item.removal_cost.to_i * 2].max
+      base = [Engine::Tower.price(NEGOTIATE_MIN), item.removal_cost.to_i * 2].max
       vex_restored?(player) ? base * 2 : base
     end
 
@@ -1220,7 +1220,7 @@ module Engine
       if refitted_names(player).include?(item.name)
         return { ok: false, message: "The **#{item.name}** has already renegotiated once. Pride, again." }
       end
-      refit_price = player.lp_price(REFIT_COST)
+      refit_price = player.lp_price(Engine::Tower.price(REFIT_COST))
       unless player.spend_lp!(refit_price, already_priced: true)
         return { ok: false, message: "A refit costs **#{refit_price} LP** — you have #{player.lp}." }
       end
@@ -1257,7 +1257,7 @@ module Engine
     def spotting_price(player)
       return 0 if free_watch_available?(player)
 
-      player.tracker('traps_triggered') >= 25 ? 20 : 40
+      Engine::Tower.price(player.tracker('traps_triggered') >= 25 ? 20 : 40)
     end
 
     def free_watch_limit(player)
@@ -1311,7 +1311,7 @@ module Engine
       if player.tracker('pip_wedges') >= MAX_WEDGES
         return { ok: false, message: "You already carry **#{MAX_WEDGES}** of Pip's wedges. Jam something first." }
       end
-      wedge_price = player.lp_price(wedge_cost(player))
+      wedge_price = player.lp_price(Engine::Tower.price(wedge_cost(player)))
       return { ok: false, message: "A wedge costs **#{wedge_price} LP** — you have #{player.lp}." } unless player.spend_lp!(wedge_price, already_priced: true)
 
       player.bump_tracker!('pip_wedges')
@@ -1475,7 +1475,7 @@ module Engine
                       'stairs' => 'descent', 'empty' => 'quiet' }.freeze
 
     def sketch_price(player)
-      20 + (3 * player.current_floor.to_i)
+      Engine::Tower.price(20 + (3 * player.current_floor.to_i))
     end
 
     def sketch_rooms(player)

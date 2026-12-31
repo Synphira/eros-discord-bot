@@ -221,7 +221,7 @@ module Engine
       if owned(player).size >= max_marks(player)
         return { ok: false, message: "You have no room left for more marks (#{max_marks(player)} max). Remove one first." }
       end
-      price = player.lp_price(mark[:cost])
+      price = player.lp_price(Engine::Tower.price(mark[:cost]))
       unless player.spend_lp!(price, already_priced: true)
         return { ok: false, message: "The **#{mark[:name]}** costs **#{price} LP** — you have #{player.lp}." }
       end
