@@ -18,6 +18,10 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
 
+### Changed
+
+- Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
+
 ### Added
 
 - Talk now carries short lore crumbs: Sister Lacta, relic gossip, named pack and living minds, extras after the later resident stories, who made the temple after the reveal, a cycle-5 regular line, Berry's festival stall, and the First Altar story.
