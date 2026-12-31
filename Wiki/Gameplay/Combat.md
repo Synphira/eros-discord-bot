@@ -12,6 +12,22 @@ When a hallway pest (or elite, or boss) stops you, pick an action.
 
 Buttons do the same thing as the commands.
 
+## Monster kinds
+
+Each hallway kind fights a little differently. The encounter names the trait.
+
+| Kind | Trait |
+| --- | --- |
+| **Beast** | Hungrier lust hits |
+| **Demon** | Brands curses more readily |
+| **Slime** | Softer body, hotter touch |
+| **Undead** | Harder to kill, harder to satisfy |
+| **Plant** | Harder to flee |
+| **Mimic** | Tougher, and hits harder |
+| **Clown** | Can slip a blow, and the mess runs hot |
+| **Fae** | Natural chance to slip your blows |
+| **Eldritch** | Hits harder, and lust lands worse |
+
 ## Stats that matter
 
 | Stat | In a fight |

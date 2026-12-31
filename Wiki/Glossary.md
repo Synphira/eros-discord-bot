@@ -4,7 +4,7 @@
 | --- | --- |
 | **Biome** | A themed stretch of rooms (milking barns, masquerade, and so on) |
 | **Burden** | Cycle torment chosen on floor 1 (+25% LP); up to three, then locked until clear |
-| **Chimera** | Two hybrid forms fused together |
+| **Chimera** | Retired. A delver wears one hybrid form |
 | **Codex** | Your journal of lore fragments (`/codex`) |
 | **Condition** | A temporary change from an event, trap, orgasm, or similar; listed on `/status` |
 | **Curse** | A lasting brand; raises Threat |

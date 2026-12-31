@@ -40,7 +40,7 @@ module Commands
         c.text_display(content: notice) if notice
         c.text_display(content: Engine::SaintQuest.refusal(player, 'covar'))
         c.row do |row|
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{owner}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{owner}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
         end
       end
@@ -91,6 +91,8 @@ module Commands
             end
           end
           c.separator(divider: true, spacing: :small)
+          Commands::LoreLife.attach(c, player, 'covar', event.user.id)
+          Commands::Residents.story_block(c, player, 'covar', event.user.id)
         end
         c.text_display(
           content: "Your Lust Points: **#{player.lp}** · Unlocked **#{unlocked_total}/#{stock_names.size}** · " \
@@ -143,8 +145,8 @@ module Commands
         end
 
         c.row do |row|
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
-          row.button(label: '🛏️ Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
           row.button(label: 'Equipment', style: :secondary, custom_id: "eros:cshop:equipment:#{event.user.id}")
         end
@@ -198,7 +200,7 @@ module Commands
         end
         c.row do |row|
           row.button(label: '◀ Cursed Shop', style: :secondary, custom_id: "eros:cshop:open:#{event.user.id}")
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
         end
       end
     end
@@ -259,13 +261,13 @@ module Commands
                      "delver. I like to be courted.\"_"
           )
           c.text_display(
-            content: "-# Get to know Covar: **#{heard}/#{required}** conversations heard at **🔮 Talk to " \
+            content: "-# Get to know Covar: **#{heard}/#{required}** conversations heard at **Talk to " \
                      'Covar**. Hear out five different topics and this bed is yours.'
           )
         end
 
         c.row do |row|
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
           row.button(label: '◀ Cursed Shop', style: :secondary, custom_id: "eros:cshop:open:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
         end
@@ -296,21 +298,16 @@ module Commands
 
       owned = player.owns_equipment?(item.id)
       unlocked = player.cursed_shop_unlocked?(item.name)
-      price = Engine::Treasure.covar_exclusive_price(player)
+      return unless owned || unlocked
+
       mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
       label, style, disabled, custom =
         if owned
           ['Bound', :secondary, true, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
-        elsif unlocked
-          ['Take', :danger, false, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
         else
-          ["Buy #{price} LP", :success, player.lp < price, "eros:cshop:buy:#{item.id}:#{owner_id}"]
+          ['Take', :danger, false, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
         end
-      state =
-        if owned then ' _(already bound)_'
-        elsif unlocked then ' _(free to call back)_'
-        else " _(#{price} LP — only after the dress is on Covar)_"
-        end
+      state = owned ? ' _(already bound)_' : ' _(free to call back)_'
 
       container.section do |section|
         section.text_display(
@@ -336,9 +333,8 @@ module Commands
         return
       end
 
-      result = Engine::Treasure.buy_covar_exclusive!(player)
-      player.refresh
-      show(event, player, category: 'weapon', page: 0, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+      show(event, player, category: 'weapon', page: 0,
+                         notice: 'Nerys sells that blade from her legendary tab.')
     end
 
     def take(event, equipment_id, category: 'weapon', page: 0)

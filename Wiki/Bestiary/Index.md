@@ -4,6 +4,22 @@ Hallway monsters come in typed pools. Holiday seasons give them **aliases** — 
 
 Bosses and relics are listed under [People](../People/Index.md), not here. The goddess and the Drowned Saint are not hallway pests.
 
+## Mini-bosses
+
+Defeating or satisfying hallway monsters fills a hidden count. At 100, the next hallway fight is a mini-boss. They are harder than a pest and weaker than a floor boss or relic. Each fight has a hidden opening that makes winning much easier once it triggers.
+
+| Kind | Mini-boss | What stands out |
+| --- | --- | --- |
+| Fae | **Titania & Oberon** | Fight or submit to either. Titania is hard to satisfy and has less HP. Oberon is easy to satisfy and has a lot of HP. |
+| Eldritch | **Nyarlathotep** | An eldritch horror and a sexy woman. Low HP, easy to satisfy, high dodge, extra lust damage. |
+| Beast | **Fenrir** | High HP, high lust damage, submits easily. |
+| Mimic | **Broodswarm** | Nearly impossible to satisfy. Ten hits instead of ordinary HP. |
+| Clown | **Loki** | 1 HP, satisfied in one submit, 80% dodge. |
+| Demon | **Lilith** | High lust damage, low HP. |
+| Undead | **Charon** | Cannot be satisfied. Low HP. |
+| Plant | **Gaia** | High HP, low lust damage, harder to satisfy. |
+| Slime | **Slime King** | Heals himself each turn. |
+
 ## Types
 
 | Type | Flavour | Note |

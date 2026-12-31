@@ -101,14 +101,17 @@ Menu organisation is **categories** (General / Clergy / Residents / Temple).
 
 ### Residents Ask-abouts — checklist
 
-- **Shipped:** individual short topics for Vex, Pip, Nectar, Fang, Covar (meet / tear-free unlocks) + deeper follow-ups after story / milestones / sketch regulars; **strange rooms** omnibus under Temple.
-- **Still later:** Lacta; full deep-script for every rumour line.
+- **Shipped:** individual short topics for Vex, Pip, Nectar, Fang, Covar, Nerys (meet / tear-free unlocks) + deeper follow-ups after story / milestones / sketch regulars; **strange rooms** omnibus under Temple.
+- **Shipped later:** Lacta topics; relic gossip after a relic is seen; named pack and named living minds; story extras after the later resident arcs; reveal "who made this" and cycle-5 crumbs; Berry's festival-stall flashback.
+- **Cameos:** after a wandering delver's floor story, that person can randomly turn up when you visit a shop or resident. Lillia and Elara stay object echoes at the parlour.
+- **Still later:** full deep-script for every rumour line.
+- **Nerys:** Alraune is the species, witch is the trade. Dryad's daughter. Syn and Berry call her niece; Syn is closer than that. Not clergy, not floor 20.
 - **Reveal variants:** yes — post-temple-reveal diction on fairy topics.
 - **Extras:** story-path hooks (restored Vex, Queen’s note for Pip, etc.), not boss-satisfy logic.
 
-**Syn’s angles:** Vex = Original pride/guilt · Pip = trap-fangirl cute · Nectar = pope-energy awkward · Fang = tease floor secrets (hint the Covar orbit — never say crush) · Covar = little brother · Lacta = Nectar’s spare.
+**Syn’s angles:** Vex = Original pride/guilt · Pip = trap-fangirl cute · Nectar = pope-energy awkward · Fang = tease floor secrets (hint the Covar orbit — never say crush) · Covar = little brother · Lacta = Nectar’s spare · Nerys = niece in public, closer in private.
 
-**Berry’s angles:** Vex = friend she likes · Pip = put pants on · Nectar = holy but weird · Fang = quiet map boy (same hint rule) · Covar = sweet family · Lacta = polite nod.
+**Berry’s angles:** Vex = friend she likes · Pip = put pants on · Nectar = holy but weird · Fang = quiet map boy (same hint rule) · Covar = sweet family · Lacta = polite nod · Nerys = niece she feeds.
 
 ### Do the Bosses Know?
 

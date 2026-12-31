@@ -49,13 +49,26 @@ module Commands
         found = legendaries.count { |entry| entry[:obtained] }
         c.section do |section|
           section.text_display(
-            content: "**Legendary Catalogue** — every legendary piece the tower has made, and the ones " \
+            content: "**Legendary Catalogue** — every legendary piece still open to you, and the ones " \
                      "still waiting to be named.\n" \
                      "-# Obtained: **#{found}/#{legendaries.size}**"
           )
           section.button(label: 'Browse Legendaries', style: :primary,
                          custom_id: "eros:codex:legendaries:#{event.user.id}")
         end
+        beasts = Engine::TowerLife.bestiary(player)
+        c.section do |section|
+          section.text_display(
+            content: "**Bestiary** — monsters met, killed, and satisfied.\n-# Recorded: **#{beasts.size}**"
+          )
+          section.button(label: 'Browse Bestiary', style: :primary, custom_id: "eros:codex:bestiary:#{event.user.id}")
+        end
+        c.section do |section|
+          section.text_display(content: "**Unfinished stories**\n#{Engine::TowerLife.unfinished_stories(player).join("\n")}")
+          section.button(label: 'Stories', style: :secondary, custom_id: "eros:codex:stories:#{event.user.id}")
+        end
+        pinned = Engine::TowerLife.pinned_scene(player)
+        c.text_display(content: "**Pinned scene**\n#{pinned}") unless pinned.empty?
         c.text_display(content: '-# Event counts accrue from when the index opened — earlier sightings are fond memories only.')
       end
     end
@@ -95,8 +108,8 @@ module Commands
         end
 
         c.row do |row|
-          row.button(label: '🍓 Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
-          row.button(label: '🖤 Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
+          row.button(label: 'Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
+          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: '🍓 Quest Board', style: :secondary, custom_id: "eros:quests:view:#{event.user.id}")
           row.button(label: '◀ Journal', style: :primary, custom_id: "eros:codex:view:#{event.user.id}")
         end
@@ -145,7 +158,8 @@ module Commands
         c.text_display(content: "## 📖 Legendary Catalogue — #{found}/#{catalog.size} obtained")
         c.text_display(
           content: 'Legendary pieces stay on this list after you obtain them. New legendaries join the ' \
-                   'catalogue when the tower adds them.'
+                   'catalogue when the tower adds them. Covar\'s Seam Ripper and Listener\'s Mantle are a ' \
+                   'choice: the one your dress ending closed is left off this list.'
         )
         lines = catalog.map do |entry|
           if entry[:obtained]
@@ -183,6 +197,31 @@ module Commands
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Codex.show(event)
+    end
+
+    button(custom_id: /^eros:codex:bestiary:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      lines = Engine::TowerLife.bestiary(player).first(20).map do |name, row|
+        "**#{name}** _(#{row['type']})_ — met #{row['met']}, killed #{row['killed']}, satisfied #{row['satisfied']}"
+      end
+      ErosUI.reply_v2(event, colour: Commands::Codex::COLOUR) do |c|
+        c.text_display(content: "## Bestiary\n#{lines.empty? ? '_No monsters recorded yet._' : lines.join("\n")}")
+      end
+    end
+
+    button(custom_id: /^eros:codex:stories:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      ErosUI.reply_v2(event, colour: Commands::Codex::COLOUR) do |c|
+        c.text_display(content: "## Unfinished stories\n#{Engine::TowerLife.unfinished_stories(player).join("\n")}")
+      end
     end
 
     button(custom_id: /^eros:codex:fragments:\d+$/) do |event|

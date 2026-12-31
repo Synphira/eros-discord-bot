@@ -35,7 +35,7 @@ Support server: [discord.gg/fXWCsyCUyU](https://discord.gg/fXWCsyCUyU)
 - **Explore** rooms: monsters, traps, treasure, events, stairs, altars, strange rooms.
 - **Combat:** Fight, Flee, or Submit. Lust builds; climax drains Defiance. At 0 Defiance you break.
 - **Bosses** every 5 floors (and Eros at 35). Defeat *or* satisfy them to clear the gate. After a clear you can **Talk** with that lord on the victory screen.
-- **Shops & residents:** Berry’s counter and quests, Syn’s parlour (marks), Covar’s Cursed Shop (living gear), plus residents like Madame Vex, Pip, Sister Nectar, and the Cartographer.
+- **Shops & residents:** Berry’s counter and quests, Syn’s parlour (marks), Covar’s Cursed Shop (living gear), plus residents like Madame Vex, Pip, Sister Nectar, the Cartographer, and Nerys, an Alraune witch.
 - **Talk** with Syn, Berry, Covar, and residents (categories: General / Clergy / Residents / Temple). Clergy Talk is victory-only.
 - **Content options** (`/options`) — Core themes on by default; Bodies, Kinks, and Fetishes are opt-in. You choose intensity; you do **not** make the bot SFW.
 - **Support bonuses** (`/status` → Bonuses): wear this support server’s Discord **tag** for **+5% LP**; **boost** for another **+5% LP**, **10% off all LP prices**, and an **extra Lich's Phylactery** charge per run. Titles: Tagged Devotee / Tower Patron / Beloved of the Tower (revoked if you drop tag or boost). Works in DMs and other servers.
@@ -95,12 +95,12 @@ works for phones that auto-capitalise).
 | `/create` · `/start` | `e,create` · `e,start` | Create a delver: body type, submission stance, name |
 | `/status` | `e,status` | Sheet, Threat, Burdens, **Bonuses**, Conditions |
 | `/explore` | `e,explore` | Next room |
-| `/rest` | `e,rest` | Clear lust + full Defiance; 5-minute cooldown |
+| `/rest` | `e,rest` | Clear lust + full Defiance; then 5 explored rooms |
 | `/fight` · `/flee` · `/submit` | `e,fight` · `e,flee` · `e,submit` | Combat (also buttons) |
 | `/levelup` | `e,levelup [stat\|level]` | Spend LP on STR / AGI / RES or a level |
 | `/curses` | `e,curses` | Syn’s curse ledger |
-| `/removecurse` | `e,removecurse [N]` | Purge a curse (**50 LP**) |
-| `/suppresscurse` | `e,suppresscurse [N]` | Silence a curse until defeat (**25 LP**) |
+| `/removecurse` | `e,removecurse [N]` | Purge a curse (**75 LP**) |
+| `/suppresscurse` | `e,suppresscurse [N]` | Silence a curse until defeat (**120 LP**) |
 | `/shop` | `e,shop [category]` | Shops menu (gear, potions, cursed, quests, parlour) |
 | `/buy` · `/sell` | `e,buy` · `e,sell` | Buy / sell by name (living gear cannot be sold) |
 | `/equipment` | `e,equipment` | Gear, trophy, inventory |

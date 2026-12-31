@@ -20,7 +20,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | --- | --- | --- |
 | `/explore` | `e,explore` | Next room |
 | `/fight` · `/flee` · `/submit` | `e,fight` · `e,flee` · `e,submit` | Combat |
-| `/rest` | `e,rest` | Clear lust, full Defiance (5-minute cooldown) |
+| `/rest` | `e,rest` | Clear lust, full Defiance, then 5 explored rooms before the next rest |
 | `/levelup` | `e,levelup [stat\|level]` | Spend LP on STR, AGI, RES, or a level |
 
 ## Curses
@@ -28,9 +28,9 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | Slash | Prefix | What it does |
 | --- | --- | --- |
 | `/curses` | `e,curses` | Syn’s ledger |
-| `/removecurse` | `e,removecurse [N]` | Remove a curse (**50 LP**) |
-| `/suppresscurse` | `e,suppresscurse [N]` | Silence until defeat (**25 LP**) |
-| `/curses` → **Unsuppress** | — | Wake one smothered curse now (**25 LP**, same as suppression) |
+| `/removecurse` | `e,removecurse [N]` | Remove a curse (**75 LP**) |
+| `/suppresscurse` | `e,suppresscurse [N]` | Silence until defeat (**120 LP**) |
+| `/curses` → **Unsuppress** | — | Wake one smothered curse now (**40 LP**) |
 
 ## Gear & shops
 
@@ -42,9 +42,9 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear or remove gear. One trophy at a time, and one legendary at a time |
 | `/remove` | `e,remove [item]` | Tear off living gear |
 | `/cursedshop` | `e,cursedshop` | Covar — reclaim living gear |
-| `/parlour` | `e,parlour` | Syn’s marks, and legendary pieces after her stories. While she is gone, marks cannot be added or removed, and the bench does not speak as her |
+| `/parlour` | `e,parlour` | Syn’s marks. While she is gone, marks cannot be added or removed, and the bench does not speak as her |
 | `/quests` | `e,quests` | Berry’s quest board |
-| `/residents` | `e,residents` | Vex, Pip, Sister Nectar, Pale Cartographer |
+| `/residents` | `e,residents` | Vex, Pip, Sister Nectar, Pale Cartographer, Nerys |
 
 ## Progress
 
@@ -53,7 +53,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/profile` | `e,profile [name]` | Your profile (menu: titles, badges, collections, and the rest), or look someone up |
 | `/titles` · `/title` | `e,titles` · `e,title` | View and wear titles |
 | `/achievements` | `e,achievements` | Achievements by category |
-| `/transformation` | `e,transformation` / `e,hybrid` | Hybrids and Chimera fusion |
+| `/transformation` | `e,transformation` / `e,hybrid` | Hybrids. One form at a time |
 | `/leaderboard` | `e,leaderboard` | Top delvers. Unnamed delvers and the developer test account are hidden |
 | `/codex` | `e,codex` | Lore fragments, the event index, and the legendary catalogue |
 

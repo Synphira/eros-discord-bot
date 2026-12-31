@@ -169,6 +169,7 @@ module Engine
       key = (key || sample_key(player)).to_s
       reset_longing!(player, key)
       note_seen!(player, key)
+      Engine::WeeklyGoal.note!(:event) if defined?(Engine::WeeklyGoal)
       level = player.current_floor
       Array(LEGACY_TRACKERS[key]).each { |t| player.bump_tracker!(t) }
       case key
@@ -298,6 +299,8 @@ module Engine
           { key: 'avert', label: 'Avert your eyes', text: 'Fight her half-blind — your hits land softer, your composure holds' },
           { key: 'meet', label: 'Meet her gaze', text: 'Resistance against the amber — fail, and she takes a free turn in your head' }
         ]
+      when 'fae_court'
+        Engine::Minibosses.choices
       when 'gorgon'
         [
           { key: 'bargain', label: "Offer tribute (#{10 + (2 * player.current_floor)} LP)",
@@ -418,6 +421,7 @@ module Engine
       return choose_dildo_trap!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'dildo_trap'
       return choose_basilisk!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'basilisk'
       return choose_gorgon!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'gorgon'
+      return Engine::Minibosses.choose!(player, data, choice_key.to_s) if data[:type].to_s == 'fae_court'
       if CHOICE_EVENTS.include?(data[:type].to_s)
         return send(:"choose_#{data[:type]}!", player, data, choice_key.to_s, level, log)
       end

@@ -71,13 +71,17 @@ class Player < Sequel::Model(:players)
   end
 
   RUN_TRACKERS = %w[run_flee_attempts run_submissions run_floors_cleared run_climaxes climax_addicted floors_since_climax
-                    corruption].freeze
+                    corruption run_kills run_rests run_shop_buys run_form_changes].freeze
 
   # Dropped on /restart (legacy save), kept through defeat. berry_quests_completed stays.
   CHARACTER_STORY_TRACKERS = %w[
     berry_story_step berry_story_start syn_story_accepted berry_quests_active
     covar_topics_heard
     vex_story_done nectar_story_done vex_ending nectar_ending
+    pip_story_done cartographer_story_done alraune_story_done covar_story_done
+    pip_ending cartographer_ending alraune_ending
+    nectar_frame_done nectar_frame_step nectar_frame_start
+    covar_free_tear_used pip_watch_stamp pip_watch_used
     vex_restoration_done vex_restoration_step vex_restoration_start
     nectar_met
     pip_beats_heard pip_milestones_heard pip_note_delivered pip_spotting pip_reviewed
@@ -87,7 +91,14 @@ class Player < Sequel::Model(:players)
     "a pressed petal from Berry's second bouquet",
     "a seam of the Original's own thread, freely given",
     'a hymn sheet from the shrine, amended in Nectar\'s hand',
-    'a spare button off the restored Original'
+    'a spare button off the restored Original',
+    'a pressed petal from the Queen\'s unanswered note',
+    'a torn corner from the blank wing of Fang\'s map',
+    'a dried fruit from the Dryad\'s grove, still sweet',
+    'a runaway ring that came home and stayed',
+    'a brass tag from Sister Lacta\'s blessed station',
+    'a high-shelf tag that kept Needlekin from marking you',
+    'a chip of warmth from the First Altar story'
   ].freeze
 
   def character_story_tracker_key?(key)
@@ -96,6 +107,7 @@ class Player < Sequel::Model(:players)
     return true if k.start_with?('saint_') || k == 'syn_taken' || k == 'drowned_saint_defeats'
     return true if k.match?(/\Aresident_(?:met_)?[a-z]+\z/)
     return true if k.match?(/\Aresident_[a-z]+_(?:step|start)\z/)
+    return true if k.start_with?('lore_')
 
     false
   end
@@ -277,7 +289,7 @@ class Player < Sequel::Model(:players)
     when :mimics_removed_count then cursed_shop_unlocks.size
     when :legendaries_obtained then Engine::ItemRarity.obtained_names(self).size
     when :legendary_shelf_complete
-      names = Engine::ItemRarity::LEGENDARY_NAMES
+      names = Engine::ItemRarity.shelf_names(self)
       (names - Engine::ItemRarity.obtained_names(self)).empty? ? 1 : 0
     when :cursed_gear_collection_complete
       names = Engine::Treasure.all_mimic_templates.map { |t| t[:name].to_s }
@@ -301,6 +313,14 @@ class Player < Sequel::Model(:players)
       kills = tracker('monsters_killed')
       subs = tracker('submissions')
       kills.zero? ? subs.to_f : subs.to_f / kills
+    when :bonds_stage_10
+      unlocked_transformations.count { |key| Engine::TransformationSystem.deepen_stage(self, key) >= 10 }
+    when :bestiary_met
+      Hash(tracker_hash['bestiary']).size
+    when :scenes_pinned
+      tracker_hash['pinned_scene'].to_s.empty? ? 0 : 1
+    when :seasons_kept
+      tracker_hash.keys.count { |key| key.to_s.start_with?('season_kept_') && tracker(key).positive? }
     else tracker(key)
     end
   end
@@ -343,6 +363,16 @@ class Player < Sequel::Model(:players)
 
   # Records the highest level ever reached (level resets each run, so the
   # lifetime best lives in trackers). Feeds the Highest Level leaderboard.
+  def note_styled_clear!
+    bump_tracker!('kneeling_clears') if tracker('run_kills').zero?
+    bump_tracker!('steel_clears') if tracker('run_submissions').zero?
+    bump_tracker!('restless_clears') if tracker('run_rests').zero?
+    bump_tracker!('empty_purse_clears') if tracker('run_shop_buys').zero?
+    bump_tracker!('human_clears') if active_transformation_key.nil?
+    bump_tracker!('burdened_clears') if progress_value(:burdens_carried) >= 3
+    bump_tracker!('unshifted_clears') if active_transformation_key && tracker('run_form_changes').zero?
+  end
+
   def note_highest_level!
     set_tracker!('highest_level', level.to_i) if level.to_i > tracker('highest_level')
   end
@@ -369,11 +399,21 @@ class Player < Sequel::Model(:players)
       new_titles.each_value do |t|
         lines << "**New title unlocked:** #{t[:name]} — _#{t[:description]}_ (equip with `/titles`)"
       end
-      new_achievements.each do |a|
-        reward = a.dig(:reward, :lp).to_i
-        gain_lp!(reward) if reward.positive?
+      if new_achievements.size > 3
+        reward = new_achievements.sum { |a| a.dig(:reward, :lp).to_i }
+        new_achievements.each do |a|
+          gained = a.dig(:reward, :lp).to_i
+          gain_lp!(gained) if gained.positive?
+        end
         bonus = reward.positive? ? " · **+#{reward} LP**" : ''
-        lines << "**Achievement unlocked:** #{a[:name]} — _#{a[:description]}_#{bonus}"
+        lines << "You unlocked **#{new_achievements.size}** achievements#{bonus}."
+      else
+        new_achievements.each do |a|
+          reward = a.dig(:reward, :lp).to_i
+          gain_lp!(reward) if reward.positive?
+          bonus = reward.positive? ? " · **+#{reward} LP**" : ''
+          lines << "**Achievement unlocked:** #{a[:name]} — _#{a[:description]}_#{bonus}"
+        end
       end
     end
     lines.concat(check_transformations!)
@@ -393,8 +433,10 @@ class Player < Sequel::Model(:players)
     return nil unless transformations_supported?
 
     key = active_transformation.to_s
-    return Engine::TransformationSystem::CHIMERA_KEY if key == Engine::TransformationSystem::CHIMERA_KEY &&
-                                                         Engine::TransformationSystem.chimera_combo(self)
+    if key == Engine::TransformationSystem::CHIMERA_KEY
+      primary = tracker_hash[Engine::TransformationSystem::CHIMERA_PRIMARY_TRACKER].to_s
+      return unlocked_transformations.include?(primary) ? primary : nil
+    end
 
     unlocked_transformations.include?(key) ? key : nil
   end
@@ -426,23 +468,24 @@ class Player < Sequel::Model(:players)
     end
 
     if key.to_s == Engine::TransformationSystem::CHIMERA_KEY
-      form = Engine::TransformationSystem.chimera_form(self)
-      return { ok: false, message: 'You have no chimera fused. Fuse two unlocked forms first.' } unless form
-
-      update(active_transformation: Engine::TransformationSystem::CHIMERA_KEY)
-      return { ok: true, message: "Your fused shapes surface — you are now a **#{form[:name]}**." }
+      return { ok: false, message: 'Chimera forms are gone. Take one hybrid form instead.' }
     end
 
     entry = Engine::TransformationSystem.get(key)
     return { ok: false, message: 'Unknown transformation.' } unless entry
     return { ok: false, message: "You haven't unlocked **#{entry[:name]}** yet." } unless unlocked_transformations.include?(key.to_s)
 
+    bump_tracker!('run_form_changes') if active_transformation_key.to_s != key.to_s
     update(active_transformation: key.to_s)
     { ok: true, message: "Your body shifts — you are now a **#{entry[:name]}** hybrid." }
   end
 
   def cycle_multiplier
     Engine::Tower.cycle_multiplier(current_cycle)
+  end
+
+  def lp_cycle_multiplier
+    Engine::Tower.lp_cycle_multiplier(current_cycle)
   end
 
   def depth_for(cycle, floor)
@@ -467,6 +510,7 @@ class Player < Sequel::Model(:players)
     expired = tick_conditions!
 
     hard_clear = defined?(Engine::HardMode) && Engine::HardMode.active?(self)
+    note_styled_clear!
     data = tracker_hash.dup
     data['cycles_completed'] = data['cycles_completed'].to_i + 1
     data['hard_mode_cycles'] = data['hard_mode_cycles'].to_i + 1 if hard_clear
@@ -541,7 +585,7 @@ class Player < Sequel::Model(:players)
   # Gear keys not already read through equipment_effect_sum/product.
   GEAR_BAG_KEYS = %w[crit_chance lifesteal dodge_bonus satisfy_bonus victory_lp_bonus explore_lp treasure_lp
                      trap_avoid_bonus intimidate_chance hit_lp submit_lp_bonus].freeze
-  GEAR_TYPED_KEY = /\A(beast|demon|slime|undead|plant|mimic)_(thorns|lust_mult|dodge_bonus)\z/
+  GEAR_TYPED_KEY = /\A(beast|demon|slime|undead|plant|mimic|clown|fae|eldritch)_(thorns|lust_mult|dodge_bonus)\z/
 
   def gear_bag_key?(key)
     GEAR_BAG_KEYS.include?(key.to_s) || GEAR_TYPED_KEY.match?(key.to_s)
@@ -802,11 +846,14 @@ class Player < Sequel::Model(:players)
     depth = depth_for(current_cycle, floor)
     attrs[:trackers] = tracker_hash.merge('deepest_depth' => depth) if depth > tracker('deepest_depth')
     update(attrs) unless attrs.empty?
+    Engine::TowerLife.note_week_floor!(self) if defined?(Engine::TowerLife)
+    Engine::TowerLife.note_contract!(self, :floor_no_rest, nil, amount: 20) if defined?(Engine::TowerLife) && floor >= 20
     current_floor
   end
 
   def advance_floor!
     bump_tracker!('floors_cleared')
+    Engine::WeeklyGoal.note!(:floor) if defined?(Engine::WeeklyGoal)
     bump_tracker!('run_floors_cleared')
     bump_tracker!('floors_since_climax')
     streak = tracker('floors_since_climax')
@@ -819,6 +866,8 @@ class Player < Sequel::Model(:players)
     # not just left for the floor stamp to invalidate.
     set_tracker!('rooms_floor_stamp', "#{current_cycle}:#{current_floor}")
     set_tracker!('rooms_on_floor', 0)
+    Engine::Residents.carry_sketch_on_descent!(self) if defined?(Engine::Residents)
+    Engine::LoreLife.tick_blessing!(self) if defined?(Engine::LoreLife)
     expired
   end
 
@@ -840,7 +889,9 @@ class Player < Sequel::Model(:players)
 
   def store_encounter!(snapshot)
     payload = snapshot.is_a?(Hash) ? snapshot : snapshot.to_h
-    update(in_combat: true, active_encounter: JSON.generate(payload))
+    stamp = tracker('combat_stamp') + 1
+    update(in_combat: true, active_encounter: JSON.generate(payload),
+           trackers: tracker_hash.merge('combat_stamp' => stamp))
   end
 
   def clear_encounter!
@@ -1043,6 +1094,14 @@ class Player < Sequel::Model(:players)
     true
   end
 
+  # A shared weekly-goal gift. Flat LP, without climb multipliers.
+  def grant_weekly_goal_lp!(amount)
+    amount = amount.to_i
+    return if amount <= 0
+
+    update(lp: lp + amount, trackers: tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount))
+  end
+
   def gain_lp!(amount)
     amount = amount.to_i
     if amount.positive?
@@ -1055,7 +1114,12 @@ class Player < Sequel::Model(:players)
       amount = Engine::HardMode.lp_gain(self, amount) if defined?(Engine::HardMode)
     end
     attrs = { lp: lp + amount }
-    attrs[:trackers] = tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount) if amount.positive?
+    if amount.positive?
+      attrs[:trackers] = tracker_hash.merge(
+        'lp_earned' => tracker('lp_earned') + amount,
+        'run_lp_gained' => tracker('run_lp_gained') + amount
+      )
+    end
     update(attrs)
   end
 
@@ -1184,7 +1248,7 @@ class Player < Sequel::Model(:players)
   LEVEL_DISCOUNT = 0.8
 
   def stat_upgrade_cost(stat)
-    5 + public_send(stat.to_sym).to_i
+    Engine::Tower.price(5 + public_send(stat.to_sym).to_i)
   end
 
   def level_upgrade_cost
@@ -1254,6 +1318,12 @@ class Player < Sequel::Model(:players)
 
     lines = []
     type = monster_type&.to_s
+
+    if climax_denied?
+      if Engine::ChastitySystem.belt_breaks?(self)
+        lines << "_#{Engine::ChastitySystem.break_belt!(self)}_"
+      end
+    end
 
     if climax_denied?
       update(lust: CLIMAX_THRESHOLD - 5)
@@ -1374,8 +1444,9 @@ class Player < Sequel::Model(:players)
     update(defiance: [[defiance + delta, 0].max, max_defiance].min)
   end
 
-  CURSE_REMOVE_COST = 50
-  CURSE_SUPPRESS_COST = CURSE_REMOVE_COST / 2
+  CURSE_REMOVE_COST = 75
+  CURSE_SUPPRESS_COST = 120
+  CURSE_UNSUPPRESS_COST = 40
 
   def active_curses_ordered
     active_curses.sort_by { |c| [Engine::CurseCatalog.type_for(c.name).to_s, c.name] }
@@ -1494,6 +1565,8 @@ class Player < Sequel::Model(:players)
     message =
       if result[:error] == :insufficient_lp
         "You don't have enough Lust Points! You need #{lp_price(CURSE_SUPPRESS_COST)} LP."
+      elsif result[:error] == :ink_unbound
+        result[:message]
       else
         'That curse is already suppressed.'
       end
@@ -1507,7 +1580,7 @@ class Player < Sequel::Model(:players)
     curse = suppressed_curses.find { |c| c.id.to_i == curse_id.to_i }
     return { ok: false, error: :stale, message: 'That curse is not smothered.' } unless curse
 
-    priced = lp_price(CURSE_SUPPRESS_COST)
+    priced = lp_price(CURSE_UNSUPPRESS_COST)
     unless spend_lp!(priced, already_priced: true)
       return {
         ok: false,
@@ -1555,6 +1628,13 @@ class Player < Sequel::Model(:players)
 
   def suppress_curse!(curse_id, cost:)
     return curse_ledger_locked_result if curse_ledger_locked_result
+    if condition?('ink_unbound')
+      return {
+        ok: false,
+        error: :ink_unbound,
+        message: 'The ink will not hold. **Ink Unbound** keeps every curse awake, and Syn cannot smother one until it wears off.'
+      }
+    end
 
     priced = lp_price(cost)
     return { ok: false, error: :insufficient_lp } unless spend_lp!(priced, already_priced: true)
@@ -1748,6 +1828,7 @@ class Player < Sequel::Model(:players)
       .where(player_id: discord_id, equipment_id: equipment_id)
       .update(is_equipped: true)
     clamp_defiance!
+    Engine::ChastitySystem.reset_belt_denials!(self) if item.name.to_s == Engine::ChastitySystem::BELT_NAME
 
     { ok: true, message: "Equipped **#{item.name}**!" }
   end
@@ -1791,7 +1872,8 @@ class Player < Sequel::Model(:players)
     return { ok: false, error: :not_cursed, message: "**#{item.name}** isn't cursed — use `e,unequip`." } unless item.cursed
 
     surcharge = vex_exiled_for_pricing?
-    cost = lp_price(cursed_removal_cost(item))
+    free_tear = defined?(Engine::Residents) && Engine::Residents.covar_free_tear?(self)
+    cost = free_tear ? 0 : lp_price(cursed_removal_cost(item))
     unless spend_lp!(cost, already_priced: true)
       return {
         ok: false,
@@ -1802,13 +1884,16 @@ class Player < Sequel::Model(:players)
 
     DB[:player_equipment].where(player_id: discord_id, equipment_id: item.id).delete
     clamp_defiance!
+    Engine::ChastitySystem.reset_belt_denials!(self) if item.name.to_s == Engine::ChastitySystem::BELT_NAME
     first_time = !cursed_shop_unlocked?(item.name)
     remember!('mimics_removed', item.name)
+    set_tracker!('covar_free_tear_used', 1) if free_tear
     unlock = first_time ? "\n_**#{item.name}** is now available for free in the Cursed Shop (`/cursedshop`)._" : ''
+    spent = free_tear ? 'Covar tears it free for nothing, once, as thanks for the rings.' : "You spend **#{cost}** LP."
     {
       ok: true,
-      message: "You spend **#{cost}** LP. **#{item.name}** turns to dust as it is torn free.#{unlock}" \
-               "#{surcharge ? "\n_That's Covar's grief pricing — double, while Vex sits exiled from his back room and her dress stands empty. Restore the dress and he'll forgive the arithmetic._" : ''}"
+      message: "#{spent} **#{item.name}** turns to dust as it is torn free.#{unlock}" \
+               "#{surcharge && !free_tear ? "\n_That's Covar's grief pricing — double, while Vex sits exiled from his back room and her dress stands empty. Restore the dress and he'll forgive the arithmetic._" : ''}"
     }
   end
 

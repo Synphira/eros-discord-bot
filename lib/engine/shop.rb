@@ -7,94 +7,132 @@ module Engine
     end
 
     INVENTORY = [
-      # Weapons
+      # Weapons — each one leans a climb: steel, skirmish, kneel, drain, or a type hunt.
       item('Rusty Dagger', 'weapon', 'weapon', 20, 1,
-           'A slightly rusty but still sharp dagger.', { 'strength' => 2 }),
+           'A slightly rusty but still sharp dagger. Cheap steel for a first kill.',
+           { 'strength' => 2, 'damage' => 1, 'crit_chance' => 0.03 }),
       item('Enchanted Whip', 'weapon', 'weapon', 35, 2,
-           'A whip that glows with faint magical energy. Quick hands land the odd surprise hit.',
-           { 'agility' => 3, 'crit_chance' => 0.05, 'appearance' => 1 }),
+           'A whip that glows with faint magical energy. Quick hands land the odd surprise hit and slip the next grab.',
+           { 'agility' => 3, 'crit_chance' => 0.06, 'dodge_bonus' => 0.03, 'appearance' => 1 }),
       item("Delver's Shortsword", 'weapon', 'weapon', 45, 2,
-           'Honest steel, well balanced. Nothing fancy, nothing missing.', { 'strength' => 3, 'damage' => 1 }),
+           'Honest steel, well balanced. A clean kill pays a little extra.',
+           { 'strength' => 3, 'damage' => 2, 'victory_lp_bonus' => 1 }),
       item('Riding Crop of Mastery', 'weapon', 'weapon', 55, 2,
            'Every flick reminds a monster who is in charge, and leaves it eager to be satisfied.',
-           { 'damage' => 2, 'satisfy_bonus' => 0.05, 'appearance' => 2 }),
+           { 'damage' => 2, 'satisfy_bonus' => 0.06, 'submit_lp_bonus' => 1, 'appearance' => 2 }),
       item('Soul-Draining Blade', 'weapon', 'weapon', 60, 3,
            'A dark blade that drinks the will of whatever it cuts and pours it into you.',
-           { 'strength' => 4, 'damage' => 2, 'lifesteal' => 0.2, 'appearance' => 1 }),
+           { 'strength' => 4, 'damage' => 2, 'lifesteal' => 0.22, 'defiance_regen' => 1, 'appearance' => 1 }),
       item('Silvered Rapier', 'weapon', 'weapon', 75, 3,
            'A needle-thin blade that finds every gap. Often lands a double-damage surprise hit.',
-           { 'agility' => 2, 'damage' => 1, 'crit_chance' => 0.12 }),
+           { 'agility' => 3, 'damage' => 1, 'crit_chance' => 0.14, 'dodge_bonus' => 0.04 }),
       item('Beastbane Spear', 'weapon', 'weapon', 75, 3,
            'A long hunting spear. Keeps snouts and claws at arm\'s length.',
-           { 'strength' => 3, 'beast_thorns' => 4, 'beast_lust_mult' => 0.85 }),
+           { 'strength' => 3, 'beast_thorns' => 5, 'beast_lust_mult' => 0.82, 'beast_dodge_bonus' => 0.04 }),
       item("Exorcist's Censer", 'weapon', 'weapon', 85, 3,
            'A swinging censer of holy smoke. Demons and the dead recoil from it.',
-           { 'damage' => 2, 'demon_thorns' => 3, 'undead_thorns' => 3, 'demon_lust_mult' => 0.9, 'undead_lust_mult' => 0.9,
+           { 'damage' => 2, 'demon_thorns' => 4, 'undead_thorns' => 4, 'demon_lust_mult' => 0.88, 'undead_lust_mult' => 0.88,
              'appearance' => 3 }),
       item('Sinbreaker Maul', 'weapon', 'weapon', 150, 4,
-           'A huge two-handed hammer. Slow, but whatever it hits stays hit.',
-           { 'strength' => 6, 'damage' => 4, 'agility' => -1 }),
+           'A huge two-handed hammer. Slow, but whatever it hits stays hit, and some monsters think better of the next grab.',
+           { 'strength' => 7, 'damage' => 5, 'agility' => -2, 'intimidate_chance' => 0.06 }),
 
-      # Armour
+      # Armour — mobility, lust ward, tank, traps, or stealth.
       item('Leather Harness', 'armor', 'chest', 25, 1,
-           'Minimal leather protection that allows for maximum mobility.',
-           { 'resistance' => 2, 'lust_resist' => 1, 'appearance' => 3 }),
+           'Minimal leather that still turns a grab and lets you twist with it.',
+           { 'resistance' => 2, 'lust_resist' => 1, 'dodge_bonus' => 0.03, 'appearance' => 3 }),
       item('Iron Circlet', 'armor', 'head', 30, 1,
-           'A plain band of cold iron that keeps your head clear.', { 'resistance' => 2, 'lust_resist' => 1, 'appearance' => 1 }),
+           'A plain band of cold iron that keeps your head clear when a touch lands.',
+           { 'resistance' => 2, 'lust_resist' => 2, 'appearance' => 1 }),
       item('Reinforced Chaps', 'armor', 'legs', 35, 1,
-           'Thick leather leggings that are hard to grab hold of.', { 'resistance' => 2, 'flee_bonus' => 0.1, 'appearance' => 2 }),
+           'Thick leather leggings that are hard to grab hold of, and easy to run in.',
+           { 'resistance' => 2, 'flee_bonus' => 0.12, 'trap_avoid_bonus' => 0.04, 'appearance' => 2 }),
       item('Enchanted Loincloth', 'armor', 'legs', 40, 2,
-           'A magically reinforced loincloth that provides surprising protection.',
-           { 'resistance' => 3, 'lust_resist' => 1, 'appearance' => 4 }),
+           'A magically reinforced loincloth. Touches that get through still land softer.',
+           { 'resistance' => 3, 'lust_resist' => 2, 'lust_mult' => 0.96, 'appearance' => 4 }),
       item('Brigandine Vest', 'armor', 'chest', 45, 2,
-           'Steel plates riveted inside a padded vest.', { 'resistance' => 3, 'max_hp' => 8, 'appearance' => -1 }),
+           'Steel plates riveted inside a padded vest. Heavy, ugly, and hard to put down.',
+           { 'resistance' => 4, 'max_hp' => 10, 'appearance' => -1 }),
       item('Silent Slippers', 'armor', 'feet', 45, 2,
-           'Soft-soled slippers that let you twist away at the last moment.', { 'agility' => 2, 'dodge_bonus' => 0.05, 'appearance' => 1 }),
+           'Soft-soled slippers that let you twist away, and make fewer monsters notice the step.',
+           { 'agility' => 3, 'dodge_bonus' => 0.07, 'encounter_rate' => 0.95, 'appearance' => 1 }),
       item('Warded Greaves', 'armor', 'legs', 60, 3,
            'Rune-etched shin guards that tingle a warning before you step on a trap.',
-           { 'resistance' => 3, 'trap_avoid_bonus' => 0.12 }),
+           { 'resistance' => 3, 'trap_avoid_bonus' => 0.16, 'flee_bonus' => 0.06 }),
       item('Wayfinder Boots', 'armor', 'feet', 65, 3,
            'Boots that always seem to find something worth picking up.',
-           { 'agility' => 1, 'explore_lp' => 2, 'trap_avoid_bonus' => 0.05 }),
+           { 'agility' => 2, 'explore_lp' => 3, 'treasure_lp' => 2, 'trap_avoid_bonus' => 0.06 }),
       item('Hood of the Unseen', 'armor', 'head', 90, 3,
-           'A shadowy hood. Monsters have a harder time noticing you at all.',
-           { 'agility' => 1, 'encounter_rate' => 0.85, 'appearance' => -3 }),
+           'A shadowy hood. Monsters have a harder time noticing you, and a harder time catching you.',
+           { 'agility' => 2, 'encounter_rate' => 0.8, 'dodge_bonus' => 0.04, 'appearance' => -3 }),
       item('Abyssal Plate', 'armor', 'chest', 80, 4,
-           'Armor forged in the deepest parts of the abyss.', { 'resistance' => 5, 'max_hp' => 15, 'appearance' => 1 }),
+           'Armor forged in the deepest parts of the abyss. It holds, and the touches that land hurt less.',
+           { 'resistance' => 6, 'max_hp' => 18, 'lust_resist' => 1, 'appearance' => 1 }),
       item('Chaste Plate', 'armor', 'chest', 120, 4,
            'Cold, heavy steel that dulls every touch that reaches you.',
-           { 'resistance' => 4, 'lust_mult' => 0.88, 'agility' => -1, 'appearance' => -4 }),
+           { 'resistance' => 5, 'lust_mult' => 0.84, 'lust_resist' => 1, 'agility' => -1, 'appearance' => -4 }),
       item('Crown of Defiance', 'armor', 'head', 160, 4,
            'A crown of black iron. Some monsters lose their nerve and back off without touching you.',
-           { 'max_hp' => 10, 'resistance' => 2, 'intimidate_chance' => 0.1, 'appearance' => 2 }),
+           { 'max_hp' => 12, 'resistance' => 3, 'intimidate_chance' => 0.14, 'appearance' => 2 }),
       item("Knight's Helm", 'armor', 'head', 70, 3,
-           'A polished helm with the visor permanently raised. The tower prefers to see your face.',
-           { 'resistance' => 2, 'max_hp' => 5, 'appearance' => 1 }),
+           'A polished helm with the visor permanently raised. The tower prefers to see your face, and some monsters hesitate.',
+           { 'resistance' => 2, 'max_hp' => 8, 'lust_resist' => 1, 'intimidate_chance' => 0.04, 'appearance' => 1 }),
       item("Knight's Cuirass", 'armor', 'chest', 95, 3,
-           'Bright plate fitted close and polished to a mirror shine. It reflects whoever is looking.',
-           { 'resistance' => 4, 'max_hp' => 8, 'appearance' => 1 }),
+           'Bright plate fitted close and polished to a mirror shine. It reflects whoever is looking, and it holds.',
+           { 'resistance' => 5, 'max_hp' => 14, 'lust_resist' => 1, 'appearance' => 1 }),
       item("Knight's Greaves", 'armor', 'legs', 65, 3,
-           'Articulated steel for the legs, engraved with a vow nobody remembers taking.',
-           { 'resistance' => 3, 'appearance' => 1 }),
+           'Articulated steel for the legs, engraved with a vow nobody remembers taking. The plates warn you off a bad step.',
+           { 'resistance' => 3, 'max_hp' => 6, 'trap_avoid_bonus' => 0.05, 'appearance' => 1 }),
       item("Knight's Sabatons", 'armor', 'feet', 55, 2,
-           'Steel shoes that ring on the tower stone like small bells announcing you.',
-           { 'resistance' => 2, 'appearance' => 1 }),
+           'Steel shoes that ring on the tower stone like small bells announcing you. They still plant, and they still run.',
+           { 'resistance' => 2, 'agility' => 1, 'max_hp' => 4, 'flee_bonus' => 0.04, 'appearance' => 1 }),
+      item('Beastward Charm', 'accessory', 'accessory', 55, 2,
+           'A tooth on a cord. Beasts hit your lust less hard, and their grabs are easier to slip.',
+           { 'beast_lust_mult' => 0.8, 'beast_dodge_bonus' => 0.03 }),
+      item('Demonward Charm', 'accessory', 'accessory', 55, 2,
+           'A cold bead. Demons hit your lust less hard, and their grabs are easier to slip.',
+           { 'demon_lust_mult' => 0.8, 'demon_dodge_bonus' => 0.03 }),
+      item('Slimeward Charm', 'accessory', 'accessory', 55, 2,
+           'A sealed vial. Slimes hit your lust less hard, and their grabs are easier to slip.',
+           { 'slime_lust_mult' => 0.8, 'slime_dodge_bonus' => 0.03 }),
+      item('Graveward Charm', 'accessory', 'accessory', 55, 2,
+           'A grave nail. The dead hit your lust less hard, and their grabs are easier to slip.',
+           { 'undead_lust_mult' => 0.8, 'undead_dodge_bonus' => 0.03 }),
+      item('Rootward Charm', 'accessory', 'accessory', 55, 2,
+           'A dry seed. Plants hit your lust less hard, and their grabs are easier to slip.',
+           { 'plant_lust_mult' => 0.8, 'plant_dodge_bonus' => 0.03 }),
+      item('Mimicward Charm', 'accessory', 'accessory', 55, 2,
+           'A false key. Mimics hit your lust less hard, and their grabs are easier to slip.',
+           { 'mimic_lust_mult' => 0.8, 'mimic_dodge_bonus' => 0.03 }),
+      item('Clownward Charm', 'accessory', 'accessory', 55, 2,
+           'A dull bell. Clowns hit your lust less hard, and their grabs are easier to slip.',
+           { 'clown_lust_mult' => 0.8, 'clown_dodge_bonus' => 0.03 }),
+      item('Faeward Charm', 'accessory', 'accessory', 70, 3,
+           'A bent pin. Fae hit your lust less hard, and their grabs are easier to slip.',
+           { 'fae_lust_mult' => 0.76, 'fae_dodge_bonus' => 0.04 }),
+      item('Deepward Charm', 'accessory', 'accessory', 70, 3,
+           'A shut eye. Eldritch things hit your lust less hard, and their grabs are easier to slip.',
+           { 'eldritch_lust_mult' => 0.76, 'eldritch_dodge_bonus' => 0.04 }),
 
-      # Accessories
+      # Accessories — lust ward, escape, purse, sustain, or the hunt.
       item('Lust Ward Amulet', 'accessory', 'accessory', 30, 2,
-           'An amulet that helps ward off unwanted arousal.', { 'lust_resist' => 3, 'appearance' => 2 }),
+           'An amulet that helps ward off unwanted arousal. Touches that land still come in softer.',
+           { 'lust_resist' => 3, 'lust_mult' => 0.97, 'appearance' => 2 }),
       item('Talisman of Escape', 'accessory', 'accessory', 35, 2,
-           'A talisman that makes it much easier to slip away.', { 'flee_bonus' => 0.25 }),
+           'A talisman that makes it much easier to slip away, and a little easier to dodge the grab that starts the chase.',
+           { 'flee_bonus' => 0.28, 'dodge_bonus' => 0.03 }),
       item('Lucky Coin', 'accessory', 'accessory', 50, 2,
-           'Flip it before you open anything. It is never wrong.', { 'treasure_lp' => 5, 'victory_lp_bonus' => 1 }),
+           'Flip it before you open anything. It is never wrong, and the halls pay a little more while you walk.',
+           { 'treasure_lp' => 6, 'victory_lp_bonus' => 1, 'explore_lp' => 1 }),
       item('Ring of Sustenance', 'accessory', 'accessory', 45, 3,
-           'A ring that slowly restores your vitality every combat round.', { 'defiance_regen' => 3 }),
+           'A ring that slowly restores your vitality every combat round, and leaves you a little harder to put down.',
+           { 'defiance_regen' => 4, 'max_hp' => 6 }),
       item('Sacred Rosary', 'accessory', 'accessory', 90, 3,
            'Prayer beads that cool your blood whenever a monster touches you.',
-           { 'lust_resist' => 2, 'lust_mult' => 0.92, 'appearance' => 4 }),
+           { 'lust_resist' => 3, 'lust_mult' => 0.9, 'appearance' => 4 }),
       item("Trophy Hunter's Charm", 'accessory', 'accessory', 110, 3,
            'A string of claws and fangs. The tower pays well for every kill you add to it.',
-           { 'victory_lp_bonus' => 4, 'crit_chance' => 0.05, 'appearance' => 1 }),
+           { 'victory_lp_bonus' => 5, 'crit_chance' => 0.06, 'damage' => 1, 'appearance' => 1 }),
 
       # Potions (drunk on the spot)
       { name: 'Defiance Draught', type: 'special', slot: 'consumable', cost: 30, rarity: 1,
@@ -106,6 +144,8 @@ module Engine
       { name: 'Bottled Ceremony', type: 'special', slot: 'consumable', cost: 60, rarity: 3,
         description: 'Carry it (up to 3): your next monster starts charmed by the tea — far easier ' \
                      'to satisfy. Berry also bottles what delvers decant at tea ceremonies.' },
+      { name: 'Defiance Potion', type: 'special', slot: 'consumable', cost: 35, rarity: 2,
+        description: 'Carry it (up to 3). In a fight, drink one to restore 30% of your max defiance. Once per fight.' },
       { name: 'Potion of Purity', type: 'special', slot: 'consumable', cost: 500, rarity: 3,
         description: 'Drink on the spot: washes away all of your corruption.' },
       { name: 'Potion of Depravity', type: 'special', slot: 'consumable', cost: 10, rarity: 3,
@@ -168,7 +208,7 @@ module Engine
       ['Breast Shrinking Tonic', 'Cock Shrinking Tonic', 'Butt Shrinking Tonic'],
       ['Male Becoming Draught', 'FtM Becoming Draught', 'Female Becoming Draught', 'MtF Becoming Draught',
        'Hermaphrodite Becoming Draught'],
-      ['Bottled Sanctuary', 'Bottled Ceremony']
+      ['Bottled Sanctuary', 'Bottled Ceremony', 'Defiance Potion']
     ].freeze
 
     POTION_PAGE_LABELS = ['Draughts & Elixirs', 'Growth Tonics', 'Shrinking Tonics', 'Becoming Draughts',
@@ -202,7 +242,7 @@ module Engine
       record.slot = item[:slot]
       record.description = item[:description]
       record.stat_modifiers = item[:stat_modifiers] || {}
-      record.cost = item[:cost]
+      record.cost = Engine::Tower.price(item[:cost])
       record.rarity = item[:rarity]
       record.cursed = false
       record.violation_type = nil
@@ -264,10 +304,20 @@ module Engine
     # who arrives looking like an invitation.
     def price_for(player, item)
       raw = [(item.cost.to_i * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      raw = [(raw * Engine::TowerLife.shop_discount(player)).round, 1].max if defined?(Engine::TowerLife)
       player.lp_price(raw)
     end
 
+    def note_buy!(player, result)
+      player.bump_tracker!('run_shop_buys') if result.is_a?(Hash) && result[:ok]
+      result
+    end
+
     def buy_item(player, item_id)
+      note_buy!(player, buy_item_now(player, item_id))
+    end
+
+    def buy_item_now(player, item_id)
       return Engine::SaintQuest.shop_closed_result(player, 'berry') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       item = ::Equipment[item_id]
@@ -311,6 +361,15 @@ module Engine
           player.spend_lp!(cost, already_priced: true)
           player.update(sanctuary: true)
           return { ok: true, message: 'You drink from the bottled sanctuary. Your next exploration will be safe!' }
+        when 'Defiance Potion'
+          held = player.tracker('defiance_potion')
+          if held >= 3
+            return { ok: false, error: :full, message: 'You already carry 3 Defiance Potions.' }
+          end
+
+          player.spend_lp!(cost, already_priced: true)
+          player.bump_tracker!('defiance_potion')
+          return { ok: true, message: "Berry wraps a **Defiance Potion** for the climb. Carried **#{held + 1}/3**. Drink one in a fight to restore 30% of your max defiance." }
         when 'Bottled Ceremony'
           held = player.tracker('bottled_ceremony')
           if held >= 3

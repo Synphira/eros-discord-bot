@@ -2,6 +2,8 @@
 
 Tracked in `/achievements`. Many grant a small LP reward and unlock a matching title when noted in-game.
 
+The page total includes secret achievements. Secrets stay unnamed until you earn them, and the page says how many unnamed secrets are still in that total.
+
 ## Categories
 
 ### Challenges
@@ -11,6 +13,15 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Keeper of Relics** | Face 2 different relic bosses | 150 LP |
 | **Mimic Seedbed** | Defeat or satisfy the Mimic Broodmother while wearing 5 or more cursed items | 500 LP |
 | **No Escape** | Reach floor 20 in a single run without trying to flee | 75 LP |
+| **Kneeling Road** | Reach floor 15 without defeating a monster | 60 LP |
+| **Steel Road** | Reach floor 15 without submitting | 60 LP |
+| **Kneeling Clear** | Clear the tower without defeating a monster | 150 LP |
+| **Steel Clear** | Clear the tower without submitting | 150 LP |
+| **Restless Clear** | Clear the tower without resting | 120 LP |
+| **Empty Purse** | Clear the tower without buying from Berry | 100 LP |
+| **Human Clear** | Clear the tower with no hybrid form worn | 100 LP |
+| **One Shape** | Clear the tower without changing the form you wore | 80 LP |
+| **Burdened Clear** | Clear the tower while carrying 3 burdens | 140 LP |
 | **Depraved One** | Clear Eros, Goddess of Lust 7 times with every content theme enabled as you face her | 1000 LP |
 | **Royal Court** | Clear both the Succubus Queen and the Incubus King | 100 LP |
 | **Adored By All** | Win admirers of 3 different monster kinds | 150 LP |
@@ -80,7 +91,7 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Behind the Curtain** | Take Covar to bed for the first time | 40 LP |
 | **Counter Regular** | Take Covar to bed 5 times | 100 LP |
 | **Covar's Devotion** | Take Covar to bed 10 times | 200 LP |
-| **The Full Shelf** | Obtain every legendary item | 250 LP |
+| **The Full Shelf** | Obtain every legendary still open to you | 250 LP |
 
 ### Curses
 
@@ -134,6 +145,15 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Feathered** | Survive the Feather Array through to the last turn 3 times | 40 LP |
 | **Tea Guest** | Finish 3 tea ceremonies | 40 LP |
 | **Wrong Door** | Open a false exit | 30 LP |
+| **Bestiary Hand** | Record 10 different monsters in the bestiary | 40 LP |
+| **Bestiary Shelf** | Record 25 different monsters in the bestiary | 90 LP |
+| **Scene Kept** | Pin a scene to the journal | 20 LP |
+| **Week Kept** | Be in the tower when a weekly goal is cleared | 40 LP |
+| **Season Kept** | Play through a shared season goal | 50 LP |
+| **Contract Hand** | Finish a Berry climb contract | 40 LP |
+| **Contract Regular** | Finish 10 Berry climb contracts | 120 LP |
+| **Practice Hand** | Finish a practice bout | 20 LP |
+| **Camp Begun** | Leave the floor-1 camp and start the next climb | 25 LP |
 
 ### Exploration
 
@@ -159,8 +179,10 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 
 | Name | How to earn | Reward |
 | --- | --- | --- |
-| **Chimera Born** | Fuse two hybrid forms into a chimera | 150 LP |
 | **Shapeshifter** | Unlock 10 hybrid forms | 150 LP |
+| **Bonded Shape** | Raise one form bond to stage 10 | 120 LP |
+| **Five Bonds** | Raise 5 form bonds to stage 10 | 250 LP |
+| **Faced the Weakness** | Defeat or satisfy a monster of your form's weakness | 60 LP |
 | **Walking Menagerie** | Unlock 20 hybrid forms | 300 LP |
 | **The Whole Zoo** | Unlock all 30 hybrid forms | 500 LP |
 | **Shape Collector** | Unlock 15 hybrid forms | 200 LP |

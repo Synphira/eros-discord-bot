@@ -12,15 +12,96 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Added
 
+- Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
 - Humans now walk the halls: delvers, rogues, bandits, and other people, rolled as a man or a woman.
 - Humans leave no curse. Beating one pays ×1.5 LP. Losing to one still restarts the run, and they take 20% of your LP.
 
+### Added
+
+- Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
+
+### Changed
+
+- The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
+- Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
+- Talk answers no longer reuse the same seasonal closers. Repeated resident lines were rewritten.
+- Boss arrivals are shorter. Eros's introduction no longer recites her whole appearance; ask her about her shape in Talk instead.
+
+### Added
+
+- Talk now carries short lore crumbs: Sister Lacta, relic gossip, named pack and living minds, extras after the later resident stories, who made the temple after the reveal, a cycle-5 regular line, Berry's festival stall, and the First Altar story.
+- After a wandering delver's floor story ends, that person can randomly appear when you visit a shop or resident. Lillia and Elara stay parlour echoes.
+- Short lore errands open from those beats: Wander's shelf, Needlekin stays high, Tobin's blessing, Mira's no, names in the dens, who made the hinge, and the First Altar. Each one leaves a small climb change.
+- Residents now have later stories that change a service you already use. Nerys's **Grove Counter** opens after you meet her and face the Dryad: stay at the counter, and her prices climb more slowly on later cycles; spend a season in the grove, and plant lust lands softer on floors 16–20. Pip's **Frame** opens after the signed note: Queen-watching free twice a floor, or wedges that stay at the scholar price. Fang's **Blank Wing** opens after 5 sketches: the next sketch can survive one descent, or each sketch shows 4 rooms. After Nectar's shrine choice, **Lacta's Frame** gives the Milking Station a smaller version of that ending. After 5 of Covar's conversations, **The Runaway Rings** gives one free tear-free, once.
+- Delivering Pip's signed note now also makes Queen-watching free once each floor. After 10 catches, her wedges use the scholar price she already promised.
+
+### Changed
+
+- Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
+
+### Added
+
+- Challenge achievements cover styled runs: kneeling or steel roads, and tower clears with no defeats, no submissions, no rests, no shop buys, no form, one unchanged form, or 3 burdens.
+- If more than 3 achievements unlock at once, the notice says how many unlocked instead of listing each one.
+- Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp.
+- `/achievements` shows a total that includes secret achievements. Secrets stay unnamed, and the page says how many unnamed secrets are in that total.
+- Climb panels now offer Status, Shop, and Climb beside Explore. Climb repeats the last combat choice. Rest cooldown shows on the status sheet. Defeat and cycle clears print a short ledger.
+- Combat names dodge, satisfy, and form weakness. Status shows the worn form, bond, floor mood, and next unlocks. Form pages list unlock progress and required content options.
+- Inventory sorts by rarity. Shops say what a piece replaces. Codex gains a bestiary, unfinished stories, and a pinned scene.
+- Berry climb contracts, practice bouts, floor moods, a floor-1 camp after a clear, resident lines for the worn form, and a shared season goal.
+- Inventory can filter by rarity and sort by what fits the current build. Shops show the stat change against the piece a purchase replaces, including Covar's counter. Wearing a form puts a few matching pieces at the top of Berry's aisle.
+- A satisfied monster offers **Pin this scene**. Stale fight buttons reopen the current fight instead of acting on an old panel.
+- Profile shelves also count seasonal outfits kept.
+- `/profile` compares form, title, cycle, and Hard Mode. The weekly board can rank deepest floor this week. `e,e`, `e,s`, and Help → Right now cover the actions people repeat.
+- Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
+
+### Changed
+
+- The status burden screen now lists only the burdens and oaths you are carrying. Burdens and Oaths open the full lists with descriptions, and Back returns to that screen.
+
+
+### Fixed
+
+- Choosing a Talk subject, and asking about a topic, now edits the same message instead of posting a new one.
 ## 1.21 — 2026-12-30
 
 ### Changed
 
+- Off season, the bot status rotates through tower lines and still shows the user and tower count sometimes. During a season it keeps the count and the season line. Friday the 13th still adds its tag.
 - The lore bible in `docs/lore/` and the `docs/lore.md` index are no longer gitignored, so the design lore can be read from the remote repo. Art briefs, generated prompts, and reference images stay local.
+- The hidden Drowned Saint story now opens after **3** talks at the glass, down from 5. The third talk is the one where she asks you to bring Syn. Saves that already sat through three or four of the old talks get that speaking line on the next Talk, and saves that already finished the fifth talk stay where they are.
+- Syn's developer gear now says what each piece does. The set bonus names its numbers: +8% satisfy chance, +3 LP per victory, and +3 LP when you submit. The Syn Fae form's buff says **satisfy chance** instead of seduction chance. That bonus was always the satisfy roll.
+- LP rewards grow faster each cycle, about ×1.5, while monster stats still grow about ×1.3. The tower-clear bonus grows with that faster LP curve too.
+- Shop gear, potions, marks, Vex outfits, legendaries, training, level-ups, altar tithes, burden rerolls, NPC payments, and living-gear removal all cost twice what they did.
+- Removing a curse costs **75 LP**, up from 50. Suppressing one costs **120 LP**, up from 25, because smothering a curse was the cheaper way to keep its downside asleep. Waking a smothered curse costs **40 LP**.
+- The **Chastity Belt** holds through the first **3** denied orgasms. From the 4th denial on, it can break, and the chance rises by **5%** with each further denial, up to **75%**. A break destroys the belt, unlocks a free reclaim at Covar's counter, and lets that orgasm happen unless something else is still denying you. `/status` shows how many orgasms the belt has denied and the current break chance.
+- The **HuCow** form no longer lists multiple breasts or an udder. Its look is now heavier breasts, lactating, small horns, and a cow tail.
+- Trap, event, and fight text that mentions your body now weaves in the matching traits of the hybrid form you are wearing. A line about your cock can become a line about your knotted cock. A HuCow line about your breasts can become a line about your heavier, lactating breasts. Chimera scenes use both forms' traits.
+- Chimera forms are gone. A delver wears one hybrid form. The Chimera button and menu are off the form page, and `e,transformation fuse` no longer fuses.
+- `e,dev unchimera` drops the secondary form from every chimera and leaves the primary form in place.
+- `e,dev help` is split into pages with Prev and Next, instead of one long list.
+- Hybrid forms hit harder. Each form's buff is stronger, and each form is weak to one monster type. That type deals double lust damage.
+- Form bond now runs to stage 10. Stages 2, 4, 7, and 9 let you choose a buff. Stages 1, 3, 5, 6, and 8 grant a stat. Stage 10 lowers the weakness from double lust damage to 1.3 times damage.
+- `e,dev bond <0-10>` sets the worn form's bond stage.
+- Nerys's talk fits the rest of the tower. She is sultry and sweet. She is the Dryad's daughter. Syn and Berry treat her as a niece, and Syn is close to her. Vex, Nectar, and Covar like her. Pip and the Cartographer are weirded out by her.
+- Syn's marks each do more when worn. Every mark now carries a second effect that fits its job: a kneel, a slip, a kill, a softer touch, or a fuller purse.
+- Sister Nectar's shrine ending now changes the visit. A place of worship gives less lust, more defiance back, and a longer Milked Dry that also resists lust. A place of plenty pays more LP, raises more lust, leaves a stronger Milked Dry, and allows a second shrine visit each floor.
 
+
+### Added
+
+- Hallway monsters now fight by kind. Beasts hit with hungrier lust, demons brand more readily, slimes are softer and hotter, the dead are harder to kill and satisfy, plants are harder to flee, mimics are tougher, clowns can slip a blow, fae can slip your blows, and eldritch things hit harder. The encounter names the trait.
+- Fae and Eldritch each have their own curse pool. Fae curses lean helpful, with a small cost. Eldritch curses are severe.
+- The **Unbinding Seal** trap wakes every smothered curse and leaves **Ink Unbound** for 3 floors. While that lasts, Syn cannot suppress a curse.
+- Defeating or satisfying a hallway monster adds to a hidden count. At **100**, the next hallway fight is a mini-boss. These fights are harder than a normal pest and weaker than a floor boss or relic. Each one has a hidden opening: after a few hits, or after one submit, the fight gets much easier.
+- Mini-bosses by kind: **Titania & Oberon** (Fae; fight or submit to either — Titania is hard to satisfy and has less HP, Oberon is easy to satisfy and has a lot of HP), **Nyarlathotep** (Eldritch), **Fenrir** (Beast), **Broodswarm** (Mimic; ten hits, nearly impossible to satisfy), **Loki** (Clown; 1 HP, one submit, 80% dodge), **Lilith** (Demon), **Charon** (Undead; cannot be satisfied), **Gaia** (Plant), and the **Slime King** (heals each turn).
+- After **3** tower clears, beating Eros again lets her offer a climb against her sins given form. Accept, and the next climb's floor bosses are **Pride** on floor 5, **Gluttony** on 10, **Sloth** on 15, **Envy** on 20, **Greed** on 25, **Wrath** on 30, and **Lust** on 35. Those fights are harder than the usual bosses.
+- Beating Lust finishes the climb. Eros praises you, Berry sells the legendary **Crown of the Seven Sins**, and the seven sins can appear as roaming bosses near the floors where you fought them. The roaming fights are weaker than the throne fights.
+- Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.
+- Knight plate hits harder, and the full Knight set now also softens lust. Berry sells a ward charm for each monster type.
+- Rest no longer waits on a timer. After you rest, explore 5 rooms before you can rest again.
+- **Nerys** is a fifth resident. She is an Alraune who practices as a witch. She sells costly spell books and slutty caster vestments. A spell book deals no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Her vestments soften lust, raise satisfy chance, and pay a submit.
+- Every legendary piece is sold from her legendary tab after the story that earns it: Covar's Seam Ripper, The Returned Needle, Vow of the Second Wedding, and Listener's Mantle. Syn, Vex, and Covar no longer sell those pieces. Covar still lets you call the Seam Ripper back for free once you own it.
 ## 1.20 — 2026-12-28
 
 ### Added
