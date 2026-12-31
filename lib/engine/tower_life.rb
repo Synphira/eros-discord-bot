@@ -265,6 +265,20 @@ module Engine
       end
       lines << 'A climb contract is still pinned at Berry\'s board.' if contract(player)
       lines << 'Floor 1 camp is waiting. Talk, spend, then begin the climb.' if camp?(player)
+      if defined?(Engine::Residents)
+        Engine::Residents::RESIDENTS.each_key do |id|
+          next unless Engine::Residents.chain(id) && Engine::Residents.story_unlocked?(player, id)
+          next if Engine::Residents.story_done?(player, id)
+          next if %w[vex nectar].include?(id.to_s) && Engine::Residents.story_step(player, id).zero?
+
+          lines << "#{Engine::Residents::RESIDENTS[id][:name]} still has a story waiting."
+        end
+        if Engine::Residents.chain('covar') && Engine::Residents.story_unlocked?(player, 'covar') &&
+           !Engine::Residents.story_done?(player, 'covar')
+          lines << 'Covar still has a story waiting.'
+        end
+        lines << 'Sister Lacta\'s station is still waiting on Nectar\'s blessing.' if Engine::Residents.followup_available?(player, 'nectar')
+      end
       lines << 'No unfinished story is marked on this save.' if lines.empty?
       lines
     end

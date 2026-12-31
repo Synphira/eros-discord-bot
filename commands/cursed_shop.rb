@@ -91,6 +91,7 @@ module Commands
             end
           end
           c.separator(divider: true, spacing: :small)
+          Commands::Residents.story_block(c, player, 'covar', event.user.id)
         end
         c.text_display(
           content: "Your Lust Points: **#{player.lp}** · Unlocked **#{unlocked_total}/#{stock_names.size}** · " \

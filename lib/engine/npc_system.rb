@@ -679,7 +679,11 @@ module Engine
         return { ok: true, fight: opt[:fight] }
       end
 
-      apply_rewards!(player, opt, log)
+      blessed = station_blessed_choice(player, id, opt)
+      apply_rewards!(player, blessed, log)
+      if blessed[:note]
+        log << "_#{blessed[:note]}_"
+      end
       if id == 'milking_station' && opt[:key] == 'become' && player.tracker('nectar_met').positive?
         player.bump_tracker!('nectar_milkings')
         log << '_Sister Nectar works your frame herself today — she gets around; you have stopped asking ' \
@@ -699,6 +703,22 @@ module Engine
       end
       out.concat(Engine::ChastitySystem.scenes(player, :partner, actor: spec[:name])) if opt[:caged]
       out
+    end
+
+    def station_blessed_choice(player, id, opt)
+      return opt unless id.to_s == 'milking_station' && opt[:key].to_s == 'become'
+      return opt unless defined?(Engine::Residents)
+
+      rite = Engine::Residents.station_rite(player)
+      return opt unless rite
+
+      blessed = opt.dup
+      blessed[:lp] = opt[:lp].to_i + rite[:lp_bonus].to_i
+      blessed[:lust] = rite[:lust]
+      blessed[:heal] = opt[:heal].to_i + rite[:defiance].to_i
+      blessed[:condition] = { key: 'milked_dry', name: 'Milked Dry', floors: rite[:floors], effects: rite[:effects] }
+      blessed[:note] = rite[:note]
+      blessed
     end
 
     def apply_rewards!(player, opt, log)

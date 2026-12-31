@@ -8,6 +8,11 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ## 2026-12-30
 
+### Added
+
+- Residents now have later stories that change a service you already use. Nerys's **Grove Counter** opens after you meet her and face the Dryad: stay at the counter, and her prices climb more slowly on later cycles; spend a season in the grove, and plant lust lands softer on floors 16–20. Pip's **Frame** opens after the signed note: Queen-watching free twice a floor, or wedges that stay at the scholar price. Fang's **Blank Wing** opens after 5 sketches: the next sketch can survive one descent, or each sketch shows 4 rooms. After Nectar's shrine choice, **Lacta's Frame** gives the Milking Station a smaller version of that ending. After 5 of Covar's conversations, **The Runaway Rings** gives one free tear-free, once.
+- Delivering Pip's signed note now also makes Queen-watching free once each floor. After 10 catches, her wedges use the scholar price she already promised.
+
 ### Changed
 
 - Sister Nectar's shrine ending now changes the visit. A place of worship gives less lust, more defiance back, and a longer Milked Dry that also resists lust. A place of plenty pays more LP, raises more lust, leaves a stronger Milked Dry, and allows a second shrine visit each floor.

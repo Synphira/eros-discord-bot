@@ -85,6 +85,9 @@ module Engine
     def price(player, spec)
       spec = template_for(spec) unless spec.is_a?(Hash)
       raw = [(spec[:cost].to_i * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      if spec[:vendor].to_s == 'alraune' && defined?(Engine::Residents)
+        raw = [(raw * Engine::Residents.counter_price_mult(player)).round, 1].max
+      end
       player.lp_price(raw)
     end
 

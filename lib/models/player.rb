@@ -78,6 +78,10 @@ class Player < Sequel::Model(:players)
     berry_story_step berry_story_start syn_story_accepted berry_quests_active
     covar_topics_heard
     vex_story_done nectar_story_done vex_ending nectar_ending
+    pip_story_done cartographer_story_done alraune_story_done covar_story_done
+    pip_ending cartographer_ending alraune_ending
+    nectar_frame_done nectar_frame_step nectar_frame_start
+    covar_free_tear_used pip_watch_stamp pip_watch_used
     vex_restoration_done vex_restoration_step vex_restoration_start
     nectar_met
     pip_beats_heard pip_milestones_heard pip_note_delivered pip_spotting pip_reviewed
@@ -87,7 +91,12 @@ class Player < Sequel::Model(:players)
     "a pressed petal from Berry's second bouquet",
     "a seam of the Original's own thread, freely given",
     'a hymn sheet from the shrine, amended in Nectar\'s hand',
-    'a spare button off the restored Original'
+    'a spare button off the restored Original',
+    'a pressed petal from the Queen\'s unanswered note',
+    'a torn corner from the blank wing of Fang\'s map',
+    'a dried fruit from the Dryad\'s grove, still sweet',
+    'a runaway ring that came home and stayed',
+    'a brass tag from Sister Lacta\'s blessed station'
   ].freeze
 
   def character_story_tracker_key?(key)
@@ -850,6 +859,7 @@ class Player < Sequel::Model(:players)
     # not just left for the floor stamp to invalidate.
     set_tracker!('rooms_floor_stamp', "#{current_cycle}:#{current_floor}")
     set_tracker!('rooms_on_floor', 0)
+    Engine::Residents.carry_sketch_on_descent!(self) if defined?(Engine::Residents)
     expired
   end
 
@@ -1834,7 +1844,8 @@ class Player < Sequel::Model(:players)
     return { ok: false, error: :not_cursed, message: "**#{item.name}** isn't cursed — use `e,unequip`." } unless item.cursed
 
     surcharge = vex_exiled_for_pricing?
-    cost = lp_price(cursed_removal_cost(item))
+    free_tear = defined?(Engine::Residents) && Engine::Residents.covar_free_tear?(self)
+    cost = free_tear ? 0 : lp_price(cursed_removal_cost(item))
     unless spend_lp!(cost, already_priced: true)
       return {
         ok: false,
@@ -1847,11 +1858,13 @@ class Player < Sequel::Model(:players)
     clamp_defiance!
     first_time = !cursed_shop_unlocked?(item.name)
     remember!('mimics_removed', item.name)
+    set_tracker!('covar_free_tear_used', 1) if free_tear
     unlock = first_time ? "\n_**#{item.name}** is now available for free in the Cursed Shop (`/cursedshop`)._" : ''
+    spent = free_tear ? 'Covar tears it free for nothing, once, as thanks for the rings.' : "You spend **#{cost}** LP."
     {
       ok: true,
-      message: "You spend **#{cost}** LP. **#{item.name}** turns to dust as it is torn free.#{unlock}" \
-               "#{surcharge ? "\n_That's Covar's grief pricing — double, while Vex sits exiled from his back room and her dress stands empty. Restore the dress and he'll forgive the arithmetic._" : ''}"
+      message: "#{spent} **#{item.name}** turns to dust as it is torn free.#{unlock}" \
+               "#{surcharge && !free_tear ? "\n_That's Covar's grief pricing — double, while Vex sits exiled from his back room and her dress stands empty. Restore the dress and he'll forgive the arithmetic._" : ''}"
     }
   end
 

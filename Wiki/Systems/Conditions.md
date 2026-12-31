@@ -50,7 +50,7 @@ These do not need a content option.
 | **Red Milk Heat** | 3 | lust taken ×1.2, +3 LP on submit | Milking Station — Red milk | **Lactation & Milking** (`lactation`) |
 | **Blue Milk Clarity** | 3 | lust taken ×0.85, RES +1 | Milking Station — Blue milk | **Lactation & Milking** (`lactation`) |
 | **Green Milk Sensitivity** | 3 | lust taken ×1.15, satisfy +10% | Milking Station — Green milk | **Lactation & Milking** (`lactation`) |
-| **Milked Dry** | 2 | Submission +1, +2 LP on submit | Milking Station — Be milked. Sister Nectar's shrine uses the same condition; after her story, worship lasts 3 floors and adds lust resist, while plenty raises submission and submit LP | **Lactation & Milking** (`lactation`) |
+| **Milked Dry** | 2 | Submission +1, +2 LP on submit | Milking Station — Be milked. Sister Nectar's shrine uses the same condition; after her story, worship lasts 3 floors and adds lust resist, while plenty raises submission and submit LP. After Lacta's Frame, the station keeps a smaller version of that ending | **Lactation & Milking** (`lactation`) |
 | **Overwhelming Arousal** | 2 | lust taken ×1.15 | Dagger of Aching Desire backlash | **Aphrodisiacs** (`aphrodisiacs`) to find the dagger |
 | **Submissive Urge** | 2 | Submission +2, STR -1, flee -15% | Whip of Will-Breaking backlash | **Spanking & Discipline** (`spanking`) to find the whip |
 | **Opened Seam** | 2 | lust taken ×1.1 | Covar's Seam Ripper backlash | None for the weapon itself; Covar sells it after the dress is restored |

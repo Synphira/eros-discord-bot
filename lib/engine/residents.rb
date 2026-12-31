@@ -201,6 +201,81 @@ module Engine
                 'the glasses one final time. "A place of worship, where the giving is sacred and slow — or ' \
                 'a place of plenty, where nobody leaves wanting and nobody pretends otherwise. You kept it. ' \
                 'You choose."' }
+      ],
+      'pip' => [
+        { name: 'Petals and No Words', action: true, reward: 40,
+          text: '"She left petals. No words." Pip turns one over like a hinge she is not allowed to oil. ' \
+                '"A scholar does not ask what that means. A scholar frames the note beside a trap she loves, ' \
+                'and lets the Queen keep her silence. Will you help me hang it?"' },
+        { name: 'A Favourite Mechanism', tracker: 'traps_triggered', target: 3, reward: 60,
+          text: '"The frame wants a wall that already sings." She points you back into the works. "Get caught ' \
+                'three more times. For the catalogue. Then we pick the hinge." Get caught by 3 more traps.' },
+        { name: 'The Frame', choice: true, reward: 140,
+          text: '"Two ways to keep it," Pip says, ears pink and chin up. "Frame the note where I can see it, ' \
+                'and I will Queen-watch for you more often. Or leave the catalogue first, and my wedges stay ' \
+                'at the scholar price even if the tower forgets how often you have been caught. Choose, scholar."' }
+      ],
+      'cartographer' => [
+        { name: 'One Real Secret', action: true, reward: 50,
+          text: 'Syn finally gives him one real floor secret, and he files it with both hands. "A blank wing," ' \
+                'he says, almost to himself. "She did not tease. She told me. I do not know what to do with a ' \
+                'true thing except draw it."' },
+        { name: 'The Blank Wing', tracker: 'sketches_bought', target: 2, reward: 60,
+          text: '"The margin will not hold it." His pen hovers. "Buy two more sketches. Let me see whether the ' \
+                'land leans toward the blank, or only toward you." Buy 2 more sketches.' },
+        { name: 'The Almost', action: true, reward: 50,
+          text: 'He walks you as far as Covar\'s door and stops. The map is under his arm. His ears are pink. ' \
+                '"Purely cartographic," he says, and does not knock. "Tell me what the page is for."' },
+        { name: 'Knock, or the Map', choice: true, reward: 140,
+          text: '"You can tell me to knock," he says, very quietly, "or you can tell me the map is enough. ' \
+                'If I knock, the next sketch may survive a descent. If the map is enough, each sketch will ' \
+                'show four rooms instead of three. I will file whichever you choose."' }
+      ],
+      'alraune' => [
+        { name: 'Fruit for the Grove', action: true, reward: 50,
+          text: '"Mother sent fruit, and asked if I ate." Nerys smiles, sweet and homesick. "Carry a basket ' \
+                'home for me, darling. Tell her I did. She believes couriers more than daughters."' },
+        { name: 'Water for Syn', action: true, reward: 50,
+          text: '"And make Syn drink water." The briar at her wrist tightens, fond. "She forgets. I cannot ' \
+                'leave the books long enough to stand over her. You can."' },
+        { name: 'Two Hungers', action: true, reward: 60,
+          text: 'The Dryad wants her daughter in the grove for a season. Syn wants Nerys where the books are. ' \
+                'Nerys listens to both and looks at you. "I will stay a resident either way. I only need to ' \
+                'know which hunger you think I should feed."' },
+        { name: 'The Grove Counter', choice: true, reward: 180,
+          text: '"Stay at the counter," she says, "and my prices will climb more slowly when the cycles deepen. ' \
+                'Spend a season in the grove, and the plants on her floors will touch you more softly. Choose, ' \
+                'sweet thing. I will root where you point, and I will still come home smelling of fruit."' }
+      ],
+      'covar' => [
+        { name: 'Rings in the Bins', action: true, reward: 50,
+          text: 'Covar holds up a sulking ring that was not on the shelf this morning. "Syn\'s runaways. Nested ' \
+                'in my cursed bins again. Berry wants them stopped. Berry is also glad they are gone. Help me ' \
+                'walk them home before they start a family in the accessory drawer."' },
+        { name: 'A Piece That Remembers', tracker: 'mimics_removed_count', target: 1, reward: 60,
+          text: '"Living things listen to living things." He nods at your gear. "Tear one piece free, properly, ' \
+                'and bring me the memory of a seam that still wants a home. The rings will hear that." Tear free ' \
+                '1 living piece.' },
+        { name: 'Bring Them Home', action: true, reward: 120,
+          text: 'The rings come back sulky and shining. Covar shelves them with a sibling sigh. "One free tear, ' \
+                'once," he says. "Call it thanks. After that, the pieces still cost what leaving costs."' }
+      ]
+    }.freeze
+
+    FOLLOWUPS = {
+      'nectar' => [
+        { name: "Lacta's Request", action: true, reward: 50,
+          text: 'Sister Lacta wipes a frame and does not look up. "The shrine got a future. The station still ' \
+                'gets whoever the tower sends." Nectar folds her hands. "Walk both, darling. If the shrine is ' \
+                'worship or plenty, the station should know which prayer it is keeping."' },
+        { name: 'The Station Frame', tracker: 'being_milked_events', target: 1, reward: 60,
+          text: '"Be milked at Sister Lacta\'s station once, properly." Nectar\'s voice stays professional. ' \
+                '"Then come back and tell me whether the pour felt like the shrine." Be milked at the Milking ' \
+                'Station 1 time.' },
+        { name: "Lacta's Frame", action: true, reward: 120,
+          text: 'Nectar blesses the station the way she blessed the shrine: slowly, with both hands on the ' \
+                'brass. "Same liturgy, smaller room. Worship will steady them. Plenty will pay them. Lacta ' \
+                'will keep the cups warm either way."' }
       ]
     }.freeze
 
@@ -230,6 +305,37 @@ module Engine
                             'wanting, nobody pretends otherwise, and the ducts get a second line by winter." ' \
                             'She chalks it on the board in a keeper\'s hand: ALL ARE FED HERE. "Come tense, ' \
                             'darling. Leave ruined. That\'s also a liturgy."' }
+      },
+      'pip' => {
+        'frame' => { label: 'Frame the note',
+                     text: 'Pip hangs the signed note beside a trap she loves, petals tucked into the corner. ' \
+                           'The Queen still has not written. Pip does not ask. "Queen-watching, twice a floor, ' \
+                           'no charge," she says, pink to the ears. "For the catalogue. Obviously."' },
+        'scholar' => { label: 'Keep the catalogue first',
+                       text: '"Scholar price, then." Pip presses a wedge into your palm like a diploma. "Even if ' \
+                             'the tower forgets your catches, the wedges stay cheap. A catalogue is a promise. ' \
+                             'I keep promises about hinges."' }
+      },
+      'cartographer' => {
+        'knock' => { label: 'Tell him to knock',
+                     text: 'He knocks. Whatever happens behind Covar\'s door stays behind it. When Fang comes ' \
+                           'back, the map is still under his arm and his voice is steadier. "The next sketch ' \
+                           'will survive one descent," he says. "I asked the land. It agreed, once."' },
+        'map' => { label: 'Tell him the map is enough',
+                   text: '"The map is enough," you tell him, and something in his shoulders eases. He files the ' \
+                         'blank wing and does not knock. "Four rooms," he says. "If I cannot finish the wing, ' \
+                         'I can at least see farther down the hall."' }
+      },
+      'alraune' => {
+        'counter' => { label: 'Stay at the counter',
+                       text: '"The counter, then." Nerys roots a little deeper into the floorboards and smiles. ' \
+                             '"Syn can keep me near the books. Mother can keep sending fruit. When the cycles ' \
+                             'deepen, my prices will climb more slowly for you. Sweet does not mean cheap. It ' \
+                             'means I remember who stayed."' },
+        'grove' => { label: 'Spend a season in the grove',
+                     text: '"A season in the grove." She kisses the fruit basket and does not leave the counter ' \
+                           'for good. "I will visit. The plants on her floors will know you carried me home. ' \
+                           'Their touch will land softer, darling. Tell Mother I ate."' }
       }
     }.freeze
 
@@ -465,6 +571,7 @@ module Engine
     NEGOTIATE_MIN = 40
     REFIT_COST = 75
     WEDGE_COST = 60
+    SCHOLAR_WEDGE_COST = 40
     MAX_WEDGES = 3
     REFIT_MULTS = [0.8, 0.85, 0.9, 1.1, 1.15, 1.25].freeze
 
@@ -497,14 +604,77 @@ module Engine
       player.tracker("resident_#{id}_step")
     end
 
+    def story_unlocked?(player, id)
+      case id.to_s
+      when 'vex', 'nectar' then true
+      when 'pip' then player.tracker('pip_note_delivered').positive?
+      when 'cartographer' then player.tracker('sketches_bought') >= 5
+      when 'alraune'
+        met?(player, 'alraune') && Array(player.tracker_hash['bosses_seen']).map(&:to_s).include?('Verdant Dryad')
+      when 'covar'
+        defined?(Engine::Conversations) && Engine::Conversations.covar_topics_heard(player).size >= 5
+      else
+        false
+      end
+    end
+
     def story_done?(player, id)
       steps = chain(id)
       steps.nil? || story_step(player, id) >= steps.size
     end
 
     def story_current(player, id)
+      return nil unless story_unlocked?(player, id)
+
       steps = chain(id) or return nil
       steps[story_step(player, id)]
+    end
+
+    def followup(id)
+      FOLLOWUPS[id.to_s]
+    end
+
+    def followup_step(player, id)
+      player.tracker("#{id}_frame_step")
+    end
+
+    def followup_done?(player, id)
+      steps = followup(id)
+      steps.nil? || player.tracker("#{id}_frame_done").positive? || followup_step(player, id) >= steps.size
+    end
+
+    def followup_available?(player, id)
+      followup(id) && story_done?(player, id) && !followup_done?(player, id)
+    end
+
+    def followup_current(player, id)
+      return nil unless followup_available?(player, id)
+
+      followup(id)[followup_step(player, id)]
+    end
+
+    def followup_start(player, id, spec)
+      key = "#{id}_frame_start"
+      start = player.tracker_hash[key]
+      return start.to_i unless start.nil?
+
+      now = followup_step(player, id).zero? ? 0 : player.progress_value(spec[:tracker].to_sym)
+      player.set_tracker!(key, now)
+      now
+    end
+
+    def followup_progress(player, id)
+      spec = followup_current(player, id) or return nil
+      return [1, 1] if spec[:action] || spec[:choice]
+
+      followup_start(player, id, spec)
+      done = player.progress_value(spec[:tracker].to_sym) - followup_start(player, id, spec)
+      [[done, 0].max, spec[:target]].min.then { |d| [d, spec[:target]] }
+    end
+
+    def followup_complete?(player, id)
+      progress = followup_progress(player, id)
+      progress && progress[0] >= progress[1]
     end
 
     def story_start(player, id, spec)
@@ -521,6 +691,7 @@ module Engine
       spec = story_current(player, id) or return nil
       return [1, 1] if spec[:action] || spec[:choice]
 
+      story_start(player, id, spec)
       done = player.progress_value(spec[:tracker].to_sym) - story_start(player, id, spec)
       [[done, 0].max, spec[:target]].min.then { |d| [d, spec[:target]] }
     end
@@ -533,7 +704,19 @@ module Engine
     # A finished Resident story is once-ever; it leaves a keepsake.
     STORY_KEEPSAKES = {
       'vex' => 'a seam of the Original\'s own thread, freely given',
-      'nectar' => 'a hymn sheet from the shrine, amended in Nectar\'s hand'
+      'nectar' => 'a hymn sheet from the shrine, amended in Nectar\'s hand',
+      'pip' => 'a pressed petal from the Queen\'s unanswered note',
+      'cartographer' => 'a torn corner from the blank wing of Fang\'s map',
+      'alraune' => 'a dried fruit from the Dryad\'s grove, still sweet',
+      'covar' => 'a runaway ring that came home and stayed',
+      'nectar_frame' => 'a brass tag from Sister Lacta\'s blessed station'
+    }.freeze
+
+    STORY_UNLOCKS = {
+      'pip' => 'Deliver Pip\'s signed note first.',
+      'cartographer' => 'Buy 5 of the Cartographer\'s sketches first.',
+      'alraune' => 'Meet Nerys, then defeat or satisfy the Verdant Dryad.',
+      'covar' => 'Hear 5 of Covar\'s conversations first.'
     }.freeze
 
     def grant_story_keepsake!(player, id)
@@ -547,7 +730,8 @@ module Engine
     # For delvers who finished before the shelf existed.
     def backfill_story_keepsakes!(player)
       STORY_KEEPSAKES.each_key do |id|
-        grant_story_keepsake!(player, id) if player.tracker("#{id}_story_done").positive?
+        done_key = id.to_s == 'nectar_frame' ? 'nectar_frame_done' : "#{id}_story_done"
+        grant_story_keepsake!(player, id) if player.tracker(done_key).positive?
       end
     end
 
@@ -566,7 +750,13 @@ module Engine
     end
 
     def claim_story!(player, id)
-      return Engine::SaintQuest.shop_closed_result(player, id) if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      shop_id = id.to_s == 'covar' ? 'covar' : id
+      return Engine::SaintQuest.shop_closed_result(player, shop_id) if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return claim_followup!(player, id) if followup_available?(player, id)
+
+      unless story_unlocked?(player, id)
+        return { ok: false, message: STORY_UNLOCKS[id.to_s] || 'That story is not open yet.' }
+      end
 
       spec = story_current(player, id)
       return { ok: false, message: 'That story is finished.' } unless spec
@@ -577,11 +767,42 @@ module Engine
       end
 
       advance_story!(player, id, spec)
-      { ok: true, message: "**#{spec[:name]}** — done, and witnessed. **+#{spec[:reward]} LP**." }
+      extra = story_finish_note(player, id)
+      { ok: true, message: "**#{spec[:name]}** — done, and witnessed. **+#{spec[:reward]} LP**.#{extra}" }
+    end
+
+    def claim_followup!(player, id)
+      spec = followup_current(player, id)
+      return { ok: false, message: 'That story is finished.' } unless spec
+      return { ok: false, message: 'That ending must be chosen, not claimed.' } if spec[:choice]
+      unless followup_complete?(player, id)
+        done, target = followup_progress(player, id)
+        return { ok: false, message: "**#{spec[:name]}** isn't finished yet — #{done}/#{target}." }
+      end
+
+      step = followup_step(player, id)
+      player.set_tracker!("#{id}_frame_step", step + 1)
+      nxt = followup(id)[step + 1]
+      player.set_tracker!("#{id}_frame_start", player.progress_value(nxt[:tracker].to_sym)) if nxt && nxt[:tracker]
+      player.gain_lp!(spec[:reward])
+      extra = ''
+      if followup_done?(player, id)
+        player.set_tracker!("#{id}_frame_done", 1)
+        player.bump_tracker!('npc_stories_finished')
+        grant_story_keepsake!(player, "#{id}_frame")
+        extra = "\n#{station_blessing_note(player)}"
+        extra += "\n_Kept, for the shelf: #{STORY_KEEPSAKES["#{id}_frame"]}._" if STORY_KEEPSAKES["#{id}_frame"]
+      end
+      player.check_progress!
+      { ok: true, message: "**#{spec[:name]}** — done, and witnessed. **+#{spec[:reward]} LP**#{extra}" }
     end
 
     def choose_ending!(player, id, ending_key)
-      return Engine::SaintQuest.shop_closed_result(player, id) if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      shop_id = id.to_s == 'covar' ? 'covar' : id
+      return Engine::SaintQuest.shop_closed_result(player, shop_id) if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      unless story_unlocked?(player, id)
+        return { ok: false, message: STORY_UNLOCKS[id.to_s] || 'That story is not open yet.' }
+      end
 
       spec = story_current(player, id)
       ending = ENDINGS.dig(id.to_s, ending_key.to_s)
@@ -590,7 +811,43 @@ module Engine
       player.set_tracker!("#{id}_ending", ending_key.to_s)
       advance_story!(player, id, spec)
       shelf = STORY_KEEPSAKES[id.to_s] ? "\n_Kept, for the shelf: #{STORY_KEEPSAKES[id.to_s]}._" : ''
-      { ok: true, message: "#{ending[:text]}\n\n**Story finished: #{RESIDENTS[id.to_s][:name]}.** **+#{spec[:reward]} LP**.#{shelf}" }
+      name = id.to_s == 'covar' ? 'Covar' : RESIDENTS[id.to_s][:name]
+      { ok: true, message: "#{ending[:text]}\n\n**Story finished: #{name}.** **+#{spec[:reward]} LP**.
+#{story_finish_note(player, id)}#{shelf}" }
+    end
+
+    def story_finish_note(player, id)
+      return '' unless story_done?(player, id)
+
+      case id.to_s
+      when 'pip'
+        player.tracker_hash['pip_ending'].to_s == 'scholar' ?
+          "\n_Wedges stay at the scholar price._" :
+          "\n_Queen-watching is free twice each floor._"
+      when 'cartographer'
+        player.tracker_hash['cartographer_ending'].to_s == 'map' ?
+          "\n_Each sketch now shows 4 rooms._" :
+          "\n_The next sketch survives one descent._"
+      when 'alraune'
+        player.tracker_hash['alraune_ending'].to_s == 'grove' ?
+          "\n_Plant lust lands softer on floors 16–20._" :
+          "\n_Nerys's prices climb more slowly on later cycles._"
+      when 'covar'
+        "\n_One living piece can be torn free for free, once._"
+      else
+        ''
+      end
+    end
+
+    def station_blessing_note(player)
+      case nectar_ending(player)
+      when 'worship'
+        '_The station keeps a smaller worship: less lust, more defiance back, and a longer, kinder Milked Dry._'
+      when 'plenty'
+        '_The station keeps a smaller plenty: more LP, more lust, and a harder Milked Dry._'
+      else
+        '_The station remembers the shrine._'
+      end
     end
 
     # --- Madame Vex: negotiation and refits ------------------------------
@@ -998,7 +1255,31 @@ module Engine
     # --- Pip: Queen-watching, wedges, reviews ----------------------------
 
     def spotting_price(player)
+      return 0 if free_watch_available?(player)
+
       player.tracker('traps_triggered') >= 25 ? 20 : 40
+    end
+
+    def free_watch_limit(player)
+      return 2 if player.tracker_hash['pip_ending'].to_s == 'frame'
+      return 1 if player.tracker('pip_note_delivered').positive?
+
+      0
+    end
+
+    def free_watch_used(player)
+      return 0 unless player.tracker_hash['pip_watch_stamp'].to_s == shrine_stamp(player)
+
+      player.tracker('pip_watch_used')
+    end
+
+    def free_watch_available?(player)
+      free_watch_used(player) < free_watch_limit(player)
+    end
+
+    def wedge_cost(player)
+      scholar = player.tracker('traps_triggered') >= 10 || player.tracker_hash['pip_ending'].to_s == 'scholar'
+      scholar ? SCHOLAR_WEDGE_COST : WEDGE_COST
     end
 
     def buy_spotting!(player)
@@ -1006,14 +1287,19 @@ module Engine
       return { ok: false, message: 'Pip is already Queen-watching for you — the next trap will be spotted.' } if player.tracker('pip_spotting').positive?
 
       price = player.lp_price(spotting_price(player))
-      unless player.spend_lp!(price, already_priced: true)
+      if price.positive? && !player.spend_lp!(price, already_priced: true)
         return { ok: false, message: "Queen-watching costs **#{price} LP** — you have #{player.lp}." }
       end
 
+      if price.zero?
+        player.set_tracker!('pip_watch_stamp', shrine_stamp(player))
+        player.set_tracker!('pip_watch_used', free_watch_used(player) + 1)
+      end
       player.set_tracker!('pip_spotting', 1)
+      fee = price.zero? ? '_Free, for this floor._' : "**(#{price} LP)**"
       { ok: true,
         message: "Pip walks the next stretch with her ear to the floor. \"There. Hear that? The land's " \
-                 "dreaming a mechanism.\" _The next trap you meet will be spotted in time._ **(#{price} LP)**" }
+                 "dreaming a mechanism.\" _The next trap you meet will be spotted in time._ #{fee}" }
     end
 
     def buy_wedge!(player)
@@ -1025,7 +1311,7 @@ module Engine
       if player.tracker('pip_wedges') >= MAX_WEDGES
         return { ok: false, message: "You already carry **#{MAX_WEDGES}** of Pip's wedges. Jam something first." }
       end
-      wedge_price = player.lp_price(WEDGE_COST)
+      wedge_price = player.lp_price(wedge_cost(player))
       return { ok: false, message: "A wedge costs **#{wedge_price} LP** — you have #{player.lp}." } unless player.spend_lp!(wedge_price, already_priced: true)
 
       player.bump_tracker!('pip_wedges')
@@ -1079,7 +1365,7 @@ module Engine
         message: 'You fold the note into the next sprung plate you find, exactly where a queen would ' \
                  'step. Three rooms later the plate is empty and there are petals on it that were not ' \
                  'there before. Pip, told this, goes very quiet and very pink. "+120 LP. Scholar\'s fee. ' \
-                 'Don\'t — don\'t make it a thing."' }
+                 'Queen-watching is free once a floor now. Don\'t — don\'t make it a thing."' }
     end
 
     def review_line(player)
@@ -1192,12 +1478,30 @@ module Engine
       20 + (3 * player.current_floor.to_i)
     end
 
+    def sketch_rooms(player)
+      player.tracker_hash['cartographer_ending'].to_s == 'map' ? 4 : 3
+    end
+
     def active_sketch(player)
       saved = player.tracker_hash['cartographer_sketch']
       return nil unless saved.is_a?(Hash) && saved['stamp'].to_s == shrine_stamp(player)
 
       queue = Array(saved['queue']).map(&:to_s)
       queue.empty? ? nil : queue
+    end
+
+    def carry_sketch_on_descent!(player)
+      return unless player.tracker_hash['cartographer_ending'].to_s == 'knock'
+
+      saved = player.tracker_hash['cartographer_sketch']
+      return unless saved.is_a?(Hash)
+      return if saved['carried']
+
+      queue = Array(saved['queue']).map(&:to_s)
+      return if queue.empty?
+
+      player.set_tracker!('cartographer_sketch',
+                          { 'stamp' => shrine_stamp(player), 'queue' => queue, 'carried' => true })
     end
 
     def buy_sketch!(player)
@@ -1208,14 +1512,16 @@ module Engine
         return { ok: false, message: "A sketch costs **#{price} LP** — you have #{player.lp}." }
       end
 
-      queue = Engine::Exploration.new(player).projected_pool_kinds(3)
+      rooms = sketch_rooms(player)
+      queue = Engine::Exploration.new(player).projected_pool_kinds(rooms)
       player.set_tracker!('cartographer_sketch', { 'stamp' => shrine_stamp(player), 'queue' => queue })
       player.bump_tracker!('sketches_bought')
       player.check_progress!
+      hold = player.tracker_hash['cartographer_ending'].to_s == 'knock' ? 'the next descent can keep it, once' : 'this floor, this cycle'
       { ok: true, queue: queue,
-        message: "He draws without looking at the page. \"Three rooms of lean,\" he says. " \
+        message: "He draws without looking at the page. \"#{rooms} rooms of lean,\" he says. " \
                  "#{queue.map { |k| SKETCH_LABELS[k] }.join(', then ')}. Exactly.\" " \
-                 "_(#{price} LP — the sketch holds for this floor, this cycle.)_" }
+                 "_(#{price} LP — the sketch holds for #{hold}.)_" }
     end
 
     def consume_sketch!(player)
@@ -1251,6 +1557,45 @@ module Engine
       else
         '_"First cycle," he says, without looking up. "The dreaming is shallow here. Walk. Deepen it. ' \
         'My sketches will thicken as you do."_'
+      end
+    end
+
+    def wrapped_floor(player)
+      ((player.current_floor.to_i - 1) % 35) + 1
+    end
+
+    def grove_plant_mult(player, monster_type)
+      return 1.0 unless player.tracker_hash['alraune_ending'].to_s == 'grove'
+      return 1.0 unless monster_type.to_s == 'plant'
+      return 1.0 unless (16..20).cover?(wrapped_floor(player))
+
+      0.75
+    end
+
+    def counter_price_mult(player)
+      return 1.0 unless player.tracker_hash['alraune_ending'].to_s == 'counter'
+
+      cycle = [player.current_cycle.to_i, 1].max
+      off = [0.06 * cycle, 0.30].min
+      1.0 - off
+    end
+
+    def covar_free_tear?(player)
+      player.tracker('covar_story_done').positive? && player.tracker('covar_free_tear_used').zero?
+    end
+
+    def station_rite(player)
+      return nil unless player.tracker('nectar_frame_done').positive?
+
+      case nectar_ending(player)
+      when 'worship'
+        { lp_bonus: 0, lust: 15, defiance: 10, floors: 3,
+          effects: { 'submission' => 1, 'submit_lp_bonus' => 1, 'lust_resist' => 1 },
+          note: 'The blessed station keeps a smaller worship: less lust, more defiance back, and Milked Dry holds for 3 floors.' }
+      when 'plenty'
+        { lp_bonus: 8, lust: 35, defiance: 0, floors: 2,
+          effects: { 'submission' => 2, 'submit_lp_bonus' => 4 },
+          note: 'The blessed station keeps a smaller plenty: more LP, more lust, and a harder Milked Dry.' }
       end
     end
 

@@ -283,21 +283,28 @@ module Commands
       end
       c.separator(divider: true, spacing: :small)
       price = Engine::Residents.spotting_price(player)
+      wedge_cost = Engine::Residents.wedge_cost(player)
       wedges = player.tracker('pip_wedges')
+      watch_label = price.zero? ? 'Queen-watching (free)' : "Queen-watching (#{price} LP)"
+      free_note = if Engine::Residents.free_watch_limit(player).positive?
+                    " Free watches left this floor: #{[Engine::Residents.free_watch_limit(player) - Engine::Residents.free_watch_used(player), 0].max}."
+                  else
+                    ''
+                  end
       c.text_display(
-        content: "**Her services** — **Queen-watching** (#{price} LP): Pip reads the floor's pattern and " \
+        content: "**Her services** — **Queen-watching** (#{price.zero? ? 'free' : "#{price} LP"}): Pip reads the floor's pattern and " \
                  'your next trap is spotted in time. **A scavenged wedge** ' \
-                 "(#{Engine::Residents::WEDGE_COST} LP, after 10 catches): jams your next sprung trap " \
-                 "harmless. _Wedges carried: #{wedges}_ · _Traps sprung on you: #{player.tracker('traps_triggered')}_"
+                 "(#{wedge_cost} LP, after 10 catches): jams your next sprung trap " \
+                 "harmless. _Wedges carried: #{wedges}_ · _Traps sprung on you: #{player.tracker('traps_triggered')}_#{free_note}"
       )
       c.row do |row|
-        row.button(label: "Queen-watching (#{price} LP)", style: :primary,
+        row.button(label: watch_label, style: :primary,
                    custom_id: "eros:resident:pip:spotting:#{owner}",
-                   disabled: player.tracker('pip_spotting').positive? || player.lp < price)
-        row.button(label: "Wedge (#{Engine::Residents::WEDGE_COST} LP)", style: :secondary,
+                   disabled: player.tracker('pip_spotting').positive? || (price.positive? && player.lp < price))
+        row.button(label: "Wedge (#{wedge_cost} LP)", style: :secondary,
                    custom_id: "eros:resident:pip:wedge:#{owner}",
                    disabled: player.tracker('traps_triggered') < 10 || wedges >= Engine::Residents::MAX_WEDGES ||
-                             player.lp < Engine::Residents::WEDGE_COST)
+                             player.lp < wedge_cost)
         if Engine::Residents.pip_beat_available?(player, 50) && !player.tracker('pip_note_delivered').positive?
           row.button(label: "Deliver Pip's note", style: :danger, custom_id: "eros:resident:pip:note:#{owner}")
         end
@@ -320,10 +327,12 @@ module Commands
       limit = Engine::Residents.shrine_visit_limit(player)
       used = Engine::Residents.shrine_visits_used(player)
       visits = limit > 1 ? "Twice per floor (#{used}/#{limit} used)." : 'Once per floor.'
+      station = Engine::Residents.station_rite(player)
       c.text_display(
         content: "**The shrine provides** — be milked by Sister Nectar herself: LP, defiance back, " \
                  "and **Milked Dry** for #{rite[:floors]} floors. #{visits} _Sessions kept by her: #{milkings}_" \
-                 "#{rite[:note] ? "\n_#{rite[:note]}_" : ''}"
+                 "#{rite[:note] ? "\n_#{rite[:note]}_" : ''}" \
+                 "#{station ? "\n_#{station[:note]}_" : ''}"
       )
       c.row do |row|
         row.button(label: 'Be milked at the shrine', style: :primary,
@@ -337,9 +346,17 @@ module Commands
       Engine::Legendaries.sync_to_db!
       Engine::Treasure.sync_to_db!
       c.separator(divider: true, spacing: :small)
+      counter_note = if player.tracker_hash['alraune_ending'].to_s == 'counter'
+                       ' The counter ending keeps her prices from climbing as fast on later cycles.'
+                     elsif player.tracker_hash['alraune_ending'].to_s == 'grove'
+                       ' The grove ending softens plant lust on floors 16–20.'
+                     else
+                       ''
+                     end
       c.text_display(
         content: '**Her counter** — spell books cast instead of wounding. Each Fight stacks a willingness to be satisfied. ' \
-                 'Vestments soften lust, ease a kneel, and pay a submit. Legendaries sit on their own tab, and only after the story that earned them.'
+                 'Vestments soften lust, ease a kneel, and pay a submit. Legendaries sit on their own tab, and only after the story that earned them.' \
+                 "#{counter_note}"
       )
       c.row do |row|
         { 'spells' => 'Spell books', 'vestments' => 'Vestments', 'legendaries' => 'Legendaries' }.each do |key, label|
@@ -448,11 +465,14 @@ module Commands
           'No sketch in hand.'
         end
       price = Engine::Residents.sketch_price(player)
+      rooms = Engine::Residents.sketch_rooms(player)
+      hold = player.tracker_hash['cartographer_ending'].to_s == 'knock' ?
+               'descending keeps the next sketch once' : 'descending voids it'
       c.text_display(
-        content: "**His dictation** — a sketch of the next 3 rooms the land is dreaming " \
+        content: "**His dictation** — a sketch of the next #{rooms} rooms the land is dreaming " \
                  "(**#{price} LP** at this depth). What he draws is the room you get; only a boss floor, " \
                  "a bottled sanctuary, or the tower's own guaranteed stairs override it without " \
-                 "consuming it, and descending voids it. _#{sketch_line}_"
+                 "consuming it, and #{hold}. _#{sketch_line}_"
       )
       c.row do |row|
         row.button(label: "Buy a sketch (#{price} LP)", style: :primary,
@@ -461,19 +481,43 @@ module Commands
     end
 
     def story_block(c, player, id, owner)
-      return unless Engine::Residents.chain(id)
+      return unless Engine::Residents.chain(id) || Engine::Residents.followup(id)
 
       c.separator(divider: true, spacing: :small)
+      if Engine::Residents.followup_available?(player, id)
+        spec = Engine::Residents.followup_current(player, id)
+        done, target = Engine::Residents.followup_progress(player, id)
+        progress = spec[:action] || spec[:choice] ? '' : " — **#{done}/#{target}**"
+        c.text_display(content: "**#{spec[:name]}**#{progress}\n#{spec[:text]}")
+        ready = Engine::Residents.followup_complete?(player, id)
+        c.row do |row|
+          row.button(label: spec[:action] ? 'Do it' : 'Claim', style: :primary,
+                     custom_id: "eros:resident:claim:#{id}:#{owner}", disabled: !ready)
+        end
+        return
+      end
+
+      if Engine::Residents.chain(id) && !Engine::Residents.story_unlocked?(player, id)
+        hint = Engine::Residents::STORY_UNLOCKS[id.to_s]
+        c.text_display(content: "_A later story is still closed. #{hint}_") if hint
+        return
+      end
+
       if Engine::Residents.story_done?(player, id)
         ending = Engine::Residents::ENDINGS.dig(id.to_s, player.tracker_hash["#{id}_ending"].to_s)
-        c.text_display(content: "**Story finished.**#{ending ? " _You chose: #{ending[:label]}._" : ''}")
+        finished = Engine::Residents.followup(id) && Engine::Residents.followup_done?(player, id)
+        extra = finished ? ' _Lacta\'s station keeps the same blessing._' : ''
+        c.text_display(content: "**Story finished.**#{ending ? " _You chose: #{ending[:label]}._" : ''}#{extra}")
         return
       end
 
       spec = Engine::Residents.story_current(player, id)
+      return unless spec
+
       done, target = Engine::Residents.story_progress(player, id)
       progress = spec[:action] || spec[:choice] ? '' : " — **#{done}/#{target}**"
-      c.text_display(content: "**Her story: #{spec[:name]}**#{progress}\n#{spec[:text]}")
+      who = %w[cartographer covar].include?(id.to_s) ? 'His' : 'Her'
+      c.text_display(content: "**#{who} story: #{spec[:name]}**#{progress}\n#{spec[:text]}")
       if spec[:choice]
         c.row do |row|
           Engine::Residents::ENDINGS[id.to_s].each do |key, ending|
@@ -673,7 +717,12 @@ module Commands
       id = event.custom_id[/\Aeros:resident:claim:([a-z_]+):\d+\z/, 1]
       result = Engine::Residents.claim_story!(player, id)
       player.refresh
-      Commands::Residents.show(event, id, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+      notice = "#{result[:ok] ? '✅' : '❌'} #{result[:message]}"
+      if id.to_s == 'covar'
+        Commands::CursedShop.show(event, player, notice: notice)
+      else
+        Commands::Residents.show(event, id, notice: notice)
+      end
     end
 
     button(custom_id: /^eros:resident:ending:[a-z_]+:[a-z_]+:\d+$/) do |event|
