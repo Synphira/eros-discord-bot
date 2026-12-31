@@ -95,7 +95,7 @@ works for phones that auto-capitalise).
 | `/create` · `/start` | `e,create` · `e,start` | Create a delver: body type, submission stance, name |
 | `/status` | `e,status` | Sheet, Threat, Burdens, **Bonuses**, Conditions |
 | `/explore` | `e,explore` | Next room |
-| `/rest` | `e,rest` | Clear lust + full Defiance; 5-minute cooldown |
+| `/rest` | `e,rest` | Clear lust + full Defiance; then 5 explored rooms |
 | `/fight` · `/flee` · `/submit` | `e,fight` · `e,flee` · `e,submit` | Combat (also buttons) |
 | `/levelup` | `e,levelup [stat\|level]` | Spend LP on STR / AGI / RES or a level |
 | `/curses` | `e,curses` | Syn’s curse ledger |

@@ -69,16 +69,34 @@ module Engine
            { 'max_hp' => 10, 'resistance' => 2, 'intimidate_chance' => 0.1, 'appearance' => 2 }),
       item("Knight's Helm", 'armor', 'head', 70, 3,
            'A polished helm with the visor permanently raised. The tower prefers to see your face.',
-           { 'resistance' => 2, 'max_hp' => 5, 'appearance' => 1 }),
+           { 'resistance' => 2, 'max_hp' => 8, 'lust_resist' => 1, 'appearance' => 1 }),
       item("Knight's Cuirass", 'armor', 'chest', 95, 3,
            'Bright plate fitted close and polished to a mirror shine. It reflects whoever is looking.',
-           { 'resistance' => 4, 'max_hp' => 8, 'appearance' => 1 }),
+           { 'resistance' => 5, 'max_hp' => 12, 'appearance' => 1 }),
       item("Knight's Greaves", 'armor', 'legs', 65, 3,
            'Articulated steel for the legs, engraved with a vow nobody remembers taking.',
-           { 'resistance' => 3, 'appearance' => 1 }),
+           { 'resistance' => 3, 'max_hp' => 5, 'appearance' => 1 }),
       item("Knight's Sabatons", 'armor', 'feet', 55, 2,
            'Steel shoes that ring on the tower stone like small bells announcing you.',
-           { 'resistance' => 2, 'appearance' => 1 }),
+           { 'resistance' => 2, 'agility' => 1, 'appearance' => 1 }),
+      item('Beastward Charm', 'accessory', 'accessory', 55, 2,
+           'A tooth on a cord. Beasts hit your lust less hard.', { 'beast_lust_mult' => 0.8 }),
+      item('Demonward Charm', 'accessory', 'accessory', 55, 2,
+           'A cold bead. Demons hit your lust less hard.', { 'demon_lust_mult' => 0.8 }),
+      item('Slimeward Charm', 'accessory', 'accessory', 55, 2,
+           'A sealed vial. Slimes hit your lust less hard.', { 'slime_lust_mult' => 0.8 }),
+      item('Graveward Charm', 'accessory', 'accessory', 55, 2,
+           'A grave nail. The dead hit your lust less hard.', { 'undead_lust_mult' => 0.8 }),
+      item('Rootward Charm', 'accessory', 'accessory', 55, 2,
+           'A dry seed. Plants hit your lust less hard.', { 'plant_lust_mult' => 0.8 }),
+      item('Mimicward Charm', 'accessory', 'accessory', 55, 2,
+           'A false key. Mimics hit your lust less hard.', { 'mimic_lust_mult' => 0.8 }),
+      item('Clownward Charm', 'accessory', 'accessory', 55, 2,
+           'A dull bell. Clowns hit your lust less hard.', { 'clown_lust_mult' => 0.8 }),
+      item('Faeward Charm', 'accessory', 'accessory', 70, 3,
+           'A bent pin. Fae hit your lust less hard.', { 'fae_lust_mult' => 0.8 }),
+      item('Deepward Charm', 'accessory', 'accessory', 70, 3,
+           'A shut eye. Eldritch things hit your lust less hard.', { 'eldritch_lust_mult' => 0.8 }),
 
       # Accessories
       item('Lust Ward Amulet', 'accessory', 'accessory', 30, 2,
@@ -106,6 +124,8 @@ module Engine
       { name: 'Bottled Ceremony', type: 'special', slot: 'consumable', cost: 60, rarity: 3,
         description: 'Carry it (up to 3): your next monster starts charmed by the tea — far easier ' \
                      'to satisfy. Berry also bottles what delvers decant at tea ceremonies.' },
+      { name: 'Defiance Potion', type: 'special', slot: 'consumable', cost: 35, rarity: 2,
+        description: 'Carry it (up to 3). In a fight, drink one to restore 30% of your max defiance. Once per fight.' },
       { name: 'Potion of Purity', type: 'special', slot: 'consumable', cost: 500, rarity: 3,
         description: 'Drink on the spot: washes away all of your corruption.' },
       { name: 'Potion of Depravity', type: 'special', slot: 'consumable', cost: 10, rarity: 3,
@@ -168,7 +188,7 @@ module Engine
       ['Breast Shrinking Tonic', 'Cock Shrinking Tonic', 'Butt Shrinking Tonic'],
       ['Male Becoming Draught', 'FtM Becoming Draught', 'Female Becoming Draught', 'MtF Becoming Draught',
        'Hermaphrodite Becoming Draught'],
-      ['Bottled Sanctuary', 'Bottled Ceremony']
+      ['Bottled Sanctuary', 'Bottled Ceremony', 'Defiance Potion']
     ].freeze
 
     POTION_PAGE_LABELS = ['Draughts & Elixirs', 'Growth Tonics', 'Shrinking Tonics', 'Becoming Draughts',
@@ -321,6 +341,15 @@ module Engine
           player.spend_lp!(cost, already_priced: true)
           player.update(sanctuary: true)
           return { ok: true, message: 'You drink from the bottled sanctuary. Your next exploration will be safe!' }
+        when 'Defiance Potion'
+          held = player.tracker('defiance_potion')
+          if held >= 3
+            return { ok: false, error: :full, message: 'You already carry 3 Defiance Potions.' }
+          end
+
+          player.spend_lp!(cost, already_priced: true)
+          player.bump_tracker!('defiance_potion')
+          return { ok: true, message: "Berry wraps a **Defiance Potion** for the climb. Carried **#{held + 1}/3**. Drink one in a fight to restore 30% of your max defiance." }
         when 'Bottled Ceremony'
           held = player.tracker('bottled_ceremony')
           if held >= 3

@@ -340,6 +340,11 @@ module ErosUI
       row.button(label: 'Fight', style: :danger, custom_id: "eros:fight:#{stamp}:#{owner_id}")
       row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{stamp}:#{owner_id}")
       row.button(label: 'Submit', style: :primary, custom_id: "eros:submit:#{stamp}:#{owner_id}")
+      player = Player[owner_id]
+      if player && player.tracker('defiance_potion').positive?
+        row.button(label: "Potion (#{player.tracker('defiance_potion')})", style: :success,
+                   custom_id: "eros:potion:#{stamp}:#{owner_id}")
+      end
     end
   end
 
@@ -639,8 +644,10 @@ module ErosUI
                "**AGI** #{player.effective_agility} _(#{player.agility})_ · " \
                "**RES** #{player.effective_resistance} _(#{player.resistance})_"
     )
-    ready = Commands::Rest.ready_at(player)
-    container.text_display(content: ready > Time.now.to_i ? "-# Rest ready <t:#{ready}:R>." : '-# Rest is ready.')
+    left = Commands::Rest.rooms_left(player)
+    potions = player.tracker('defiance_potion')
+    container.text_display(content: left.positive? ? "-# Rest ready after #{left} more room#{left == 1 ? '' : 's'}." : '-# Rest is ready.')
+    container.text_display(content: "-# Defiance Potions carried: **#{potions}/3**.") if potions.positive?
     if (form = Engine::TransformationSystem.active(player))
       key = player.active_transformation_key
       weak = Engine::TransformationSystem.weakness_for(key)

@@ -69,6 +69,9 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Mini-bosses by kind: **Titania & Oberon** (Fae; fight or submit to either — Titania is hard to satisfy and has less HP, Oberon is easy to satisfy and has a lot of HP), **Nyarlathotep** (Eldritch), **Fenrir** (Beast), **Broodswarm** (Mimic; ten hits, nearly impossible to satisfy), **Loki** (Clown; 1 HP, one submit, 80% dodge), **Lilith** (Demon), **Charon** (Undead; cannot be satisfied), **Gaia** (Plant), and the **Slime King** (heals each turn).
 - After **3** tower clears, beating Eros again lets her offer a climb against her sins given form. Accept, and the next climb's floor bosses are **Pride** on floor 5, **Gluttony** on 10, **Sloth** on 15, **Envy** on 20, **Greed** on 25, **Wrath** on 30, and **Lust** on 35. Those fights are harder than the usual bosses.
 - Beating Lust finishes the climb. Eros praises you, Berry sells the legendary **Crown of the Seven Sins**, and the seven sins can appear as roaming bosses near the floors where you fought them. The roaming fights are weaker than the throne fights.
+- Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.
+- Knight plate hits harder, and the full Knight set now also softens lust. Berry sells a ward charm for each monster type.
+- Rest no longer waits on a timer. After you rest, explore 5 rooms before you can rest again.
 ## 1.20 — 2026-12-28
 
 ### Added

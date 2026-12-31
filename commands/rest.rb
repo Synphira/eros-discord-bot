@@ -5,12 +5,19 @@ module Commands
     extend Discordrb::EventContainer
     extend Discordrb::Commands::CommandContainer
 
-    COOLDOWN = 300
+    ROOM_COOLDOWN = 5
 
     module_function
 
+    def rooms_left(player)
+      return 0 if player.tracker('last_rest_at').zero?
+      return 0 if player.tracker('rooms_since_rest') >= ROOM_COOLDOWN
+
+      ROOM_COOLDOWN - player.tracker('rooms_since_rest')
+    end
+
     def ready_at(player)
-      player.tracker('last_rest_at') + COOLDOWN
+      rooms_left(player).zero? ? 0 : Time.now.to_i + 1
     end
 
     def run(event)
@@ -31,9 +38,10 @@ module Commands
       end
 
       now = Time.now.to_i
-      if now < ready_at(player) && !Engine::Dev.debug?(player)
+      left = rooms_left(player)
+      if left.positive? && !Engine::Dev.debug?(player)
         ErosUI.reply_v2(event, ephemeral: true) do |c|
-          c.text_display(content: "You're too restless to sleep yet. You can rest again <t:#{ready_at(player)}:R>.")
+          c.text_display(content: "You're too restless to sleep yet. Explore **#{left}** more room#{left == 1 ? '' : 's'} before you can rest again.")
         end
         return
       end
@@ -44,6 +52,7 @@ module Commands
       restored = defined?(Engine::Burdens) ? Engine::Burdens.rest_restore(player, missing) : missing
       player.update(lust: 0, defiance: player.defiance + restored)
       player.set_tracker!('last_rest_at', now)
+      player.set_tracker!('rooms_since_rest', 0)
       player.bump_tracker!('run_rests')
       Engine::TowerLife.note_rest!(player) if defined?(Engine::TowerLife)
       threat = Engine::ThreatCalculator.calculate(player)
@@ -54,7 +63,7 @@ module Commands
                    "**−#{old_lust - player.lust} Lust** (now `#{player.lust}`) · " \
                    "**+#{player.defiance - old_def} Defiance** (now `#{player.defiance}/#{player.max_defiance}`)\n" \
                    "Threat **#{ErosUI.threat_label(threat.category)}** #{ErosUI.threat_bar(threat.percent)}\n" \
-                   "-# You can rest again <t:#{ready_at(player)}:R>."
+                   '-# Rest again after 5 explored rooms.'
         )
       end
     end
@@ -67,7 +76,7 @@ module Commands
 
     application_command(:rest) { |event| Commands::Rest.run(event) }
 
-    command(:rest, description: 'Rest: clear all lust and fully restore defiance (5-minute cooldown)') do |event|
+    command(:rest, description: 'Rest: clear all lust and fully restore defiance (5 explored rooms)') do |event|
       Commands::Rest.run(event)
       nil
     end

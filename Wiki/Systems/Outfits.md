@@ -142,7 +142,7 @@ Wear every piece of a named set for an extra passive (also listed on [Equipment]
 | **Tower Maid** | *In Service* | Maid's Lace Cap, Satin Maid Dress, Service Heels | +2 LP per fight ended, +1 LP per floor |
 | **Fallen Nun** | *Broken Vows* | Fallen Nun's Veil, Penitent Habit, Confession Garter | satisfy +6%, +2 LP on submit |
 | **Velvet Bunny** | *Warren Ways* | Velvet Bunny Ears, Velvet Bunny Suit, Fishnet Tights | AGI +1, dodge +3% |
-| **Knight of the Tower** | *Oathbound Plate* | Knight's Helm, Knight's Cuirass, Knight's Greaves, Knight's Sabatons | max hp 15, RES +1 |
+| **Knight of the Tower** | *Oathbound Plate* | Knight's Helm, Knight's Cuirass, Knight's Greaves, Knight's Sabatons | max hp 20, RES +2, lust taken ×0.92 |
 | **Holy Orders** | *Unbroken Vows* | Exorcist's Censer, Sacred Rosary, Chaste Plate | lust taken ×0.92, satisfy +3% |
 | **All Hallows' Masque** | *Night of Masks* | Masquerade Domino, Pumpkin-Cut Bodice, Cobweb Stockings | Appearance +6, +2 LP on submit, satisfy +4% |
 | **Field Sample** | *Catalogue Bait* | Askew Field Goggles, Trapwright's Open Harness, Seatless Tool Chaps, Catalogue Crotch Window | Appearance +5, lust taken ×1.05, +2 LP on submit, trap avoidance -5% |

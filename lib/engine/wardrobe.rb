@@ -38,8 +38,8 @@ module Engine
       'knight_of_the_tower' => {
         name: 'Knight of the Tower', bonus_name: 'Oathbound Plate',
         pieces: ["Knight's Helm", "Knight's Cuirass", "Knight's Greaves", "Knight's Sabatons"],
-        effects: { 'max_hp' => 15, 'resistance' => 1 },
-        blurb: 'A full harness of tower plate, vow and all: you simply endure more.'
+        effects: { 'max_hp' => 20, 'resistance' => 2, 'lust_mult' => 0.92 },
+        blurb: 'A full harness of tower plate, vow and all: you endure more, and lust lands softer.'
       },
       'holy_orders' => {
         name: 'Holy Orders', bonus_name: 'Unbroken Vows',
