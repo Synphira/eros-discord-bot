@@ -49,7 +49,7 @@ module Commands
         found = legendaries.count { |entry| entry[:obtained] }
         c.section do |section|
           section.text_display(
-            content: "**Legendary Catalogue** — every legendary piece the tower has made, and the ones " \
+            content: "**Legendary Catalogue** — every legendary piece still open to you, and the ones " \
                      "still waiting to be named.\n" \
                      "-# Obtained: **#{found}/#{legendaries.size}**"
           )
@@ -158,7 +158,8 @@ module Commands
         c.text_display(content: "## 📖 Legendary Catalogue — #{found}/#{catalog.size} obtained")
         c.text_display(
           content: 'Legendary pieces stay on this list after you obtain them. New legendaries join the ' \
-                   'catalogue when the tower adds them.'
+                   'catalogue when the tower adds them. Covar\'s Seam Ripper and Listener\'s Mantle are a ' \
+                   'choice: the one your dress ending closed is left off this list.'
         )
         lines = catalog.map do |entry|
           if entry[:obtained]
