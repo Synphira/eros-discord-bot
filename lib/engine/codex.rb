@@ -115,11 +115,12 @@ module Engine
       },
       'Drowned Saint' => {
         title: 'The Drowned Saint — The Other Eldritch', emoji: '🐙',
-        text: 'There are exactly two eldritch things in the temple: the goddess at the top, and this. ' \
-              'What she was before the reliquary — a god of some drowned place, a piece of Eros shed ' \
-              'and kept, a saint who drowned praying — the clergy either never knew or agreed never ' \
-              'to write down. She is kept below, in dark water, and worshipped carefully. The family ' \
-              'resemblance to the throne is obvious to anyone who survives both. Nobody who survives ' \
+        text: 'There are two eldritch things the temple actually keeps: the goddess at the top, and this. ' \
+              'Lesser wrong-angled pests start wandering the halls only after a delver has climbed the tower ' \
+              'many times; they are not what she is. What she was before the reliquary — a god of some drowned ' \
+              'place, a piece of Eros shed and kept, a saint who drowned praying — the clergy either never knew ' \
+              'or agreed never to write down. She is kept below, in dark water, and worshipped carefully. The ' \
+              'family resemblance to the throne is obvious to anyone who survives both. Nobody who survives ' \
               'both talks about it the same way again.'
       },
       'Mirror Queen' => {

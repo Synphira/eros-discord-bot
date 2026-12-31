@@ -25,6 +25,10 @@ module Commands
     def show(event, page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
 
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player, notice)
+      end
+
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
           c.text_display(
@@ -70,7 +74,7 @@ module Commands
                    "**Your LP:** #{player.lp}\n" \
                    "_**Remove** (#{Player::CURSE_REMOVE_COST} LP) pays Syn to destroy one for good. " \
                    "**Suppress** (#{Player::CURSE_SUPPRESS_COST} LP) pays her to smother one until your " \
-                   "next defeat. **Unsuppress** (#{Player::CURSE_SUPPRESS_COST} LP) pays the same to wake " \
+                   "next defeat. **Unsuppress** (#{Player::CURSE_UNSUPPRESS_COST} LP) pays to wake " \
                    'a smothered blessing now. She accepts the Lust Points. She does not accept your taste._'
         )
 
@@ -126,7 +130,7 @@ module Commands
               custom_id: "eros:curses:wake:#{event.user.id}"
             )
           end
-          row.button(label: '🖤 Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
+          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
 
@@ -134,6 +138,23 @@ module Commands
         c.text_display(
           content: '-# Curse numbers stay the same on every page · or use `e,removecurse N` / `e,suppresscurse N`'
         )
+      end
+    end
+
+    def show_sealed(event, player, notice = nil)
+      names = (player.active_curses + player.suppressed_curses).map(&:name)
+      list = names.empty? ? '_No blessings on you. The lock is still the lock._' : names.map { |name| "• **#{name}**" }.join("\n")
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "## 🖤 The Ledger Is Shut — #{player.display_name}")
+        c.text_display(content: notice) if notice
+        c.text_display(
+          content: '_Berry has the book. Syn does not. Nothing on this page can be smothered, stripped, or paid back to sleep._'
+        )
+        c.text_display(content: list)
+        c.row do |row|
+          row.button(label: 'Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
+          row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
+        end
       end
     end
 
@@ -150,7 +171,7 @@ module Commands
         c.row do |row|
           row.button(label: "Unsuppress (#{suppressed.size})", style: :primary,
                      custom_id: "eros:curses:wake:#{event.user.id}")
-          row.button(label: '🖤 Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
+          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
       end
@@ -160,6 +181,10 @@ module Commands
     # and the only action is to wake one for the suppression fee.
     def show_wake(event, page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
+
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player, notice)
+      end
 
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
@@ -177,7 +202,7 @@ module Commands
       pages = [(suppressed.size.to_f / PAGE_SIZE).ceil, 1].max
       page = page.to_i.clamp(0, pages - 1)
       slice = suppressed.slice(page * PAGE_SIZE, PAGE_SIZE) || []
-      cost = Player::CURSE_SUPPRESS_COST
+      cost = Player::CURSE_UNSUPPRESS_COST
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## 🖤 Syn's Curse Ledger — #{player.display_name}")
@@ -214,12 +239,12 @@ module Commands
 
         c.row do |row|
           row.button(label: '◀ Ledger', style: :secondary, custom_id: "eros:curses:page:0:#{event.user.id}")
-          row.button(label: '🖤 Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
+          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
 
         c.separator(divider: false, spacing: :small)
-        c.text_display(content: "-# Only smothered blessings · **Unsuppress** costs #{cost} LP, the same as suppression")
+        c.text_display(content: "-# Only smothered blessings · **Unsuppress** costs #{cost} LP")
       end
     end
 
@@ -228,6 +253,10 @@ module Commands
     # the numbering shifts.
     def apply(event, action, curse_id, page: 0)
       player = ErosHelpers.require_player(event) or return
+
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player)
+      end
 
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
@@ -263,6 +292,10 @@ module Commands
     def apply_all(event, page: 0)
       player = ErosHelpers.require_player(event) or return
 
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player)
+      end
+
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
           c.text_display(content: '_Syn\'s voice, flat: "Not mid-fight, pet."_')
@@ -277,6 +310,8 @@ module Commands
     def syn_result_notice(result, action)
       unless result[:ok]
         case result[:error]
+        when :syn_gone
+          return result[:message]
         when :insufficient_lp
           return "_🖤 **Syn:** \"No.\" She closes the ledger. \"Your Lust Points are the only reason " \
                  "I agree to this vandalism, pet. #{result[:message]}\"_"
@@ -300,12 +335,14 @@ module Commands
           "\"Vandal.\" Syn watches **#{curse.name}** leave your skin. \"Gone. Permanently. Your " \
           'Lust Points bought the deed, pet. They did not buy my forgiveness."'
         end
-      "_🖤 **Syn:** #{line} _(#{cost} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
+      "_🖤 **Syn:** #{line} (#{cost} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
     end
 
     def syn_wake_notice(result)
       unless result[:ok]
         case result[:error]
+        when :syn_gone
+          return result[:message]
         when :insufficient_lp
           return "_🖤 **Syn:** \"No.\" She keeps the ink where it is. \"Waking a blessing costs the same " \
                  "as smothering it, pet. #{result[:message]}\"_"
@@ -319,7 +356,7 @@ module Commands
 
       curse = result[:curse]
       lp_left = result[:message][/LP left: (\d+)/, 1]
-      cost = Player::CURSE_SUPPRESS_COST
+      cost = Player::CURSE_UNSUPPRESS_COST
       "_🖤 **Syn:** She peels the ink back with something like relief. **#{curse.name}** stirs awake on " \
         "your skin. \"There. As it should be.\" She still holds out her hand. " \
         "**#{cost} LP#{lp_left ? " · LP left: #{lp_left}" : ''}**_"
@@ -327,6 +364,7 @@ module Commands
 
     def syn_bulk_notice(result)
       unless result[:ok]
+        return result[:message] if result[:error] == :syn_gone
         if result[:error] == :insufficient_lp
           return "_🖤 **Syn:** \"No.\" She closes the ledger. \"Your Lust Points are the only reason " \
                  "I agree to this vandalism, pet. #{result[:message]}\"_"
@@ -338,7 +376,7 @@ module Commands
       lp_left = result[:message][/LP left: (\d+)/, 1]
       "_🖤 **Syn:** \"Monster.\" She works over your skin until the whole gallery is stripped. \"I " \
         "did that for your Lust Points, pet. Do not expect me to call it anything but vandalism.\" " \
-        "_(**#{result[:count]} blessings** destroyed · #{result[:cost]} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
+        "(**#{result[:count]} blessings** destroyed · #{result[:cost]} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
     end
 
     def run(event)

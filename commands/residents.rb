@@ -20,10 +20,15 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: '## The Residents')
         c.text_display(content: notice) if notice
+        Commands::LoreLife.attach(c, player, 'residents', event.user.id) unless defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
         c.text_display(
-          content: '_Not every soul is hunting you. Some settled, took a trade, and keep hours — Vex, Pip, ' \
-                   'Nectar, Fang. Berry points them out the way she points out her counters: proudly, with ' \
-                   'opinions, and a *good girl* if you treat them right._'
+          content: if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+                     Engine::SaintQuest.shop_closed_line
+                   else
+                     '_Not every soul is hunting you. Some settled, took a trade, and keep hours — Vex, Pip, ' \
+                     'Nectar, Fang, and Nerys. Berry points them out the way she points out her counters: proudly, with ' \
+                     'opinions, and a *good girl* if you treat them right._'
+                   end
         )
         Engine::Residents::RESIDENTS.each do |id, spec|
           exiled = id.to_s == 'vex' && Engine::Residents.vex_exiled?(player)
@@ -48,7 +53,7 @@ module Commands
       end
     end
 
-    def show(event, id, notice: nil, rack_page: 0)
+    def show(event, id, notice: nil, rack_page: 0, tab: 'spells')
       player = ErosHelpers.require_player(event) or return
       spec = Engine::Residents.resident(id)
       return hub(event, notice: 'That resident has wandered off.') unless spec
@@ -76,51 +81,83 @@ module Commands
         return
       end
 
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+        vex_talk = id.to_s == 'vex' && Engine::SaintQuest.errands_open?(player)
+        return refusal_visit(event, player, id, spec, notice: notice) unless vex_talk
+      end
+
       Engine::Residents.mark_met!(player, id)
       owner = event.user.id
+      shut = defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## #{spec[:name]} — #{spec[:title]}")
         c.text_display(content: notice) if notice
-        c.text_display(content: Engine::Residents.resident_intro(id, player))
-        case Engine::ThreatCalculator.calculate(player).category
-        when :high
-          c.text_display(
-            content: '_The greeting dies on its way out. What you are wearing has already introduced ' \
-                     'you — thoroughly, and at volume._'
-          )
-        when :medium
-          c.text_display(
-            content: '_You are looked over once, with professional interest. The outfit registers. ' \
-                     'So does its intent._'
-          )
-        end
-        if id.to_s == 'vex' && Engine::Residents.vex_restored?(player)
-          c.text_display(
-            content: '_The new room is rundown and entirely hers: a kettle, a worktable, a sign in her own ' \
-                     'hand. The Original is gone from her — worn now, gloriously, by her landlord — and she ' \
-                     'has opinions about the arrangement that she delivers like weather. Her fees have ' \
-                     'doubled. Rent, she says. Kettle. Standards._'
-          )
+        Commands::LoreLife.attach(c, player, id, event.user.id) unless shut
+        c.text_display(content: shut ? Engine::SaintQuest.refusal(player, id) : Engine::Residents.resident_intro(id, player))
+        unless shut
+          case Engine::ThreatCalculator.calculate(player).category
+          when :high
+            c.text_display(
+              content: '_The greeting dies on its way out. What you are wearing has already introduced ' \
+                       'you — thoroughly, and at volume._'
+            )
+          when :medium
+            c.text_display(
+              content: '_You are looked over once, with professional interest. The outfit registers. ' \
+                       'So does its intent._'
+            )
+          end
+          if id.to_s == 'vex' && Engine::Residents.vex_restored?(player)
+            c.text_display(
+              content: '_The new room is rundown and entirely hers: a kettle, a worktable, a sign in her own ' \
+                       'hand. The Original is gone from her — worn now, gloriously, by her landlord — and she ' \
+                       'has opinions about the arrangement that she delivers like weather. Her fees have ' \
+                       'doubled. Rent, she says. Kettle. Standards._'
+            )
+          end
         end
 
         c.row do |row|
           row.button(label: '💬 Talk', style: :primary, custom_id: "eros:talk:#{id}:#{owner}")
         end
-
-        case id.to_s
-        when 'vex'
-          vex_services(c, player, owner, rack_page: rack_page)
-          vex_outfit_counter(c, player, owner, page: rack_page)
-        when 'pip' then pip_services(c, player, owner)
-        when 'nectar' then nectar_services(c, player, owner)
-        when 'cartographer' then cartographer_services(c, player, owner)
+        if shut && Engine::SaintQuest.thread_ready?(player) && id.to_s == 'vex'
+          c.row do |row|
+            row.button(label: 'Ask for the thread', style: :danger,
+                       custom_id: "eros:saint:thread:#{owner}")
+          end
         end
 
-        story_block(c, player, id, owner)
+        unless shut
+          case id.to_s
+          when 'vex'
+            vex_services(c, player, owner, rack_page: rack_page)
+            vex_outfit_counter(c, player, owner, page: rack_page)
+          when 'pip' then pip_services(c, player, owner)
+          when 'nectar' then nectar_services(c, player, owner)
+          when 'cartographer' then cartographer_services(c, player, owner)
+          when 'alraune' then alraune_counter(c, player, owner, tab: tab)
+          end
+
+          story_block(c, player, id, owner)
+        end
 
         c.row do |row|
           row.button(label: 'Residents', style: :primary, custom_id: "eros:residents:view:#{owner}")
+          row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+        end
+      end
+    end
+
+    def refusal_visit(event, player, id, spec, notice: nil)
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "## #{spec[:name]} — #{spec[:title]}")
+        c.text_display(content: notice) if notice
+        c.text_display(content: Engine::SaintQuest.refusal(player, id))
+        c.row do |row|
+          row.button(label: '💬 Talk', style: :primary, custom_id: "eros:talk:#{id}:#{owner}")
+          row.button(label: 'Residents', style: :secondary, custom_id: "eros:residents:view:#{owner}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
         end
       end
@@ -182,6 +219,7 @@ module Commands
     def vex_outfit_counter(c, player, owner, page: 0)
       c.separator(divider: true, spacing: :small)
       Engine::Residents.sync_vex_outfits!
+      expanded = Engine::Residents.vex_expanded_rack?(player)
       restored = Engine::Residents.vex_restored?(player)
       stock = Engine::Residents.vex_outfit_stock(player)
       entries = stock.filter_map do |spec|
@@ -198,7 +236,7 @@ module Commands
           else ''
           end
         { spec: spec, record: record, owned: owned, price: price,
-          line: "**#{spec[:name]}** (#{price_label})#{tag} — _#{spec[:description]}_\n-# #{mods}" }
+          line: "**#{spec[:name]}** (#{price_label})#{tag} — _#{Engine::ItemRarity.label(record)}_\n_#{spec[:description]}_\n-# #{mods}" }
       end
       pages = [(entries.size.to_f / RACK_PAGE_SIZE).ceil, 1].max
       page = page.to_i.clamp(0, pages - 1)
@@ -206,7 +244,7 @@ module Commands
       intro = '**Her rack** — clothes, not living gear: cut by her own hand to be *read* in. Every ' \
               'piece raises your **Appearance** (and so your threat), makes monsters easier to ' \
               'satisfy, and pays better when you submit. The tower rewards being looked at.' \
-              "#{restored ? ' _The new room has a proper rack — the stock has doubled. Rent has its privileges._' : ''}"
+              "#{expanded ? (restored ? ' _The new room has a proper rack — the stock has doubled. Rent has its privileges._' : ' _The story is finished, and the fuller rack is open._') : ''}"
       parts = [intro]
       parts << "-# Rack **#{page + 1}/#{pages}**" if pages > 1
       parts << slice.map { |e| e[:line] }.join("\n\n") if slice.any?
@@ -247,21 +285,28 @@ module Commands
       end
       c.separator(divider: true, spacing: :small)
       price = Engine::Residents.spotting_price(player)
+      wedge_cost = Engine::Residents.wedge_cost(player)
       wedges = player.tracker('pip_wedges')
+      watch_label = price.zero? ? 'Queen-watching (free)' : "Queen-watching (#{price} LP)"
+      free_note = if Engine::Residents.free_watch_limit(player).positive?
+                    " Free watches left this floor: #{[Engine::Residents.free_watch_limit(player) - Engine::Residents.free_watch_used(player), 0].max}."
+                  else
+                    ''
+                  end
       c.text_display(
-        content: "**Her services** — **Queen-watching** (#{price} LP): Pip reads the floor's pattern and " \
+        content: "**Her services** — **Queen-watching** (#{price.zero? ? 'free' : "#{price} LP"}): Pip reads the floor's pattern and " \
                  'your next trap is spotted in time. **A scavenged wedge** ' \
-                 "(#{Engine::Residents::WEDGE_COST} LP, after 10 catches): jams your next sprung trap " \
-                 "harmless. _Wedges carried: #{wedges}_ · _Traps sprung on you: #{player.tracker('traps_triggered')}_"
+                 "(#{wedge_cost} LP, after 10 catches): jams your next sprung trap " \
+                 "harmless. _Wedges carried: #{wedges}_ · _Traps sprung on you: #{player.tracker('traps_triggered')}_#{free_note}"
       )
       c.row do |row|
-        row.button(label: "Queen-watching (#{price} LP)", style: :primary,
+        row.button(label: watch_label, style: :primary,
                    custom_id: "eros:resident:pip:spotting:#{owner}",
-                   disabled: player.tracker('pip_spotting').positive? || player.lp < price)
-        row.button(label: "Wedge (#{Engine::Residents::WEDGE_COST} LP)", style: :secondary,
+                   disabled: player.tracker('pip_spotting').positive? || (price.positive? && player.lp < price))
+        row.button(label: "Wedge (#{wedge_cost} LP)", style: :secondary,
                    custom_id: "eros:resident:pip:wedge:#{owner}",
                    disabled: player.tracker('traps_triggered') < 10 || wedges >= Engine::Residents::MAX_WEDGES ||
-                             player.lp < Engine::Residents::WEDGE_COST)
+                             player.lp < wedge_cost)
         if Engine::Residents.pip_beat_available?(player, 50) && !player.tracker('pip_note_delivered').positive?
           row.button(label: "Deliver Pip's note", style: :danger, custom_id: "eros:resident:pip:note:#{owner}")
         end
@@ -280,13 +325,131 @@ module Commands
     def nectar_services(c, player, owner)
       c.separator(divider: true, spacing: :small)
       milkings = player.tracker('nectar_milkings')
+      rite = Engine::Residents.shrine_rite(player)
+      limit = Engine::Residents.shrine_visit_limit(player)
+      used = Engine::Residents.shrine_visits_used(player)
+      visits = limit > 1 ? "Twice per floor (#{used}/#{limit} used)." : 'Once per floor.'
+      station = Engine::Residents.station_rite(player)
       c.text_display(
-        content: "**The shrine provides** — be milked by Sister Nectar herself: LP, a little defiance " \
-                 "back, and **Milked Dry** for 2 floors. Once per floor. _Sessions kept by her: #{milkings}_"
+        content: "**The shrine provides** — be milked by Sister Nectar herself: LP, defiance back, " \
+                 "and **Milked Dry** for #{rite[:floors]} floors. #{visits} _Sessions kept by her: #{milkings}_" \
+                 "#{rite[:note] ? "\n_#{rite[:note]}_" : ''}" \
+                 "#{station ? "\n_#{station[:note]}_" : ''}"
       )
       c.row do |row|
         row.button(label: 'Be milked at the shrine', style: :primary,
                    custom_id: "eros:resident:nectar:shrine:#{owner}")
+      end
+    end
+
+    def alraune_counter(c, player, owner, tab: 'spells')
+      tab = %w[spells vestments legendaries].include?(tab.to_s) ? tab.to_s : 'spells'
+      Engine::Alraune.sync_to_db!
+      Engine::Legendaries.sync_to_db!
+      Engine::Treasure.sync_to_db!
+      c.separator(divider: true, spacing: :small)
+      counter_note = if player.tracker_hash['alraune_ending'].to_s == 'counter'
+                       ' The counter ending keeps her prices from climbing as fast on later cycles.'
+                     elsif player.tracker_hash['alraune_ending'].to_s == 'grove'
+                       ' The grove ending softens plant lust on floors 16–20.'
+                     else
+                       ''
+                     end
+      c.text_display(
+        content: '**Her counter** — spell books cast instead of wounding. Each Fight stacks a willingness to be satisfied. ' \
+                 'Vestments soften lust, ease a kneel, and pay a submit. Legendaries sit on their own tab, and only after the story that earned them.' \
+                 "#{counter_note}"
+      )
+      c.row do |row|
+        { 'spells' => 'Spell books', 'vestments' => 'Vestments', 'legendaries' => 'Legendaries' }.each do |key, label|
+          row.button(label: label, style: tab == key ? :primary : :secondary,
+                     custom_id: "eros:resident:alraune:tab:#{key}:#{owner}")
+        end
+      end
+
+      if tab == 'legendaries'
+        alraune_legendaries(c, player, owner)
+        return
+      end
+
+      Engine::Alraune.stock(tab).each do |spec|
+        item = ::Equipment.first(name: spec[:name])
+        next unless item
+
+        owned = player.owns_equipment?(item.id)
+        cost = Engine::Alraune.price(player, spec)
+        mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+        state = owned ? ' _(already owned)_' : " _(#{cost} LP)_"
+        c.section do |section|
+          section.text_display(
+            content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_\n#{mods}"
+          )
+          section.button(
+            label: owned ? 'Owned' : "Buy #{cost} LP",
+            style: owned ? :secondary : :success,
+            custom_id: "eros:resident:alraune:buy:#{item.id}:#{owner}",
+            disabled: owned || player.lp < cost
+          )
+        end
+      end
+    end
+
+    def alraune_legendaries(c, player, owner)
+      Engine::Legendaries::ITEMS.each do |spec|
+        item = ::Equipment.first(name: spec[:name])
+        next unless item
+
+        owned = player.owns_equipment?(item.id)
+        cost = Engine::Legendaries.price(player, spec)
+        mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+        unlocked = Engine::Legendaries.unlocked?(player, spec)
+        state = if owned
+                  ' _(already owned)_'
+                elsif unlocked
+                  " _(#{cost} LP)_"
+                else
+                  " _(locked — #{Engine::Legendaries.locked_line(spec)})_"
+                end
+        c.section do |section|
+          section.text_display(
+            content: "**#{item.name}**#{state} — _Legendary_\n_#{item.description}_\n#{mods}\n-# One legendary worn at a time."
+          )
+          section.button(
+            label: owned ? 'Owned' : (unlocked ? "Buy #{cost} LP" : 'Locked'),
+            style: owned || !unlocked ? :secondary : :success,
+            custom_id: "eros:resident:alraune:legend:#{item.id}:#{owner}",
+            disabled: owned || !unlocked || player.lp < cost
+          )
+        end
+      end
+
+      item = ::Equipment.first(name: Engine::Treasure::COVAR_SEAM_RIPPER[:name])
+      return unless item
+
+      owned = player.owns_equipment?(item.id)
+      reclaimed = player.cursed_shop_unlocked?(item.name)
+      unlocked = Engine::Residents.vex_restored?(player) || owned || reclaimed
+      price = Engine::Treasure.covar_exclusive_price(player)
+      mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+      state = if owned
+                ' _(already bound)_'
+              elsif reclaimed
+                ' _(call it back at Covar for free)_'
+              elsif unlocked
+                " _(#{price} LP)_"
+              else
+                ' _(locked — only after the dress is restored onto Covar)_'
+              end
+      c.section do |section|
+        section.text_display(
+          content: "**#{item.name}**#{state} — _Legendary_\n_#{item.description}_\n#{mods}\n-# One legendary worn at a time."
+        )
+        section.button(
+          label: owned || reclaimed ? 'Owned' : (unlocked ? "Buy #{price} LP" : 'Locked'),
+          style: owned || reclaimed || !unlocked ? :secondary : :success,
+          custom_id: "eros:resident:alraune:seam:#{owner}",
+          disabled: owned || reclaimed || !unlocked || player.lp < price
+        )
       end
     end
 
@@ -304,11 +467,14 @@ module Commands
           'No sketch in hand.'
         end
       price = Engine::Residents.sketch_price(player)
+      rooms = Engine::Residents.sketch_rooms(player)
+      hold = player.tracker_hash['cartographer_ending'].to_s == 'knock' ?
+               'descending keeps the next sketch once' : 'descending voids it'
       c.text_display(
-        content: "**His dictation** — a sketch of the next 3 rooms the land is dreaming " \
+        content: "**His dictation** — a sketch of the next #{rooms} rooms the land is dreaming " \
                  "(**#{price} LP** at this depth). What he draws is the room you get; only a boss floor, " \
                  "a bottled sanctuary, or the tower's own guaranteed stairs override it without " \
-                 "consuming it, and descending voids it. _#{sketch_line}_"
+                 "consuming it, and #{hold}. _#{sketch_line}_"
       )
       c.row do |row|
         row.button(label: "Buy a sketch (#{price} LP)", style: :primary,
@@ -317,19 +483,43 @@ module Commands
     end
 
     def story_block(c, player, id, owner)
-      return unless Engine::Residents.chain(id)
+      return unless Engine::Residents.chain(id) || Engine::Residents.followup(id)
 
       c.separator(divider: true, spacing: :small)
+      if Engine::Residents.followup_available?(player, id)
+        spec = Engine::Residents.followup_current(player, id)
+        done, target = Engine::Residents.followup_progress(player, id)
+        progress = spec[:action] || spec[:choice] ? '' : " — **#{done}/#{target}**"
+        c.text_display(content: "**#{spec[:name]}**#{progress}\n#{spec[:text]}")
+        ready = Engine::Residents.followup_complete?(player, id)
+        c.row do |row|
+          row.button(label: spec[:action] ? 'Do it' : 'Claim', style: :primary,
+                     custom_id: "eros:resident:claim:#{id}:#{owner}", disabled: !ready)
+        end
+        return
+      end
+
+      if Engine::Residents.chain(id) && !Engine::Residents.story_unlocked?(player, id)
+        hint = Engine::Residents::STORY_UNLOCKS[id.to_s]
+        c.text_display(content: "_A later story is still closed. #{hint}_") if hint
+        return
+      end
+
       if Engine::Residents.story_done?(player, id)
         ending = Engine::Residents::ENDINGS.dig(id.to_s, player.tracker_hash["#{id}_ending"].to_s)
-        c.text_display(content: "**Story finished.**#{ending ? " _You chose: #{ending[:label]}._" : ''}")
+        finished = Engine::Residents.followup(id) && Engine::Residents.followup_done?(player, id)
+        extra = finished ? ' _Lacta\'s station keeps the same blessing._' : ''
+        c.text_display(content: "**Story finished.**#{ending ? " _You chose: #{ending[:label]}._" : ''}#{extra}")
         return
       end
 
       spec = Engine::Residents.story_current(player, id)
+      return unless spec
+
       done, target = Engine::Residents.story_progress(player, id)
       progress = spec[:action] || spec[:choice] ? '' : " — **#{done}/#{target}**"
-      c.text_display(content: "**Her story: #{spec[:name]}**#{progress}\n#{spec[:text]}")
+      who = %w[cartographer covar].include?(id.to_s) ? 'His' : 'Her'
+      c.text_display(content: "**#{who} story: #{spec[:name]}**#{progress}\n#{spec[:text]}")
       if spec[:choice]
         c.row do |row|
           Engine::Residents::ENDINGS[id.to_s].each do |key, ending|
@@ -379,6 +569,15 @@ module Commands
       result = action == 'off' ? Engine::Residents.negotiate_off!(player, item_id) : Engine::Residents.refit!(player, item_id)
       player.refresh
       Commands::Residents.show(event, 'vex', notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
+    button(custom_id: /^eros:resident:vex:legend:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      Commands::Residents.show(event, 'vex', notice: 'Legendary pieces are sold by Nerys, on her legendary tab.')
     end
 
     button(custom_id: /^eros:resident:vex:buy:\d+:\d+$/) do |event|
@@ -443,6 +642,63 @@ module Commands
       Commands::Residents.show(event, 'nectar', notice: "#{result[:ok] ? '' : '❌ '}#{result[:message]}")
     end
 
+    button(custom_id: /^eros:resident:alraune:tab:(spells|vestments|legendaries):\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      tab = event.custom_id[/\Aeros:resident:alraune:tab:(spells|vestments|legendaries):\d+\z/, 1]
+      Commands::Residents.show(event, 'alraune', tab: tab)
+    end
+
+    button(custom_id: /^eros:resident:alraune:buy:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      item_id = event.custom_id[/\Aeros:resident:alraune:buy:(\d+):\d+\z/, 1]
+      item = ::Equipment[item_id.to_i]
+      unless item && Engine::Alraune.template_for(item.name)
+        Commands::Residents.show(event, 'alraune', notice: 'That piece is not on her counter.')
+        next
+      end
+
+      result = Engine::Alraune.buy!(player, item.name)
+      player.refresh
+      tab = item.slot.to_s == 'weapon' ? 'spells' : 'vestments'
+      Commands::Residents.show(event, 'alraune', tab: tab, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
+    button(custom_id: /^eros:resident:alraune:legend:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      item_id = event.custom_id[/\Aeros:resident:alraune:legend:(\d+):\d+\z/, 1]
+      item = ::Equipment[item_id.to_i]
+      unless item && Engine::Legendaries.template_for(item.name)
+        Commands::Residents.show(event, 'alraune', tab: 'legendaries', notice: 'That piece is not on her shelf.')
+        next
+      end
+
+      result = Engine::Legendaries.buy!(player, item.name)
+      player.refresh
+      Commands::Residents.show(event, 'alraune', tab: 'legendaries',
+                                      notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
+    button(custom_id: /^eros:resident:alraune:seam:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      result = Engine::Treasure.buy_covar_exclusive!(player)
+      player.refresh
+      Commands::Residents.show(event, 'alraune', tab: 'legendaries',
+                                      notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
     button(custom_id: /^eros:resident:carto:buy:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -463,7 +719,12 @@ module Commands
       id = event.custom_id[/\Aeros:resident:claim:([a-z_]+):\d+\z/, 1]
       result = Engine::Residents.claim_story!(player, id)
       player.refresh
-      Commands::Residents.show(event, id, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+      notice = "#{result[:ok] ? '✅' : '❌'} #{result[:message]}"
+      if id.to_s == 'covar'
+        Commands::CursedShop.show(event, player, notice: notice)
+      else
+        Commands::Residents.show(event, id, notice: notice)
+      end
     end
 
     button(custom_id: /^eros:resident:ending:[a-z_]+:[a-z_]+:\d+$/) do |event|
@@ -478,7 +739,7 @@ module Commands
       Commands::Residents.show(event, id, notice: "#{result[:ok] ? '' : '❌ '}#{result[:message]}")
     end
 
-    command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer") do |event|
+    command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, Nerys") do |event|
       Commands::Residents.hub(event)
     end
   end

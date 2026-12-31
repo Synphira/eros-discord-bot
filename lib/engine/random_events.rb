@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require_relative 'fetish_events'
+require_relative 'themed_events'
+require_relative 'trainers'
 
 module Engine
   module RandomEvents
@@ -28,7 +30,7 @@ module Engine
       masseuse_table
       false_exit
       choir_loft
-    ].concat(Engine::FetishEvents::KEYS).freeze
+    ].concat(Engine::FetishEvents::KEYS).concat(Engine::ThemedEvents::KEYS).freeze
 
     EVENT_TAGS = {
       'glory_hole' => nil,
@@ -49,7 +51,7 @@ module Engine
       'mirror_duet' => 'gender_bending',
       'masseuse_table' => 'overstimulation',
       'choir_loft' => 'voyeurism'
-    }.merge(Engine::FetishEvents::TAGS).freeze
+    }.merge(Engine::FetishEvents::TAGS).merge(Engine::ThemedEvents::TAGS).freeze
 
     LEGACY_TRACKERS = {
       'bonding_vines' => 'bondage_events',
@@ -65,7 +67,8 @@ module Engine
     LONGING_MAX_BONUS = 4.0
 
     EVENT_REQUIRES_ANY = {
-      'milking_shrine' => %w[breasts penis]
+      'milking_shrine' => %w[breasts penis],
+      'milk_font' => %w[breasts penis]
     }.freeze
 
     module_function
@@ -89,6 +92,7 @@ module Engine
         tag = EVENT_TAGS[key]
         next false if tag && !Engine::ContentOptions.enabled?(player, tag)
         next Engine::FetishEvents.available?(player, key) if Engine::FetishEvents.event?(key)
+        next Engine::ThemedEvents.available?(player, key) if Engine::ThemedEvents.event?(key)
         next false if key == 'hot_spring' &&
                       !%w[growth shrinking].any? { |t| Engine::ContentOptions.enabled?(player, t) }
 
@@ -165,6 +169,7 @@ module Engine
       key = (key || sample_key(player)).to_s
       reset_longing!(player, key)
       note_seen!(player, key)
+      Engine::WeeklyGoal.note!(:event) if defined?(Engine::WeeklyGoal)
       level = player.current_floor
       Array(LEGACY_TRACKERS[key]).each { |t| player.bump_tracker!(t) }
       case key
@@ -180,6 +185,9 @@ module Engine
         start_choice!(player, key, level)
       when 'masseuse_table' then start_timed!(player, 'masseuse_table', level, 4)
       when *Engine::ExtraEvents::KEYS then resolve_immediate!(player, key, level)
+      when *Engine::ThemedEvents::TIMED_KEYS
+        start_timed!(player, key, level, Engine::ThemedEvents.duration(key))
+      when *Engine::ThemedEvents::IMMEDIATE_KEYS then resolve_immediate!(player, key, level)
       when *Engine::FetishEvents::KEYS then Engine::FetishEvents.start!(player, key, level)
       else
         start_glory_hole!(player, level)
@@ -236,6 +244,7 @@ module Engine
       type = data && data[:type].to_s
       return Engine::FetishEvents.choices(player, type) if Engine::FetishEvents.event?(type)
       return Engine::NPCSystem.choices(player, data[:npc], data[:stage]) if type == 'npc'
+      return Engine::Trainers.choices(player, data) if type == 'trainers'
       return Engine::Treasure.chest_choices(player) if type == 'chest'
       return Engine::Altars.choices(player) if type == 'altar'
       return Engine::Exploration.trap_choices if type == 'trap'
@@ -290,6 +299,8 @@ module Engine
           { key: 'avert', label: 'Avert your eyes', text: 'Fight her half-blind — your hits land softer, your composure holds' },
           { key: 'meet', label: 'Meet her gaze', text: 'Resistance against the amber — fail, and she takes a free turn in your head' }
         ]
+      when 'fae_court'
+        Engine::Minibosses.choices
       when 'gorgon'
         [
           { key: 'bargain', label: "Offer tribute (#{10 + (2 * player.current_floor)} LP)",
@@ -403,12 +414,14 @@ module Engine
       log = []
       return choose_fetish!(player, data, choice_key.to_s, level, log) if Engine::FetishEvents.event?(data[:type])
       return choose_npc!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'npc'
+      return Engine::Trainers.choose!(player, data, choice_key.to_s, log) if data[:type].to_s == 'trainers'
       return Engine::Treasure.choose_chest!(player, data, choice_key.to_s) if data[:type].to_s == 'chest'
       return choose_altar!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'altar'
       return choose_trap!(player, data, choice_key.to_s) if data[:type].to_s == 'trap'
       return choose_dildo_trap!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'dildo_trap'
       return choose_basilisk!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'basilisk'
       return choose_gorgon!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'gorgon'
+      return Engine::Minibosses.choose!(player, data, choice_key.to_s) if data[:type].to_s == 'fae_court'
       if CHOICE_EVENTS.include?(data[:type].to_s)
         return send(:"choose_#{data[:type]}!", player, data, choice_key.to_s, level, log)
       end
@@ -556,7 +569,8 @@ module Engine
       result = Engine::Exploration.resolve_trap_choice!(player, data, choice)
       return result unless result[:ok]
 
-      player.clear_event!
+      # Feather Array stays open as a timed ordeal, same as the tentacle pit.
+      player.clear_event! unless result[:mode].to_s == 'continue'
       result
     end
 
@@ -703,7 +717,7 @@ module Engine
         log << 'You bow over the cup and decline. The second cup, the one poured for nobody, steams a ' \
                'moment longer — then, somewhere below the floor, something politely disappointed turns away.'
         if rand < 0.35
-          type = Engine::MonsterTypes::TYPES.reject { |_, t| t[:common_monsters].empty? }.keys.sample.to_s
+          type = Engine::MonsterTypes.encounterable_types(player).sample.to_s
           player.bump_tracker!("admirer_#{type}")
           log << '_Whatever it was, it appreciated your manners. (admirer progress +1)_'
         end
@@ -952,8 +966,16 @@ module Engine
       if rand < chance
         player.clear_event!
         player.bump_tracker!('events_escaped')
-        log << "You twist and wriggle at just the right moment and slip free of the **#{data[:name]}**! " \
-               "_(AGI #{player.effective_agility} · #{(chance * 100).round}% per turn)_"
+        # Slipping free is still surviving the pit. High escape chance
+        # otherwise keeps the pit achievements out of reach.
+        player.bump_tracker!('tentacle_pit_survived') if type == 'tentacle_pit'
+        if type == 'feather_array'
+          log << 'You jerk through a gap in the feathers and stumble free of the **Feather Array**, still giggling. ' \
+                 "_(AGI #{player.effective_agility} · #{(chance * 100).round}% per turn)_"
+        else
+          log << "You twist and wriggle at just the right moment and slip free of the **#{data[:name]}**! " \
+                 "_(AGI #{player.effective_agility} · #{(chance * 100).round}% per turn)_"
+        end
         return { ok: true, mode: :done, name: data[:name], colour: COLOUR, log: log, choices: [] }
       end
 
@@ -989,6 +1011,8 @@ module Engine
     # Rewards for enduring a timed event to its natural end (as opposed
     # to wriggling free of it, which the escape roll handles above).
     def apply_completion!(player, type, level, log)
+      return Engine::ThemedEvents.complete!(player, type, level, log) if Engine::ThemedEvents.timed?(type)
+
       case type.to_s
       when 'masseuse_table'
         gain = 5 + level
@@ -1008,6 +1032,7 @@ module Engine
         log << "You ride the tea out to its last shiver. The brewer's regards arrive as **+#{gain} LP**."
       when 'feather_array'
         player.bump_tracker!('tickling_events')
+        player.bump_tracker!('feather_arrays_survived')
         player.add_condition!(
           'ticklish', name: 'Ticklish', floors: 3,
           effects: { 'agility' => 1 },
@@ -1022,7 +1047,7 @@ module Engine
       return { broken: false, log: log } unless climax
 
       log.concat(climax[:lines])
-      if climax[:broken]
+      if climax[:broken] && !player.try_cheat_death!(log)
         loss = player.reset_run!
         curse = player.apply_defeat_curse!
         if curse[:curse]
@@ -1044,6 +1069,8 @@ module Engine
     def event_meta(type)
       extra = Engine::ExtraEvents.meta(type)
       return extra if extra
+      themed = Engine::ThemedEvents.meta(type)
+      return themed if themed
 
       case type.to_s
       when 'glory_hole'
@@ -1241,6 +1268,8 @@ module Engine
         apply_humiliation!(player, parts, log)
       when *Engine::ExtraEvents::KEYS
         Engine::ExtraEvents.apply!(player, type.to_s, level, log)
+      when *Engine::ThemedEvents::IMMEDIATE_KEYS
+        Engine::ThemedEvents.immediate!(player, type.to_s, level, log)
       else
         player.gain_lust!(5 + level)
         log << "Something strange happens — lust **+#{5 + level}** (now #{player.lust})."
@@ -1336,6 +1365,8 @@ module Engine
       when 'bonding_vines' then vines_turn!(player, parts, turn, log)
       when 'spirit_possession' then spirit_turn!(player, parts, turn, log)
       when 'edging_altar' then Engine::ExtraEvents.edging_turn!(player, parts, turn, log)
+      when *Engine::ThemedEvents::TIMED_KEYS
+        Engine::ThemedEvents.turn!(player, type, turn, log)
       else
         player.gain_lust!(8)
         log << "The dungeon toys with you — lust **+8** (now #{player.lust})."

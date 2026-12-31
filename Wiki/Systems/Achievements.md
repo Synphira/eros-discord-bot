@@ -2,6 +2,8 @@
 
 Tracked in `/achievements`. Many grant a small LP reward and unlock a matching title when noted in-game.
 
+The page total includes secret achievements. Secrets stay unnamed until you earn them, and the page says how many unnamed secrets are still in that total.
+
 ## Categories
 
 ### Challenges
@@ -11,6 +13,15 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Keeper of Relics** | Face 2 different relic bosses | 150 LP |
 | **Mimic Seedbed** | Defeat or satisfy the Mimic Broodmother while wearing 5 or more cursed items | 500 LP |
 | **No Escape** | Reach floor 20 in a single run without trying to flee | 75 LP |
+| **Kneeling Road** | Reach floor 15 without defeating a monster | 60 LP |
+| **Steel Road** | Reach floor 15 without submitting | 60 LP |
+| **Kneeling Clear** | Clear the tower without defeating a monster | 150 LP |
+| **Steel Clear** | Clear the tower without submitting | 150 LP |
+| **Restless Clear** | Clear the tower without resting | 120 LP |
+| **Empty Purse** | Clear the tower without buying from Berry | 100 LP |
+| **Human Clear** | Clear the tower with no hybrid form worn | 100 LP |
+| **One Shape** | Clear the tower without changing the form you wore | 80 LP |
+| **Burdened Clear** | Clear the tower while carrying 3 burdens | 140 LP |
 | **Depraved One** | Clear Eros, Goddess of Lust 7 times with every content theme enabled as you face her | 1000 LP |
 | **Royal Court** | Clear both the Succubus Queen and the Incubus King | 100 LP |
 | **Adored By All** | Win admirers of 3 different monster kinds | 150 LP |
@@ -23,6 +34,12 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Adored By Everything** | Win admirers of all 6 monster kinds | 300 LP |
 | **Depraved Disciple** | Clear Eros, Goddess of Lust 3 times with every content theme enabled as you face her | 500 LP |
 | **Purist** | Earn the Pure title | 150 LP |
+| **The Hard Way** | Complete a cycle with Hard Mode on | 200 LP |
+| **Still Standing** | Complete 3 cycles with Hard Mode on | 400 LP |
+| **What the Glass Left** | Defeat or satisfy Lingering Sin | 150 LP |
+| **Parlour Downstairs** | Defeat or satisfy Syn when she comes downstairs herself | 200 LP |
+| **Brought Her Back** | Finish the hidden Saint story | 250 LP |
+| **Adored by the New Courts** | Win a fae admirer and an eldritch admirer | 200 LP |
 
 ### Combat
 
@@ -50,6 +67,12 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Elite Ender** | Defeat 50 elite monsters | 200 LP |
 | **Boss Executioner** | Defeat 50 bosses | 400 LP |
 | **Succubus Nightmare** | Defeat 25 succubi | 120 LP |
+| **Fae Hunter** | Defeat 5 fae | 30 LP |
+| **Fae Scourge** | Defeat 15 fae | 60 LP |
+| **Depth Hunter** | Defeat 5 eldritch hallway pests | 30 LP |
+| **Depth Scourge** | Defeat 15 eldritch hallway pests | 60 LP |
+| **Clown Hunter** | Defeat 5 clowns | 30 LP |
+| **Clown Scourge** | Defeat 15 clowns | 60 LP |
 
 ### Cursed Shop
 
@@ -59,6 +82,7 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Mimic Liberator** | Tear free 5 different living items | 80 LP |
 | **Mimic Collector** | Tear free 10 different living items | 150 LP |
 | **First Tear** | Tear free your first living item | 20 LP |
+| **First Legendary** | Obtain 1 legendary item | 75 LP |
 | **Mimic Curator** | Tear free 15 different living items for Covar to catalogue | 250 LP |
 | **Mimic Archivist** | Tear free 20 different living items for the Cursed Shop | 350 LP |
 | **Every Piece Remembers You** | Unlock all 24 different living items at the Cursed Shop | 500 LP |
@@ -67,6 +91,7 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Behind the Curtain** | Take Covar to bed for the first time | 40 LP |
 | **Counter Regular** | Take Covar to bed 5 times | 100 LP |
 | **Covar's Devotion** | Take Covar to bed 10 times | 200 LP |
+| **The Full Shelf** | Obtain every legendary still open to you | 250 LP |
 
 ### Curses
 
@@ -117,6 +142,18 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Glory Hole Myth** | Use the glory hole 40 times | 125 LP |
 | **Pit Royalty** | Survive the tentacle pit 25 times | 200 LP |
 | **Escape Legend** | Wriggle free of 30 multi-turn events early | 150 LP |
+| **Feathered** | Survive the Feather Array through to the last turn 3 times | 40 LP |
+| **Tea Guest** | Finish 3 tea ceremonies | 40 LP |
+| **Wrong Door** | Open a false exit | 30 LP |
+| **Bestiary Hand** | Record 10 different monsters in the bestiary | 40 LP |
+| **Bestiary Shelf** | Record 25 different monsters in the bestiary | 90 LP |
+| **Scene Kept** | Pin a scene to the journal | 20 LP |
+| **Week Kept** | Be in the tower when a weekly goal is cleared | 40 LP |
+| **Season Kept** | Play through a shared season goal | 50 LP |
+| **Contract Hand** | Finish a Berry climb contract | 40 LP |
+| **Contract Regular** | Finish 10 Berry climb contracts | 120 LP |
+| **Practice Hand** | Finish a practice bout | 20 LP |
+| **Camp Begun** | Leave the floor-1 camp and start the next climb | 25 LP |
 
 ### Exploration
 
@@ -142,8 +179,10 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 
 | Name | How to earn | Reward |
 | --- | --- | --- |
-| **Chimera Born** | Fuse two hybrid forms into a chimera | 150 LP |
 | **Shapeshifter** | Unlock 10 hybrid forms | 150 LP |
+| **Bonded Shape** | Raise one form bond to stage 10 | 120 LP |
+| **Five Bonds** | Raise 5 form bonds to stage 10 | 250 LP |
+| **Faced the Weakness** | Defeat or satisfy a monster of your form's weakness | 60 LP |
 | **Walking Menagerie** | Unlock 20 hybrid forms | 300 LP |
 | **The Whole Zoo** | Unlock all 30 hybrid forms | 500 LP |
 | **Shape Collector** | Unlock 15 hybrid forms | 200 LP |
@@ -257,6 +296,20 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Afterparty Mess** | Survive 3 Parade Excess rooms | 30 LP |
 | **Mmmph** | Wear a gag or hood 3 times | 25 LP |
 | **Wide Open** | Experience fisting 3 times | 30 LP |
+| **Open Mouth** | Experience oral play 3 times | 25 LP |
+| **Taken** | Experience vaginal play 3 times | 25 LP |
+| **Slow Press** | Experience anal play 3 times | 25 LP |
+| **Handled** | Experience breast play 3 times | 25 LP |
+| **Knotted** | Experience knotting 3 times | 30 LP |
+| **Breathless** | Experience breath play 3 times | 25 LP |
+| **Well Used** | Experience toy play 3 times | 25 LP |
+| **Sweet Heat** | Experience aphrodisiacs 3 times | 25 LP |
+| **Coiled** | Experience tentacle play 3 times | 30 LP |
+| **Ridden** | Experience possession 3 times | 30 LP |
+| **Floor Show** | Serve as a bunny 3 times | 25 LP |
+| **Swelling** | Experience part growth 3 times | 25 LP |
+| **On the Brink** | Experience denial play 3 times | 25 LP |
+| **On the Hanger** | Experience living clothing events 3 times | 25 LP |
 | **Frustrated** | Have an orgasm denied by chastity 5 times | 20 LP |
 | **Desperate** | Have an orgasm denied by chastity 10 times | 40 LP |
 | **Broken by Denial** | Have an orgasm denied by chastity 25 times | 80 LP |
@@ -307,6 +360,9 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Every Story** | Hear out all 8 of the tower's residents | 200 LP |
 | **Noticed** | Raise Eros's Attention to 25 | 40 LP |
 | **Quest Legend** | Complete 100 of Berry's quests | 400 LP |
+| **Hired Help** | Meet Hibiki and Ruby in the halls | 40 LP |
+| **Retrained** | Buy a stance rewrite from Hibiki and Ruby | 50 LP |
+| **Discounted Climb** | Buy 5 discounted levels from Hibiki and Ruby | 80 LP |
 
 ### Submission
 
@@ -341,3 +397,7 @@ Tracked in `/achievements`. Many grant a small LP reward and unlock a matching t
 | **Garden Devotion** | Submit to 50 plant-type monsters | 90 LP |
 | **Living Mattress** | Submit to 50 mimic-type monsters | 110 LP |
 | **Boss Magnet** | Satisfy 25 bosses through submission | 300 LP |
+| **Fae Charmed** | Submit to 10 fae | 30 LP |
+| **Court Favourite** | Submit to 30 fae | 60 LP |
+| **Deep Offering** | Submit to 10 eldritch hallway pests | 30 LP |
+| **Wrong-Angle Devotion** | Submit to 30 eldritch hallway pests | 60 LP |

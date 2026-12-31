@@ -6,16 +6,21 @@ require_relative 'monster_scenes'
 require_relative 'curse_catalog'
 require_relative 'boss_fights'
 require_relative 'exploration'
+require_relative 'roaming_bosses'
+require_relative 'minibosses'
 
 module Engine
   class CombatEngine
     VICTORY_LP = 15
+    HUMAN_LP_MULT = 1.5
+    HUMAN_LP_LOSS = 0.2
     BOSS_SATISFY_NEEDED = 3
     BOSS_SATISFY_LP_MULT = 1.75
 
     # Bosses demand one extra successful submit every two cycles.
     def self.boss_satisfy_needed(player)
-      BOSS_SATISFY_NEEDED + ((player.current_cycle.to_i - 1) / 2)
+      needed = BOSS_SATISFY_NEEDED + ((player.current_cycle.to_i - 1) / 2)
+      defined?(Engine::HardMode) ? Engine::HardMode.boss_satisfy_needed(player, needed) : needed
     end
     PHASE_ACTIONS = %i[resist give_in].freeze
     PHASE_RESIST_COST = 0.1
@@ -47,7 +52,7 @@ module Engine
 
     Encounter = Struct.new(
       :name, :type, :type_name, :color, :strength, :agility, :lust_damage, :hp, :max_hp,
-      :special, :enraged, :is_boss, :elite, :relic,
+      :special, :enraged, :is_boss, :elite, :relic, :roaming, :gender,
       keyword_init: true
     )
 
@@ -99,13 +104,25 @@ module Engine
         is_boss: h[:is_boss] || h['is_boss'],
         elite: h[:elite] || h['elite'],
         relic: h[:relic] || h['relic'],
+        roaming: h[:roaming] || h['roaming'],
+        gender: h[:gender] || h['gender'],
         phase: h[:phase] || h['phase'],
         satisfaction: (h[:satisfaction] || h['satisfaction']).to_i,
         negation_used: h[:negation_used] || h['negation_used'],
         pliant: (h[:pliant] || h['pliant']).to_f,
         tangled: h[:tangled] || h['tangled'],
         gaze_averted: h[:gaze_averted] || h['gaze_averted'],
-        base_name: h[:base_name] || h['base_name']
+        base_name: h[:base_name] || h['base_name'],
+        miniboss: h[:miniboss] || h['miniboss'],
+        miniboss_key: h[:miniboss_key] || h['miniboss_key'],
+        satisfy_mod: (h[:satisfy_mod] || h['satisfy_mod']).to_f,
+        no_satisfy: h[:no_satisfy] || h['no_satisfy'],
+        dodge: (h[:dodge] || h['dodge']).to_f,
+        heal: (h[:heal] || h['heal']).to_f,
+        hits_needed: (h[:hits_needed] || h['hits_needed']).to_i,
+        opening: h[:opening] || h['opening'],
+        hits_landed: (h[:hits_landed] || h['hits_landed']).to_i,
+        submits: (h[:submits] || h['submits']).to_i
       }
     end
 
@@ -129,13 +146,25 @@ module Engine
         lust_damage: template[:lust_damage].to_i,
         hp: hp,
         max_hp: max_hp,
-        elite: template[:elite]
+        elite: template[:elite],
+        gender: template[:gender] || template['gender']
       )
+      Engine::HardMode.scale_encounter!(@player, encounter) if defined?(Engine::HardMode)
+      if template[:miniboss] || template['miniboss']
+        encounter.hp = template[:hp].to_i
+        encounter.max_hp = template[:max_hp].to_i
+      end
 
       snapshot = self.class.encounter_snapshot(encounter)
       snapshot[:base_name] = template[:base_name] || template['base_name']
       snapshot[:tangled] = true if template[:tangled] || template['tangled']
       snapshot[:gaze_averted] = true if template[:gaze_averted] || template['gaze_averted']
+      if template[:miniboss] || template['miniboss']
+        snapshot.merge!(self.class.encounter_snapshot(template).slice(
+          :miniboss, :miniboss_key, :satisfy_mod, :no_satisfy, :dodge, :heal,
+          :hits_needed, :opening, :hits_landed, :submits
+        ))
+      end
       start_lines = @player.apply_combat_start_effects!(type)
       if (stance = submission_stance_line)
         start_lines << stance
@@ -175,6 +204,7 @@ module Engine
       @player.update(in_combat: true) unless @player.in_combat
       log = []
       @climaxed_this_turn = false
+      @phylactery_held = false
 
       if action.to_sym == :flee
         @player.bump_tracker!('flee_attempts')
@@ -186,7 +216,7 @@ module Engine
       phase_choice = PHASE_ACTIONS.include?(action.to_sym)
       if enc[:phase] == 'pending' && !phase_choice
         return { ok: false, error: :phase, phase: phase_labels(enc), encounter: enc,
-                 log: ["The #{enc[:name]} is waiting for your answer. Choose one of the two options."] }
+                 log: ["#{foe_name(enc, 'The')} is waiting for your answer. Choose one of the two options."] }
       end
       if phase_choice && enc[:phase] != 'pending'
         return { ok: false, error: :no_phase, log: ['There is nothing to answer right now.'] }
@@ -247,7 +277,7 @@ module Engine
         if immortal_vs?(enc[:type])
           @player.update(defiance: 1)
           log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
-        elsif !@player.try_cheat_death!(log)
+        elsif !spared_by_phylactery?(log)
           return finish_defeat!(enc, log)
         end
       end
@@ -257,6 +287,15 @@ module Engine
     end
 
     private
+
+    # "The Drowned Sin" already carries its article. Other foes do not.
+    def foe_name(enc, article = 'the')
+      name = enc[:name].to_s
+      return name.sub(/\Athe\b/i, article) if name.match?(/\Athe\b/i)
+      return name if Engine::BossFights::PROPER_NAMES.include?(name)
+
+      "#{article} #{name}"
+    end
 
     def normalize(encounter)
       type = (encounter[:type] || encounter['type'] || 'beast').to_s
@@ -280,6 +319,8 @@ module Engine
         is_boss: encounter[:is_boss] || encounter['is_boss'],
         elite: encounter[:elite] || encounter['elite'],
         relic: encounter[:relic] || encounter['relic'],
+        roaming: encounter[:roaming] || encounter['roaming'],
+        gender: encounter[:gender] || encounter['gender'],
         phase: encounter[:phase] || encounter['phase'],
         negation_used: encounter[:negation_used] || encounter['negation_used'],
         satisfaction: (encounter[:satisfaction] || encounter['satisfaction']).to_i,
@@ -289,20 +330,53 @@ module Engine
       }
     end
 
+    def eros_wrath_fight?(enc)
+      return false unless defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(@player)
+
+      name = enc.is_a?(Hash) ? (enc[:name] || enc['name']) : enc&.name
+      Engine::BossFights.canonical_name(name) == 'Eros'
+    end
+
+    def fight_strength(enc = nil)
+      return Engine::SaintQuest.wrath_strength if eros_wrath_fight?(enc || current_encounter)
+
+      @player.effective_strength
+    end
+
+    def fight_agility(enc = nil)
+      return Engine::SaintQuest.wrath_agility if eros_wrath_fight?(enc || current_encounter)
+
+      @player.effective_agility
+    end
+
+    def fight_resistance(enc = nil)
+      return Engine::SaintQuest.wrath_resistance if eros_wrath_fight?(enc || current_encounter)
+
+      @player.effective_resistance
+    end
+
+    def current_encounter
+      data = @player.encounter_data
+      data.is_a?(Hash) ? data : nil
+    end
+
     def player_hit_damage(enc)
-      strike = self.class.strike_power(@player.effective_strength)
+      strike = self.class.strike_power(fight_strength(enc))
       agi_cut = enc[:agility].to_f / 2.0
       agi_cut = [agi_cut, strike * AGI_CUT_CAP].min
       base = (strike - agi_cut).round
       # Fighting a Basilisk with your eyes averted: you land less.
       base = [(base * 0.75).round, 1].max if enc[:gaze_averted]
       base = 1 if base < 1
+      return base if eros_wrath_fight?(enc)
+
       base + @player.equipment_effect_sum('damage').round +
+        @player.curse_effect_sum('damage').round +
         @player.curse_effect_sum("#{enc[:type]}_thorns").round
     end
 
-    def resistance_factor
-      100.0 / (100 + (@player.effective_resistance * 3.5))
+    def resistance_factor(enc = nil)
+      100.0 / (100 + (fight_resistance(enc) * 3.5))
     end
 
     # Signed submission (stance + gear + curses). Unlike effective_submission,
@@ -350,10 +424,14 @@ module Engine
     end
 
     def monster_lust_hit(enc)
-      base = (enc[:lust_damage] * resistance_factor) - @player.effective_lust_resist
-      base *= 0.9 if Engine::TransformationSystem.resonance?(@player, enc[:type])
+      lust_resist = eros_wrath_fight?(enc) ? 0 : @player.effective_lust_resist
+      base = (enc[:lust_damage] * resistance_factor(enc)) - lust_resist
+      weak = Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
+      base *= 0.9 if weak <= 1.0 && Engine::TransformationSystem.resonance?(@player, enc[:type])
       base = (base * @player.curse_effect_product("#{enc[:type]}_damage_mult", default: 1.0)).to_f
       base *= @player.lust_damage_multiplier(monster_type: enc[:type])
+      base *= Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
+      base *= Engine::Residents.grove_plant_mult(@player, enc[:type]) if defined?(Engine::Residents)
       base = base.round
       # Resistance can blunt a lust hit, but never below this fraction of
       # raw strength — deep-cycle delvers still feel the tower's touch.
@@ -367,10 +445,14 @@ module Engine
       chance = base.to_f
       chance += CURSE_CHANCE_PER_CYCLE * (@player.current_cycle.to_i - 1)
       chance += 0.10 if Engine::Elites.elite?(enc)
-      [chance, CURSE_CHANCE_CAP].min
+      chance += Engine::MonsterTypes.trait(enc[:type])&.fetch(:curse_bonus, 0).to_f
+      chance = [chance, CURSE_CHANCE_CAP].min
+      defined?(Engine::HardMode) ? Engine::HardMode.curse_chance(@player, chance) : chance
     end
 
     def roll_curse!(enc, log, base_chance, flavour)
+      return if enc[:type].to_s == 'human'
+
       result = @player.apply_curse!(monster_type: enc[:type], chance: curse_chance(base_chance, enc))
       return unless result && result[:curse]
 
@@ -379,14 +461,28 @@ module Engine
     end
 
     def apply_fight!(enc, log)
+      spell = defined?(Engine::Alraune) ? Engine::Alraune.spellbook_for(@player) : nil
+      return apply_spell!(enc, log, spell) if spell
+
+      slip = Engine::Minibosses.dodge_chance(enc)
+      slip = Engine::MonsterTypes.trait(enc[:type])&.fetch(:dodge, 0).to_f unless slip.positive?
+      if !Engine::Dev.debug?(@player) && slip.positive? && rand < slip
+        log << "#{foe_name(enc, 'The')} slips the blow. _(#{(slip * 100).round}% chance)_"
+        return false
+      end
+
       damage = Engine::Dev.debug?(@player) ? enc[:hp] : player_hit_damage(enc)
-      surprise = !Engine::Dev.debug?(@player) && rand < @player.curse_effect_sum('crit_chance')
+      damage = Engine::Minibosses.fight_damage(enc, damage) unless Engine::Dev.debug?(@player)
+      surprise = !Engine::Dev.debug?(@player) && !eros_wrath_fight?(enc) &&
+                 rand < @player.curse_effect_sum('crit_chance')
       damage *= 2 if surprise
       enc[:hp] = [enc[:hp] - damage, 0].max
-      log << "**Surprise attack!** You catch the #{enc[:name]} off guard." if surprise
+      log << "**Surprise attack!** You catch #{foe_name(enc, 'the')} off guard." if surprise
       log << { scene: MonsterScenes.combat_line(@player, :fight, enc[:name], enc[:type]) }
-      log << "You deal **#{damage}** damage to the #{enc[:name]}! " \
-             "(HP `#{enc[:hp]}/#{enc[:max_hp]}`)"
+      Engine::Minibosses.note_hit!(enc, log)
+      hit_label = enc[:hits_needed].to_i.positive? ? 'Hits' : 'HP'
+      log << "You deal **#{damage}** damage to #{foe_name(enc, 'the')}! " \
+             "(#{hit_label} `#{enc[:hp]}/#{enc[:max_hp]}`)"
 
       lifesteal = @player.curse_effect_sum('lifesteal')
       if lifesteal.positive?
@@ -402,10 +498,10 @@ module Engine
           if immortal_vs?(enc[:type])
             @player.update(defiance: 1)
             log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
-            return false
+          elsif !spared_by_phylactery?(log)
+            log << "You've been completely broken! Game over."
+            return true
           end
-          log << "You've been completely broken! Game over."
-          return true
         end
       end
 
@@ -416,9 +512,43 @@ module Engine
       false
     end
 
+    # Spell books spend the Fight action on a stacking willingness, not a wound.
+    def apply_spell!(enc, log, spell)
+      before = enc[:pliant].to_f
+      cap = spell['spell_cap'].to_f
+      cap = 0.30 if cap <= 0
+      enc[:pliant] = [before + spell['spell_stack'].to_f, cap].min
+      gained = ((enc[:pliant] - before) * 100).round
+      now = (enc[:pliant] * 100).round
+      if gained.positive?
+        log << "You open the book and cast. #{foe_name(enc, 'The foe')} grows more willing to be satisfied " \
+               "_(satisfy +#{gained}% this fight, now +#{now}%)_. The spell leaves no wound."
+      else
+        log << "You open the book and cast. #{foe_name(enc, 'The foe')} is already as willing as this rite can make them " \
+               "_(satisfy +#{now}% this fight)_. The spell leaves no wound."
+      end
+
+      climax = climax!(enc)
+      if climax
+        log.concat(climax[:lines])
+        if climax[:broken]
+          if immortal_vs?(enc[:type])
+            @player.update(defiance: 1)
+            log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
+          elsif !spared_by_phylactery?(log)
+            log << "You've been completely broken! Game over."
+            return true
+          end
+        end
+      end
+      false
+    end
+
     def dodge_chance(enc)
-      base = 0.1 + (0.02 * (@player.effective_agility - (enc[:agility].to_i / 2.0)))
-      base += @player.curse_effect_sum('dodge_bonus') + @player.curse_effect_sum("#{enc[:type]}_dodge_bonus")
+      base = 0.1 + (0.02 * (fight_agility(enc) - (enc[:agility].to_i / 2.0)))
+      unless eros_wrath_fight?(enc)
+        base += @player.curse_effect_sum('dodge_bonus') + @player.curse_effect_sum("#{enc[:type]}_dodge_bonus")
+      end
       base.clamp(0.05, 0.5)
     end
 
@@ -436,13 +566,21 @@ module Engine
         return :blocked
       end
 
-      flee_chance = @player.effective_agility * 10.0
+      flee_chance = fight_agility(enc) * 10.0
       flee_chance *= 1.0 + @player.flee_bonus
       flee_chance *= @player.curse_effect_product("#{enc[:type]}_escape_bonus", default: 1.0)
       flee_chance *= @player.curse_effect_product("#{enc[:type]}_escape_penalty", default: 1.0)
       bind = @player.curse_effect_product("#{enc[:type]}_bind_bonus", default: 1.0)
       flee_chance /= bind if bind.positive?
+      flee_chance -= Engine::MonsterTypes.trait(enc[:type])&.fetch(:flee_penalty, 0).to_i
       flee_chance = [[flee_chance.round, 1].max, 100].min
+      if (cap = Engine::RoamingBosses.flee_cap(enc))
+        flee_chance = [flee_chance, cap].min
+      end
+      flee_chance = [flee_chance, Engine::SaintQuest::WRATH_FLEE_CAP].min if eros_wrath_fight?(enc)
+      if defined?(Engine::HardMode) && (hard_cap = Engine::HardMode.flee_cap(@player, enc))
+        flee_chance = [flee_chance, hard_cap].min
+      end
       flee_chance = 100 if Engine::Dev.debug?(@player)
 
       if rand(100) < flee_chance
@@ -468,25 +606,34 @@ module Engine
       lp_reward += submission_submit_lp_bonus
       lp_reward = (lp_reward * @player.curse_effect_product('submit_lp_mult', default: 1.0) *
                    Engine::Elites.submit_lp_mult(enc)).round
+      lp_reward = (lp_reward * @player.lp_cycle_multiplier).round
       lp_reward = [lp_reward, 1].max
+      lp_reward = (lp_reward * HUMAN_LP_MULT).round if enc[:type].to_s == 'human'
       @player.gain_lp!(lp_reward)
       @player.bump_tracker!('submissions')
+      Engine::WeeklyGoal.note!(:submit, log, type: enc[:type]) if defined?(Engine::WeeklyGoal)
       @player.bump_tracker!('run_submissions')
       @player.bump_tracker!("#{enc[:type]}_submissions")
       Engine::Seasons.note_submit!(@player)
       demon_kind = demon_kind(enc)
       @player.bump_tracker!("#{demon_kind}_submissions") if demon_kind
-      log << "You submit to the #{enc[:name]}, gaining **#{lp_reward}** Lust Points for your willingness."
+      log << "You submit to #{foe_name(enc, 'the')}, gaining **#{lp_reward}** Lust Points for your willingness."
+      log << "_Satisfy chance this turn: **#{(monster_satisfy_chance(enc) * 100).round}%**._"
+      if defined?(Engine::TowerLife)
+        Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :satisfied)
+      Engine::TowerLife.note_contract!(@player, :satisfy_demon, log) if enc[:type].to_s == 'demon'
+      end
 
       boss_scene = enc[:is_boss] && Engine::BossFights.scene(@player, enc[:name], :willing)
       if boss_scene
         log << { scene: boss_scene }
       else
-        log << { scene: MonsterScenes.generate_willing_scene(@player, enc[:name], monster_type: enc[:type]) }
+        log << { scene: MonsterScenes.generate_willing_scene(@player, enc[:name], monster_type: enc[:type], gender: enc[:gender]) }
         log << { scene: MonsterScenes.generate_praise(@player, enc[:name], enc[:type]) }
       end
 
       lust_increase = (monster_lust_hit(enc) * 0.5).round
+      lust_increase = Engine::HardMode.submit_lust(@player, lust_increase) if defined?(Engine::HardMode)
       @player.gain_lust!(lust_increase)
       log << "Your lust increases by **#{lust_increase}** from the passionate encounter! (now #{@player.lust})"
       Engine::Corruption.add!(@player, 5, log)
@@ -498,43 +645,58 @@ module Engine
           if immortal_vs?(enc[:type])
             @player.update(defiance: 1)
             log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
-          else
+          elsif !spared_by_phylactery?(log)
             log << "You've been completely consumed by pleasure! Game over."
             return :broken
           end
         end
       end
 
+      Engine::Minibosses.note_submit!(enc, log)
       chance = monster_satisfy_chance(enc)
+      if enc[:no_satisfy]
+        log << "#{foe_name(enc, 'The')} cannot be satisfied. The fight goes on."
+        return nil
+      end
       return boss_submit_roll!(enc, log, chance) if enc[:is_boss]
 
       if rand < chance
         log << { scene: MonsterScenes.combat_line(@player, :satisfied, enc[:name], enc[:type]) }
-        log << "The #{enc[:name]} shudders with pleasure, completely satisfied by your submission!"
+        log << "#{foe_name(enc, 'The')} shudders with pleasure, completely satisfied by your submission!"
         log << 'The monster, now spent, lets you slip away without further incident.'
         return :satisfied
       end
 
-      log << "The #{enc[:name]} isn't satisfied yet _(#{(chance * 100).round}% chance)_…"
+      log << "#{foe_name(enc, 'The')} isn't satisfied yet _(#{(chance * 100).round}% chance)_…"
       nil
     end
 
     def boss_submit_roll!(enc, log, chance)
-      needed = self.class.boss_satisfy_needed(@player)
+      if eros_wrath_fight?(enc)
+        boss_line!(enc, :unimpressed, log)
+        log << Engine::SaintQuest.eros_wrath_unsatisfied
+        return nil
+      end
+
+      needed = if defined?(Engine::RoamingBosses) && Engine::RoamingBosses.roaming?(enc)
+                 Engine::RoamingBosses.satisfy_needed(@player, enc)
+               else
+                 self.class.boss_satisfy_needed(@player)
+               end
       if rand < chance
         enc[:satisfaction] = enc[:satisfaction].to_i + 1
         if enc[:satisfaction] >= needed
           boss_line!(enc, :sated, log)
-          log << "The #{enc[:name]} arches and cries out, **completely satisfied**!"
+          log << "#{foe_name(enc, 'The')} arches and cries out, **completely satisfied**!"
           log << 'Spent and sated, it lets you pass deeper into the tower.'
           return :satisfied
         end
         boss_line!(enc, :wanting, log)
-        log << "The #{enc[:name]} moans, clearly enjoying you — **satisfaction #{enc[:satisfaction]}/#{needed}** " \
+        log << "#{foe_name(enc, 'The')} moans, clearly enjoying you — **satisfaction #{enc[:satisfaction]}/#{needed}** " \
                "_(#{(chance * 100).round}% per submit)_. It wants more…"
       else
         boss_line!(enc, :unimpressed, log)
-        log << "The #{enc[:name]} is unimpressed — satisfaction stays at **#{enc[:satisfaction]}/#{needed}** " \
+        log << "#{foe_name(enc, 'The')} is unimpressed — satisfaction stays at **#{enc[:satisfaction]}/#{needed}** " \
                "_(#{(chance * 100).round}% per submit)_."
       end
       nil
@@ -555,10 +717,11 @@ module Engine
       spec = Engine::BossFights.phase(enc[:name])
       log << { scene: Engine::BossFights.phase_line(@player, enc[:name], :intro) }
       cost = [(@player.max_defiance * PHASE_RESIST_COST).round, 1].max
-      lp = (PHASE_GIVE_LP * @player.cycle_multiplier).round
+      lp = (PHASE_GIVE_LP * @player.lp_cycle_multiplier).round
+      give_hint = "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)"
       log << "**The #{enc[:name].delete_prefix('The ')} changes tactics!** " \
              "**#{spec[:resist_label]}** _(−#{cost} defiance, a heavy blow, but it fights harder after)_ or " \
-             "**#{spec[:give_label]}** _(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)_?"
+             "**#{spec[:give_label]}** _#{give_hint}_?"
       @player.store_encounter!(enc)
       { ok: true, ongoing: true, phase: phase_labels(enc), encounter: enc, log: log }
     end
@@ -577,29 +740,44 @@ module Engine
         return nil
       end
 
-      lp = (PHASE_GIVE_LP * @player.cycle_multiplier).round
+      lp = (PHASE_GIVE_LP * @player.lp_cycle_multiplier).round
       heal = [(enc[:max_hp] * PHASE_GIVE_HEAL).round, 1].max
       @player.gain_lust!(PHASE_GIVE_LUST)
       @player.gain_lp!(lp)
       enc[:hp] = [enc[:hp] + heal, enc[:max_hp]].min
-      enc[:satisfaction] = enc[:satisfaction].to_i + 1
+      wrath = eros_wrath_fight?(enc)
+      enc[:satisfaction] = enc[:satisfaction].to_i + 1 unless wrath
       log << { scene: Engine::BossFights.phase_line(@player, enc[:name], :give) }
-      log << "You give in. Lust **+#{PHASE_GIVE_LUST}** (now #{@player.lust}) · **+#{lp} LP** · " \
-             "satisfaction **#{enc[:satisfaction]}/#{self.class.boss_satisfy_needed(@player)}** · it recovers **#{heal}** HP."
+      if wrath
+        needed = self.class.boss_satisfy_needed(@player)
+        log << "You give in. Lust **+#{PHASE_GIVE_LUST}** (now #{@player.lust}) · **+#{lp} LP** · " \
+               "satisfaction **#{enc[:satisfaction].to_i}/#{needed}** · it recovers **#{heal}** HP."
+      else
+        log << "You give in. Lust **+#{PHASE_GIVE_LUST}** (now #{@player.lust}) · **+#{lp} LP** · " \
+               "satisfaction **#{enc[:satisfaction]}/#{(defined?(Engine::RoamingBosses) && Engine::RoamingBosses.roaming?(enc) ? Engine::RoamingBosses.satisfy_needed(@player, enc) : self.class.boss_satisfy_needed(@player))}** · it recovers **#{heal}** HP."
+      end
       climax = climax!(enc)
       if climax
         log.concat(climax[:lines])
         if climax[:broken]
-          return :broken unless immortal_vs?(enc[:type])
-
-          @player.update(defiance: 1)
-          log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
+          if immortal_vs?(enc[:type])
+            @player.update(defiance: 1)
+            log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
+          elsif !spared_by_phylactery?(log)
+            return :broken
+          end
         end
       end
-      return nil if enc[:satisfaction] < self.class.boss_satisfy_needed(@player)
+      return nil if eros_wrath_fight?(enc)
+      needed = if defined?(Engine::RoamingBosses) && Engine::RoamingBosses.roaming?(enc)
+                 Engine::RoamingBosses.satisfy_needed(@player, enc)
+               else
+                 self.class.boss_satisfy_needed(@player)
+               end
+      return nil if enc[:satisfaction] < needed
 
       boss_line!(enc, :sated, log)
-      log << "The #{enc[:name]} arches and cries out, **completely satisfied**!"
+      log << "#{foe_name(enc, 'The')} arches and cries out, **completely satisfied**!"
       :satisfied
     end
 
@@ -621,9 +799,14 @@ module Engine
       chance += 0.08 if Engine::TransformationSystem.resonance?(@player, enc[:type])
       chance -= 0.05 * (@player.current_cycle.to_i - 1)
       chance -= 0.05 if enc[:is_boss]
+      chance -= Engine::MonsterTypes.trait(enc[:type])&.fetch(:satisfy_penalty, 0).to_f
       cap = (0.70 - (0.02 * (@player.current_cycle.to_i - 1))).clamp(0.40, 0.70)
       chance = chance.clamp(0.05, cap)
+      chance = Engine::Minibosses.satisfy_chance(enc, chance)
       chance = 1.0 if Engine::Dev.debug?(@player)
+      chance = 0.0 if eros_wrath_fight?(enc)
+      chance = 0.0 if enc[:no_satisfy]
+      chance = Engine::HardMode.satisfy_chance(@player, chance) if defined?(Engine::HardMode) && !Engine::Dev.debug?(@player)
       chance
     end
 
@@ -644,16 +827,37 @@ module Engine
     end
 
     def finish_satisfied!(enc, log)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        @player.bump_tracker!('practice_bouts')
+        log << '_Practice ends. Nothing was earned, and nothing was lost._'
+        return { ok: true, satisfied: true, encounter: enc, log: log }
+      end
+      if defined?(Engine::TowerLife)
+        Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :satisfied)
+        Engine::TowerLife.note_weakness!(@player, enc[:type], satisfied: true)
+      end
       Engine::TransformationSystem.record_deepen!(@player, log)
+      if defined?(Engine::WeeklyGoal)
+        Engine::WeeklyGoal.note!(:satisfy, log, type: enc[:type], elite: Engine::Elites.elite?(enc))
+      end
       Engine::Altars.gain_attention!(@player, enc[:is_boss] ? 12 : 3, log)
       Engine::Admirers.record_satisfaction!(@player, enc, log)
       award_combat_end_bonus!(log)
       roll_curse!(enc, log, CURSE_CHANCE_SATISFIED,
-                  "Satisfied, the #{enc[:name]} leaves its mark on you")
+                  "Satisfied, #{foe_name(enc, 'the')} leaves its mark on you")
       if Engine::Elites.elite?(enc)
         @player.gain_lp!(Engine::Elites::SATISFY_LP_BONUS)
         @player.bump_tracker!('elites_satisfied')
         log << "_Satisfying an elite earns you **+#{Engine::Elites::SATISFY_LP_BONUS} LP**._"
+      end
+      if Engine::Minibosses.miniboss?(enc)
+        lp = Engine::Minibosses.reward_lp(@player)
+        @player.gain_lp!(lp)
+        Engine::Minibosses.note_miniboss_clear!(@player)
+        log << "_The mini-boss yields. **+#{lp} LP**._"
+      else
+        Engine::Minibosses.note_clear!(@player, enc)
       end
       @player.clear_encounter!
       { ok: true, satisfied: true, encounter: enc, log: log }
@@ -664,7 +868,7 @@ module Engine
       @climaxed_this_turn = true if climax
       if climax && !climax[:broken] && !@player.climax_denied?
         roll_curse!(enc, climax[:lines], CURSE_CHANCE_ORGASM,
-                    "Cumming for the #{enc[:name]} marks you as the tower's own")
+                    "Cumming for #{foe_name(enc, 'the')} marks you as the tower's own")
       end
       climax
     end
@@ -681,6 +885,7 @@ module Engine
         log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
         return false
       end
+      return false if spared_by_phylactery?(log)
 
       log << "You've been broken by your own living gear! Game over."
       true
@@ -689,6 +894,8 @@ module Engine
     def apply_monster_turn!(enc, log, action = nil)
       return false if enc[:hp] <= 0
       return false if Engine::Dev.debug?(@player)
+
+      Engine::Minibosses.heal!(enc, log)
 
       regen = (@player.equipment_effect_sum('defiance_regen') +
                Engine::Wardrobe.effect_sum(@player, 'defiance_regen')).round
@@ -700,26 +907,26 @@ module Engine
       return false if Engine::TransformationSystem.combat_special!(@player, enc, log) == :skip
 
       if rand < @player.curse_effect_sum('intimidate_chance')
-        log << "The #{enc[:name]} falters before your radiance and backs away without touching you!"
+        log << "#{foe_name(enc, 'The')} falters before your radiance and backs away without touching you!"
         return false
       end
 
       negation = @player.curse_effect_sum('negation_chance')
       if !enc[:negation_used] && negation.positive? && rand < negation
         enc[:negation_used] = true
-        log << "Your flesh briefly merges with a nearby object — the #{enc[:name]}'s attack is **absorbed**! " \
+        log << "Your flesh briefly merges with a nearby object — #{foe_name(enc, 'the')}'s attack is **absorbed**! " \
                '_(Phantom Latch, once per combat)_'
         return false
       end
 
       if enc[:type] != 'undead' && rand >= @player.curse_effect_product('accuracy', default: 1.0)
-        log << "The #{enc[:name]} flinches from your necrotic aura and **misses** you!"
+        log << "#{foe_name(enc, 'The')} flinches from your necrotic aura and **misses** you!"
         return false
       end
 
       if action != :submit && rand < dodge_chance(enc)
         log << { scene: MonsterScenes.combat_line(@player, :dodge, enc[:name], enc[:type]) }
-        log << "You dodge the #{enc[:name]}! _(#{(dodge_chance(enc) * 100).round}% dodge chance)_"
+        log << "You dodge #{foe_name(enc, 'the')}! _(#{(dodge_chance(enc) * 100).round}% dodge chance)_"
         return false
       end
 
@@ -729,12 +936,16 @@ module Engine
       log << if enc[:name] == 'Mirror Queen'
                'You close in on yourself, wearing your own body, your own hands already reaching!'
              else
-               "The #{enc[:name]} closes in and gets its hands on you!"
+               "#{foe_name(enc, 'The')} closes in and gets its hands on you!"
              end
       assault_scene = (enc[:is_boss] && Engine::BossFights.scene(@player, enc[:name], :assault)) ||
-                      MonsterScenes.generate_assault(@player, enc[:name], monster_type: enc[:type])
+                      MonsterScenes.generate_assault(@player, enc[:name], monster_type: enc[:type], gender: enc[:gender])
       log << { scene: assault_scene }
-      log << "Your lust rises by **#{lust_hit}**. (now #{@player.lust})"
+      weak = Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
+      if weak > 1.0
+        log << "Your form's weakness answers — lust damage ×#{weak}."
+      end
+      log << "Lust hit **#{lust_hit}** after resistance, stance, and form weakness. (now #{@player.lust})"
       hit_lp = @player.curse_effect_sum('hit_lp').round
       if hit_lp.positive?
         @player.gain_lp!(hit_lp)
@@ -749,17 +960,33 @@ module Engine
         if immortal_vs?(enc[:type])
           @player.update(defiance: 1)
           log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
-          return false
+        elsif !spared_by_phylactery?(log)
+          log << "The relentless pleasure overwhelms you completely! Game over."
+          return true
         end
-        log << "The relentless pleasure overwhelms you completely! Game over."
-        return true
       end
 
       false
     end
 
     def finish_victory!(enc, log, satisfied: false)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        @player.bump_tracker!('practice_bouts')
+        log << '_Practice ends. Nothing was earned, and nothing was lost._'
+        return { ok: true, victory: true, encounter: enc, log: log }
+      end
+      if defined?(Engine::TowerLife)
+        Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], satisfied ? :satisfied : :killed)
+        Engine::TowerLife.note_weakness!(@player, enc[:type], satisfied: satisfied)
+        Engine::TowerLife.note_contract!(@player, :kills, log) unless satisfied
+      end
+      @player.bump_tracker!('run_kills') unless satisfied
       award_combat_end_bonus!(log)
+      if defined?(Engine::WeeklyGoal)
+        action = satisfied ? :satisfy : :victory
+        Engine::WeeklyGoal.note!(action, log, type: enc[:type], elite: Engine::Elites.elite?(enc))
+      end
       @player.clear_encounter!
 
       is_boss = enc[:is_boss] || (@player.current_floor % 5).zero?
@@ -767,6 +994,23 @@ module Engine
         @player.bump_tracker!("#{enc[:type]}_defeats") if enc[:type]
         kind = demon_kind(enc)
         @player.bump_tracker!("#{kind}_defeats") if kind
+      end
+
+      if is_boss && (enc[:roaming] || enc['roaming'])
+        Engine::RoamingBosses.note_clear!(@player, enc, satisfied: satisfied)
+        lp = Engine::RoamingBosses.reward_lp(@player, enc)
+        lp = (lp * BOSS_SATISFY_LP_MULT).round if satisfied
+        @player.gain_lp!(lp)
+        if satisfied
+          log << "You satisfied #{foe_name(enc, 'the')}! You gain **#{lp}** Lust Points " \
+                 "_(×#{BOSS_SATISFY_LP_MULT} for winning through submission)_!"
+        else
+          log << "You defeated #{foe_name(enc, 'the')}! You gain **#{lp}** Lust Points!"
+        end
+        log << '_The hall is only a hall again. The floor does not open._'
+        roll_curse!(enc, log, CURSE_CHANCE_BOSS,
+                    "Even spent, #{foe_name(enc, 'the')} leaves a mark on you")
+        return { ok: true, victory: true, encounter: enc, log: log }
       end
 
       if is_boss
@@ -787,6 +1031,7 @@ module Engine
         end
         boss_line!(enc, :beaten, log) unless satisfied
         note_broodmother_feat!(enc, log, satisfied: satisfied)
+        Engine::SaintQuest.note_fight!(@player, enc, log, satisfied: satisfied) if defined?(Engine::SaintQuest)
         if first_meeting && (memento = Engine::BossFights.memento_for(enc[:name]))
           @player.add_keepsake!(memento)
           log << "_Kept, for the shelf: #{memento}._"
@@ -798,17 +1043,17 @@ module Engine
         lp = (lp * BOSS_SATISFY_LP_MULT).round if satisfied
         @player.gain_lp!(lp)
         if satisfied
-          log << "You satisfied the #{enc[:name]}! You gain **#{lp}** Lust Points " \
+          log << "You satisfied #{foe_name(enc, 'the')}! You gain **#{lp}** Lust Points " \
                  "_(×#{BOSS_SATISFY_LP_MULT} for winning through submission)_!"
           if (closing = Engine::BossFights.satisfy_closing(enc[:name]))
             log << { scene: closing }
           end
           roll_curse!(enc, log, CURSE_CHANCE_BOSS,
-                      "Even satisfied, the #{enc[:name]} does not let you leave unmarked")
+                      "Even satisfied, #{foe_name(enc, 'the')} does not let you leave unmarked")
         else
-          log << "You defeated the #{enc[:name]}! You gain **#{lp}** Lust Points!"
+          log << "You defeated #{foe_name(enc, 'the')}! You gain **#{lp}** Lust Points!"
           roll_curse!(enc, log, CURSE_CHANCE_BOSS,
-                      "Victory tastes sweet — and the #{enc[:name]} makes sure you pay for it")
+                      "Victory tastes sweet — and #{foe_name(enc, 'the')} makes sure you pay for it")
         end
 
         if reward[:special_item]
@@ -840,6 +1085,11 @@ module Engine
         lp_gain += @player.curse_effect_sum("#{enc[:type]}_lp_bonus").round
 
         @player.bump_tracker!('monsters_killed')
+        if Engine::Minibosses.miniboss?(enc)
+          Engine::Minibosses.note_miniboss_clear!(@player)
+        else
+          Engine::Minibosses.note_clear!(@player, enc)
+        end
         Engine::TransformationSystem.record_deepen!(@player, log)
         Engine::Admirers.gift!(@player, log)
         if enc[:name].to_s.include?('Champagne Slime')
@@ -850,23 +1100,26 @@ module Engine
         end
         log << { scene: MonsterScenes.combat_line(@player, :victory, enc[:name], enc[:type]) }
         if @player.curse_effect_flag?("#{enc[:type]}_no_lp")
-          log << "You defeated the #{enc[:name]}! You gain no Lust Points due to your curse."
+          log << "You defeated #{foe_name(enc, 'the')}! You gain no Lust Points due to your curse."
           roll_curse!(enc, log,
                       Engine::Elites.elite?(enc) ? CURSE_CHANCE_ELITE_VICTORY : CURSE_CHANCE_VICTORY,
-                      "As the #{enc[:name]} yields, the tower slips its brand into you")
+                      "As #{foe_name(enc, 'the')} yields, the tower slips its brand into you")
           return { ok: true, victory: true, encounter: enc, log: log, lp_gained: 0 }
         end
 
-        lp_gain = (lp_gain * @player.cycle_multiplier).round
+        lp_gain = (lp_gain * @player.lp_cycle_multiplier).round
+        lp_gain = Engine::Minibosses.reward_lp(@player) if Engine::Minibosses.miniboss?(enc)
         lp_gain *= Engine::Elites::VICTORY_LP_MULT if Engine::Elites.elite?(enc)
+        lp_gain = (lp_gain * HUMAN_LP_MULT).round if enc[:type].to_s == 'human'
         lp_gain = 1 if lp_gain < 1
         @player.gain_lp!(lp_gain)
         @player.bump_tracker!('elites_defeated') if Engine::Elites.elite?(enc)
         elite_note = Engine::Elites.elite?(enc) ? " _(×#{Engine::Elites::VICTORY_LP_MULT} for an elite)_" : ''
-        log << "You defeated the #{enc[:name]}! You gain **#{lp_gain}** Lust Points!#{elite_note}"
+        human_note = enc[:type].to_s == 'human' ? " _(×#{HUMAN_LP_MULT} for a human)_" : ''
+        log << "You defeated #{foe_name(enc, 'the')}! You gain **#{lp_gain}** Lust Points!#{elite_note}#{human_note}"
         roll_curse!(enc, log,
                     Engine::Elites.elite?(enc) ? CURSE_CHANCE_ELITE_VICTORY : CURSE_CHANCE_VICTORY,
-                    "As the #{enc[:name]} yields, the tower slips its brand into you")
+                    "As #{foe_name(enc, 'the')} yields, the tower slips its brand into you")
       end
       
       { ok: true, victory: true, encounter: enc, log: log }
@@ -894,22 +1147,40 @@ module Engine
         log << '_Every desire laid bare before her — this clear counts toward **Depraved One**._'
       end
       @player.set_tracker!('depraved_armed', 0)
+      granted_warmth = defined?(Engine::SaintQuest) && Engine::SaintQuest.note_eros!(@player, log, satisfied: satisfied)
       if satisfied && (closing = Engine::BossFights.satisfy_closing(enc[:name]))
         log << { scene: closing }
       end
-      clear = @player.complete_cycle!
+      sin_clear = defined?(Engine::SinQuest) && Engine::SinQuest.active?(@player) && enc[:name].to_s == 'Lust'
+      clear = @player.complete_cycle!(deepen: !granted_warmth)
+      Engine::SinQuest.finish_lust!(@player, log) if sin_clear
+      Engine::SinQuest.note_clear!(@player, log) if defined?(Engine::SinQuest) && !sin_clear
+      Engine::TowerLife.open_camp!(@player) if defined?(Engine::TowerLife)
       log << "**#{enc[:name]} yields!** The Endless Ruins shudder — you have conquered the goddess's tower!"
       log << "Tower clear reward: **+#{clear[:lp]} LP**."
       log << "The ruins twist and reset around you. You awaken on **Floor 1** of **Cycle #{clear[:new_cycle]}** — " \
              'your level, stats, LP, and every piece of gear come with you.'
-      log << "_Monsters now have ×#{@player.cycle_multiplier.round(2)} base stats, and LP rewards grow to match. " \
-             'Fall, and you return to Cycle 1._'
+      log << "_Monsters now have ×#{@player.cycle_multiplier.round(2)} base stats, and LP rewards grow faster, " \
+             "at ×#{@player.lp_cycle_multiplier.round(2)}. Fall, and you return to Cycle 1._"
       worn = Player.worn_off_line(clear[:conditions_expired])
       log << worn if worn
+      log.concat(Engine::TowerLife.ledger_lines(@player, 'Clear')) if defined?(Engine::TowerLife)
+      log << '_Camp is open on floor 1. Talk, spend, then begin the next climb._' if defined?(Engine::TowerLife)
       { ok: true, victory: true, tower_cleared: true, encounter: enc, log: log }
     end
 
     def finish_defeat!(enc, log)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        @player.update(defiance: [@player.defiance, 1].max)
+        log << '_Practice ends. The fall does not count._'
+        return { ok: true, defeated: true, encounter: enc, log: log }
+      end
+      if spared_by_phylactery?(log)
+        @player.store_encounter!(enc)
+        return { ok: true, ongoing: true, encounter: enc, log: log }
+      end
+
       if enc[:name].to_s.include?('Champagne Slime')
         log << { scene: 'She does not finish you so much as toast you — raised, golden, and entirely ' \
                         'the centrepiece, while the tower applauds in fizz. You are, regrettably, delicious.' }
@@ -917,11 +1188,13 @@ module Engine
       end
       log << { scene: MonsterScenes.combat_line(@player, :defeated, enc[:name], enc[:type]) }
       @player.set_tracker!('depraved_armed', 0)
-      result = @player.apply_defeat_curse!(monster_type: enc[:type])
+      Engine::SaintQuest.note_death!(@player, enc) if defined?(Engine::SaintQuest)
+      result = human_foe?(enc) ? { curse: nil, entry: nil, newly_afflicted: false } : @player.apply_defeat_curse!(monster_type: enc[:type])
       loss = @player.reset_run!
       @player.clear_encounter!
 
-      log << curse_affliction_line(result[:curse], result[:entry], result[:newly_afflicted])
+      log << curse_affliction_line(result[:curse], result[:entry], result[:newly_afflicted]) unless human_foe?(enc)
+      log << human_lp_loss_line!(enc) if human_foe?(enc)
 
       if loss[:level_lost] > 0 || loss[:str_lost] > 0
         log << "The dungeon's power strips your growth: back to **Level 1** " \
@@ -936,16 +1209,31 @@ module Engine
         log << "Your suppressed curses **reawaken**: #{loss[:curses_reactivated].map { |n| "**#{n}**" }.join(', ')}."
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
-      log << 'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
+      log << human_reset_line(enc)
+      if defined?(Engine::TowerLife)
+        log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
+      end
       { ok: true, defeated: true, encounter: enc, log: log, curse: result[:curse] }
     end
 
     def finish_broken!(enc, log)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        @player.update(defiance: [@player.defiance, 1].max)
+        log << '_Practice ends. The fall does not count._'
+        return { ok: true, defeated: true, encounter: enc, log: log }
+      end
+      if spared_by_phylactery?(log)
+        @player.store_encounter!(enc)
+        return { ok: true, ongoing: true, encounter: enc, log: log }
+      end
+
       log << { scene: MonsterScenes.combat_line(@player, :broken, enc[:name], enc[:type]) }
-      result = @player.apply_defeat_curse!(monster_type: enc[:type])
+      result = human_foe?(enc) ? { curse: nil, entry: nil, newly_afflicted: false } : @player.apply_defeat_curse!(monster_type: enc[:type])
       loss = @player.reset_run!
       @player.clear_encounter!
-      log << curse_affliction_line(result[:curse], result[:entry], result[:newly_afflicted])
+      log << curse_affliction_line(result[:curse], result[:entry], result[:newly_afflicted]) unless human_foe?(enc)
+      log << human_lp_loss_line!(enc) if human_foe?(enc)
       if loss[:level_lost] > 0 || loss[:str_lost] > 0
         log << "The dungeon's power strips your growth: back to **Level 1** " \
                "(−#{loss[:level_lost]} Lv · −#{loss[:str_lost]} STR · " \
@@ -958,12 +1246,54 @@ module Engine
         log << "Your suppressed curses **reawaken**: #{loss[:curses_reactivated].map { |n| "**#{n}**" }.join(', ')}."
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
-      log << 'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
+      log << human_reset_line(enc)
+      if defined?(Engine::TowerLife)
+        log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
+      end
       { ok: true, broken: true, encounter: enc, log: log, curse: result[:curse] }
+    end
+
+    # One charge covers the whole action. The first break spends it. Anything
+    # else in that same click that would finish the run is held back.
+    def spared_by_phylactery?(log)
+      if @phylactery_held
+        if @player.defiance <= 0
+          restored = [(@player.max_defiance / 2.0).round, 1].max
+          @player.update(defiance: restored)
+          log << "_The phylactery is still open. It holds you at **#{restored}** defiance._"
+        end
+        return true
+      end
+      return false unless @player.try_cheat_death!(log)
+
+      @phylactery_held = true
+      true
     end
 
     def immortal_vs?(type)
       @player.curse_effect_flag?("#{type}_no_death")
+    end
+
+    def human_foe?(enc)
+      enc[:type].to_s == 'human'
+    end
+
+    def human_lp_loss_line!(enc)
+      have = @player.lp.to_i
+      lost = [(have * HUMAN_LP_LOSS).round, have].min
+      @player.update(lp: have - lost) if lost.positive?
+      who = foe_name(enc, 'the')
+      return "#{who.capitalize} searches you and finds no LP worth taking." if lost <= 0
+
+      "#{who.capitalize} takes **#{lost} LP** off you before leaving you on the floor. (now #{@player.lp})"
+    end
+
+    def human_reset_line(enc)
+      if human_foe?(enc)
+        'Floor, defiance, and lust reset — curses and living (cursed) gear persist. The LP they took does not.'
+      else
+        'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
+      end
     end
 
     def curse_affliction_line(curse, entry, newly)
@@ -976,15 +1306,26 @@ module Engine
       end
     end
 
+    def combat_readout(encounter)
+      weak = Engine::TransformationSystem.weakness_lust_mult(@player, encounter[:type])
+      bits = [
+        "Dodge **#{(dodge_chance(encounter) * 100).round}%**",
+        "Satisfy **#{(monster_satisfy_chance(encounter) * 100).round}%**"
+      ]
+      bits << "Weakness **×#{weak}** lust" if weak > 1.0
+      bits.join(' · ')
+    end
+
     def build_start_message(encounter)
       elite = Engine::Elites.intro(encounter)
       <<~MSG.strip
         **Combat!** What do you want to do?#{elite ? "\n\n#{elite}" : ''}
 
         **#{encounter.name}** _(#{encounter.type_name})_ — HP `#{encounter.hp}/#{encounter.max_hp}` · STR `#{encounter.strength}` · AGI `#{encounter.agility}` · Lust hit `#{encounter.lust_damage}`
-        Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{@player.effective_strength} · AGI #{@player.effective_agility} · RES #{@player.effective_resistance}
+        Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{fight_strength(encounter)} · AGI #{fight_agility(encounter)} · RES #{fight_resistance(encounter)}
 
         This monster wants you whatever you choose. Choose **Fight**, **Flee**, or **Submit** — or type `e,fight` / `e,flee` / `e,submit`.
+        #{combat_readout(encounter)}
       MSG
     end
   end

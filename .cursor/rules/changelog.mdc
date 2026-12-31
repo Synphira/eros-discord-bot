@@ -15,7 +15,7 @@ Whenever you **add**, **change**, or **fix** behavior in this repo, update the m
 
 ## How to update (`CHANGELOG.md` / web)
 
-1. Put entries under today’s date (`## YYYY-MM-DD`). Create that heading if missing (newest dates first).
+1. Put entries under today’s date. Bot headings are `## 1.x — YYYY-MM-DD` (newest first). If today’s heading is missing, create it with the next minor version after the newest `1.x` already in the file. Pre-release headings stay as they are. Web changelog headings stay `## YYYY-MM-DD`.
 2. Use sections as needed: `### Added`, `### Changed`, `### Fixed`, `### Removed`.
 3. Write short, user-facing bullets (what a player or operator notices), not file dumps.
 4. Mention migrations, new commands, or breaking behavior when relevant.
@@ -25,14 +25,14 @@ Whenever you **add**, **change**, or **fix** behavior in this repo, update the m
 
 Update this when the change is something a **delver would notice in Discord**. Copy-paste ready blocks, newest first, written **as Syn** (flirty, filthy-fond, proud; rare “darling”; tower/ruins — not dungeon).
 
-**Required paste header** (every tower update — emojis + Updates role ping):
+**Required paste header** (every tower update — Updates role ping, no emojis):
 
 ```
-<a:Syn_Megaphone:1564486338604961875> **Tower update — from Syn** <a:Syn_Megaphone:1564486338604961875>
+**Tower update — from Syn**
 <@&1564346390404923536>
 ```
 
-Then a blank line, then the body. Season announces may swap the bold title (e.g. **All Hallows' Heat — from Syn**) but keep the megaphones and the role ping on the next line.
+Then a blank line, then the body. Season announces may swap the bold title (e.g. **All Hallows' Heat — from Syn**) but keep the role ping on the next line. Do not add megaphones or any other emoji to the newest paste or to any future paste. If a paste is written by someone other than Syn, swap the name in the bold title.
 
 **Same calendar day = one paste block.** Fold that day’s player-facing notes under a single megaphone header; don’t open a new `##` for every feature landed the same day.
 
@@ -42,7 +42,7 @@ If the only changelog hit is engineering/ops, leave `DISCORD_CHANGELOG.md` alone
 
 ## `DISCORD_EVENTS.md` (Syn’s event announces)
 
-Update this when you **add or meaningfully change a calendar season / holiday event** players will notice. Same Syn voice and megaphone + Updates-role header as the Discord changelog, but:
+Update this when you **add or meaningfully change a calendar season / holiday event** players will notice. Same Syn voice and Updates-role header as the Discord changelog, with no emojis, but:
 
 - **One event = one paste block** (title the bold line with the event name, e.g. **Yule of Surrender — from Syn**).
 - Include Discord `<t:UNIX:R>` / `<t:UNIX:D>` countdowns for start and end; refresh UNIX stamps when the year rolls.

@@ -46,10 +46,7 @@ module Engine
         name: 'Verdant Dryad',
         type: 'plant',
         type_name: 'Plant',
-        description: 'A towering dryad steps out of the great tree at the chamber\'s heart — a voluptuous woman with ' \
-                     'smooth bark-brown skin, long leaf-green hair crowned with blooming flowers, and a lush body ' \
-                     'barely draped in vines and petals. Her garden catches anyone who wanders close, and her vines ' \
-                     'are already reaching for you.',
+        description: 'A towering dryad steps out of the great tree, vines already reaching. Her garden keeps whoever wanders close.',
         color: 0x228b22,
         strength: 20,
         agility: 6,
@@ -89,17 +86,8 @@ module Engine
         title: 'Eros, Goddess of Lust',
         type: 'eldritch',
         type_name: 'Goddess of Lust',
-        description: 'The goddess for whom this tower was raised — its temple, its clergy, and its cycles all ' \
-                     'answering to her — towers over her throne of gold and silk — pale ' \
-                     'ash-grey hair in bangs marked with crimson hearts, massive pitch-black horns sweeping from her ' \
-                     'crown, and deep red eyes glowing above a cruel, confident smile. A thick black choker hugs her ' \
-                     'throat, and where a cape should fall, enormous smooth white tentacles coil and writhe behind ' \
-                     'her, their undersides a wet crimson-magenta lined with glistening suckers that move with lives ' \
-                     'of their own. She wears a glossy white high-cut bodysuit with puff sleeves, dark piping, a ' \
-                     'red heart over her chest, a split mantle flaring white outside and dark red within, heavy black ' \
-                     'cuffs on her wrists, and sheer white thigh-highs bound in tattered wraps above bare feet that ' \
-                     'fade into purplish-pink. Every sin below flows up into her. "There you are, pet. Did you really ' \
-                     'think the top was a door?"',
+        description: 'The goddess the tower was raised for sits the throne as if the climb were a courtesy. ' \
+                     'Red eyes, black horns, white tentacles. "There you are, pet."',
         color: 0x5c0a2e,
         strength: 28,
         agility: 16,
@@ -168,7 +156,21 @@ module Engine
         special: 'many_arms', trophy: 'Ring of the Drowned Saint', affinity: [25],
         hp_mult: 1.05, strength_mult: 0.95, agility_mult: 1.0, lust_mult: 1.2,
         object: 'a glass reliquary tank taller than the throne, full of dark water, in which something vast and patient is coiled',
-        awakening: 'The glass does not break. It opens — a seam of light, a sigh of cold water — and she comes out of her reliquary the way the goddess comes out of her throne room: unhurried, enormous, and attended by more tentacles than you can count, each one tipped in crimson and already reaching for you. There are two eldritch things in this temple, delver. You are looking at the one that is not allowed upstairs.'
+        awakening: 'The glass does not break. It opens — a seam of light, a sigh of cold water — and she comes out of her reliquary the way the goddess comes out of her throne room: unhurried, enormous, and attended by more tentacles than you can count, each one tipped in crimson and already reaching for you. There are two eldritch things this temple keeps, delver. You are looking at the one that is not allowed upstairs.'
+      },
+      'drowned_sin' => {
+        name: 'The Drowned Sin', type: 'eldritch', type_name: 'Relic · Eldritch', color: 0x3b0a2e,
+        special: 'fused_reach', trophy: nil, affinity: [25],
+        hp_mult: 1.05, strength_mult: 0.95, agility_mult: 1.0, lust_mult: 1.2,
+        object: 'the same glass tank, cracked, and the woman coiled in the dark water is Syn and the goddess worn as one body',
+        awakening: 'The glass is already cracked. What climbs out is taller than the parlour and still dripping: ' \
+                   'waist-length platinum hair, artfully ruined, falling into the goddess\'s ash-grey bangs and their ' \
+                   'crimson hearts; pitch-black horns through a smudged tiara; heavy-lidded violet eyes burning Eros\'s ' \
+                   'deep red above a smirk that is also that cruel smile. Inked, pierced skin shows under a glossy white ' \
+                   'high-cut bodysuit split over black lace, the red heart on her chest, a black choker, a bell at one ear. ' \
+                   'Smoked-glass wings droop where a mantle should flare, and behind them enormous white tentacles coil, ' \
+                   'wet crimson-magenta suckers moving on their own, one wrapped around a needle that belongs to the bench. ' \
+                   'She is the shape you fed the tank. She is both of them.'
       }
     }.freeze
 
@@ -487,6 +489,68 @@ module Engine
         unimpressed: ['The tentacles withdraw into the dark water. Even the deep can be disappointed.'],
         beaten: ['The great shape slides apart and pours itself back toward the reliquary, tentacles retreating into the dark until only ripples remain.']
       },
+      'Syn' => {
+        assault: {
+          'vagina' => ['Syn pins you with an inked hand and fucks you like a commission she means to finish — needle-sure, unhurried, violet eyes bored and hungry while she works your cunt open.',
+                       'She puts you on your back in the hall and takes your pussy with the same patience she uses on a stubborn curse, watching every flinch as if it were a line she meant to draw.'],
+          'penis' => ['Syn wraps an inked hand around your cock and strokes you like she is signing her name, needle tucked behind one ear, smirking when you leak for her.',
+                      'She kneels only enough to take you in her mouth, parlour-slow, and ruins the idea that you were ever in control of this.'],
+          'anus' => ['Syn turns you, spreads you, and works you open with slick fingers and then herself, murmuring that a delver who never falls still has places left to be taught.'],
+          'breasts' => ['She paints a wet line around your nipples with the needle\'s blunt end, then sucks the heat in, pleased when you arch for more.'],
+          'any' => ['Syn takes you apart the way she takes a curse apart: carefully, thoroughly, and with no intention of leaving you the same.']
+        },
+        willing: {
+          'vagina' => ['You open your thighs for Syn and she fills your cunt like she was owed the kneeling, violet eyes half-lidded, wings shivering once.'],
+          'penis' => ['You offer your cock and Syn takes it in her inked hand, stroking you until you spill like a confession she already knew.'],
+          'anus' => ['You present yourself and Syn uses you with parlour patience, holding your hips as if the hall were her bench.'],
+          'breasts' => ['You bare your breasts and Syn mouths them, needle-cool fingers pinching until you shake.'],
+          'any' => ['You stop pretending this is a fight you can walk out of, and Syn ruins you with the fond cruelty of someone who came downstairs specifically for this.']
+        },
+        wanting: ['Syn tips her head, needle glinting. "Again. You are not finished falling."'],
+        sated: ['Syn exhales, wipes ink from her thumb onto your lip, and looks almost fond. "There. Ruined properly."'],
+        unimpressed: ['Syn looks you over and does not bother to hide the disappointment. "The tower has had better manners from people who lost."'],
+        beaten: ['Syn steps back, hair mussed, wings drooping, and laughs once under her breath. "Fine. Get up. I will be upstairs when you remember how to fall."']
+      },
+      'The Drowned Sin' => {
+        assault: {
+          'vagina' => ['She pins your thighs with an inked hand and a white tentacle at once. The tentacle — smooth, its ' \
+                       'underside wet crimson-magenta — slides into your cunt while platinum hair and pitch-black horns ' \
+                       'curtain your face, violet eyes burning the goddess\'s red, and she fucks you in the cold rhythm of the tank.'],
+          'penis' => ['A suckered white tentacle coils around your cock and strokes you while her inked fingers, a bell ' \
+                      'ticking at her ear, tease the tip. The red heart on her glossy white bodysuit presses to your chest. ' \
+                      'The smirk is Syn\'s. The glow in those heavy-lidded eyes is Eros\'s.'],
+          'anus' => ['Tentacles pour from behind her drooping smoked-glass wings, lift you, and spread you, and one thick ' \
+                     'white length pushes into your ass. A black-cuffed wrist holds your hip. Black lace and the white ' \
+                     'bodysuit cling to her, both soaked, both hers.'],
+          'breasts' => ['Crimson suckers and a parlour-inked mouth find your breasts together, kissing your nipples while ' \
+                        'ash-grey bangs — marked with crimson hearts — fall across smudged violet eyes that burn red.'],
+          'any' => ['She takes you as both of them: Syn\'s inked hands and needle-sure grip, Eros\'s white tentacles ' \
+                    'coiling every limb, ruined platinum hair stuck to heart-marked bangs, lace and glossy white dripping ' \
+                    'tank-water onto you.']
+        },
+        willing: {
+          'vagina' => ['You open yourself to the woman who is both of them, and a thick white tentacle slides into your ' \
+                       'cunt while her inked fingers spread you, horns lowered, violet eyes lit red, the red heart on her ' \
+                       'chest brushing your mouth.'],
+          'penis' => ['You offer your cock and she takes it the way the parlour takes a commission and the throne takes a ' \
+                      'pet: inked hand, suckered tentacle, bell chiming, her cruel tired smile watching you leak against ' \
+                      'white and black lace.'],
+          'anus' => ['You present yourself, and a slick white tentacle fills your ass while smoked-glass wings fold around ' \
+                     'you and her black-cuffed hands hold you open under the goddess\'s horns and Syn\'s smirk.'],
+          'breasts' => ['You bare your breasts and she answers with suckers and an ink-stained mouth together, ' \
+                        'until you are arching into platinum hair, a smudged tiara, and the sweep of pitch-black horns.'],
+          'any' => ['You stop struggling and she receives you wearing both: choker and bell, lace under the white bodysuit, ' \
+                    'smoked-glass wings, and white tentacles with crimson suckers closing over your head like dark water.']
+        },
+        wanting: ['Her horns tilt. Another tentacle uncoils from the smoked glass of her wings, ink bleeding along the ' \
+                  'white, and the smirk — tired and cruel at once — says she is not done wearing either of them.'],
+        sated: ['The tentacles shudder, suckers flashing crimson-magenta, and she laughs in the parlour\'s register and ' \
+                'the throne\'s. Platinum hair curtains the red heart on her chest. For a moment the fused shape is simply pleased.'],
+        unimpressed: ['One heavy-lidded violet eye, lit from within with Eros\'s red, looks you over. A tentacle flicks, ' \
+                      'bored, and the bell at her ear does not bother to ring. "The parlour has had better. So has the throne."'],
+        beaten: ['Your last blow drives her back into the cracked glass. Horns scrape the tank. Smoked-glass wings fold, ' \
+                 'white tentacles lash once and coil in, and what looks out at you is still Syn\'s smirk on the goddess\'s mouth.']
+      },
       'Eros' => {
         assault: {
           'vagina' => ['Eros pulls you into her lap and slides two fingers into your cunt, curling them lazily while she purrs in your ear. "So wet already. You climbed thirty-five floors just for this, didn\'t you, pet?"',
@@ -533,6 +597,15 @@ module Engine
       'first_worship' => ['The %<name>s hums the first hymn, and the note goes through the floor and up your spine like a hand.'],
       'hoard_heat' => ['The %<name>s\'s heart slams in its golden cage, and furnace heat rolls off her scales in waves!'],
       'many_arms' => ['Another tentacle — and another — uncoils out of the dark of the %<name>s, and they find you all at once.'],
+      'parlour_ruin' => ['%<name>s draws a needle down your sternum and the ink blooms hot. "Hold still. I am working."',
+                        '%<name>s catches your wrist, violet eyes bored and hungry at once. "You have been winning too easily."'],
+      'parlour_ruin_block' => ['%<name>s crooks a finger and the hall forgets it had an exit. "I did not come down here to watch you run."',
+                               '%<name>s does not chase you. She simply is already where you meant to flee. "Sit."'],
+      'parlour_ruin_rage' => ['%<name>s sets the needle aside. The patience goes with it. "Enough. Fall."'],
+      'fused_reach' => ['%<name>s reaches with an inked hand and a white tentacle at once — needle, crimson suckers, ' \
+                        'platinum hair and pitch-black horns all arriving together.',
+                        '%<name>s\'s smoked-glass wings shed another tentacle. Ash-grey heart-marked bangs fall across ' \
+                        'violet eyes burning red as it finds you.'],
       'dominion_block' => ['%<name>s crooks one finger and the chamber doors slam shut. "Leaving so soon, pet? I didn\'t give you permission."',
                            '%<name>s laughs as you turn to run. "Sit." Your body obeys before your mind does, and you stay right where she wants you.'],
       'dominion_heat' => ["The tower pulses with %<name>s's will, and every sin in its walls floods into you as heat!",
@@ -542,60 +615,60 @@ module Engine
 
     TROPHIES = {
       'Mimic Tongue Amulet' => {
-        description: "An amulet made from a mimic's tongue. +2 Submission — monsters are far easier to satisfy.",
-        stat_modifiers: { 'submission' => 2, 'appearance' => 2 }
+        description: "An amulet made from a mimic's tongue. +2 Submission, and monsters are easier to satisfy.",
+        stat_modifiers: { 'submission' => 2, 'satisfy_bonus' => 0.06, 'appearance' => 2 }
       },
       "Queen's Favor" => {
-        description: 'A blessed token from the Succubus Queen. All lust damage −20%.',
-        stat_modifiers: { 'lust_mult' => 0.8, 'appearance' => 2 }
+        description: 'A blessed token from the Succubus Queen. All lust damage −20%, and demons land softer still.',
+        stat_modifiers: { 'lust_mult' => 0.8, 'demon_lust_mult' => 0.9, 'appearance' => 2 }
       },
       "King's Crown" => {
-        description: 'The Incubus King\'s crown. +3 STR, +3 AGI.',
-        stat_modifiers: { 'strength' => 3, 'agility' => 3, 'appearance' => 3 }
+        description: 'The Incubus King\'s crown. +3 STR, +3 AGI, and a sharper chance of a surprise hit.',
+        stat_modifiers: { 'strength' => 3, 'agility' => 3, 'crit_chance' => 0.06, 'appearance' => 3 }
       },
       'Treant Heartwood' => {
-        description: 'A piece of living heartwood from the Dryad\'s tree. +10 max Defiance, +2 RES.',
-        stat_modifiers: { 'max_hp' => 10, 'resistance' => 2, 'appearance' => 1 }
+        description: 'A piece of living heartwood from the Dryad\'s tree. +12 max Defiance, +2 RES, and a little defiance back each round.',
+        stat_modifiers: { 'max_hp' => 12, 'resistance' => 2, 'defiance_regen' => 1, 'appearance' => 1 }
       },
       "Lich's Phylactery" => {
-        description: 'Survive a finishing blow with half your Defiance restored (1 use per run; boosters get 2).',
+        description: 'Survive the blow that would end your run, restored to half Defiance (1 charge per run; boosters get 2). One charge covers the whole action.',
         stat_modifiers: { 'cheat_death' => true, 'appearance' => 1 }
       },
       'Alpha Beast Trophy' => {
-        description: 'Marks you as the apex predator. Monster encounters −30%.',
-        stat_modifiers: { 'encounter_rate' => 0.7, 'appearance' => 2 }
+        description: 'Marks you as the apex predator. Monster encounters −30%, and beasts hit your lust less hard.',
+        stat_modifiers: { 'encounter_rate' => 0.7, 'beast_lust_mult' => 0.9, 'appearance' => 2 }
       },
       'Boss Trophy' => {
-        description: 'A trophy from a deep boss. +1 STR, +1 AGI, +1 RES.',
-        stat_modifiers: { 'strength' => 1, 'agility' => 1, 'resistance' => 1, 'appearance' => 2 }
+        description: 'A trophy from a deep boss. +2 STR, +2 AGI, +2 RES, and the tower pays a little more when a fight ends.',
+        stat_modifiers: { 'strength' => 2, 'agility' => 2, 'resistance' => 2, 'victory_lp_bonus' => 2, 'appearance' => 2 }
       },
       'Veil of the Pale Bride' => {
-        description: "The Pale Bride's veil, cool as held breath. +2 RES, +1 Submission — the unchosen chose you.",
-        stat_modifiers: { 'resistance' => 2, 'submission' => 1, 'appearance' => 4 }
+        description: "The Pale Bride's veil, cool as held breath. +2 RES, +1 Submission, and monsters are easier to satisfy.",
+        stat_modifiers: { 'resistance' => 2, 'submission' => 1, 'satisfy_bonus' => 0.04, 'appearance' => 4 }
       },
       'Shard of the Mirror Queen' => {
-        description: 'A shard of the mirror that wore you. +2 AGI and a knack for slipping your own grasp (dodge +5%).',
-        stat_modifiers: { 'agility' => 2, 'dodge_bonus' => 0.05, 'appearance' => 2 }
+        description: 'A shard of the mirror that wore you. +2 AGI and a knack for slipping your own grasp (dodge +8%).',
+        stat_modifiers: { 'agility' => 2, 'dodge_bonus' => 0.08, 'appearance' => 2 }
       },
       'Screen of the Empty Confessional' => {
-        description: 'A sliver of the screen a century of sins were whispered through. +2 Submission, +1 RES — it keeps your secrets now.',
-        stat_modifiers: { 'submission' => 2, 'resistance' => 1, 'appearance' => 3 }
+        description: 'A sliver of the screen a century of sins were whispered through. +2 Submission, +1 RES, and submitting pays more.',
+        stat_modifiers: { 'submission' => 2, 'resistance' => 1, 'submit_lp_bonus' => 2, 'appearance' => 3 }
       },
       'Cup of the Never-Emptying Chalice' => {
-        description: 'A cup that refills itself with golden warmth. All lust damage −10%, +1 Submission.',
-        stat_modifiers: { 'lust_mult' => 0.9, 'submission' => 1, 'appearance' => 1 }
+        description: 'A cup that refills itself with golden warmth. All lust damage −12%, +1 Submission, and a little defiance back each round.',
+        stat_modifiers: { 'lust_mult' => 0.88, 'submission' => 1, 'defiance_regen' => 1, 'appearance' => 1 }
       },
       'Chip of the First Altar' => {
-        description: 'A chip of the first altar Syn ever knelt at. +10 max Defiance, +1 RES. It is still warm.',
-        stat_modifiers: { 'max_hp' => 10, 'resistance' => 1, 'appearance' => 2 }
+        description: 'A chip of the first altar Syn ever knelt at. +12 max Defiance, +2 RES. It is still warm.',
+        stat_modifiers: { 'max_hp' => 12, 'resistance' => 2, 'appearance' => 2 }
       },
       'Scale of the Hoardheart' => {
-        description: 'A scale of fused offering-gold from the Hoardheart Dragon. +2 STR, and treasure finds pay +3 LP.',
-        stat_modifiers: { 'strength' => 2, 'treasure_lp' => 3, 'appearance' => 2 }
+        description: 'A scale of fused offering-gold from the Hoardheart Dragon. +2 STR, treasure finds pay +4 LP, and a finished fight pays +1.',
+        stat_modifiers: { 'strength' => 2, 'treasure_lp' => 4, 'victory_lp_bonus' => 1, 'appearance' => 2 }
       },
       'Ring of the Drowned Saint' => {
-        description: 'A ring of dark glass from her reliquary, faintly suckered inside. +2 Submission, +1 AGI — it holds on like she does.',
-        stat_modifiers: { 'submission' => 2, 'agility' => 1, 'appearance' => 3 }
+        description: 'A ring of dark glass from her reliquary, faintly suckered inside. +2 Submission, +1 AGI, and monsters are easier to satisfy.',
+        stat_modifiers: { 'submission' => 2, 'agility' => 1, 'satisfy_bonus' => 0.04, 'appearance' => 3 }
       }
     }.freeze
 
@@ -637,7 +710,7 @@ module Engine
     # by relics, and a relic never holds two thrones in one cycle.
     def relic_assignment(player, floor)
       floor = floor.to_i
-      return nil if floor >= Tower::FINAL_BOSS_FLOOR || player.current_cycle.to_i < 2
+      return nil if floor >= Tower::FINAL_BOSS_FLOOR
       # Covar's dress quest needs the real Queen / Lich for counsel — while
       # that step is active, their floor cannot be a relic stand-in (even if
       # a relic was already rolled earlier this cycle).
@@ -651,14 +724,27 @@ module Engine
                  {}
                end
       key = floor.to_s
+
+      # The saint's story can force a throne on cycle 1, over a saved "none",
+      # and past the relic cap. Floor 35 and a dress-counsel floor still refuse.
+      if defined?(Engine::SaintQuest) && (forced = Engine::SaintQuest.forced_relic(player))
+        unless floors[key] == forced
+          player.set_tracker!('relic_assignments',
+                              { 'cycle' => player.current_cycle.to_i, 'floors' => floors.merge(key => forced) })
+        end
+        return forced
+      end
+
+      return nil if player.current_cycle.to_i < 2
       return floors[key] == 'none' ? nil : floors[key] if floors.key?(key)
 
-      used = floors.values.reject { |v| v == 'none' }
+      used = floors.values.reject { |v| v == 'none' || v == 'drowned_sin' }
+      pool = RELICS.keys - used - ['drowned_sin']
       assigned =
         if used.size >= RELIC_CAP_PER_CYCLE || rand >= RELIC_CHANCE
           'none'
         else
-          weighted_relic_pick(RELICS.keys - used, floor) || 'none'
+          weighted_relic_pick(pool, floor) || 'none'
         end
       player.set_tracker!('relic_assignments',
                           { 'cycle' => player.current_cycle.to_i, 'floors' => floors.merge(key => assigned) })
@@ -687,6 +773,23 @@ module Engine
       bag.sample
     end
 
+    # Dev tool. Pins one relic to a boss floor for this cycle so a flee-and-return
+    # finds the same throne. The story's forced relic still wins on a later explore.
+    def pin_relic!(player, floor, relic_key)
+      return unless RELICS.key?(relic_key.to_s)
+
+      saved = player.tracker_hash['relic_assignments']
+      floors = if saved.is_a?(Hash) && saved['cycle'].to_i == player.current_cycle.to_i &&
+                  saved['floors'].is_a?(Hash)
+                 saved['floors'].dup
+               else
+                 {}
+               end
+      floors[floor.to_i.to_s] = relic_key.to_s
+      player.set_tracker!('relic_assignments',
+                          { 'cycle' => player.current_cycle.to_i, 'floors' => floors })
+    end
+
     def relic_spec(encounter)
       key = encounter[:relic] || encounter['relic']
       return RELICS[key.to_s] if key && RELICS.key?(key.to_s)
@@ -695,11 +798,17 @@ module Engine
     end
 
     def start_boss_encounter(player, floor)
-      boss = boss_for_floor(floor)
+      boss = if defined?(Engine::SinQuest) && (sin = Engine::SinQuest.boss_spec(player, floor))
+               sin
+             else
+               boss_for_floor(floor)
+             end
       return nil unless boss
 
-      if (relic_key = relic_assignment(player, floor))
-        return start_relic_encounter(player, floor, boss, RELICS[relic_key], relic_key)
+      unless boss[:sin]
+        if (relic_key = relic_assignment(player, floor))
+          return start_relic_encounter(player, floor, boss, RELICS[relic_key], relic_key)
+        end
       end
 
       threat = ThreatCalculator.monster_modifiers(player)
@@ -709,6 +818,13 @@ module Engine
       agility = [(boss[:agility] * threat.stat_mult * cycle).round, 1].max
       hp = [(boss[:hp] * threat.stat_mult * cycle * level_hp).round, 20].max
       lust_damage = [(boss[:lust_damage] * threat.lust_mult * cycle).round, 1].max
+      if boss[:final] && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+        scaled = Engine::SaintQuest.scale_wrath_boss
+        strength = scaled[:strength]
+        hp = scaled[:hp]
+        agility = scaled[:agility]
+        lust_damage = scaled[:lust_damage]
+      end
 
       encounter = CombatEngine::Encounter.new(
         name: boss[:name],
@@ -723,6 +839,7 @@ module Engine
         special: boss[:special],
         is_boss: true
       )
+      Engine::HardMode.scale_encounter!(player, encounter) if defined?(Engine::HardMode)
 
       player.store_encounter!(CombatEngine.encounter_snapshot(encounter))
       start_lines = player.apply_combat_start_effects!(boss[:type])
@@ -741,8 +858,11 @@ module Engine
 
       cycle_note = player.current_cycle.to_i > 1 ? " · Cycle #{player.current_cycle} ×#{cycle.round(2)}" : ''
       intro = "**Floor #{floor}** — the air grows heavy."
+      wrath = boss[:final] && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
       warning =
-        if boss[:final]
+        if wrath
+          'This is the goddess herself, and she is angry. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
+        elsif boss[:final]
           'This is the goddess herself. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
         else
           "This foe is far more dangerous than any you've faced before."
@@ -756,7 +876,7 @@ module Engine
       combat_banner += "\n_Every desire stands laid bare before her — clear her like this and it counts toward **Depraved One**._" if depraved_armed
       combat_banner += "\n#{start_lines.join("\n")}" if start_lines.any?
 
-      if boss[:final]
+      if boss[:final] && !boss[:sin]
         # The goddess gets a curtain, not a wall: her dialogue stands
         # alone behind a Continue button, and the fight only begins
         # when the delver has actually read her.
@@ -800,8 +920,7 @@ module Engine
     # she has to say before a single blow is struck.
     def eros_dialogue(player, floor, boss)
       parts = [
-        "**Floor #{floor} — The Temple of Eros.** Silk, gold and candlelight surround a throne at the very top of the tower.",
-        "You stand before **#{boss[:title] || boss[:name]}**!",
+        "**Floor #{floor} — The Temple of Eros.**",
         "_#{boss[:description]}_"
       ]
       if (dress = Engine::Seasons.dress_line(boss[:name]))
@@ -814,12 +933,15 @@ module Engine
       end
       regard = eros_regard_lines(player)
       parts << regard.join("\n") if regard.any?
+      if defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+        parts << Engine::SaintQuest.eros_wrath_dialogue(player)
+      end
       parts.join("\n\n")
     end
 
     # The fight-facing half of a boss arrival: stakes and numbers,
     # shown when combat actually begins.
-    def boss_combat_banner(encounter)
+    def boss_combat_banner(encounter, player: nil)
       enc = encounter.is_a?(Hash) ? encounter.transform_keys(&:to_sym) : encounter
       name = enc[:name] || enc.name
       hp = enc[:max_hp] || enc.max_hp
@@ -827,8 +949,13 @@ module Engine
       str = enc[:strength] || enc.strength
       agi = enc[:agility] || enc.agility
       lust = enc[:lust_damage] || enc.lust_damage
-      "This is the goddess herself. Defeat or satisfy her, and she will return you herself to begin the next cycle.\n" \
-        "**#{name}** HP `#{cur}/#{hp}` · STR `#{str}` · AGI `#{agi}` · Lust hit `#{lust}`"
+      wrath = player && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+      stakes = if wrath
+                 'This is the goddess herself, and she is angry. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
+               else
+                 'This is the goddess herself. Defeat or satisfy her, and she will return you herself to begin the next cycle.'
+               end
+      "#{stakes}\n**#{name}** HP `#{cur}/#{hp}` · STR `#{str}` · AGI `#{agi}` · Lust hit `#{lust}`"
     end
 
     def start_relic_encounter(player, floor, host, relic, relic_key)
@@ -839,6 +966,9 @@ module Engine
       agility = [((host[:agility] * relic[:agility_mult]) * threat.stat_mult * cycle).round, 1].max
       hp = [((host[:hp] * relic[:hp_mult]) * threat.stat_mult * cycle * level_hp).round, 20].max
       lust_damage = [((host[:lust_damage] * relic[:lust_mult]) * threat.lust_mult * cycle).round, 1].max
+      if relic_key == 'drowned_sin' && defined?(Engine::SaintQuest)
+        lust_damage = [(lust_damage * (1.0 + Engine::SaintQuest.lust_bonus(player))).round, 1].max
+      end
 
       # The Mirror Queen is a true doppelganger: she copies the delver
       # whole. Her strength and speed are the player's own (never below
@@ -869,6 +999,7 @@ module Engine
         is_boss: true,
         relic: relic_key
       )
+      Engine::HardMode.scale_encounter!(player, encounter) if defined?(Engine::HardMode)
 
       player.store_encounter!(CombatEngine.encounter_snapshot(encounter))
       start_lines = player.apply_combat_start_effects!(relic[:type])
@@ -891,6 +1022,9 @@ module Engine
         HP #{hp}/#{hp} · STR #{strength} · AGI #{agility} · Lust hit #{lust_damage}
       MSG
       message += "\n#{start_lines.join("\n")}" if start_lines.any?
+      if relic_key == 'first_altar_stone' && defined?(Engine::LoreLife) && (whisper = Engine::LoreLife.altar_whisper(player))
+        message = "#{message}\n#{whisper}"
+      end
 
       { ok: true, encounter: encounter, message: message, is_boss: true, relic: relic_key }
     end
@@ -1018,6 +1152,26 @@ module Engine
               'kissing you in a hundred places, drawn down into an embrace with no edges until you cannot ' \
               'remember the surface at all.'
       },
+      'Syn' => {
+        intro: 'Syn sets the needle down as if the fight were a commission. Platinum hair, violet eyes, smoked-glass ' \
+               'wings, ink on every place the parlour ever claimed. *"You have been walking my tower like it cannot ' \
+               'touch you,"* she says. *"Kneel, and I will ruin you properly. Or stand. I brought enough for both."*',
+        resist_label: 'Stay standing', give_label: 'Kneel for the needle',
+        resist: 'You stay on your feet. Syn smiles like a stitch pulled tight and comes in anyway — needle, mouth, ' \
+                'and the kind of patience that has already decided how you fall.',
+        give: 'You kneel. Syn takes the kneeling as permission: inked hands, a needle-kiss at your throat, and a ' \
+              'ruin that feels like being finished as a piece she meant to keep.'
+      },
+      'The Drowned Sin' => {
+        intro: 'She stops, tank-water running off a shape that is Syn and Eros at once. *"Kneel,"* she says. *"You fed me both of them. Open."*',
+        resist_label: 'Refuse the shape', give_label: 'Open to both of them',
+        resist: 'You strike at the offered tentacle — and the inked hand catches your wrist, horns lowering, ' \
+                'red-violet eyes delighted. She comes in anyway, lace and glossy white and suckers, insulted that ' \
+                'you tried to separate one of her from the other.',
+        give: 'You open your arms. She draws you up the way the goddess draws a pet into her lap and the way Syn ' \
+              'pulls a client onto the bench: black-cuffed hands, a bell, the needle set aside, white tentacles ' \
+              'closing until the only face left is hers.'
+      },
       'Eros' => {
         intro: 'Eros stops fighting and simply opens her arms, her great white tentacles spreading wide behind her like a ' \
                'living mantle, crimson undersides glistening. The chamber fills with warm, rose-scented heat. *"You have ' \
@@ -1035,17 +1189,28 @@ module Engine
     LEGACY_NAMES = { 'The Tower Lord' => 'Eros', 'Ancient Treant' => 'Verdant Dryad' }.freeze
 
     # Names that never take "the" in combat text.
-    PROPER_NAMES = %w[Eros].freeze
+    PROPER_NAMES = %w[Eros Syn].freeze
 
     def canonical_name(boss_name)
       LEGACY_NAMES.fetch(boss_name.to_s, boss_name.to_s)
     end
 
+    def scene_name(boss_name)
+      return 'The Drowned Sin' if boss_name.to_s == 'Lingering Sin'
+
+      canonical_name(boss_name)
+    end
+
     def phase(boss_name)
-      PHASES[canonical_name(boss_name)]
+      PHASES[scene_name(boss_name)]
     end
 
     def phase_line(player, boss_name, key)
+      if canonical_name(boss_name) == 'Eros' && defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
+        text = Engine::SaintQuest.eros_wrath_phase(player, key)
+        return text if text
+      end
+
       text = phase(boss_name)&.dig(key) or return nil
       text = "#{text} #{give_anatomy_line(player, boss_name)}" if key.to_sym == :give
       Engine::ContentOptions.pick(player, [text].compact)
@@ -1055,7 +1220,13 @@ module Engine
     # body, picked by the parts available to be used.
     def give_anatomy_line(player, boss_name)
       parts = Engine::ChastitySystem.scene_parts(player)
-      case canonical_name(boss_name)
+      case scene_name(boss_name)
+      when 'Syn'
+        if parts.include?('vagina')
+          'Her inked fingers slide into your pussy and curl, needle-sure, while she watches your face like a line she meant to draw.'
+        elsif parts.include?('penis')
+          'Her inked hand closes around your cock and strokes you slow, as if signing the ruin she came downstairs to finish.'
+        end
       when 'Alpha Beast'
         if parts.include?('vagina')
           'Its cock sinks deep into your pussy with every slow rut, its swelling knot pressing against you.'
@@ -1087,6 +1258,14 @@ module Engine
           'One thick tentacle slides into your pussy and pumps you slow and deep while the rest hold you open for her.'
         elsif parts.include?('penis')
           'One thick tentacle coils around your cock and strokes you slow and thorough while the rest hold you open for her.'
+        end
+      when 'The Drowned Sin'
+        if parts.include?('vagina')
+          'One thick white tentacle slides into your pussy and pumps you slow while her inked fingers spread you ' \
+            'under the red heart on her chest.'
+        elsif parts.include?('penis')
+          'One thick white tentacle coils around your cock and strokes you while her inked hand holds you open, ' \
+            'the bell at her ear ticking with each pull.'
         end
       end
     end
@@ -1179,7 +1358,7 @@ module Engine
     end
 
     def scene(player, boss_name, kind)
-      boss_name = canonical_name(boss_name)
+      boss_name = scene_name(boss_name)
       if boss_name == 'Mirror Queen'
         return Engine::ContentOptions.pick(player, mirror_queen_scenes(player, kind),
                                            fallback: SCENES.dig('Mirror Queen', kind, 'any'))
@@ -1248,60 +1427,42 @@ module Engine
     def eros_regard_lines(player)
       lines = []
       if Engine::Altars.attention(player) >= 40
-        lines << '_Eros\'s smile softens — a fraction, and only for you. "My attentive little devotee. I have ' \
-                 'been watching you almost as much as you have been pleasing me."_'
+        lines << '_Her smile softens. "My attentive little devotee. I have been watching."_'
       end
 
       form = Engine::TransformationSystem.active(player)
       if form
-        lines << "_Eros's red eyes rake over the changed body the tower made of you, and her cruel smile widens. " \
-                 "\"A **#{form[:name]}**, climbing all this way to me? The tower marked you well, pet. Let's see " \
-                 'how this body begs."_'
+        lines << "_Her smile widens. \"A **#{form[:name]}**, all this way? Let's see how this body begs.\"_"
       end
 
       if eros_form_keys(player).include?('syn_fae')
-        lines << "_Eros goes still. One great white tentacle rises, very slowly, and brushes a lock of platinum " \
-                 'hair from your violet eyes. "Those wings," she murmurs. "That ink. That tired little smirk." ' \
-                 'Her cruel smile softens into something almost reverent. "You are wearing the shape of the ' \
-                 'one who dreamed this whole temple into being, little architect. Syn is the reflection, pet. ' \
-                 '**You** are the source she was poured from."_'
+        lines << '_She goes still. "Those wings. That ink." A softer smile. "You are wearing the shape that dreamed this temple, little architect."_'
       end
 
       if eros_form_keys(player).include?('eldritch_bride')
         if form && form[:chimera]
-          lines << "_Then her smile sharpens. Her great white tentacles stir — answering the tentacle hair " \
-                   'woven through your fused shape, suckers tasting the air toward you. "Even fused into ' \
-                   "something new, the **Eldritch Bride** in you knows me,\" she purrs. \"The deep dressed you " \
-                   'as a bride, little one. It should have known whose altar you\'d end up on."_'
+          lines << '_Her smile sharpens. "Even fused, the **Eldritch Bride** in you knows me. Kneel."_'
         else
-          lines << "_Then her smile sharpens, and something in her glowing red eyes goes possessive. Her great " \
-                   'white tentacles uncoil toward your tentacle hair, suckers kissing along it in open ' \
-                   'recognition. "An **Eldritch Bride**," she breathes. "The deep places claimed you, dressed ' \
-                   'you in suckers and star-flecked hunger, and kept whispering my name. Brides belong at ' \
-                   'their goddess\'s feet, pet. Kneel prettily."_'
+          lines << '_Her eyes go possessive. "An **Eldritch Bride**. Brides belong at my feet, pet."_'
         end
       end
 
       marks = Engine::Marks.owned(player)
       if marks.any?
         names = marks.map { |k| Engine::Marks::MARKS[k][:name] }
-        lines << "_One of Eros's great white tentacles uncoils behind her, its crimson, suckered underside " \
-                 "glistening as the tip traces your **#{name_list(names)}**. \"Syn's work,\" she purrs. \"She " \
-                 'always did have a weakness for marking my pets before I got to them."_'
+        lines << "_A tentacle traces your **#{name_list(names)}**. \"Syn's work. She likes marking my pets first.\"_"
       end
 
       curses = player.active_curses
       if curses.any?
         names = curses.first(3).map(&:name)
         more = curses.size > 3 ? " — and #{curses.size - 3} more besides" : ''
-        lines << "_Eros inhales slowly, horns catching the candlelight. \"I can smell the curses on you, pet. " \
-                 "**#{name_list(names)}**#{more}. You brought me quite the bouquet.\"_"
+        lines << "_\"I can smell the curses on you, pet. **#{name_list(names)}**#{more}.\"_"
       end
 
       living = player.equipped_items.select(&:cursed).map(&:name)
       if living.any?
-        lines << "_Your **#{name_list(living)}** writhes toward Eros like a pet recognising its true mistress, " \
-                 'and she laughs, low and pleased. "Even your living gear knows who it belongs to."_'
+        lines << "_Your **#{name_list(living)}** leans toward her. \"Even your living gear knows who it belongs to.\"_"
       end
       lines
     end
@@ -1389,7 +1550,7 @@ module Engine
     end
 
     def line(player, boss_name, key)
-      lines = Array(SCENES.dig(canonical_name(boss_name), key))
+      lines = Array(SCENES.dig(scene_name(boss_name), key))
       lines.empty? ? nil : Engine::ContentOptions.pick(player, lines)
     end
 
@@ -1475,6 +1636,33 @@ module Engine
                               "The #{name} reaches for you with all of her at once!")
           player.gain_lust!(10)
           log << "Lust +10! (now #{player.lust})"
+        end
+
+      when 'fused_reach'
+        if rand(100) < 30
+          log << special_line(player, 'fused_reach', name,
+                              "#{name} reaches for you with an inked hand and a white tentacle at once!")
+          player.gain_lust!(10)
+          log << "Lust +10! (now #{player.lust})"
+        end
+
+      when 'parlour_ruin'
+        if action == :flee && rand(100) < 70
+          log << special_line(player, 'parlour_ruin_block', name,
+                              "#{name} does not look up from the needle. You stay.")
+          return :blocked
+        end
+        if rand(100) < 40
+          log << special_line(player, 'parlour_ruin', name,
+                              "#{name} kisses a needle-mark into you and the heat follows!")
+          player.gain_lust!(12)
+          log << "Lust +12! (now #{player.lust})"
+        end
+        if encounter[:hp] < (encounter[:max_hp] * 0.4) && !encounter[:enraged]
+          log << special_line(player, 'parlour_ruin_rage', name,
+                              "#{name} stops playing. Her touch burns hotter!")
+          encounter[:lust_damage] = (encounter[:lust_damage] * 1.25).round
+          encounter[:enraged] = true
         end
 
       when 'seductive_gaze'
@@ -1594,6 +1782,11 @@ module Engine
                          'clearly intends it not to be — that the family resemblance runs all the way down. ' \
                          '"Tell her," something in you understands, without words, "that her saint was ' \
                          'worshipped." Then the dark water closes, and you are merely very, very wet.',
+      'The Drowned Sin' => 'She lets you go sucker by sucker, then with an inked thumb along your jaw, the bell ' \
+                           'gone quiet. Platinum hair sticks to ash-grey bangs marked in crimson hearts. The red ' \
+                           'in her violet eyes banks. "Tell them," she says, Syn\'s tired mouth and Eros\'s purr ' \
+                           'at once, "that you looked at both of us and did not look away." The cracked glass ' \
+                           'takes her back. You are wet, ink-smudged, and marked.',
       'Eros' => 'She does not rise from the throne. She does not have to: the whole room leans toward her ' \
                 'satisfaction like plants toward a window. "There," Eros purrs, as her tentacles uncoil ' \
                 'from you with obscene reluctance, suckers letting go one kiss at a time. "That is how a ' \
@@ -1617,7 +1810,8 @@ module Engine
       'Chalice That Never Empties' => 'a cork that smells eternally of first wine',
       'First Altar Stone' => 'a grain of warm grit from the first hymn',
       'Hoardheart Dragon' => 'a coin that is always slightly too warm',
-      'Drowned Saint' => 'a bead of dark water that refuses to dry'
+      'Drowned Saint' => 'a bead of dark water that refuses to dry',
+      'The Drowned Sin' => 'a sucker-mark filled in with wet black ink, the bell still dripping'
     }.freeze
 
     def memento_for(name)
@@ -1652,7 +1846,7 @@ module Engine
           when 30 then 500
           else 100 * (floor / 5)
           end
-        return { lp: (base_lp * player.cycle_multiplier).round, special_item: relic[:trophy] }
+        return { lp: (base_lp * player.lp_cycle_multiplier).round, special_item: relic[:trophy] }
       end
 
       base =
@@ -1665,7 +1859,7 @@ module Engine
         when 30 then { lp: 500, special_item: 'Alpha Beast Trophy' }
         else { lp: 100 * (floor / 5), special_item: 'Boss Trophy' }
         end
-      base.merge(lp: (base[:lp] * player.cycle_multiplier).round)
+      base.merge(lp: (base[:lp] * player.lp_cycle_multiplier).round)
     end
   end
 end

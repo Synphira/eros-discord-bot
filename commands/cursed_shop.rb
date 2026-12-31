@@ -24,10 +24,31 @@ module Commands
 
     def run(event, category: 'weapon', page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player) if shop_closed?(player)
+
       show(event, player, category: category, page: page, notice: notice)
     end
 
+    def shop_closed?(player)
+      defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+    end
+
+    def covar_shut(event, player, notice: nil)
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: '## Cursed Shop — Shut')
+        c.text_display(content: notice) if notice
+        c.text_display(content: Engine::SaintQuest.refusal(player, 'covar'))
+        c.row do |row|
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{owner}")
+          row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+        end
+      end
+    end
+
     def show(event, player, category: 'weapon', page: 0, notice: nil)
+      return covar_shut(event, player, notice: notice) if shop_closed?(player)
+
       category = normalize_category(category)
       items = stock_for(player, category)
       pages = page_count(items)
@@ -70,11 +91,17 @@ module Commands
             end
           end
           c.separator(divider: true, spacing: :small)
+          Commands::LoreLife.attach(c, player, 'covar', event.user.id)
+          Commands::Residents.story_block(c, player, 'covar', event.user.id)
         end
         c.text_display(
           content: "Your Lust Points: **#{player.lp}** · Unlocked **#{unlocked_total}/#{stock_names.size}** · " \
                    "**#{label}** page **#{page + 1}/#{pages}**"
         )
+
+        if category == 'weapon' && page.zero?
+          attach_covar_exclusive(c, player, event.user.id)
+        end
 
         if page_items.empty?
           c.text_display(content: '_Nothing stirs in this aisle._')
@@ -118,8 +145,8 @@ module Commands
         end
 
         c.row do |row|
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
-          row.button(label: '🛏️ Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
           row.button(label: 'Equipment', style: :secondary, custom_id: "eros:cshop:equipment:#{event.user.id}")
         end
@@ -133,6 +160,7 @@ module Commands
     # on boss victory screens.
     def dress_quest(event, notice: nil)
       player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player, notice: notice) if shop_closed?(player)
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## 🪡 Restore the Dress — #{player.display_name}")
@@ -172,7 +200,7 @@ module Commands
         end
         c.row do |row|
           row.button(label: '◀ Cursed Shop', style: :secondary, custom_id: "eros:cshop:open:#{event.user.id}")
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
         end
       end
     end
@@ -181,6 +209,7 @@ module Commands
     # stays a shopfront. The sex options live here, nowhere else.
     def bedroom(event, notice: nil)
       player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player) if shop_closed?(player)
 
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
@@ -232,13 +261,13 @@ module Commands
                      "delver. I like to be courted.\"_"
           )
           c.text_display(
-            content: "-# Get to know Covar: **#{heard}/#{required}** conversations heard at **🔮 Talk to " \
+            content: "-# Get to know Covar: **#{heard}/#{required}** conversations heard at **Talk to " \
                      'Covar**. Hear out five different topics and this bed is yours.'
           )
         end
 
         c.row do |row|
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
           row.button(label: '◀ Cursed Shop', style: :secondary, custom_id: "eros:cshop:open:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
         end
@@ -247,6 +276,8 @@ module Commands
 
     def covar_sex(event, part)
       player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player) if shop_closed?(player)
+
       result = Engine::Conversations.covar_sex(player, part)
       notice =
         if result[:ok]
@@ -258,8 +289,57 @@ module Commands
       bedroom(event, notice: notice)
     end
 
+    def attach_covar_exclusive(container, player, owner_id)
+      return unless Engine::Treasure.covar_exclusive_visible?(player)
+
+      Engine::Treasure.sync_to_db!
+      item = ::Equipment.first(name: Engine::Treasure::COVAR_SEAM_RIPPER[:name])
+      return unless item
+
+      owned = player.owns_equipment?(item.id)
+      unlocked = player.cursed_shop_unlocked?(item.name)
+      return unless owned || unlocked
+
+      mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+      label, style, disabled, custom =
+        if owned
+          ['Bound', :secondary, true, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
+        else
+          ['Take', :danger, false, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
+        end
+      state = owned ? ' _(already bound)_' : ' _(free to call back)_'
+
+      container.section do |section|
+        section.text_display(
+          content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_\n" \
+                   "_#{item.description}_\n" \
+                   "#{mods} · removal #{player.cursed_removal_cost(item)} LP"
+        )
+        section.button(label: label[0, 80], style: style, custom_id: custom, disabled: disabled)
+      end
+    end
+
+    def buy_exclusive(event, equipment_id)
+      player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player) if shop_closed?(player)
+      if Eros.encounter_for(player)
+        ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'Not mid-combat.') }
+        return
+      end
+
+      item = ::Equipment[equipment_id.to_i]
+      unless item && item.name == Engine::Treasure::COVAR_SEAM_RIPPER[:name]
+        show(event, player, notice: 'That blade is not on the counter.')
+        return
+      end
+
+      show(event, player, category: 'weapon', page: 0,
+                         notice: 'Nerys sells that blade from her legendary tab.')
+    end
+
     def take(event, equipment_id, category: 'weapon', page: 0)
       player = ErosHelpers.require_player(event) or return
+      return covar_shut(event, player) if shop_closed?(player)
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true) { |c| c.text_display(content: 'Not mid-combat.') }
         return
@@ -378,6 +458,13 @@ module Commands
       Commands::CursedShop.covar_sex(event, part)
     end
 
+    button(custom_id: /^eros:cshop:buy:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      item_id = event.custom_id[/\Aeros:cshop:buy:(\d+):\d+\z/, 1]
+      Commands::CursedShop.buy_exclusive(event, item_id)
+    end
+
     button(custom_id: /^eros:cshop:take:\d+:(weapon|armor|accessory):\d+:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -400,7 +487,7 @@ module Commands
 
     application_command(:cursedshop) { |event| Commands::CursedShop.run(event) }
 
-    command(:cursedshop, description: 'Re-summon living gear you have previously torn free (free)') do |event, category|
+    command(:cursedshop, description: 'Covar: reclaim torn living gear, or buy his seam ripper') do |event, category|
       Commands::CursedShop.run(event, category: category.to_s)
       nil
     end

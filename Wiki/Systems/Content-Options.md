@@ -1,6 +1,6 @@
 # Content options
 
-`/options` · `e,fetish_options` · `e,sluttify [on/off]`
+`/options` · `e,fetish_options` · `e,hardmode [on/off]` · `e,sluttify [on/off]`
 
 The game is **always adult**. These toggles choose **which** themes show up — not whether sex exists.
 
@@ -12,6 +12,22 @@ The game is **always adult**. These toggles choose **which** themes show up — 
 | **Fetish** | Opt-in | 25 |
 
 Use the menu, or toggle one theme by name/key with `e,fetish_options`. `e,sluttify on` turns every theme on at once (prefix only).
+
+## Hard Mode
+
+After you have beaten at least one cycle, `/options` shows **Hard Mode**. You can switch it only on **floor 1**. `e,hardmode [on|off]` does the same.
+
+While it is on:
+
+- LP gains are **doubled**
+- Effective **STR** caps at 36, **AGI** at 24, **RES** at 32, and max **Defiance** at 130
+- Every fight is scaled to those caps: longer kills, low dodge, heavy lust
+- Flee is capped
+- Trap avoid is halved and capped; trap lust hits harder
+- Submit raises more lust, satisfy chance is worse, and bosses need more successful submits
+- Curse chance is higher
+
+Gear, conditions, and curses still change the capped sheet. Past the cap, extra raw stats do nothing.
 
 ## Core
 
@@ -94,6 +110,10 @@ Use the menu, or toggle one theme by name/key with `e,fetish_options`. `e,slutti
 - Size Difference (`size_difference`)
 - Spring Rut (`spring_rut`)
 - Temperature Play (`temperature`)
-- Tickling (`tickling`)
+- Tickling (`tickling`) — Feather Array, Feather Vines, and other tickle rooms. The array is a timed ordeal: **Continue** to endure, with a chance to slip free each turn.
 
 Some holiday seasons lean on related fetish options while they’re running.
+
+Themed rooms that these options unlock can leave [conditions](Conditions.md) on you. If the option is off, that room cannot appear, and its condition cannot be earned that way.
+
+Each theme already has choice rooms. Most themes also unlock one timed ordeal (**Continue**, with a chance to slip free), one instant event, and one trap. A few themes already had one of those, so the tower only adds what was missing. Seasonal themes still need their holiday window.

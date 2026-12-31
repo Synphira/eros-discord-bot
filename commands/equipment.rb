@@ -7,11 +7,17 @@ module Commands
 
     COLOUR = 0x6b5b95
     SLOTS = %w[weapon head chest legs groin feet accessory trophy].freeze
+    PAGE_SIZE = 3
 
     module_function
 
-    def run(event, view: :equipped, slot: nil, notice: nil)
+    def run(event, view: :equipped, slot: nil, page: 0, notice: nil)
       player = ErosHelpers.require_player(event) or return
+      Engine::ItemRarity.note_owned!(player)
+      player.enforce_one_legendary!
+      news = player.check_progress!
+      notice = ([notice].compact + news).join("\n")
+      notice = nil if notice.to_s.empty?
 
       equipped_ids = player.equipped_items.map(&:id)
       by_slot = player.equipment.group_by(&:slot)
@@ -30,7 +36,7 @@ module Commands
         c.separator(divider: true, spacing: :small)
 
         if view == :inventory
-          render_inventory(c, player, by_slot, equipped_ids, slot, event.user.id)
+          render_inventory(c, player, by_slot, equipped_ids, slot, page, event.user.id)
         elsif view == :outfits
           render_outfits(c, player, event.user.id)
         else
@@ -41,8 +47,8 @@ module Commands
 
         c.separator(divider: false, spacing: :small)
         c.text_display(
-          content: '-# `e,equip` / `e,unequip` for normal gear · `e,remove [name]` to destroy cursed gear with LP · ' \
-                   'one trophy at a time; trophies are lost on defeat.'
+          content: '-# Inventory pages hold 3 pieces. Equip and Unequip are on each piece. ' \
+                   '`e,remove [name]` destroys living gear for LP · one trophy at a time · one legendary at a time; trophies are lost on defeat.'
         )
       end
     end
@@ -55,6 +61,10 @@ module Commands
                  'way, loading tears it off and destroys it at its usual removal price — the cost is ' \
                  'listed on the slot before you commit. Your trophy is never part of an outfit.'
       )
+      container.row do |row|
+        row.button(label: 'Save look', style: :secondary, custom_id: "eros:look:save:#{owner_id}")
+        row.button(label: 'Wear look', style: :primary, custom_id: "eros:look:wear:#{owner_id}")
+      end
       (1..Player::OUTFIT_SLOT_COUNT).each do |slot|
         items = player.saved_outfit(slot)
         cost = items ? player.outfit_swap_cost(slot) : 0
@@ -71,6 +81,9 @@ module Commands
                      style: :success,
                      custom_id: "eros:equip:outfit:load:#{slot}:#{owner_id}",
                      disabled: items.nil?)
+          row.button(label: "Delete #{slot}", style: :danger,
+                     custom_id: "eros:equip:outfit:delete:#{slot}:#{owner_id}",
+                     disabled: items.nil?)
         end
       end
     end
@@ -80,14 +93,14 @@ module Commands
         next if slot == 'groin' && by_slot['groin'].nil?
 
         item = player.equipment_for_slot(slot)
-        label = item ? "#{item.name}#{item.cursed ? ' _(cursed)_' : ''}" : 'None'
+        label = item ? "#{item.name}#{item.cursed ? ' _(cursed)_' : ''} · #{Engine::ItemRarity.label(item)}" : 'None'
         "**#{slot.capitalize}:** #{label}"
       end
 
       trophy = player.equipment_for_slot(Player::TROPHY_SLOT)
       spare = (by_slot[Player::TROPHY_SLOT] || []).reject { |t| trophy && t.id == trophy.id }
       spare_note = spare.empty? ? '' : " _(#{spare.size} more in your pack — `/equip` to swap)_"
-      lines << "**Trophy:** #{trophy ? trophy.name : 'None'}#{spare_note}"
+      lines << "**Trophy:** #{trophy ? "#{trophy.name} · #{Engine::ItemRarity.label(trophy)}" : 'None'}#{spare_note}"
       if trophy&.stat_modifiers&.dig('cheat_death')
         left = player.phylactery_charges_left
         max = player.phylactery_max_uses
@@ -112,7 +125,7 @@ module Commands
       )
     end
 
-    def render_inventory(container, player, by_slot, equipped_ids, slot, owner_id)
+    def render_inventory(container, player, by_slot, equipped_ids, slot, page, owner_id)
       if player.equipment.empty?
         container.text_display(content: '_Your pack is empty — seek chests or the shop._')
         return
@@ -121,7 +134,33 @@ module Commands
       slots = SLOTS | by_slot.keys
       slot = slot.to_s
       slot = slots.find { |s| by_slot[s]&.any? } unless slots.include?(slot)
-      items = by_slot[slot] || []
+      rarity = player.tracker_hash['inv_rarity'].to_s
+      sort = player.tracker_hash['inv_sort'].to_s
+      items = (by_slot[slot] || []).select do |item|
+        rarity.empty? || rarity == 'all' || Engine::ItemRarity.label(item).downcase == rarity
+      end
+      items = if sort == 'build'
+                items.sort_by { |item| -Engine::TowerLife.build_score(item) }
+              else
+                items.sort_by { |item| [-Engine::ItemRarity.rank(item), item.name.to_s] }
+              end
+      container.text_display(content: '-# Slot, rarity, and sort menus filter this page.')
+      container.row do |row|
+        row.string_select(custom_id: "eros:equip:rarity:#{owner_id}", placeholder: 'Rarity…', min_values: 1, max_values: 1) do |menu|
+          %w[all common uncommon rare legendary].each do |key|
+            menu.option(label: key.capitalize, value: key, default: (rarity.empty? ? 'all' : rarity) == key)
+          end
+        end
+      end
+      container.row do |row|
+        row.string_select(custom_id: "eros:equip:sort:#{owner_id}", placeholder: 'Sort…', min_values: 1, max_values: 1) do |menu|
+          menu.option(label: 'Rarity', value: 'rarity', default: sort != 'build')
+          menu.option(label: 'Fits this build', value: 'build', default: sort == 'build')
+        end
+      end
+      pages = [(items.size.to_f / PAGE_SIZE).ceil, 1].max
+      page = page.to_i.clamp(0, pages - 1)
+      slice = items.slice(page * PAGE_SIZE, PAGE_SIZE) || []
 
       container.row do |row|
         row.string_select(custom_id: "eros:equip:slot:#{owner_id}", placeholder: 'Choose a slot…',
@@ -138,16 +177,50 @@ module Commands
         return
       end
 
-      lines = items.map do |item|
+      container.text_display(content: "### #{slot.capitalize} — page #{page + 1}/#{pages}")
+      slice.each do |item|
+        equipped = equipped_ids.include?(item.id)
         bits = []
-        bits << '[EQUIPPED]' if equipped_ids.include?(item.id)
-        bits << '[CURSED]' if item.cursed
+        bits << 'equipped' if equipped
+        bits << 'living gear' if item.cursed
         bits << "remove #{player.cursed_removal_cost(item)} LP" if item.cursed
-        status = bits.empty? ? '' : " #{bits.join(' · ')}"
+        status = bits.empty? ? '' : " _(#{bits.join(' · ')})_"
         effects = item.stat_modifiers.empty? ? '' : "\n#{Engine::Treasure.format_stat_changes(item.stat_modifiers)}"
-        "**#{item.name}**#{status}\n_#{item.description}_#{effects}"
+        label, style, disabled, action =
+          if equipped && item.cursed
+            ['Living gear', :secondary, true, 'wear']
+          elsif equipped
+            ['Unequip', :danger, false, 'unwear']
+          else
+            ['Equip', :success, false, 'wear']
+          end
+
+        container.section do |section|
+          section.text_display(
+            content: "**#{item.name}**#{status} · #{Engine::ItemRarity.label(item)}\n_#{item.description}_#{effects}"
+          )
+          section.button(
+            label: label,
+            style: style,
+            custom_id: "eros:equip:#{action}:#{item.id}:#{slot}:#{page}:#{owner_id}",
+            disabled: disabled
+          )
+        end
       end
-      container.text_display(content: "### #{slot.capitalize}\n#{lines.join("\n\n")}"[0, 3500])
+
+      return if pages <= 1
+
+      container.row do |row|
+        row.button(label: '◀ Prev', style: :secondary,
+                   custom_id: "eros:equip:page:#{slot}:#{page - 1}:#{owner_id}",
+                   disabled: page <= 0)
+        row.button(label: "Page #{page + 1}/#{pages}", style: :secondary,
+                   custom_id: "eros:equip:page:#{slot}:#{page}:#{owner_id}",
+                   disabled: true)
+        row.button(label: 'Next ▶', style: :secondary,
+                   custom_id: "eros:equip:page:#{slot}:#{page + 1}:#{owner_id}",
+                   disabled: page >= pages - 1)
+      end
     end
 
     button(custom_id: /^eros:equip:view:(equipped|inventory):\d+$/) do |event|
@@ -157,20 +230,47 @@ module Commands
       Commands::Equipment.run(event, view: view)
     end
 
+    button(custom_id: /^eros:equip:page:[a-z]+:-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      slot, page = event.custom_id.match(/\Aeros:equip:page:([a-z]+):(-?\d+):\d+\z/).captures
+      Commands::Equipment.run(event, view: :inventory, slot: slot, page: page.to_i)
+    end
+
+    button(custom_id: /^eros:equip:(wear|unwear):\d+:[a-z]+:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      action, item_id, slot, page = event.custom_id.match(
+        /\Aeros:equip:(wear|unwear):(\d+):([a-z]+):(\d+):\d+\z/
+      ).captures
+      result = action == 'wear' ? player.equip_item(item_id.to_i) : player.unequip_item(item_id.to_i)
+      player.refresh
+      notice = "#{result[:ok] ? '✅' : '❌'} #{result[:message]}"
+      Commands::Equipment.run(event, view: :inventory, slot: slot, page: page.to_i, notice: notice)
+    end
+
     button(custom_id: /^eros:equip:outfits:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Equipment.run(event, view: :outfits)
     end
 
-    button(custom_id: /^eros:equip:outfit:(save|load):[123]:\d+$/) do |event|
+    button(custom_id: /^eros:equip:outfit:(save|load|delete):[123]:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
       player = Player[event.user.id]
       next unless player
 
-      action, slot = event.custom_id.match(/\Aeros:equip:outfit:(save|load):([123]):\d+\z/).captures
-      result = action == 'save' ? player.save_outfit!(slot.to_i) : player.load_outfit!(slot.to_i)
+      action, slot = event.custom_id.match(/\Aeros:equip:outfit:(save|load|delete):([123]):\d+\z/).captures
+      result =
+        case action
+        when 'save' then player.save_outfit!(slot.to_i)
+        when 'delete' then player.delete_outfit!(slot.to_i)
+        else player.load_outfit!(slot.to_i)
+        end
       player.refresh
       notice = "#{result[:ok] ? '✅' : '❌'} #{result[:message]}"
       Commands::Equipment.run(event, view: :outfits, notice: notice)
@@ -179,7 +279,27 @@ module Commands
     string_select(custom_id: /^eros:equip:slot:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
-      Commands::Equipment.run(event, view: :inventory, slot: Array(event.values).first)
+      Commands::Equipment.run(event, view: :inventory, slot: Array(event.values).first, page: 0)
+    end
+
+    string_select(custom_id: /^eros:equip:rarity:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      player.set_tracker!('inv_rarity', Array(event.values).first.to_s)
+      Commands::Equipment.run(event, view: :inventory, page: 0)
+    end
+
+    string_select(custom_id: /^eros:equip:sort:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      player.set_tracker!('inv_sort', Array(event.values).first.to_s)
+      Commands::Equipment.run(event, view: :inventory, page: 0)
     end
 
     def equip(event, item_name)

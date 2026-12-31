@@ -31,4 +31,4 @@ A text-based dark-fantasy **NSFW** Discord roguelike. You descend a lust-soaked 
 
 Between climbs you’ll meet **Syn** and **Berry** (parlour, shop, quests), **Covar** (living gear), and settled residents like **Madame Vex**, **Pip**, **Sister Nectar**, and the **Pale Cartographer**.
 
-→ [How to play](Gameplay/Overview.md) · [Commands](Commands.md) · [Equipment](Systems/Equipment.md) · [Living gear](Systems/Living-Gear.md) · [Marks](Systems/Marks.md) · [Curses](Systems/Curses.md) · [Titles](Systems/Titles.md) · [Achievements](Systems/Achievements.md) · [Transformations](Systems/Transformation.md) · [People](People/Index.md) · [Calendar](Calendar/Index.md)
+→ [How to play](Gameplay/Overview.md) · [Commands](Commands.md) · [Equipment](Systems/Equipment.md) · [Living gear](Systems/Living-Gear.md) · [Marks](Systems/Marks.md) · [Curses](Systems/Curses.md) · [Conditions](Systems/Conditions.md) · [Titles](Systems/Titles.md) · [Achievements](Systems/Achievements.md) · [Transformations](Systems/Transformation.md) · [People](People/Index.md) · [Calendar](Calendar/Index.md)

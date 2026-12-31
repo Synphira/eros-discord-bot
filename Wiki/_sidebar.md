@@ -15,6 +15,7 @@
   * [Outfits](Systems/Outfits.md)
   * [Marks](Systems/Marks.md)
   * [Curses](Systems/Curses.md)
+  * [Conditions](Systems/Conditions.md)
   * [Titles](Systems/Titles.md)
   * [Achievements](Systems/Achievements.md)
   * [Transformations](Systems/Transformation.md)
@@ -31,7 +32,9 @@
   * [Domain lords](People/Clergy.md)
   * [Syn & Berry](People/Syn-and-Berry.md)
   * [Covar & residents](People/Covar-and-Residents.md)
+  * [Hibiki & Ruby](People/Trainers.md)
   * [Relics](People/Relics.md)
+  * [Seven sins](People/Seven-Sins.md)
 
 * **Reference**
   * [Calendar](Calendar/Index.md)

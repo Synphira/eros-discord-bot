@@ -28,7 +28,7 @@ module Engine
     }.freeze
 
     CLERGY_PEOPLE = %w[broodmother queen king dryad lich alpha eros].freeze
-    RESIDENT_PEOPLE = %w[vex pip nectar cartographer].freeze
+    RESIDENT_PEOPLE = %w[vex pip nectar cartographer alraune].freeze
     FAIRY_PEOPLE = %w[berry syn].freeze
 
     # Talk person key → Seasons dress table key (named folk only).
@@ -36,6 +36,7 @@ module Engine
       'berry' => 'Berry', 'syn' => 'Syn', 'covar' => 'Covar',
       'vex' => 'Madame Vex', 'pip' => 'Pip',
       'nectar' => 'Sister Nectar', 'cartographer' => 'Fang',
+      'alraune' => 'Nerys',
       'broodmother' => 'Mimic Broodmother', 'queen' => 'Succubus Queen',
       'king' => 'Incubus King', 'dryad' => 'Verdant Dryad', 'lich' => 'Lich Lord',
       'alpha' => 'Alpha Beast', 'eros' => 'Eros'
@@ -70,8 +71,7 @@ module Engine
         name: 'Madame Vex',
         emoji: '🪡',
         heading: 'Talking with Madame Vex',
-        intro: '_Vex sits very still, Listener-calm, pins and tape within reach. "Easy. You don\'t have to ' \
-               'perform — just talk. I\'m listening."_'
+        intro: '_Vex sits very still, pins and tape within reach. "Easy. I\'m listening."_'
       },
       'pip' => {
         name: 'Pip',
@@ -93,6 +93,22 @@ module Engine
         heading: 'Talking with the Cartographer',
         intro: '_Fang does not look up from the map that is also his room. "The room moved again. Hold this ' \
                'corner — or ask. I\'m mid-line."_'
+      },
+      'alraune' => {
+        name: 'Nerys',
+        emoji: '🌿',
+        heading: 'Talking with Nerys',
+        intro: '_Roots in the floor, briar at her wrists, a robe open on purpose. She smiles like the room just ' \
+               'got warmer. "Ask, sweet thing. I am an Alraune, and the witchcraft can wait a breath. The price ' \
+               'will not — but I can be kind about collecting it."_'
+      },
+      'trainers' => {
+        name: 'Hibiki & Ruby',
+        emoji: '🐇',
+        heading: 'Talking with Hibiki & Ruby',
+        intro: '_Hibiki keeps the clicker in one hand and Ruby at his heel. Bunny ears, gold rings, a body ' \
+               'that does not bother hiding what it is. Ruby watches you like a well-kept wolf: collar, ' \
+               'tail, waiting. "Ask," Hibiki says. "Training is the job. Talk is free."_'
       },
       'broodmother' => {
         name: 'Mimic Broodmother',
@@ -129,8 +145,8 @@ module Engine
         name: 'Lich Lord',
         emoji: '❄️',
         heading: 'Talking with the Lich Lord',
-        intro: '_Frost-crown flicker. Blue flame in empty sockets. "Fascinating. Wrong, but fascinating. ' \
-               'Speak. I am taking notes."_',
+        intro: '_The frost crown flickers. Blue flame sits in empty sockets. He does not invite you closer. ' \
+               '"State your question. I am listening, which is more than most of you deserve."_',
         victory_only: true
       },
       'alpha' => {
@@ -145,8 +161,7 @@ module Engine
         name: 'Eros',
         emoji: '❤️',
         heading: 'Talking with Eros',
-        intro: '_Red eyes. Tentacle warmth. She already counted your kneels. "I read your skin. Ask — then ' \
-               'climb, break, and bring it to my mouth again."_',
+        intro: '_Red eyes. Tentacle warmth. "Ask. I already counted your kneels."_',
         victory_only: true
       }
     }.freeze
@@ -504,6 +519,23 @@ module Engine
                'hands — but this place is hers, and it decided I was worth improving. I\'ve never met her. I ' \
                'don\'t need to. Every morning I wake up in this body, in this shop, in these halls, and I say ' \
                'thank you. That\'s not captivity, delver. That\'s gratitude with a pulse."'
+      },
+      {
+        key: 'trainers', label: 'Hibiki & Ruby', question: 'What about the bunny and the wolf?',
+        category: 'residents', unlock: { requirement: { trainers_met: 1 } },
+        unlock_text: 'Meet Hibiki and Ruby',
+        covar: '"Hibiki used to come in here still smelling like the halls," Covar says, fond and a little ' \
+               'wicked. "Then Syn put a wage in his hand and a wolf on a clicker, and suddenly he was staff. ' \
+               'Ruby lets me scratch behind her ears if I ask him first. Good friends. Filthy professionals. ' \
+               'If they offer you a cheaper level, take it — I would."'
+      },
+      {
+        key: 'nerys', label: 'Nerys', question: 'What about Nerys?',
+        category: 'residents',
+        covar: '"Darling girl," Covar says, fond and a little careful. "Alraune, witch, Dryad\'s daughter, and ' \
+               'Syn\'s niece in every way that matters. I like her. She smiles, the roots behave, and then she ' \
+               'charges like a priestess. If she sells you a book, pay her. If Syn asks whether I flirted, I ' \
+               'was discussing inventory."'
       }
     ].freeze
 
@@ -666,72 +698,59 @@ module Engine
         category: 'temple', unlock: :thanksgiving,
         unlock_text: 'Ask during Feast of the Willing (Nov 23–30), or after hearing it once',
         berry: '"Syn put a turkey hat on her pupper and pretended it was dignified." Berry\'s laugh is soft. ' \
-               '"Eat the leftovers. Wear the basting lace if Vex talks you into it. And if the King tries to claim ' \
-               'he brought the wine — he didn\'t. I checked the ledger."',
-        syn: 'Syn has flour on one cheek and does not wipe it. "Because hospitality is a leash that looks like ' \
-             'kindness." Fond. Dangerous. "Plants and beasts throng. Guests get carved. I buckled a ridiculous hat ' \
-             'onto my pupper and he *preened*. Ask Eros for theology. Ask me for seconds. Ask the King nothing — ' \
-             'he will lie about the wine."'
+               '"Eat the leftovers. Wear the basting lace if Vex talks you into it. The wine on the table is mine."',
+        syn: 'Syn has flour on one cheek and does not wipe it. "Because a full table is how this temple asks you to stay." Fond. Dangerous. "Plants and beasts throng. Guests get carved. I buckled a ridiculous hat ' \
+             'onto my pupper and he *preened*. Come back hungry."'
       },
       {
         key: 'christmas', label: 'Yule', question: 'Why all the ribbon and mistletoe?',
         category: 'temple', unlock: :christmas,
         unlock_text: 'Ask during Yule of Surrender (Dec 20–26), or after hearing it once',
         berry: '"She hung mistletoe like a trap and called it hospitality." Berry\'s smile is soft. "Eat the ' \
-               'stocking candy. Wear the antlers if you want to be hunted. And if the King claims he bought gifts — ' \
-               'check the receipts. There aren\'t any."',
+               'stocking candy. Wear the antlers if you want to be hunted. The gifts under the tree are not his."',
         syn: 'Syn has pine-needle ink at the corner of one eye. "Because gifts are bindings that look like ' \
              'kindness." Fond. Sharp. "Undead and demons throng. Guests get wrapped. I buckled jingle bells on my ' \
-             'pupper and he *shook* like the whole tower should hear him. Ask Eros for theology. Ask me for ribbon. ' \
-             'Ask the King nothing — he will lie about the shopping."'
+             'pupper and he *shook* like the whole tower should hear him. Keep the ribbon. Leave the King his story."'
       },
       {
         key: 'new_year', label: 'Midnight', question: 'What happens when the clock strikes?',
         category: 'temple', unlock: :new_year,
         unlock_text: 'Ask during Midnight Oath (Dec 31–Jan 2), or after hearing it once',
         berry: '"Syn put a party hat on her pupper and pretended the glitter was dignified." Berry laughs. "Drink ' \
-               'the bubbles. Wear the countdown lace. And if the King says he planned the toast — he didn\'t. I ' \
-               'have the cork inventory."',
+               'the bubbles. Wear the countdown lace. I kept the corks. He did not plan the toast."',
         syn: 'Syn has glitter she will not wipe off. "Because midnights are for swearing things you will break ' \
              'beautifully." A smile with teeth. "Lust runs hotter. Guests get toasted. I buckled a ridiculous hat ' \
-             'onto my pupper and he *preened* in confetti. Ask Eros for theology. Ask me for a vow. Ask the King ' \
-             'nothing — he will lie about the sparkler."'
+             'onto my pupper and he *preened* in confetti. Swear something small. Mean it until morning."'
       },
       {
         key: 'valentines', label: 'Heartstring', question: 'Why are there arrows everywhere?',
         category: 'temple', unlock: :valentines,
         unlock_text: 'Ask during Heartstring Claim (Feb 12–15), or after hearing it once',
         berry: '"Syn put a heart collar on her pupper and called it subtle." Berry\'s smile is soft. "Eat the ' \
-               'chocolate. Wear the rose circlet if you want to be aimed at. And if the King claims he wrote ' \
-               'everyone a letter — he didn\'t. I checked the ink."',
-        syn: 'Syn has rose-petal ink she will not wipe. "Because affection is a leash that looks like a gift." ' \
+               'chocolate. Wear the rose circlet if you want to be aimed at. The letters on the counter are not his hand."',
+        syn: 'Syn has rose-petal ink she will not wipe. "Because a gift is easier to accept than a claim." ' \
              'Fond. Sharp. "Demons throng. Guests get claimed. I buckled a heart onto my pupper and he *clinked* ' \
-             'like the whole tower should hear him. Ask Eros for theology. Ask me for an arrow. Ask the King ' \
-             'nothing — he will lie about the poetry."'
+             'like the whole tower should hear him. If you want poetry, bring your own."'
       },
       {
         key: 'mardi_gras', label: 'Carnival', question: 'Why all the beads and masks?',
         category: 'temple', unlock: :mardi_gras,
         unlock_text: 'Ask during Carnival of Beads (Fat Tuesday weekend), or after hearing it once',
         berry: '"Syn put a feathered mask on her pupper and called it dignified." Berry laughs. "Eat the king ' \
-               'cake. Wear the beads if you want to be thrown at. And if the King claims he throws the best ' \
-               'strings — he doesn\'t. I checked the inventory."',
-        syn: 'Syn has glitter she will not wipe. "Because revelry is a leash that looks like a party." Fond. ' \
+               'cake. Wear the beads if you want to be thrown at. His throw is loud. Mine is counted."',
+        syn: 'Syn has glitter she will not wipe. "Because a party is how a crowd agrees to be watched." Fond. ' \
              'Dangerous. "Clowns and demons throng. Guests get flashed for. I buckled feathers onto my pupper and ' \
-             'he *bounced* like the whole parade should hear him. Ask Eros for theology. Ask me for beads. Ask the ' \
-             'King nothing — he will lie about the throw."'
+             'he *bounced* like the whole parade should hear him. Catch what you can. The rest is noise."'
       },
       {
         key: 'easter', label: "Hare's Hunt", question: 'Why the eggs and bunny ears?',
         category: 'temple', unlock: :easter,
         unlock_text: 'Ask during Hare\'s Hunt (Good Friday–Easter Monday), or after hearing it once',
         berry: '"Syn put bunny ears on her pupper and pretended it was subtle." Berry\'s smile is soft. "Eat the ' \
-               'chocolate eggs. Wear the nest lace if you want to be hunted. And if the King claims he hid every ' \
-               'egg — he hid three. I counted."',
-        syn: 'Syn has pollen-ink she will not wipe. "Because spring is a leash that looks like a hunt." Fond. Sharp. ' \
+               'chocolate eggs. Wear the nest lace if you want to be hunted. Three eggs went missing. I counted."',
+        syn: 'Syn has pollen-ink she will not wipe. "Because spring makes hiding look like play." Fond. Sharp. ' \
              '"Beasts and plants throng. Guests get nested. I buckled ears onto my pupper and he *flopped* like the ' \
-             'whole garden should hear him. Ask Eros for theology. Ask me for an egg. Ask the King nothing — he will ' \
-             'lie about the hiding."'
+             'whole garden should hear him. Find what you can. Leave the rest in the grass."'
       },
       {
         key: 'april_fools', label: "Fool's Trap", question: 'Why does Pip look so happy?',
@@ -743,43 +762,37 @@ module Engine
         syn: 'Syn\'s jaw tightens, then softens into a reluctant smirk. "Because Pip gets one day where the temple ' \
              'agrees with her sense of humour." Dry. Fond. Doomed. "Mimics and clowns throng. Traps lean harder. I ' \
              'buckled a jester collar onto my pupper and he *jingled*. I am not fixing every whoopee cushion today. ' \
-             'Ask Eros for theology. Ask me after midnight. Ask Pip for a rating — she will give you one."'
+             'Pip will rate the damage. I will not."'
       },
       {
         key: 'may_day', label: 'Maypole', question: 'Why the ribbons and the pole?',
         category: 'temple', unlock: :may_day,
         unlock_text: 'Ask during Maypole Raising (May 1–2), or after hearing it once',
         berry: '"Syn put a flower crown on her pupper and called it subtle." Berry\'s smile is soft. "Drink the May ' \
-               'wine. Wear the ribbons if you want to be wound. And if the King claims he raised the pole — he ' \
-               'didn\'t. Syn did."',
-        syn: 'Syn has petal-ink she will not wipe. "Because dancing is a leash that looks like a celebration." Fond. ' \
+               'wine. Wear the ribbons if you want to be wound. Syn raised the pole. He arrived for the dancing."',
+        syn: 'Syn has petal-ink she will not wipe. "Because a dance keeps you turning until you forget the door." Fond. ' \
              'Sharp. "Plants and beasts throng. Guests get wound. I buckled blooms onto my pupper and he *shook* ' \
-             'petals everywhere. Ask Eros for theology. Ask me for a ribbon. Ask the King nothing — he will lie about ' \
-             'the pole."'
+             'petals everywhere. Dance if you must. I already raised the pole."'
       },
       {
         key: 'midsummer', label: 'Longest Day', question: 'Why does the sun feel closer?',
         category: 'temple', unlock: :midsummer,
         unlock_text: 'Ask during Longest Day (June 20–22), or after hearing it once',
         berry: '"Syn put a sunburst collar on her pupper and called it subtle." Berry\'s smile is soft. "Eat the sun ' \
-               'honey. Wear the halo if you want to be circled. And if the King claims he hung the solstice — he ' \
-               'didn\'t. Syn did."',
-        syn: 'Syn has gold-ink she will not wipe. "Because the longest day is a leash that looks like daylight." Fond. ' \
+               'honey. Wear the halo if you want to be circled. Syn hung the light. He only stood under it."',
+        syn: 'Syn has gold-ink she will not wipe. "Because daylight this long leaves nowhere polite to hide." Fond. ' \
              'Sharp. "Plants and demons throng. Guests get gilded. I buckled a sunburst onto my pupper and he *thinks* ' \
-             'the sun follows him. Ask Eros for theology. Ask me for a ring. Ask the King nothing — he will lie about ' \
-             'the solstice."'
+             'the sun follows him. Stay in the light a little longer."'
       },
       {
         key: 'pride', label: 'Pride Parade', question: 'Why all the glitter and flags?',
         category: 'temple', unlock: :pride,
         unlock_text: 'Ask during Pride Parade (Jun 25–Jul 1), or after hearing it once',
         berry: '"Syn put a rainbow bandana on her pupper and pretended it was inventory." Berry laughs. "Eat the ' \
-               'glitter. Wear the flag if you want to be cheered. And if the King claims he invented the parade — he ' \
-               'didn\'t. Syn hung every banner."',
-        syn: 'Syn has glitter she will not wipe. "Because celebration is a leash that looks like a float." Fond. ' \
+               'glitter. Wear the flag if you want to be cheered. Syn hung every banner before he found a speech."',
+        syn: 'Syn has glitter she will not wipe. "Because a parade lets the temple cheer what it usually whispers." Fond. ' \
              'Dangerous. "Slimes and demons throng. Guests get painted. I buckled rainbow onto my pupper and he ' \
-             '*marched* like the whole temple should cheer. Ask Eros for theology. Ask me for a flag. Ask the King ' \
-             'nothing — he will lie about who decorated."'
+             '*marched* like the whole temple should cheer. I hung the banners. That is the whole confession."'
       },
       {
         key: 'cycles', label: 'The cycles', question: 'What happens after the top?',
@@ -841,6 +854,17 @@ module Engine
              'excuses faster than maps."'
       },
       {
+        key: 'resident_nerys', label: 'Nerys', question: 'What about Nerys?',
+        category: 'residents', unlock: { requirement: { resident_met_alraune: 1 } },
+        unlock_text: 'Meet Nerys',
+        berry: '"Our niece," Berry says, instantly soft. "The Dryad\'s girl, rooted upstairs with her books and ' \
+               'that open robe. I feed her. I tell her the prices scare people. She kisses my cheek and charges ' \
+               'them anyway. Be sweet to her, sugar — and do not let her talk you into a kneel you cannot afford."',
+        syn: '"Nerys." The smirk goes quiet, then fond. "Dryad\'s daughter. My niece, if we are being polite. ' \
+             'We are closer than polite. She learned sweetness from the grove and the rest from me, and I will ' \
+             'not pretend I am sorry. Look after her. She looks after me when I forget to drink water."'
+      },
+      {
         key: 'strange_rooms', label: 'Strange rooms', question: 'What about the odd rooms — Confessor, Tea, doors…?',
         category: 'temple', unlock: { any: { 'tea_ceremonies' => 1, 'false_exits_opened' => 1, 'false_exits_knocked' => 1,
                                             'confessor_fights' => 1, 'gorgon_bargains' => 1, 'gorgon_negotiations' => 1,
@@ -887,7 +911,61 @@ module Engine
                'page. And I am not discussing his favourite doorway."',
         syn: '"He filed every scrap I teased him with." Amused. "Regular now. Still invents excuses to ' \
              'blush. Adorable. Don\'t ruin it by naming anything."'
+      },
+      {
+        key: 'trainers', label: 'Hibiki & Ruby', question: 'What about Hibiki and Ruby?',
+        category: 'residents', unlock: { requirement: { trainers_met: 1 } },
+        unlock_text: 'Meet Hibiki and Ruby',
+        berry: '"Syn\'s pair," Berry says, like that explains the ears. "Former delvers. He trains, she ' \
+               'demonstrates, and they are disgustingly good friends with Covar. I like them. They send ' \
+               'people back upstairs harder to break and slightly more honest about what they want."',
+        syn: '"I hired them." Smirk. "Hibiki already knew how to keep a pet. Ruby already wanted the clicker. ' \
+             'I just paid them to do it where climbers could buy a lesson. Covar adores them. Berry feeds ' \
+             'them. I collect the results."'
       }
+    ].freeze
+
+    TRAINER_TOPICS = [
+      { key: 'who', label: 'Who you are', category: 'general', unlock: :always,
+        question: 'Who are you two?',
+        trainers: '"Former delvers," Hibiki says. "We climbed, we broke, we got back up meaner. Now we sell ' \
+                  'what the tower taught us. I am Hibiki. This is Ruby Awooby. She is mine. The work is ours." ' \
+                  'Ruby\'s tail sweeps once at her name.' },
+      { key: 'training', label: 'The training', category: 'general', unlock: :always,
+        question: 'What do you sell?',
+        trainers: '"Two things," Hibiki says, clicking once so Ruby sits prettier. "I can rewrite your base ' \
+                  'Submission — Eager through Resistant, the same stances you picked at the door. And I can ' \
+                  'put a level on you for less than the tower charges upstairs. Gear still stacks. I only ' \
+                  'change what you were born with, or what you pay me to become."' },
+      { key: 'ruby', label: 'Ruby', category: 'general', unlock: :always,
+        question: 'What about Ruby?',
+        trainers: 'Ruby answers only after Hibiki nods. "Click means move. No click means wait." She smiles, ' \
+                  'wolf-bright and pleased with herself. "He trained me. I like being trained. If you buy a ' \
+                  'stance, you will learn the same patience. I will watch."' },
+      { key: 'hibiki', label: 'Hibiki', category: 'general', unlock: :always,
+        question: 'What about Hibiki?',
+        trainers: '"I keep her," Hibiki says, not bothering to dress it up. "Bunny enough to look harmless. ' \
+                  'Not harmless. The clicker is for her. The prices are for you. If you want a softer master, ' \
+                  'climb until someone else offers."' },
+      { key: 'syn', label: 'Syn', category: 'general', unlock: :always,
+        question: 'You work for Syn?',
+        trainers: '"She hired us," Hibiki says. "Special training for delvers we catch in the deep halls. ' \
+                  'She likes climbers who last. We like being paid. Ruby likes the work. That is the whole ' \
+                  'contract."' },
+      { key: 'berry', label: 'Berry', category: 'general', unlock: :always,
+        question: 'What about Berry?',
+        trainers: '"Berry feeds us when we come up," Hibiki says, almost fond. "She pretends the clicker is ' \
+                  'a shop tool. Ruby steals fruit off her counter and Berry lets her. Friends. Loud ones."' },
+      { key: 'covar', label: 'Covar', category: 'general', unlock: :always,
+        question: 'What about Covar?',
+        trainers: '"Covar is family-adjacent," Hibiki says. "He talks to living clothes. I talk to a wolf. ' \
+                  'We understand each other. Ruby sits on his counter when he asks nicely, and he always ' \
+                  'asks nicely." Ruby looks smug about that.' },
+      { key: 'halls', label: 'These halls', category: 'general', unlock: :always,
+        question: 'Why wait down here?',
+        trainers: '"Alpha\'s floors," Hibiki says. "Deep enough that a delver still climbing is worth the ' \
+                  'lesson. We make sure you see us once a cycle. After that, luck. The Beast can have the ' \
+                  'gate. We take the corridor."' }
     ].freeze
 
     # Resident self-talk (ported from Residents::TOPICS + lore crumbs).
@@ -900,16 +978,18 @@ module Engine
                'into retirement. So am I, some mornings."' },
         { key: 'the_language', label: 'Gear language', category: 'general', unlock: :always,
           question: 'How do you hear living gear?',
-          vex: '"Creaks are complaints. Tugs are requests. Quiet is planning. Yours hum near what they want. ' \
-               'Most call that a curse. I call it a conversation they weren\'t invited to."' },
+          vex: '"Quiet gear is planning, not contentment. Ask the piece what it wants before you call it a curse."' },
         { key: 'about_covar', label: 'Covar', category: 'residents', unlock: :always,
           question: 'What about Covar?',
-          vex: '"The boy collects strays and calls it a shop." Something almost fond. "Difficult pieces come ' \
-               'to my bench. I am the Cursed Shop\'s conscience. It pays terribly."' },
+          vex: '"Difficult pieces come to my bench after Covar pretends he has not noticed them. Conscience pays badly."' },
         { key: 'listening', label: 'The Listener', category: 'general', unlock: :always,
           question: 'Why do they call you Listener?',
-          vex: '"Because sitting still is a skill, and gear prefers an audience that doesn\'t flinch. Easy. ' \
-               'You don\'t have to perform — just talk."' }
+          vex: '"Because sitting still is a skill, and gear prefers an audience that doesn\'t flinch."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          vex: '"I like her." Quiet, certain. "She does not perform for the room. The room leans toward her ' \
+               'anyway, and she is kind about it. Sweet, and a little dangerous. I listen when she visits. ' \
+               'The roots are polite. That is rarer than it sounds."' }
       ],
       'pip' => [
         { key: 'the_designers', label: 'The designers', category: 'clergy', unlock: :always,
@@ -932,7 +1012,12 @@ module Engine
           question: 'About the pants…',
           pip: '"Fabric gets in the way of field testing." Completely sincere. "You want clean data on a ' \
                'dildo trap, you dress for the science. Berry can yell from the doorway — I\'m busy being ' \
-               'accurate."' }
+               'accurate."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          pip: '"She is very nice and I do not understand her." Pip frowns at a spring. "Books that do not ' \
+               'wound. Roots in the floor. She smiles like a trap that wants you comfortable first. I like ' \
+               'hinges. She likes kneeling. We nod at each other in the hall and I go check a plate."' }
       ],
       'nectar' => [
         { key: 'the_shrine', label: 'The shrine', category: 'temple', unlock: :always,
@@ -950,7 +1035,12 @@ module Engine
         { key: 'holy', label: 'Holy, not kink', category: 'temple', unlock: :always,
           question: 'Is it really worship?',
           nectar: '"Milking is holy. Treat it like holy. Her Holiness Syn can put the joke away when she\'s ' \
-                  'in service."' }
+                  'in service."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          nectar: '"A dear thing." Warm, certain. "Alraune, witch, Dryad\'s daughter — and sweet enough that ' \
+                  'the tense ones leave her counter softer than they arrived. I send her fruit. She sends me ' \
+                  'people who need emptying. We understand giving."' }
       ],
       'cartographer' => [
         { key: 'the_dreaming', label: 'Dreaming land', category: 'temple', unlock: :always,
@@ -966,7 +1056,44 @@ module Engine
                         'up. The ears are pink.' },
         { key: 'pip_pants', label: 'Pip', category: 'residents', unlock: :always,
           question: 'Thoughts on Pip?',
-          cartographer: '"I wish she would wear pants. The maps deserve dignity."' }
+          cartographer: '"I wish she would wear pants. The maps deserve dignity."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          cartographer: '"Her roots move the room while I am drawing it." He does not look up, and the ears ' \
+                        'are pink. "She is sweet. That is the problem. A sweet Alraune makes a margin lie. I ' \
+                        'file her under weather, and I do not visit unless the map insists."' }
+      ],
+      'alraune' => [
+        { key: 'what_she_is', label: 'What she is', category: 'general', unlock: :always,
+          question: 'Are you a witch, or an Alraune?',
+          alraune: '"Both, sweet thing, and not the same thing. Alraune is what I am. Witch is the work. Do ' \
+                   'not call the species a job, and do not call the job a flower."' },
+        { key: 'her_mother', label: 'Her mother', category: 'clergy', unlock: :always,
+          question: 'Who is your mother?',
+          alraune: '"The Dryad. She grew me in the grove, fed me fruit, and let me root up here with my books." ' \
+                   'Fond, a little homesick. "If you see her, tell her I ate. She asks."' },
+        { key: 'the_fairies', label: 'Syn and Berry', category: 'residents', unlock: :always,
+          question: 'What about Syn and Berry?',
+          alraune: '"Berry calls me niece and feeds me like I might wilt. Syn calls me niece when company is ' \
+                   'listening." Her smile goes soft, then wicked. "Syn and I are closer than that word. She ' \
+                   'taught me the rest of the sweetness. I make sure she drinks water."' },
+        { key: 'the_others', label: 'The other residents', category: 'residents', unlock: :always,
+          question: 'How do the others treat you?',
+          alraune: '"Vex likes me. Nectar loves me. Pip is weirded out and very polite about it. Fang files me ' \
+                   'under weather." She laughs, warm. "Covar calls me darling and then remembers Syn is ' \
+                   'listening. I adore them. Even the ones who check the floor after I leave."' },
+        { key: 'the_books', label: 'Her books', category: 'general', unlock: :always,
+          question: 'How do your books fight?',
+          alraune: '"They do not wound, love. Each cast stacks a willingness to be satisfied. Kill with steel ' \
+                   'if you like. Kneel with my ink if you can afford the shorter road. I will be so pleased."' },
+        { key: 'the_price', label: 'Her prices', category: 'general', unlock: :always,
+          question: 'Why so expensive?',
+          alraune: '"Berry sells steel a new delver can afford. I sell lust magic, and the tower taught me ' \
+                   'what that is worth." Sweet, unmoved. "Pay it, or go buy a dagger. I will still like you."' },
+        { key: 'the_shelf', label: 'Legendaries', category: 'residents', unlock: :always,
+          question: 'Why do you keep the legendaries?',
+          alraune: '"Stories still unlock them. I keep the shelf. One legendary worn at a time. The tower is ' \
+                   'greedy, not stupid — and I am only sweet about the price after you have paid it."' }
       ]
     }.freeze
 
@@ -1057,7 +1184,12 @@ module Engine
         { key: 'returnee', label: 'Coming back', category: 'temple', unlock: { requirement: { cycles_completed: 1 } },
           unlock_text: 'Complete a cycle',
           dryad: '"My leaf came back." Warmth like sun through canopy. "Plant yourself. I\'ll mourn you again ' \
-                 'when she pulls you free — and I\'ll still be glad you visited."' }
+                 'when she pulls you free — and I\'ll still be glad you visited."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          dryad: '"My daughter." Soft, proud, a little worried. "An Alraune, and a witch by her own choosing. ' \
+                 'She rooted upstairs with her books because the grove could not hold a girl who wanted a ' \
+                 'counter. Syn and Berry keep her. I still send fruit. Tell her I asked if she ate."' }
       ],
       'lich' => [
         { key: 'self', label: 'Who he is', category: 'general', unlock: :always,
@@ -1119,8 +1251,11 @@ module Engine
           eros: '"Not keeping. Not service. Not even company, pretty as you are." A tentacle tips your chin. ' \
                 '"The giving-in. That\'s the offering. Again."' },
         { key: 'returnee', label: 'Sending you back', category: 'temple', unlock: :always,
-          eros: '"I sent you back full of me." Amused hunger. "Climb. Break. Bring it to my mouth once more — ' \
-                'and look at me when you do."' }
+          eros: '"I sent you back full of me." Amused hunger. "Come up again. Look at me when you do."' },
+        { key: 'shape', label: 'Your shape', category: 'general', unlock: :always,
+          eros: '"Ash-grey bangs, black horns, red eyes." A tentacle lifts, suckers bright. "White bodysuit, ' \
+                'a heart on the chest, sheer thigh-highs, bare feet fading pink. Look as long as you like, pet. ' \
+                'The throne is not the only thing here worth staring at."' }
       ]
     }.freeze
 
@@ -1186,6 +1321,9 @@ module Engine
       return Engine::MayDay.syn_maypole_unlocked?(player) if unlock == :may_day
       return Engine::Midsummer.syn_midsummer_unlocked?(player) if unlock == :midsummer
       return Engine::Pride.syn_pride_unlocked?(player) if unlock == :pride
+      if unlock[:relic]
+        return Array(player.tracker_hash['relic_bosses_seen']).map(&:to_s).include?(unlock[:relic].to_s)
+      end
       return Engine::TitleSystem.met?(player, unlock[:requirement]) if unlock[:requirement]
       if unlock[:any]
         return unlock[:any].any? { |key, need| player.tracker(key) >= need.to_i }
@@ -1245,13 +1383,18 @@ module Engine
       list =
         if person == 'covar'
           COVAR_TOPICS
+        elsif person == 'trainers'
+          TRAINER_TOPICS
         elsif RESIDENT_PEOPLE.include?(person)
           RESIDENT_SELF_TOPICS.fetch(person, [])
         elsif CLERGY_PEOPLE.include?(person)
           CLERGY_SELF_TOPICS.fetch(person, [])
         else
-          return fairy_topics(player)
+          list = fairy_topics(player)
+          list += Engine::LoreLife.topics_for(person) if defined?(Engine::LoreLife)
+          return list.map { |topic| present(player, topic) }
         end
+      list += Engine::LoreLife.topics_for(person) if defined?(Engine::LoreLife)
       list.map { |topic| present(player, topic) }
     end
 
@@ -1431,9 +1574,8 @@ module Engine
       Engine::MayDay.mark_syn_crumb!(player) if topic[:key] == 'may_day'
       Engine::Midsummer.mark_syn_crumb!(player) if topic[:key] == 'midsummer'
       Engine::Pride.mark_syn_crumb!(player) if topic[:key] == 'pride'
-      if (dress = Engine::Seasons.dress_line(DRESS_WHO[person]))
-        text = "_#{dress}_\n\n#{text}"
-      end
+      # The holiday outfit line lives in the talk header. Prepending it here
+      # printed it twice on the same panel as the answer.
       { ok: true, person: person, topic: topic, text: text, heard_before: heard,
         satisfied_extra: !satisfied_extra.nil? }
     end

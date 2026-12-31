@@ -38,31 +38,37 @@ module ErosUI
     event.is_a?(Discordrb::Events::ComponentEvent)
   end
 
-  def reply_v2(event, ephemeral: false, colour: ACCENT, with_actions: false, &block)
+  def reply_v2(event, ephemeral: false, colour: ACCENT, with_actions: false, attachments: nil, &block)
     owner_id = event.user.id
+    panel = {
+      colour: colour,
+      with_actions: with_actions,
+      owner_id: owner_id,
+      attachments: attachments
+    }
 
     if ephemeral
-      return respond_v2(event, ephemeral: true, colour: colour, with_actions: with_actions, owner_id: owner_id, &block) if interaction_event?(event)
+      return respond_v2(event, ephemeral: true, **panel, &block) if interaction_event?(event)
 
-      send_v2(event.channel, colour: colour, with_actions: with_actions, owner_id: owner_id, &block)
+      send_v2(event.channel, **panel, &block)
       return
     end
 
     if component_event?(event)
       begin
-        update_v2(event, colour: colour, with_actions: with_actions, owner_id: owner_id, &block)
+        update_v2(event, **panel, &block)
       rescue StandardError => e
         warn "[panel] Editing the message failed (#{e.message.to_s.lines.map(&:strip).reject(&:empty?).join(' — ')}); " \
              'sending a new message instead.'
-        respond_or_send(event, colour: colour, with_actions: with_actions, owner_id: owner_id, &block)
+        respond_or_send(event, **panel, &block)
       end
       return
     end
 
     if interaction_event?(event)
-      respond_or_send(event, colour: colour, with_actions: with_actions, owner_id: owner_id, &block)
+      respond_or_send(event, **panel, &block)
     else
-      send_v2(event.channel, colour: colour, with_actions: with_actions, owner_id: owner_id, &block)
+      send_v2(event.channel, **panel, &block)
     end
   end
 
@@ -74,40 +80,114 @@ module ErosUI
 
   # Discord only accepts an interaction reply within 3 seconds; after that the
   # token is dead, so the panel is posted as a normal channel message instead.
-  def respond_or_send(event, colour:, with_actions:, owner_id:, &block)
-    respond_v2(event, ephemeral: false, colour: colour, with_actions: with_actions, owner_id: owner_id, &block)
+  def respond_or_send(event, colour:, with_actions:, owner_id:, attachments: nil, &block)
+    respond_v2(event, ephemeral: false, colour: colour, with_actions: with_actions, owner_id: owner_id,
+               attachments: attachments, &block)
   rescue StandardError => e
     raise unless interaction_expired?(e) && event.channel
 
     warn '[panel] Interaction expired before the bot replied (slow response); posting to the channel instead.'
-    send_v2(event.channel, colour: colour, with_actions: with_actions, owner_id: owner_id, &block)
+    send_v2(event.channel, colour: colour, with_actions: with_actions, owner_id: owner_id,
+            attachments: attachments, &block)
   end
 
-  def update_v2(event, colour: ACCENT, with_actions: false, owner_id:)
-    event.update_message(has_components: true) do |_builder, view|
-      view.container(colour: colour) do |container|
-        yield container
-        attach_action_buttons(container, with_actions, owner_id)
-      end
-    end
-  end
-
-  def respond_v2(event, ephemeral: false, colour: ACCENT, with_actions: false, wait: false, owner_id:)
-    event.respond(has_components: true, ephemeral: ephemeral, wait: wait) do |_builder, view|
-      view.container(colour: colour) do |container|
-        yield container
-        attach_action_buttons(container, with_actions, owner_id)
-      end
-    end
-  end
-
-  def send_v2(channel, colour: ACCENT, with_actions: false, owner_id:)
+  def update_v2(event, owner_id:, colour: ACCENT, with_actions: false, attachments: nil)
     view = Discordrb::Webhooks::View.new
     view.container(colour: colour) do |container|
       yield container
       attach_action_buttons(container, with_actions, owner_id)
     end
-    channel.send_message!(has_components: true, components: view)
+
+    wanted = Array(attachments).select { |path| path.is_a?(String) && File.file?(path) }
+    if wanted.empty?
+      event.update_message(has_components: true, components: view)
+      return
+    end
+
+    keep, upload = attachment_plan(event, wanted)
+    files = upload.map { |path| File.open(path, 'rb') }
+    begin
+      send_component_update(event, view.to_a, keep + upload_attachment_meta(upload), files)
+    ensure
+      files.each { |file| file.close unless file.closed? }
+    end
+  end
+
+  # Keep a portrait that is already on the message. Re-uploading it on every
+  # Talk click makes Discord reject the edit, and the panel falls back to a new message.
+  def attachment_plan(event, paths)
+    existing = Array(event.respond_to?(:message) ? event.message&.attachments : nil)
+    keep = []
+    upload = []
+    paths.each do |path|
+      name = File.basename(path)
+      found = existing.find { |attachment| attachment.filename.to_s == name }
+      if found
+        keep << { id: found.id, filename: name }
+      else
+        upload << path
+      end
+    end
+    [keep, upload]
+  end
+
+  def upload_attachment_meta(paths)
+    paths.each_with_index.map { |path, index| { id: index, filename: File.basename(path) } }
+  end
+
+  def send_component_update(event, components, attachments, files)
+    interaction = event.interaction
+    data = { flags: (1 << 15), components: components, attachments: attachments }
+    body = if files.empty?
+             { type: 7, data: data }.to_json
+           else
+             file_fields = files.each_with_index.to_h { |file, index| [index.to_s, file] }
+             file_fields.merge(payload_json: { type: 7, data: data }.to_json)
+           end
+    headers = files.empty? ? { content_type: :json } : {}
+    Discordrb::API.request(
+      :interactions_iid_token_callback,
+      interaction.id,
+      :post,
+      "#{Discordrb::API.api_base}/interactions/#{interaction.id}/#{interaction.token}/callback",
+      body,
+      headers
+    )
+  end
+
+  def respond_v2(event, owner_id:, ephemeral: false, colour: ACCENT, with_actions: false, wait: false, attachments: nil)
+    with_attachment_files(attachments) do |files|
+      event.respond(has_components: true, ephemeral: ephemeral, wait: wait, attachments: files) do |_builder, view|
+        view.container(colour: colour) do |container|
+          yield container
+          attach_action_buttons(container, with_actions, owner_id)
+        end
+      end
+    end
+  end
+
+  def send_v2(channel, owner_id:, colour: ACCENT, with_actions: false, attachments: nil)
+    with_attachment_files(attachments) do |files|
+      view = Discordrb::Webhooks::View.new
+      view.container(colour: colour) do |container|
+        yield container
+        attach_action_buttons(container, with_actions, owner_id)
+      end
+      channel.send_message!(has_components: true, components: view, attachments: files)
+    end
+  end
+
+  # Opens portrait files for one Discord upload, then closes them.
+  # `attachments` is a path or a list of paths. Missing files are skipped.
+  def with_attachment_files(attachments)
+    files = Array(attachments).filter_map do |path|
+      next unless path.is_a?(String) && File.file?(path)
+
+      File.open(path, 'rb')
+    end
+    yield(files.empty? ? nil : files)
+  ensure
+    Array(files).each { |file| file.close unless file.closed? }
   end
 
   def attach_action_buttons(container, with_actions, owner_id)
@@ -142,8 +222,12 @@ module ErosUI
     price = Engine::Shop.price_for(player, item)
     price_tag = price < item.cost.to_i ? "#{price} LP _(was #{item.cost})_" : "#{item.cost} LP"
     mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
-    content = "**#{item.name}** (#{price_tag})#{tag} — _#{item.description}_"
+    worn = player.equipment_for_slot(item.slot)
+    replace = worn && worn.id != item.id ? "\nReplaces **#{worn.name}**." : ''
+    content = "**#{item.name}** (#{price_tag})#{tag} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_"
     content += "\n#{mods}" unless mods.to_s.empty? || mods == '_none_'
+    content += replace
+    content += stat_delta_line(player, item)
 
     container.section do |section|
       section.text_display(content: content)
@@ -179,8 +263,10 @@ module ErosUI
 
     content =
       if unlocked || owned
-        "**#{item.name}** (Free)#{owned ? ' _(already bound)_' : ''} — _#{item.description}_\n" \
+        "**#{item.name}** (Free)#{owned ? ' _(already bound)_' : ''} — _#{Engine::ItemRarity.label(item)}_\n" \
+          "_#{item.description}_\n" \
           "#{mods} · removal #{player.cursed_removal_cost(item)} LP" \
+          "#{worn_replace_line(player, item)}" \
           "#{block_reason ? "\n_Sealed: #{block_reason}._" : ''}"
       else
         "**???** (#{item.slot}) — _find it in a chest, wear it, and tear it free to unlock it_"
@@ -272,6 +358,11 @@ module ErosUI
     container.row do |row|
       row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{owner_id}")
       row.button(label: 'Rest', style: :secondary, custom_id: "eros:rest:#{owner_id}")
+      row.button(label: 'Status', style: :secondary, custom_id: "eros:status_path:#{owner_id}")
+      row.button(label: 'Shop', style: :secondary, custom_id: "eros:shop_path:#{owner_id}")
+      row.button(label: 'Climb', style: :success, custom_id: "eros:climb:#{owner_id}")
+    end
+    container.row do |row|
       row.button(label: 'Level Up', style: :success, custom_id: "eros:levelup_menu:#{owner_id}")
       row.button(label: 'Curses', style: :secondary, custom_id: "eros:curses:#{owner_id}")
     end
@@ -297,11 +388,43 @@ module ErosUI
   end
 
   def attach_combat_buttons(container, owner_id)
+    stamp = Player[owner_id]&.tracker('combat_stamp').to_i
     container.row do |row|
-      row.button(label: 'Fight', style: :danger, custom_id: "eros:fight:#{owner_id}")
-      row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{owner_id}")
-      row.button(label: 'Submit', style: :primary, custom_id: "eros:submit:#{owner_id}")
+      row.button(label: 'Fight', style: :danger, custom_id: "eros:fight:#{stamp}:#{owner_id}")
+      row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{stamp}:#{owner_id}")
+      row.button(label: 'Submit', style: :primary, custom_id: "eros:submit:#{stamp}:#{owner_id}")
+      player = Player[owner_id]
+      if player && player.tracker('defiance_potion').positive?
+        row.button(label: "Potion (#{player.tracker('defiance_potion')})", style: :success,
+                   custom_id: "eros:potion:#{stamp}:#{owner_id}")
+      end
     end
+  end
+
+  def worn_replace_line(player, item)
+    worn = player.equipment_for_slot(item.slot)
+    return '' unless worn && worn.id != item.id
+
+    "\nReplaces **#{worn.name}**.#{stat_delta_line(player, item)}"
+  end
+
+  def stat_delta_line(player, item)
+    worn = player.equipment_for_slot(item.slot)
+    return '' unless worn && worn.id != item.id
+
+    keys = (Hash(worn.stat_modifiers).keys + Hash(item.stat_modifiers).keys).map(&:to_s).uniq
+    bits = keys.filter_map do |key|
+      before = Hash(worn.stat_modifiers)[key]
+      after = Hash(item.stat_modifiers)[key]
+      next if before == after
+      next unless before.is_a?(Numeric) || after.is_a?(Numeric)
+
+      delta = after.to_f - before.to_f
+      next if delta.zero?
+
+      "#{key.tr('_', ' ')} #{delta.positive? ? '+' : ''}#{delta.round(2)}"
+    end
+    bits.empty? ? '' : "\nChange vs **#{worn.name}**: #{bits.join(', ')}"
   end
 
   def attach_levelup_buttons(container, owner_id)
@@ -574,15 +697,40 @@ module ErosUI
                "**AGI** #{player.effective_agility} _(#{player.agility})_ · " \
                "**RES** #{player.effective_resistance} _(#{player.resistance})_"
     )
+    left = Commands::Rest.rooms_left(player)
+    potions = player.tracker('defiance_potion')
+    container.text_display(content: left.positive? ? "-# Rest ready after #{left} more room#{left == 1 ? '' : 's'}." : '-# Rest is ready.')
+    container.text_display(content: "-# Defiance Potions carried: **#{potions}/3**.") if potions.positive?
+    if (form = Engine::TransformationSystem.active(player))
+      key = player.active_transformation_key
+      weak = Engine::TransformationSystem.weakness_for(key)
+      weak_label = Engine::TransformationSystem::MONSTER_LABELS[weak.to_s.to_sym] || weak
+      bond = Engine::TransformationSystem.deepen_stage(player, key)
+      container.text_display(
+        content: "**Form** #{form[:name]} — #{form[:buff_description]}\n" \
+                 "Weak to **#{weak_label}** · Bond **#{bond}**/10" \
+                 "#{Engine::TowerLife.bond_cosmetic(player) ? " · #{Engine::TowerLife.bond_cosmetic(player)}" : ''}"
+      )
+    end
+    container.text_display(content: Engine::TowerLife.floor_mod_line(player))
+    unlocks = Engine::TowerLife.next_unlocks(player)
+    container.text_display(content: "### Next unlocks\n#{unlocks.join("\n")}") if unlocks.any?
+    if defined?(Engine::HardMode) && (hard = Engine::HardMode.status_line(player))
+      container.text_display(content: hard)
+    end
 
     # Threat
     container.separator(divider: true, spacing: :small)
     threat_bits = [
       '### Threat',
-      "**#{threat_label(threat.category)}** #{threat_bar(threat.percent)}",
-      "-# LP #{threat.lp_component}% · Curses +#{threat.curse_component} · " \
-      "Appearance +#{threat.appearance_component}"
+      "**#{threat_label(threat.category)}** #{threat_bar(threat.percent)}"
     ]
+    if defined?(Engine::SaintQuest) && Engine::SaintQuest.syn_gone?(player)
+      threat_bits << "-# Eros's wrath. She is not finished with what you did."
+    else
+      threat_bits << "-# LP #{threat.lp_component}% · Curses +#{threat.curse_component} · " \
+                      "Appearance +#{threat.appearance_component}"
+    end
     threat_bits << 'Chastity Locked' if Engine::ChastitySystem.in_chastity?(player)
     if Engine::Corruption.enabled?(player) && Engine::Corruption.level(player).positive?
       value = Engine::Corruption.level(player)
@@ -625,6 +773,14 @@ module ErosUI
     container.text_display(
       content: "### #{label} — #{mod[:name]}\n#{mod[:description]}\n-# Changes <t:#{ends}:R>."
     )
+    if defined?(Engine::WeeklyGoal) && (goal_line = Engine::WeeklyGoal.status_line)
+      container.separator(divider: true, spacing: :small)
+      container.text_display(content: goal_line)
+    end
+    if defined?(Engine::TowerLife) && (season_line = Engine::TowerLife.season_goal_line)
+      container.separator(divider: true, spacing: :small)
+      container.text_display(content: season_line)
+    end
 
     if Engine::Seasons.friday_13?
       container.separator(divider: true, spacing: :small)

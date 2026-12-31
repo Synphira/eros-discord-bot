@@ -10,6 +10,13 @@ module Commands
     def run(event)
       player = ErosHelpers.require_player(event) or return
 
+      if defined?(Engine::TowerLife) && Engine::TowerLife.camp?(player)
+        show_camp(event, player)
+        return
+      end
+
+      Engine::TowerLife.note_season!(player) if defined?(Engine::TowerLife)
+
       if player.tracker('eros_intro_pending').positive? && Eros.encounter_for(player)
         show_eros_intro(event, player)
         return
@@ -33,6 +40,7 @@ module Commands
       end
 
       result = Engine::Exploration.roll(player)
+      result.message = Engine::HybridScenes.annotate(player, result.message) if result.message
       progress = player.check_progress!
       if progress.any?
         if result.kind == :event && result.event_result
@@ -53,9 +61,10 @@ module Commands
           ErosUI.reply_v2(event, colour: result.colour, with_actions: :combat) do |c|
             c.text_display(content: result.message)
             c.separator(divider: true, spacing: :small)
+            needed = enc[:roaming] ? Engine::RoamingBosses.satisfy_needed(player, enc) : Engine::CombatEngine.boss_satisfy_needed(player)
             c.text_display(
               content: '**Boss fight!** Choose **Fight**, **Flee**, or **Submit**.' \
-                       "\n-# Submitting is a gamble: land #{Engine::CombatEngine.boss_satisfy_needed(player)} successful " \
+                       "\n-# Submitting is a gamble: land #{needed} successful " \
                        "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
                        "but it keeps attacking and you can't dodge while submitting."
             )
@@ -67,7 +76,7 @@ module Commands
           ErosUI.reply_v2(event, colour: result.colour, with_actions: :combat) do |c|
             c.text_display(content: result.message)
             c.separator(divider: true, spacing: :small)
-            c.text_display(content: started[:message])
+            c.text_display(content: Engine::HybridScenes.annotate(player, started[:message]))
           end
         end
       when :event
@@ -105,11 +114,24 @@ module Commands
       end
     end
 
+    def show_camp(event, player)
+      ErosUI.reply_v2(event, colour: 0xd4af37) do |c|
+        c.text_display(content: "## Camp — Floor 1\nThe climb is cleared. Talk, spend, change burdens, then begin.")
+        c.row do |row|
+          row.button(label: 'Talk', style: :secondary, custom_id: "eros:camp:talk:#{event.user.id}")
+          row.button(label: 'Shop', style: :secondary, custom_id: "eros:shop_path:#{event.user.id}")
+          row.button(label: 'Status', style: :secondary, custom_id: "eros:status_path:#{event.user.id}")
+          row.button(label: 'Begin climb', style: :primary, custom_id: "eros:camp:begin:#{event.user.id}")
+        end
+      end
+    end
+
     def render_event(event, player, result)
       result = result.transform_keys(&:to_sym) if result.is_a?(Hash)
       mode = result[:mode].to_sym
       colour = result[:colour] || Engine::RandomEvents::COLOUR
       log = Engine::ContentOptions.scrub!(player, Array(result[:log]).dup)
+      Engine::HybridScenes.annotate_log!(player, log)
 
       if mode == :combat
         started = Engine::CombatEngine.start_encounter(player, monster: result[:monster])
@@ -118,7 +140,7 @@ module Commands
           c.text_display(content: "## #{result[:name]}") if result[:name]
           ErosUI.append_action_log(c, log)
           c.separator(divider: true, spacing: :small)
-          c.text_display(content: started[:message])
+          c.text_display(content: Engine::HybridScenes.annotate(player, started[:message]))
         end
         return
       end
@@ -172,13 +194,13 @@ module Commands
 
       player.set_tracker!('eros_intro_pending', 0)
       ErosUI.reply_v2(event, colour: 0x5c0a2e, with_actions: :combat) do |c|
-        c.text_display(content: Engine::BossFights.boss_combat_banner(enc))
+        c.text_display(content: Engine::BossFights.boss_combat_banner(enc, player: player))
         c.separator(divider: true, spacing: :small)
+        submit_hint = "\n-# Submitting is a gamble: land #{Engine::CombatEngine.boss_satisfy_needed(player)} successful " \
+                      "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
+                      "but it keeps attacking and you can't dodge while submitting."
         c.text_display(
-          content: '**Boss fight!** Choose **Fight**, **Flee**, or **Submit**.' \
-                   "\n-# Submitting is a gamble: land #{Engine::CombatEngine.boss_satisfy_needed(player)} successful " \
-                   "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
-                   "but it keeps attacking and you can't dodge while submitting."
+          content: '**Boss fight!** Choose **Fight**, **Flee**, or **Submit**.' + submit_hint
         )
       end
     end

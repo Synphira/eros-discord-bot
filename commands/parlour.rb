@@ -23,33 +23,44 @@ module Commands
 
       if Eros.encounter_for(player)
         ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
-          c.text_display(content: 'Syn will not ink a delver mid-fight. Deal with the monster first — Berry is taking bets.')
+          c.text_display(
+            content: Engine::SaintQuest.syn_gone?(player) ?
+              'The bench is empty. Deal with the monster first.' :
+              'Syn will not ink a delver mid-fight. Deal with the monster first — Berry is taking bets.'
+          )
         end
         return
       end
 
       owned = Engine::Marks.owned(player)
       offers = Engine::Marks.available(player)
+      intro = Engine::SaintQuest.parlour_intro(player) || INTRO
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
-        c.text_display(content: INTRO)
+        c.text_display(content: intro)
         c.text_display(content: notice) if notice
-        if (regard = Engine::Regard.line(player, :parlour))
-          c.text_display(content: regard)
+        Commands::LoreLife.attach(c, player, 'parlour', event.user.id)
+        unless Engine::SaintQuest.syn_gone?(player)
+          if (regard = Engine::Regard.line(player, :parlour))
+            c.text_display(content: regard)
+          end
         end
         lines = owned.map { |k| "◆ #{Engine::Marks.label(k)} — _#{Engine::Marks::MARKS[k][:perk]}_" }
+        bare = Engine::SaintQuest.syn_gone?(player) ? '_Your skin is still bare. The bench is empty._' : '_Your skin is still bare. Syn is already sketching on it in her head._'
         c.text_display(
           content: "**Your marks** #{owned.size}/#{Engine::Marks.max_marks(player)} · **LP** #{player.lp}\n" \
-                   "#{lines.empty? ? '_Your skin is still bare. Syn is already sketching on it in her head._' : lines.join("\n")}"
+                   "#{lines.empty? ? bare : lines.join("\n")}"
         )
         c.separator(divider: true, spacing: :small)
 
-        if offers.any? && owned.size < Engine::Marks.max_marks(player)
+        if Engine::SaintQuest.syn_gone?(player)
+          c.text_display(content: Engine::SaintQuest.marks_closed_line)
+        elsif offers.any? && owned.size < Engine::Marks.max_marks(player)
           c.row do |row|
             row.string_select(custom_id: "eros:parlour:buy:#{event.user.id}", placeholder: "Choose a design from Syn…",
                               min_values: 1, max_values: 1) do |menu|
               offers.first(25).each do |key, m|
                 kind = m[:kind] == :tattoo ? 'Tattoo' : 'Piercing'
-                menu.option(label: "#{m[:name]} — #{m[:cost]} LP"[0, 100], value: key,
+                menu.option(label: "#{m[:name]} — #{Engine::Tower.price(m[:cost])} LP"[0, 100], value: key,
                             description: "#{kind}, #{m[:place]} · #{m[:perk]}"[0, 100])
               end
             end
@@ -60,7 +71,7 @@ module Commands
           c.text_display(content: '-# Syn has nothing new for you right now. More designs unlock with themes in `/options`.')
         end
 
-        if owned.any?
+        if owned.any? && !Engine::SaintQuest.syn_gone?(player)
           c.row do |row|
             row.string_select(custom_id: "eros:parlour:remove:#{event.user.id}", placeholder: 'Remove a mark (free)…',
                               min_values: 1, max_values: 1) do |menu|
@@ -72,11 +83,21 @@ module Commands
         end
 
         attach_story(c, player, event.user.id)
+        c.text_display(content: '_Legendary pieces are sold by the Nerys, on her legendary tab, once the story that earned them is finished._')
 
         c.row do |row|
-          row.button(label: '🍓 Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
-          row.button(label: '🖤 Talk to Syn', style: :primary, custom_id: "eros:talk:syn:#{event.user.id}")
+          row.button(label: 'Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
+          if Engine::SaintQuest.syn_gone?(player)
+            row.button(label: 'Empty stool', style: :secondary, custom_id: "eros:saint:stool:#{event.user.id}")
+          else
+            row.button(label: 'Talk to Syn', style: :primary, custom_id: "eros:talk:syn:#{event.user.id}")
+          end
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
+        end
+        if Engine::SaintQuest.needle_ready?(player)
+          c.row do |row|
+            row.button(label: 'Ask Berry for the needle', style: :danger, custom_id: "eros:saint:needle:#{event.user.id}")
+          end
         end
       end
     end
@@ -118,6 +139,11 @@ module Commands
         return
       end
 
+      if Engine::SaintQuest.syn_gone?(player)
+        show(event, notice: Engine::SaintQuest.marks_closed_line)
+        return
+      end
+
       result = action == 'buy' ? Engine::Marks.buy!(player, key) : Engine::Marks.remove!(player, key)
       news = result[:ok] ? player.check_progress! : []
       show(event, notice: ([result[:message]] + news).join("\n"))
@@ -151,10 +177,32 @@ module Commands
       Commands::Parlour.show(event, notice: lines.join("\n"))
     end
 
+    button(custom_id: /^eros:parlour:legend:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      item_id = event.custom_id[/\Aeros:parlour:legend:(\d+):\d+\z/, 1]
+      item = ::Equipment[item_id.to_i]
+      Commands::Parlour.show(event, notice: 'Legendary pieces are sold by the Nerys, on her legendary tab.')
+    end
+
     button(custom_id: /^eros:parlour:view:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Parlour.show(event)
+    end
+
+    button(custom_id: /^eros:saint:(needle|stool):\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      action = event.custom_id[/\Aeros:saint:(needle|stool):\d+\z/, 1]
+      notice = Engine::SaintQuest.press!(player, action)
+      Commands::Parlour.show(event, notice: notice)
     end
 
     application_command(:parlour) { |event| Commands::Parlour.show(event) }

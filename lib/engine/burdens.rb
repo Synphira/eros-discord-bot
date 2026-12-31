@@ -33,7 +33,27 @@ module Engine
       'branded_start' => { name: 'Branded Start', description: 'Begin the cycle wearing a fresh curse',
                            effects: {},
                            ritual: 'A warmth blooms somewhere intimate and entirely uninvited. The tower ' \
-                                   'has signed the first page of you before you have even begun.' }
+                                   'has signed the first page of you before you have even begun.' },
+      'thin_skin' => { name: 'Thin Skin', description: 'Resistance −2',
+                       effects: { 'resistance' => -2 },
+                       ritual: 'The air finds every place you meant to keep covered. Your guard is still ' \
+                               'there. It just arrives a breath too late.' },
+      'open_knees' => { name: 'Open Knees', description: 'Submission +2',
+                        effects: { 'submission' => 2 },
+                        ritual: 'Your knees remember the floor before you do. Standing still feels like ' \
+                                'a decision you have not quite finished making.' },
+      'soft_will' => { name: 'Soft Will', description: 'Lust resistance −2',
+                       effects: { 'lust_resist' => -2 },
+                       ritual: 'A thought you meant to keep for yourself slips. The tower hears it, and ' \
+                               'answers as if you had asked.' },
+      'clumsy_grip' => { name: 'Clumsy Grip', description: 'Agility −2',
+                         effects: { 'agility' => -2 },
+                         ritual: 'Your hands close a moment after the chance has passed. The tower likes ' \
+                                 'you better when you miss.' },
+      'shallow_rest' => { name: 'Shallow Rest', description: 'Rest restores only half of missing Defiance',
+                          effects: { 'rest_mult' => 0.5 },
+                          ritual: 'Sleep comes, and leaves early. You wake with the ache still sitting ' \
+                                  'in you, patient and unfinished.' }
     }.freeze
 
     module_function
@@ -81,7 +101,19 @@ module Engine
     end
 
     def free?(player)
+      # A combat flag with no encounter is stale. The status sheet clears
+      # that; the burdens panel has to do the same or floor 1 toggles stay locked.
+      player.reconcile_encounter! if player.respond_to?(:reconcile_encounter!)
       !player.in_combat && !player.active_event?
+    end
+
+    # Why a burden toggle is refused, or nil when it is allowed.
+    def toggle_block_reason(player)
+      return nil if changeable?(player)
+      return 'Finish the fight before changing burdens.' if player.in_combat
+      return 'Finish the event in front of you before changing burdens.' if player.active_event?
+
+      'Burdens are chosen at the start of a cycle. Yours are set until you clear the tower.'
     end
 
     # Manual take/shed of the three cycle burdens — floor 1 only.
@@ -101,8 +133,8 @@ module Engine
 
     def toggle!(player, key)
       return { ok: false, message: 'Unknown burden.' } unless BURDENS.key?(key.to_s)
-      unless changeable?(player)
-        return { ok: false, message: 'Burdens are chosen at the start of a cycle. Yours are set until you clear the tower.' }
+      if (reason = toggle_block_reason(player))
+        return { ok: false, message: reason }
       end
 
       list = active(player)
@@ -158,7 +190,7 @@ module Engine
     end
 
     def reroll_price(player)
-      player.lp_price(REROLL_BASE + (REROLL_STEP * rerolls_this_climb(player)))
+      player.lp_price(Engine::Tower.price(REROLL_BASE + (REROLL_STEP * rerolls_this_climb(player))))
     end
 
     # Pool for a shuffle: never a burden already carried, never an oath,
@@ -212,6 +244,16 @@ module Engine
       return nil unless active?(player, 'branded_start')
 
       player.apply_curse!(chance: 1.0)
+    end
+
+    def rest_restore(player, missing)
+      missing = missing.to_i
+      return missing unless missing.positive?
+
+      mult = carried(player).map { |key| BURDENS[key][:effects]['rest_mult'] }.compact.min
+      return missing unless mult
+
+      [(missing * mult.to_f).round, 1].max
     end
   end
 end

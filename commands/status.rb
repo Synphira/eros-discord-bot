@@ -222,11 +222,30 @@ module Commands
       end
     end
 
-    def burdens(event, notice: nil)
+    def burden_lock_line(player, changeable)
+      return '-# Floor 1: take or shed burdens freely.' if changeable
+      return '-# Finish the fight before changing burdens.' if player.in_combat
+      return '-# Finish the event in front of you before changing burdens.' if player.active_event?
+
+      '-# Burdens locked — take/shed only on floor 1. Oaths and rerolls still work.'
+    end
+
+    def burden_rows(container, keys)
+      keys.each_slice(5) do |slice|
+        container.row do |row|
+          yield row, slice
+        end
+      end
+    end
+
+    def burdens(event, notice: nil, view: :summary)
       player = ErosHelpers.require_player(event) or return
+      view = view.to_sym
+      return burden_list(event, player, notice: notice, kind: view) if %i[burdens oaths].include?(view)
+
       active = Engine::Burdens.active(player)
+      sworn = Engine::Burdens.oaths(player)
       changeable = Engine::Burdens.changeable?(player)
-      oaths_ok = Engine::Burdens.oaths_changeable?(player)
       reroll_ok = Engine::Burdens.rerollable?(player)
       price = Engine::Burdens.reroll_price(player)
 
@@ -237,30 +256,25 @@ module Commands
                    "(you are at **×#{format('%.2f', Engine::Burdens.lp_multiplier(player))}**). Taking or shedding " \
                    'burdens is only allowed at a cycle\'s start — **floor 1**. Rerolls and oaths work on any floor.'
         )
-        c.text_display(
-          content: '_The truly devoted may also swear up to **2 Oaths** — extra torments beyond the three, ' \
-                   'worth **+10% LP each**. Oaths torment exactly like burdens, but devotion is its own ' \
-                   'category: they never count toward Burdens Carried honours. Toggle them anytime (outside combat)._'
-        )
         c.text_display(content: notice) if notice
-        sworn = Engine::Burdens.oaths(player)
-        lines = Engine::Burdens::BURDENS.map do |key, spec|
-          on = active.include?(key)
-          oath = sworn.include?(key)
-          "#{on ? '⛓️' : oath ? '📜' : '▫️'} **#{spec[:name]}**#{on ? ' _(carried)_' : oath ? ' _(oath)_' : ''} — #{spec[:description]}"
-        end
-        c.text_display(content: lines.join("\n"))
-        c.text_display(
-          content: changeable ? '-# Floor 1: take or shed burdens freely.' \
-                              : '-# Burdens locked — take/shed only on floor 1. Oaths and rerolls still work.'
-        )
+        burden_lines = if active.empty?
+                         ['None.']
+                       else
+                         active.map { |key| "⛓️ **#{Engine::Burdens::BURDENS[key][:name]}**" }
+                       end
+        oath_lines = if sworn.empty?
+                       ['None.']
+                     else
+                       sworn.map { |key| "📜 **#{Engine::Burdens::BURDENS[key][:name]}**" }
+                     end
+        c.text_display(content: "**Active burdens**\n#{burden_lines.join("\n")}")
+        c.text_display(content: "**Active oaths**\n#{oath_lines.join("\n")}")
+        c.text_display(content: burden_lock_line(player, changeable))
         c.row do |row|
-          Engine::Burdens::BURDENS.each do |key, spec|
-            on = active.include?(key)
-            row.button(label: "#{on ? '✓ ' : ''}#{spec[:name]}", style: on ? :danger : :secondary,
-                       custom_id: "eros:burden:toggle:#{key}:#{event.user.id}",
-                       disabled: !changeable)
-          end
+          row.button(label: 'Burdens', style: :primary,
+                     custom_id: "eros:burden:list:burdens:#{event.user.id}")
+          row.button(label: 'Oaths', style: :secondary,
+                     custom_id: "eros:burden:list:oaths:#{event.user.id}")
         end
         if active.any?
           c.separator(divider: true, spacing: :small)
@@ -279,14 +293,66 @@ module Commands
             end
           end
         end
-        c.row do |row|
-          Engine::Burdens::BURDENS.each do |key, spec|
-            oath = sworn.include?(key)
-            row.button(label: "#{oath ? '✓ ' : ''}📜 #{spec[:name]}", style: oath ? :danger : :secondary,
-                       custom_id: "eros:burden:oath:#{key}:#{event.user.id}",
-                       disabled: !oaths_ok || active.include?(key) ||
-                                 (!oath && sworn.size >= Engine::Burdens::MAX_OATHS))
+        status_nav(c, player, event, current: :burdens)
+      end
+    end
+
+    def burden_list(event, player, notice:, kind:)
+      active = Engine::Burdens.active(player)
+      sworn = Engine::Burdens.oaths(player)
+      changeable = Engine::Burdens.changeable?(player)
+      oaths_ok = Engine::Burdens.oaths_changeable?(player)
+      oath_view = kind == :oaths
+
+      ErosUI.reply_v2(event, colour: 0x6b5b95) do |c|
+        c.text_display(content: oath_view ? "## 📜 Oaths — #{player.display_name}" : "## ⛓️ Burdens — #{player.display_name}")
+        c.text_display(
+          content: if oath_view
+                     'Swear up to **2 oaths**. Each is an extra torment worth **+10% LP**. An oath cannot be a burden you already carry.'
+                   else
+                     'Take or shed up to **3 burdens** on **floor 1**. Each one is worth **+25% LP** for the cycle.'
+                   end
+        )
+        c.text_display(content: notice) if notice
+        lines = Engine::Burdens::BURDENS.map do |key, spec|
+          mark = if active.include?(key)
+                   '⛓️'
+                 elsif sworn.include?(key)
+                   '📜'
+                 else
+                   '▫️'
+                 end
+          state = if active.include?(key)
+                    ' _(carried)_'
+                  elsif sworn.include?(key)
+                    ' _(oath)_'
+                  else
+                    ''
+                  end
+          "#{mark} **#{spec[:name]}**#{state} — #{spec[:description]}"
+        end
+        c.text_display(content: lines.join("\n"))
+        c.text_display(content: burden_lock_line(player, changeable)) unless oath_view
+        burden_rows(c, Engine::Burdens::BURDENS.keys) do |row, slice|
+          slice.each do |key|
+            spec = Engine::Burdens::BURDENS[key]
+            if oath_view
+              oath = sworn.include?(key)
+              row.button(label: "#{oath ? '✓ ' : ''}#{spec[:name]}", style: oath ? :danger : :secondary,
+                         custom_id: "eros:burden:oath:#{key}:#{event.user.id}",
+                         disabled: !oaths_ok || active.include?(key) ||
+                                   (!oath && sworn.size >= Engine::Burdens::MAX_OATHS))
+            else
+              on = active.include?(key)
+              row.button(label: "#{on ? '✓ ' : ''}#{spec[:name]}", style: on ? :danger : :secondary,
+                         custom_id: "eros:burden:toggle:#{key}:#{event.user.id}",
+                         disabled: !changeable)
+            end
           end
+        end
+        c.row do |row|
+          row.button(label: 'Back', style: :secondary,
+                     custom_id: "eros:burden:back:#{event.user.id}")
         end
         status_nav(c, player, event, current: :burdens)
       end
@@ -303,6 +369,19 @@ module Commands
       end
     end
 
+    button(custom_id: /^eros:burden:list:(burdens|oaths):\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      view = event.custom_id[/\Aeros:burden:list:(burdens|oaths):\d+\z/, 1]
+      Commands::Status.burdens(event, view: view.to_sym)
+    end
+
+    button(custom_id: /^eros:burden:back:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Status.burdens(event)
+    end
+
     button(custom_id: /^eros:burden:toggle:[a-z_]+:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -312,7 +391,8 @@ module Commands
       key = event.custom_id[/\Aeros:burden:toggle:([a-z_]+):\d+\z/, 1]
       result = Engine::Burdens.toggle!(player, key)
       player.refresh
-      Commands::Status.burdens(event, notice: result[:ok] ? "✅ #{result[:message]}" : "❌ #{result[:message]}")
+      Commands::Status.burdens(event, notice: result[:ok] ? "✅ #{result[:message]}" : "❌ #{result[:message]}",
+                                      view: :burdens)
     end
 
     button(custom_id: /^eros:burden:oath:[a-z_]+:\d+$/) do |event|
@@ -324,7 +404,8 @@ module Commands
       key = event.custom_id[/\Aeros:burden:oath:([a-z_]+):\d+\z/, 1]
       result = Engine::Burdens.toggle_oath!(player, key)
       player.refresh
-      Commands::Status.burdens(event, notice: result[:ok] ? "📜 #{result[:message]}" : "❌ #{result[:message]}")
+      Commands::Status.burdens(event, notice: result[:ok] ? "📜 #{result[:message]}" : "❌ #{result[:message]}",
+                                      view: :oaths)
     end
 
     button(custom_id: /^eros:burden:reroll:[a-z_]+:\d+$/) do |event|

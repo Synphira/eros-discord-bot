@@ -4,6 +4,10 @@ The tower keeps a calendar. When a season is active, hallway pests wear holiday 
 
 Only one season runs at a time.
 
+## Weekly goal
+
+When no season is running, the tower posts a shared goal that fits that week's modifier. Every delver's matching deeds count toward the same total. When the goal clears, every delver receives the LP reward once. `/status` → Events shows the goal and the count.
+
 ## The year
 
 | Season | When (roughly) |

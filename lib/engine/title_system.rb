@@ -132,6 +132,161 @@ module Engine
         requirement: { incubus_submissions: 8 },
         description: 'Incubi seek you out, knowing how eagerly you yield'
       },
+      'fae_bane' => {
+        name: 'Fae Bane',
+        requirement: { fae_defeats: 10 },
+        description: 'Ten fae have fallen to you — the court has started using your name as a warning'
+      },
+      'fae_favourite' => {
+        name: 'Fae Favourite',
+        requirement: { fae_submissions: 15 },
+        description: "You've offered yourself to the glamoured court until they started leaving gifts"
+      },
+      'depth_hunter' => {
+        name: 'Depth Hunter',
+        requirement: { eldritch_defeats: 10 },
+        description: 'Ten lesser eldritch things have fallen to you, and the wrong angles remember'
+      },
+      'deep_consort' => {
+        name: 'Deep Consort',
+        requirement: { eldritch_submissions: 15 },
+        description: "You've knelt for things that should not have mouths, and they kept you"
+      },
+      'clown_bane' => {
+        name: 'Clown Bane',
+        requirement: { clown_defeats: 10 },
+        description: 'Ten carnival pests have fallen to you — the calliope plays a little quieter'
+      },
+      'hard_climber' => {
+        name: 'Hard Climber',
+        requirement: { hard_mode_cycles: 1 },
+        description: 'You cleared the tower with Hard Mode on — caps, cruel fights, and all'
+      },
+      'what_lingered' => {
+        name: 'What Lingered',
+        requirement: { lingering_sin_clears: 1 },
+        description: 'You beat or satisfied the leftover that still walks the halls after a certain deep errand'
+      },
+      'downstairs_appointment' => {
+        name: 'Downstairs Appointment',
+        requirement: { syn_roaming_clears: 1 },
+        description: 'Syn came downstairs herself, and you sent her back up spent'
+      },
+      'the_returned' => {
+        name: 'The Returned',
+        requirement: { saint_quest_done: true },
+        description: 'You finished the hidden Saint story and brought what was drowning back'
+      },
+      'legendary_shelf' => {
+        name: 'Legendary Shelf',
+        requirement: { legendary_shelf_complete: true },
+        description: 'Every legendary still open to you has passed through your hands'
+      },
+      'well_taught' => {
+        name: 'Well Taught',
+        requirement: { trainers_met: 1 },
+        description: 'Hibiki and Ruby found you in the halls and offered their training'
+      },
+      'clicker_trained' => {
+        name: 'Clicker-Trained',
+        requirement: { trainers_stances: 1 },
+        description: 'You paid Hibiki to rewrite your stance, and Ruby held still so you could watch'
+      },
+      'feathered' => {
+        name: 'Feathered',
+        requirement: { feather_arrays_survived: 3 },
+        description: 'You lasted the Feather Array through to the last turn, more than once'
+      },
+      'tea_guest' => {
+        name: 'Tea Guest',
+        requirement: { tea_ceremonies: 3 },
+        description: 'You sat for the tower tea until the cup started pouring back'
+      },
+      'bonded_shape' => {
+        name: 'Bonded Shape',
+        requirement: { bonds_stage_10: 1 },
+        description: 'You wore one form until the bond reached stage 10'
+      },
+      'weakness_faced' => {
+        name: 'Faced the Weakness',
+        requirement: { weakness_clears: 1 },
+        description: 'You beat or satisfied the monster kind your form fears'
+      },
+      'week_kept' => {
+        name: 'Week Kept',
+        requirement: { weekly_goals_cleared: 1 },
+        description: 'You were in the tower when a weekly goal was cleared'
+      },
+      'contract_hand' => {
+        name: 'Contract Hand',
+        requirement: { climb_contracts_done: 1 },
+        description: "You finished one of Berry's climb contracts"
+      },
+      'practice_hand' => {
+        name: 'Practice Hand',
+        requirement: { practice_bouts: 1 },
+        description: 'You finished a practice bout and left with nothing but the lesson'
+      },
+      'season_kept' => {
+        name: 'Season Kept',
+        requirement: { seasons_kept: 1 },
+        description: 'You played through a season goal until the tower marked you'
+      },
+      'bestiary_hand' => {
+        name: 'Bestiary Hand',
+        requirement: { bestiary_met: 10 },
+        description: 'Ten different monsters have a line in your journal'
+      },
+      'scene_kept' => {
+        name: 'Scene Kept',
+        requirement: { scenes_pinned: 1 },
+        description: 'You pinned a scene to the journal and kept it'
+      },
+      'camp_begun' => {
+        name: 'Camp Begun',
+        requirement: { camps_left: 1 },
+        description: 'You left the floor-1 camp and started the next climb'
+      },
+      'five_bonds' => {
+        name: 'Five Bonds',
+        requirement: { bonds_stage_10: 5 },
+        description: 'Five forms stayed with you until the bond reached stage 10'
+      },
+      'contract_regular' => {
+        name: 'Contract Regular',
+        requirement: { climb_contracts_done: 10 },
+        description: "Berry keeps a pin with your name on it"
+      },
+      'bestiary_shelf' => {
+        name: 'Bestiary Shelf',
+        requirement: { bestiary_met: 25 },
+        description: 'Twenty-five monsters have a line in your journal'
+      },
+      'kneeling_clear' => {
+        name: 'Kneeling Clear',
+        requirement: { kneeling_clears: 1 },
+        description: 'You cleared the tower without defeating a monster'
+      },
+      'steel_clear' => {
+        name: 'Steel Clear',
+        requirement: { steel_clears: 1 },
+        description: 'You cleared the tower without submitting'
+      },
+      'restless_clear' => {
+        name: 'Restless Clear',
+        requirement: { restless_clears: 1 },
+        description: 'You cleared the tower without resting'
+      },
+      'human_clear' => {
+        name: 'Human Clear',
+        requirement: { human_clears: 1 },
+        description: 'You cleared the tower in your own skin, with no hybrid form worn'
+      },
+      'burdened_clear' => {
+        name: 'Burdened Clear',
+        requirement: { burdened_clears: 1 },
+        description: 'You cleared the tower while carrying all 3 burdens'
+      },
       'royal_consort' => {
         name: 'Royal Consort',
         requirement: { royal_demons_cleared: 2, succubus_submissions: 3, incubus_submissions: 3 },
@@ -407,6 +562,20 @@ module Engine
         'wide_open' => ['Wide Open', :gaping_events, 3, "You've been fisted and left gaping, and loved every inch of it"],
         'carnival_slut' => ['Carnival Slut', :clown_events, 3, 'Pies, balloons, and painted smiles — you kept coming back'],
         'clown_consort' => ['Clown Consort', :clown_submissions, 15, "You've offered yourself to the tower's carnival pests"],
+        'open_mouth' => ['Open Mouth', :oral_events, 3, 'Your mouth has learned the tower by taste'],
+        'taken' => ['Taken', :vaginal_events, 3, 'You have been opened and used until the halls knew the shape'],
+        'slow_press' => ['Slow Press', :anal_events, 3, 'You took the long way in, and asked for more'],
+        'handled' => ['Handled', :breast_play_events, 3, 'Hands, mouths, and mills have all had their turn'],
+        'knotted' => ['Knotted', :knotting_events, 3, 'You have been tied in place by something that would not pull free'],
+        'breathless' => ['Breathless', :breath_play_events, 3, 'The tower has held your breath and given it back smiling'],
+        'well_used_toys' => ['Well Used', :toy_events, 3, 'The toy mill knows your measurements now'],
+        'sweet_heat' => ['Sweet Heat', :aphrodisiac_events, 3, 'You drank, breathed, or stepped into the heat and stayed'],
+        'coiled' => ['Coiled', :tentacle_events, 3, 'Tentacles have found you outside the pit as well'],
+        'ridden' => ['Ridden', :possession_events, 3, 'Something else has worn you and liked the fit'],
+        'floor_show' => ['Floor Show', :bunny_events, 3, 'Cuffs, tray, and a smile that stayed on after the shift'],
+        'swelling' => ['Swelling', :part_growth_events, 3, 'Parts of you have grown past polite, and you kept them'],
+        'on_the_brink' => ['On the Brink', :denial_events, 3, 'You have been held at the edge until the edge was the point'],
+        'hanger' => ['On the Hanger', :living_clothing_events, 3, 'Clothes that walk have dressed you and refused to come off'],
         # All Hallows' souvenirs — earned only in-season (trackers only bump then), kept forever.
         'masquerade_meat' => ['Masquerade Meat', :halloween_submits, 10,
                               'Ten submissions during All Hallows — the mask never really came off'],
@@ -512,6 +681,7 @@ module Engine
 
     TITLE_PRIORITY = %w[
       original_syn sin_sculptor climax_checker depraved_one silver_delver endless_legend cycle_sovereign tenfold eternal mythic legendary master royal_consort covars_favourite_customer mimic_seedbed
+      hard_climber legendary_shelf the_returned downstairs_appointment what_lingered
       support_beloved support_boost support_tag
       survivor experienced novice cursed lustful submissive rich
       broken addicted pure succubus_bane incubus_bane succubus_pet incubus_toy beast_breeder demon_consort
@@ -527,7 +697,11 @@ module Engine
       ribbon_meat_may wine_lipped may_crowned pretty_bound
       solstice_meat honey_lipped ring_stepped fairy_taken
       parade_meat glitter_tongued float_favourite afterparty_mess
-      carnival_slut clown_consort
+      carnival_slut clown_consort clown_bane
+      fae_bane fae_favourite depth_hunter deep_consort
+      well_taught clicker_trained feathered tea_guest
+      open_mouth taken slow_press handled knotted breathless well_used_toys
+      sweet_heat coiled ridden floor_show swelling on_the_brink hanger
     ].freeze
 
     ACHIEVEMENT_CATEGORIES = {
@@ -642,6 +816,20 @@ module Engine
       ['pride_excess_veteran', 'Afterparty Mess', 'Survive 3 Parade Excess rooms', :pride_excess_events, 3, 30],
       ['gag_veteran', 'Mmmph', 'Wear a gag or hood 3 times', :gag_events, 3, 25],
       ['gaping_veteran', 'Wide Open', 'Experience fisting 3 times', :gaping_events, 3, 30],
+      ['oral_veteran', 'Open Mouth', 'Experience oral play 3 times', :oral_events, 3, 25],
+      ['vaginal_veteran', 'Taken', 'Experience vaginal play 3 times', :vaginal_events, 3, 25],
+      ['anal_veteran', 'Slow Press', 'Experience anal play 3 times', :anal_events, 3, 25],
+      ['breast_play_veteran', 'Handled', 'Experience breast play 3 times', :breast_play_events, 3, 25],
+      ['knotting_veteran', 'Knotted', 'Experience knotting 3 times', :knotting_events, 3, 30],
+      ['breath_play_veteran', 'Breathless', 'Experience breath play 3 times', :breath_play_events, 3, 25],
+      ['toy_veteran', 'Well Used', 'Experience toy play 3 times', :toy_events, 3, 25],
+      ['aphrodisiac_veteran', 'Sweet Heat', 'Experience aphrodisiacs 3 times', :aphrodisiac_events, 3, 25],
+      ['tentacle_veteran', 'Coiled', 'Experience tentacle play 3 times', :tentacle_events, 3, 30],
+      ['possession_veteran', 'Ridden', 'Experience possession 3 times', :possession_events, 3, 30],
+      ['bunny_veteran', 'Floor Show', 'Serve as a bunny 3 times', :bunny_events, 3, 25],
+      ['part_growth_veteran', 'Swelling', 'Experience part growth 3 times', :part_growth_events, 3, 25],
+      ['denial_veteran', 'On the Brink', 'Experience denial play 3 times', :denial_events, 3, 25],
+      ['living_clothing_events_veteran', 'On the Hanger', 'Experience living clothing events 3 times', :living_clothing_events, 3, 25],
       ['denied_frustrated', 'Frustrated', 'Have an orgasm denied by chastity 5 times', :denied_climaxes, 5, 20],
       ['denied_desperate', 'Desperate', 'Have an orgasm denied by chastity 10 times', :denied_climaxes, 10, 40],
       ['denied_broken', 'Broken by Denial', 'Have an orgasm denied by chastity 25 times', :denied_climaxes, 25, 80],
@@ -765,6 +953,24 @@ module Engine
         requirement: { mimic_broodmother_cursed: true }, reward: { lp: 500 } },
       { id: 'no_escape', category: 'challenges', name: 'No Escape', description: 'Reach floor 20 in a single run without trying to flee',
         requirement: { current_floor: 20, run_flee_attempts: { max: 0 } }, reward: { lp: 75 } },
+      { id: 'kneeling_road', category: 'challenges', name: 'Kneeling Road', description: 'Reach floor 15 without defeating a monster',
+        requirement: { current_floor: 15, run_kills: { max: 0 }, run_submissions: 1 }, reward: { lp: 60 } },
+      { id: 'steel_road', category: 'challenges', name: 'Steel Road', description: 'Reach floor 15 without submitting',
+        requirement: { current_floor: 15, run_submissions: { max: 0 }, run_kills: 1 }, reward: { lp: 60 } },
+      { id: 'kneeling_clear', category: 'challenges', name: 'Kneeling Clear', description: 'Clear the tower without defeating a monster',
+        requirement: { kneeling_clears: 1 }, reward: { lp: 150 } },
+      { id: 'steel_clear', category: 'challenges', name: 'Steel Clear', description: 'Clear the tower without submitting',
+        requirement: { steel_clears: 1 }, reward: { lp: 150 } },
+      { id: 'restless_clear', category: 'challenges', name: 'Restless Clear', description: 'Clear the tower without resting',
+        requirement: { restless_clears: 1 }, reward: { lp: 120 } },
+      { id: 'empty_purse', category: 'challenges', name: 'Empty Purse', description: "Clear the tower without buying from Berry",
+        requirement: { empty_purse_clears: 1 }, reward: { lp: 100 } },
+      { id: 'human_clear', category: 'challenges', name: 'Human Clear', description: 'Clear the tower with no hybrid form worn',
+        requirement: { human_clears: 1 }, reward: { lp: 100 } },
+      { id: 'one_shape', category: 'challenges', name: 'One Shape', description: 'Clear the tower without changing the form you wore',
+        requirement: { unshifted_clears: 1 }, reward: { lp: 80 } },
+      { id: 'burdened_clear', category: 'challenges', name: 'Burdened Clear', description: 'Clear the tower while carrying 3 burdens',
+        requirement: { burdened_clears: 1 }, reward: { lp: 140 } },
       { id: 'depraved_one', category: 'challenges', name: 'Depraved One',
         description: 'Clear Eros, Goddess of Lust 7 times with every content theme enabled as you face her',
         requirement: { depraved_tower_clears: 7 }, reward: { lp: 1000 } },
@@ -865,7 +1071,15 @@ module Engine
         requirement: { eros_attention: 50 }, reward: { lp: 75 } },
 
       { id: 'chimera_born', category: 'forms', name: 'Chimera Born', description: 'Fuse two hybrid forms into a chimera',
-        requirement: { chimera_fused: true }, reward: { lp: 150 } },
+        requirement: { chimera_fused: true }, reward: { lp: 150 }, hidden: true, retired: true },
+      { id: 'bonded_shape', category: 'forms', name: 'Bonded Shape', description: 'Raise one form bond to stage 10',
+        requirement: { bonds_stage_10: 1 }, reward: { lp: 120 } },
+      { id: 'five_bonds', category: 'forms', name: 'Five Bonds', description: 'Raise 5 form bonds to stage 10',
+        requirement: { bonds_stage_10: 5 }, reward: { lp: 250 } },
+      { id: 'weakness_faced', category: 'forms', name: 'Faced the Weakness', description: "Defeat or satisfy a monster of your form's weakness",
+        requirement: { weakness_clears: 1 }, reward: { lp: 60 } },
+      { id: 'weakness_kept', category: 'forms', name: 'Weakness Kept', description: "Satisfy your form's weakness 10 times",
+        requirement: { weakness_satisfies: 10 }, reward: { lp: 80 }, hidden: true },
       { id: 'shapeshifter', category: 'forms', name: 'Shapeshifter', description: 'Unlock 10 hybrid forms',
         requirement: { forms_unlocked: 10 }, reward: { lp: 150 } },
       { id: 'menagerie', category: 'forms', name: 'Walking Menagerie', description: 'Unlock 20 hybrid forms',
@@ -961,6 +1175,8 @@ module Engine
         requirement: { max_curses_simultaneous: 20 }, reward: { lp: 250 } },
       { id: 'first_tear', category: 'cursed_shop', name: 'First Tear', description: 'Tear free your first living item',
         requirement: { mimics_removed_count: 1 }, reward: { lp: 20 } },
+      { id: 'first_legendary', category: 'cursed_shop', name: 'First Legendary', description: 'Obtain 1 legendary item',
+        requirement: { legendaries_obtained: 1 }, reward: { lp: 75 } },
       { id: 'mimic_curator', category: 'cursed_shop', name: 'Mimic Curator',
         description: 'Tear free 15 different living items for Covar to catalogue',
         requirement: { mimics_removed_count: 15 }, reward: { lp: 250 } },
@@ -1026,7 +1242,92 @@ module Engine
       { id: 'purist', category: 'challenges', name: 'Purist', description: 'Earn the Pure title',
         requirement: { pure_title: true }, reward: { lp: 150 } },
       { id: 'boss_magnet', category: 'submission', name: 'Boss Magnet', description: 'Satisfy 25 bosses through submission',
-        requirement: { bosses_satisfied: 25 }, reward: { lp: 300 } }
+        requirement: { bosses_satisfied: 25 }, reward: { lp: 300 } },
+
+      { id: 'fae_hunter', category: 'combat', name: 'Fae Hunter', description: 'Defeat 5 fae',
+        requirement: { fae_defeats: 5 }, reward: { lp: 30 } },
+      { id: 'fae_scourge', category: 'combat', name: 'Fae Scourge', description: 'Defeat 15 fae',
+        requirement: { fae_defeats: 15 }, reward: { lp: 60 } },
+      { id: 'eldritch_hunter', category: 'combat', name: 'Depth Hunter', description: 'Defeat 5 eldritch hallway pests',
+        requirement: { eldritch_defeats: 5 }, reward: { lp: 30 } },
+      { id: 'eldritch_scourge', category: 'combat', name: 'Depth Scourge', description: 'Defeat 15 eldritch hallway pests',
+        requirement: { eldritch_defeats: 15 }, reward: { lp: 60 } },
+      { id: 'clown_hunter', category: 'combat', name: 'Clown Hunter', description: 'Defeat 5 clowns',
+        requirement: { clown_defeats: 5 }, reward: { lp: 30 } },
+      { id: 'clown_scourge', category: 'combat', name: 'Clown Scourge', description: 'Defeat 15 clowns',
+        requirement: { clown_defeats: 15 }, reward: { lp: 60 } },
+
+      { id: 'fae_charmed', category: 'submission', name: 'Fae Charmed', description: 'Submit to 10 fae',
+        requirement: { fae_submissions: 10 }, reward: { lp: 30 } },
+      { id: 'fae_court', category: 'submission', name: 'Court Favourite', description: 'Submit to 30 fae',
+        requirement: { fae_submissions: 30 }, reward: { lp: 60 } },
+      { id: 'eldritch_offered', category: 'submission', name: 'Deep Offering', description: 'Submit to 10 eldritch hallway pests',
+        requirement: { eldritch_submissions: 10 }, reward: { lp: 30 } },
+      { id: 'eldritch_court', category: 'submission', name: 'Wrong-Angle Devotion', description: 'Submit to 30 eldritch hallway pests',
+        requirement: { eldritch_submissions: 30 }, reward: { lp: 60 } },
+
+      { id: 'hard_mode_clear', category: 'challenges', name: 'The Hard Way',
+        description: 'Complete a cycle with Hard Mode on',
+        requirement: { hard_mode_cycles: 1 }, reward: { lp: 200 } },
+      { id: 'hard_mode_veteran', category: 'challenges', name: 'Still Standing',
+        description: 'Complete 3 cycles with Hard Mode on',
+        requirement: { hard_mode_cycles: 3 }, reward: { lp: 400 } },
+      { id: 'lingering_sin', category: 'challenges', name: 'What the Glass Left',
+        description: 'Defeat or satisfy Lingering Sin',
+        requirement: { lingering_sin_clears: 1 }, reward: { lp: 150 } },
+      { id: 'syn_downstairs', category: 'challenges', name: 'Parlour Downstairs',
+        description: 'Defeat or satisfy Syn when she comes downstairs herself',
+        requirement: { syn_roaming_clears: 1 }, reward: { lp: 200 } },
+      { id: 'saint_returned', category: 'challenges', name: 'Brought Her Back',
+        description: 'Finish the hidden Saint story',
+        requirement: { saint_quest_done: true }, reward: { lp: 250 } },
+      { id: 'new_courts', category: 'challenges', name: 'Adored by the New Courts',
+        description: 'Win a fae admirer and an eldritch admirer',
+        requirement: { admirer_fae: 3, admirer_eldritch: 3 }, reward: { lp: 200 } },
+
+      { id: 'legendary_shelf', category: 'cursed_shop', name: 'The Full Shelf',
+        description: 'Obtain every legendary still open to you',
+        requirement: { legendary_shelf_complete: true }, reward: { lp: 250 } },
+
+      { id: 'trainers_met', category: 'residents', name: 'Hired Help',
+        description: 'Meet Hibiki and Ruby in the halls',
+        requirement: { trainers_met: 1 }, reward: { lp: 40 } },
+      { id: 'trainers_retrained', category: 'residents', name: 'Retrained',
+        description: 'Buy a stance rewrite from Hibiki and Ruby',
+        requirement: { trainers_stances: 1 }, reward: { lp: 50 } },
+      { id: 'trainers_levels', category: 'residents', name: 'Discounted Climb',
+        description: 'Buy 5 discounted levels from Hibiki and Ruby',
+        requirement: { trainers_levels: 5 }, reward: { lp: 80 } },
+
+      { id: 'feather_array', category: 'events', name: 'Feathered',
+        description: 'Survive the Feather Array through to the last turn 3 times',
+        requirement: { feather_arrays_survived: 3 }, reward: { lp: 40 } },
+      { id: 'tea_guest', category: 'events', name: 'Tea Guest',
+        description: 'Finish 3 tea ceremonies',
+        requirement: { tea_ceremonies: 3 }, reward: { lp: 40 } },
+      { id: 'false_exit', category: 'events', name: 'Wrong Door',
+        description: 'Open a false exit',
+        requirement: { false_exits_opened: 1 }, reward: { lp: 30 } },
+      { id: 'week_kept', category: 'challenges', name: 'Week Kept', description: 'Be in the tower when a weekly goal is cleared',
+        requirement: { weekly_goals_cleared: 1 }, reward: { lp: 40 } },
+      { id: 'contract_hand', category: 'residents', name: 'Contract Hand', description: "Finish a Berry climb contract",
+        requirement: { climb_contracts_done: 1 }, reward: { lp: 40 } },
+      { id: 'contract_regular', category: 'residents', name: 'Contract Regular', description: 'Finish 10 Berry climb contracts',
+        requirement: { climb_contracts_done: 10 }, reward: { lp: 120 } },
+      { id: 'practice_hand', category: 'combat', name: 'Practice Hand', description: 'Finish a practice bout',
+        requirement: { practice_bouts: 1 }, reward: { lp: 20 } },
+      { id: 'season_kept', category: 'challenges', name: 'Season Kept', description: 'Play through a shared season goal',
+        requirement: { seasons_kept: 1 }, reward: { lp: 50 } },
+      { id: 'bestiary_hand', category: 'exploration', name: 'Bestiary Hand', description: 'Record 10 different monsters in the bestiary',
+        requirement: { bestiary_met: 10 }, reward: { lp: 40 } },
+      { id: 'bestiary_shelf', category: 'exploration', name: 'Bestiary Shelf', description: 'Record 25 different monsters in the bestiary',
+        requirement: { bestiary_met: 25 }, reward: { lp: 90 } },
+      { id: 'scene_kept', category: 'exploration', name: 'Scene Kept', description: 'Pin a scene to the journal',
+        requirement: { scenes_pinned: 1 }, reward: { lp: 20 } },
+      { id: 'camp_begun', category: 'cycles', name: 'Camp Begun', description: 'Leave the floor-1 camp and start the next climb',
+        requirement: { camps_left: 1 }, reward: { lp: 25 } },
+      { id: 'three_seasons', category: 'challenges', name: 'Three Seasons Kept', description: 'Keep 3 season goals',
+        requirement: { seasons_kept: 3 }, reward: { lp: 150 }, hidden: true }
     ].concat(KINK_ACHIEVEMENTS).freeze
 
     TRACKER_LABELS = {
@@ -1055,7 +1356,58 @@ module Engine
       plant_submissions: 'plant submissions',
       mimic_submissions: 'mimic submissions',
       clown_submissions: 'clown submissions',
+      clown_defeats: 'clowns defeated',
       clown_events: 'carnival clown events',
+      fae_defeats: 'fae defeated',
+      fae_submissions: 'fae submissions',
+      eldritch_defeats: 'eldritch pests defeated',
+      eldritch_submissions: 'eldritch submissions',
+      admirer_fae: 'fae admirers won',
+      admirer_eldritch: 'eldritch admirers won',
+      hard_mode_cycles: 'Hard Mode cycles completed',
+      roaming_bosses_cleared: 'roaming bosses cleared',
+      roaming_bosses_satisfied: 'roaming bosses satisfied',
+      lingering_sin_clears: 'Lingering Sin cleared',
+      syn_roaming_clears: 'roaming Syn cleared',
+      saint_quest_done: 'hidden Saint story finished',
+      legendary_shelf_complete: 'every legendary obtained',
+      trainers_met: 'Hibiki and Ruby met',
+      trainers_stances: 'stance rewrites bought',
+      trainers_levels: 'discounted trainer levels bought',
+      feather_arrays_survived: 'Feather Arrays survived',
+      tea_ceremonies: 'tea ceremonies finished',
+      false_exits_opened: 'false exits opened',
+      bonds_stage_10: 'forms bonded to stage 10',
+      weakness_clears: 'weakness fights cleared',
+      weakness_satisfies: 'weakness monsters satisfied',
+      weekly_goals_cleared: 'weekly goals cleared',
+      climb_contracts_done: 'climb contracts finished',
+      practice_bouts: 'practice bouts finished',
+      seasons_kept: 'season goals kept',
+      bestiary_met: 'monsters recorded',
+      scenes_pinned: 'scenes pinned',
+      camps_left: 'camps left',
+      run_kills: 'monsters defeated this run',
+      kneeling_clears: 'tower clears with no defeats',
+      steel_clears: 'tower clears with no submissions',
+      restless_clears: 'tower clears with no rests',
+      empty_purse_clears: 'tower clears with no shop buys',
+      human_clears: 'tower clears with no form worn',
+      unshifted_clears: 'tower clears without changing form',
+      burdened_clears: 'tower clears with 3 burdens',
+      oral_events: 'oral events',
+      vaginal_events: 'vaginal events',
+      anal_events: 'anal events',
+      breast_play_events: 'breast play events',
+      knotting_events: 'knotting events',
+      breath_play_events: 'breath play events',
+      toy_events: 'toy events',
+      aphrodisiac_events: 'aphrodisiac events',
+      tentacle_events: 'tentacle events',
+      possession_events: 'possession events',
+      part_growth_events: 'part growth events',
+      denial_events: 'denial events',
+      living_clothing_events: 'living clothing events',
       halloween_submits: 'All Hallows submissions',
       halloween_candy_eaten: 'Halloween candy eaten',
       trick_or_treat_events: 'trick-or-treat events',
@@ -1110,6 +1462,7 @@ module Engine
       mimic_broodmother_cursed: 'Broodmother cleared while wearing 5 cursed items',
       depraved_tower_clears: 'Eros clears with every content theme on',
       mimics_removed_count: 'living items torn free',
+      legendaries_obtained: 'legendary items obtained',
       cursed_gear_collection_complete: 'complete living-gear collection',
       covar_topics_heard: 'Covar conversations heard',
       covar_trysts: 'Covar trysts',
@@ -1180,7 +1533,13 @@ module Engine
       degradation_events: 'degradation', monster_form_events: 'monster_transformation', maid_events: 'maid_service',
       bunny_events: 'bunny_service',
       pony_events: 'pony_play', gag_events: 'gags_hoods', gaping_events: 'gaping',
-      clown_events: 'clowns', clown_submissions: 'clowns',
+      clown_events: 'clowns', clown_submissions: 'clowns', clown_defeats: 'clowns',
+      oral_events: 'oral', vaginal_events: 'vaginal', anal_events: 'anal',
+      breast_play_events: 'breast_play', knotting_events: 'knotting',
+      breath_play_events: 'choking', toy_events: 'toys',
+      aphrodisiac_events: 'aphrodisiacs', tentacle_events: 'tentacles',
+      possession_events: 'possession', part_growth_events: 'growth',
+      denial_events: 'denial', living_clothing_events: 'living_clothing',
       halloween_scare_events: 'halloween_scares',
       feast_excess_events: 'feast_excess',
       naughty_list_events: 'naughty_list',
@@ -1198,8 +1557,18 @@ module Engine
 
     ROLE_KEYS = %i[is_developer is_bug_tester].freeze
 
+    def countable_achievements(player)
+      done = player.earned_achievements
+      ACHIEVEMENTS.select { |a| !a[:retired] && (a[:hidden] || done.include?(a[:id]) || visible?(player, a)) }
+    end
+
+    def unnamed_secrets(player)
+      done = player.earned_achievements
+      countable_achievements(player).count { |a| a[:hidden] && !done.include?(a[:id]) }
+    end
+
     def visible?(player, entry)
-      return false if entry[:hidden]
+      return false if entry[:hidden] || entry[:retired]
 
       Hash(entry[:requirement]).keys.all? do |key|
         next player.progress_value(key).positive? if ROLE_KEYS.include?(key.to_sym)

@@ -71,13 +71,17 @@ class Player < Sequel::Model(:players)
   end
 
   RUN_TRACKERS = %w[run_flee_attempts run_submissions run_floors_cleared run_climaxes climax_addicted floors_since_climax
-                    corruption].freeze
+                    corruption run_kills run_rests run_shop_buys run_form_changes].freeze
 
   # Dropped on /restart (legacy save), kept through defeat. berry_quests_completed stays.
   CHARACTER_STORY_TRACKERS = %w[
     berry_story_step berry_story_start syn_story_accepted berry_quests_active
     covar_topics_heard
     vex_story_done nectar_story_done vex_ending nectar_ending
+    pip_story_done cartographer_story_done alraune_story_done covar_story_done
+    pip_ending cartographer_ending alraune_ending
+    nectar_frame_done nectar_frame_step nectar_frame_start
+    covar_free_tear_used pip_watch_stamp pip_watch_used
     vex_restoration_done vex_restoration_step vex_restoration_start
     nectar_met
     pip_beats_heard pip_milestones_heard pip_note_delivered pip_spotting pip_reviewed
@@ -87,14 +91,23 @@ class Player < Sequel::Model(:players)
     "a pressed petal from Berry's second bouquet",
     "a seam of the Original's own thread, freely given",
     'a hymn sheet from the shrine, amended in Nectar\'s hand',
-    'a spare button off the restored Original'
+    'a spare button off the restored Original',
+    'a pressed petal from the Queen\'s unanswered note',
+    'a torn corner from the blank wing of Fang\'s map',
+    'a dried fruit from the Dryad\'s grove, still sweet',
+    'a runaway ring that came home and stayed',
+    'a brass tag from Sister Lacta\'s blessed station',
+    'a high-shelf tag that kept Needlekin from marking you',
+    'a chip of warmth from the First Altar story'
   ].freeze
 
   def character_story_tracker_key?(key)
     k = key.to_s
     return true if CHARACTER_STORY_TRACKERS.include?(k)
+    return true if k.start_with?('saint_') || k == 'syn_taken' || k == 'drowned_saint_defeats'
     return true if k.match?(/\Aresident_(?:met_)?[a-z]+\z/)
     return true if k.match?(/\Aresident_[a-z]+_(?:step|start)\z/)
+    return true if k.start_with?('lore_')
 
     false
   end
@@ -182,7 +195,7 @@ class Player < Sequel::Model(:players)
   # Names of the tower's own — fairies, the goddess, residents, and bosses.
   # Only the developer may wear one (Syn is based on them, after all).
   def self.reserved_character_names
-    names = %w[syn berry eros covar] + ['covar zephyren']
+    names = %w[syn berry eros covar hibiki ruby] + ['covar zephyren', 'ruby awooby']
     if defined?(Engine::NPCSystem) && Engine::NPCSystem.const_defined?(:NPCS)
       names += Engine::NPCSystem::NPCS.values.map { |n| n[:name] }
     end
@@ -246,6 +259,7 @@ class Player < Sequel::Model(:players)
     data = tracker_hash.dup
     data[key.to_s] = data[key.to_s].to_i + by
     update(trackers: data)
+    Engine::Badges.note_tracker!(self, key) if defined?(Engine::Badges)
   end
 
   def remember!(key, value)
@@ -273,6 +287,10 @@ class Player < Sequel::Model(:players)
     when :unique_relic_bosses
       Array(tracker_hash['relic_bosses_seen']).map(&:to_s).uniq.size
     when :mimics_removed_count then cursed_shop_unlocks.size
+    when :legendaries_obtained then Engine::ItemRarity.obtained_names(self).size
+    when :legendary_shelf_complete
+      names = Engine::ItemRarity.shelf_names(self)
+      (names - Engine::ItemRarity.obtained_names(self)).empty? ? 1 : 0
     when :cursed_gear_collection_complete
       names = Engine::Treasure.all_mimic_templates.map { |t| t[:name].to_s }
       (names - cursed_shop_unlocks).empty? ? 1 : 0
@@ -295,6 +313,14 @@ class Player < Sequel::Model(:players)
       kills = tracker('monsters_killed')
       subs = tracker('submissions')
       kills.zero? ? subs.to_f : subs.to_f / kills
+    when :bonds_stage_10
+      unlocked_transformations.count { |key| Engine::TransformationSystem.deepen_stage(self, key) >= 10 }
+    when :bestiary_met
+      Hash(tracker_hash['bestiary']).size
+    when :scenes_pinned
+      tracker_hash['pinned_scene'].to_s.empty? ? 0 : 1
+    when :seasons_kept
+      tracker_hash.keys.count { |key| key.to_s.start_with?('season_kept_') && tracker(key).positive? }
     else tracker(key)
     end
   end
@@ -337,6 +363,16 @@ class Player < Sequel::Model(:players)
 
   # Records the highest level ever reached (level resets each run, so the
   # lifetime best lives in trackers). Feeds the Highest Level leaderboard.
+  def note_styled_clear!
+    bump_tracker!('kneeling_clears') if tracker('run_kills').zero?
+    bump_tracker!('steel_clears') if tracker('run_submissions').zero?
+    bump_tracker!('restless_clears') if tracker('run_rests').zero?
+    bump_tracker!('empty_purse_clears') if tracker('run_shop_buys').zero?
+    bump_tracker!('human_clears') if active_transformation_key.nil?
+    bump_tracker!('burdened_clears') if progress_value(:burdens_carried) >= 3
+    bump_tracker!('unshifted_clears') if active_transformation_key && tracker('run_form_changes').zero?
+  end
+
   def note_highest_level!
     set_tracker!('highest_level', level.to_i) if level.to_i > tracker('highest_level')
   end
@@ -346,6 +382,10 @@ class Player < Sequel::Model(:players)
   end
 
   def check_progress!
+    if defined?(Engine::Badges)
+      Engine::Badges.grant_active!(self)
+      Engine::Badges.sync_staff!(self)
+    end
     note_highest_level!
     lines = []
     3.times do
@@ -359,11 +399,21 @@ class Player < Sequel::Model(:players)
       new_titles.each_value do |t|
         lines << "**New title unlocked:** #{t[:name]} — _#{t[:description]}_ (equip with `/titles`)"
       end
-      new_achievements.each do |a|
-        reward = a.dig(:reward, :lp).to_i
-        gain_lp!(reward) if reward.positive?
+      if new_achievements.size > 3
+        reward = new_achievements.sum { |a| a.dig(:reward, :lp).to_i }
+        new_achievements.each do |a|
+          gained = a.dig(:reward, :lp).to_i
+          gain_lp!(gained) if gained.positive?
+        end
         bonus = reward.positive? ? " · **+#{reward} LP**" : ''
-        lines << "**Achievement unlocked:** #{a[:name]} — _#{a[:description]}_#{bonus}"
+        lines << "You unlocked **#{new_achievements.size}** achievements#{bonus}."
+      else
+        new_achievements.each do |a|
+          reward = a.dig(:reward, :lp).to_i
+          gain_lp!(reward) if reward.positive?
+          bonus = reward.positive? ? " · **+#{reward} LP**" : ''
+          lines << "**Achievement unlocked:** #{a[:name]} — _#{a[:description]}_#{bonus}"
+        end
       end
     end
     lines.concat(check_transformations!)
@@ -383,8 +433,10 @@ class Player < Sequel::Model(:players)
     return nil unless transformations_supported?
 
     key = active_transformation.to_s
-    return Engine::TransformationSystem::CHIMERA_KEY if key == Engine::TransformationSystem::CHIMERA_KEY &&
-                                                         Engine::TransformationSystem.chimera_combo(self)
+    if key == Engine::TransformationSystem::CHIMERA_KEY
+      primary = tracker_hash[Engine::TransformationSystem::CHIMERA_PRIMARY_TRACKER].to_s
+      return unlocked_transformations.include?(primary) ? primary : nil
+    end
 
     unlocked_transformations.include?(key) ? key : nil
   end
@@ -416,23 +468,24 @@ class Player < Sequel::Model(:players)
     end
 
     if key.to_s == Engine::TransformationSystem::CHIMERA_KEY
-      form = Engine::TransformationSystem.chimera_form(self)
-      return { ok: false, message: 'You have no chimera fused. Fuse two unlocked forms first.' } unless form
-
-      update(active_transformation: Engine::TransformationSystem::CHIMERA_KEY)
-      return { ok: true, message: "Your fused shapes surface — you are now a **#{form[:name]}**." }
+      return { ok: false, message: 'Chimera forms are gone. Take one hybrid form instead.' }
     end
 
     entry = Engine::TransformationSystem.get(key)
     return { ok: false, message: 'Unknown transformation.' } unless entry
     return { ok: false, message: "You haven't unlocked **#{entry[:name]}** yet." } unless unlocked_transformations.include?(key.to_s)
 
+    bump_tracker!('run_form_changes') if active_transformation_key.to_s != key.to_s
     update(active_transformation: key.to_s)
     { ok: true, message: "Your body shifts — you are now a **#{entry[:name]}** hybrid." }
   end
 
   def cycle_multiplier
     Engine::Tower.cycle_multiplier(current_cycle)
+  end
+
+  def lp_cycle_multiplier
+    Engine::Tower.lp_cycle_multiplier(current_cycle)
   end
 
   def depth_for(cycle, floor)
@@ -450,14 +503,17 @@ class Player < Sequel::Model(:players)
     "Cycle #{cycle} · Floor #{floor}"
   end
 
-  def complete_cycle!
+  def complete_cycle!(deepen: true)
     cleared = current_cycle.to_i
     reward = Engine::Tower.clear_reward_lp(cleared)
     gain_lp!(reward)
     expired = tick_conditions!
 
+    hard_clear = defined?(Engine::HardMode) && Engine::HardMode.active?(self)
+    note_styled_clear!
     data = tracker_hash.dup
     data['cycles_completed'] = data['cycles_completed'].to_i + 1
+    data['hard_mode_cycles'] = data['hard_mode_cycles'].to_i + 1 if hard_clear
     data['highest_cycle'] = [data['highest_cycle'].to_i, cleared + 1].max
     data['rooms_floor_stamp'] = "#{cleared + 1}:1"
     data['rooms_on_floor'] = 0
@@ -473,6 +529,7 @@ class Player < Sequel::Model(:players)
       active_event: nil
     )
     note_floor_reached!(1)
+    Engine::SaintQuest.note_cycle!(self) if deepen && defined?(Engine::SaintQuest)
     Engine::NPCSystem.reset_finished!(self)
     Engine::Burdens.apply_branded_start!(self)
     { cleared_cycle: cleared, new_cycle: cleared + 1, lp: reward, conditions_expired: expired }
@@ -528,7 +585,7 @@ class Player < Sequel::Model(:players)
   # Gear keys not already read through equipment_effect_sum/product.
   GEAR_BAG_KEYS = %w[crit_chance lifesteal dodge_bonus satisfy_bonus victory_lp_bonus explore_lp treasure_lp
                      trap_avoid_bonus intimidate_chance hit_lp submit_lp_bonus].freeze
-  GEAR_TYPED_KEY = /\A(beast|demon|slime|undead|plant|mimic)_(thorns|lust_mult|dodge_bonus)\z/
+  GEAR_TYPED_KEY = /\A(beast|demon|slime|undead|plant|mimic|clown|fae|eldritch)_(thorns|lust_mult|dodge_bonus)\z/
 
   def gear_bag_key?(key)
     GEAR_BAG_KEYS.include?(key.to_s) || GEAR_TYPED_KEY.match?(key.to_s)
@@ -594,17 +651,20 @@ class Player < Sequel::Model(:players)
 
   def effective_strength
     base = [strength + curse_effect_sum('strength').round, 1].max
-    [base + equipment_effect_sum('strength').round, 1].max
+    value = [base + equipment_effect_sum('strength').round, 1].max
+    defined?(Engine::HardMode) ? Engine::HardMode.cap_stat(self, :strength, value) : value
   end
 
   def effective_agility
     base = [agility + curse_effect_sum('agility').round, 1].max
-    [base + equipment_effect_sum('agility').round, 1].max
+    value = [base + equipment_effect_sum('agility').round, 1].max
+    defined?(Engine::HardMode) ? Engine::HardMode.cap_stat(self, :agility, value) : value
   end
 
   def effective_resistance
     base = [resistance + curse_effect_sum('resistance').round, 1].max
-    [base + equipment_effect_sum('resistance').round, 1].max
+    value = [base + equipment_effect_sum('resistance').round, 1].max
+    defined?(Engine::HardMode) ? Engine::HardMode.cap_stat(self, :resistance, value) : value
   end
 
   def effective_lust_resist
@@ -638,11 +698,13 @@ class Player < Sequel::Model(:players)
     return 1.0 if Engine::Dev.debug?(self)
     return 0.0 if curse_effect_flag?('no_trap_dodge')
 
-    ((0.1 + (0.02 * effective_agility)).clamp(0.1, 0.6) + curse_effect_sum('trap_avoid_bonus')).clamp(0.1, 0.85)
+    chance = ((0.1 + (0.02 * effective_agility)).clamp(0.1, 0.6) + curse_effect_sum('trap_avoid_bonus')).clamp(0.1, 0.85)
+    defined?(Engine::HardMode) ? Engine::HardMode.trap_avoid(self, chance) : chance
   end
 
   def event_escape_chance
-    (0.05 + (0.02 * effective_agility)).clamp(0.05, 0.4)
+    chance = (0.05 + (0.02 * effective_agility)).clamp(0.05, 0.4)
+    defined?(Engine::HardMode) ? Engine::HardMode.event_escape(self, chance) : chance
   end
 
   def max_lp_base
@@ -665,7 +727,8 @@ class Player < Sequel::Model(:players)
 
     bonus = curse_effect_sum('max_hp_bonus') + equipment_effect_sum('max_hp') +
             Engine::Wardrobe.effect_sum(self, 'max_hp')
-    [self.class.calculate_max_hp(level) + bonus.round, 1].max
+    value = [self.class.calculate_max_hp(level) + bonus.round, 1].max
+    defined?(Engine::HardMode) ? Engine::HardMode.cap_defiance(self, value) : value
   end
 
   def starting_defiance
@@ -783,11 +846,14 @@ class Player < Sequel::Model(:players)
     depth = depth_for(current_cycle, floor)
     attrs[:trackers] = tracker_hash.merge('deepest_depth' => depth) if depth > tracker('deepest_depth')
     update(attrs) unless attrs.empty?
+    Engine::TowerLife.note_week_floor!(self) if defined?(Engine::TowerLife)
+    Engine::TowerLife.note_contract!(self, :floor_no_rest, nil, amount: 20) if defined?(Engine::TowerLife) && floor >= 20
     current_floor
   end
 
   def advance_floor!
     bump_tracker!('floors_cleared')
+    Engine::WeeklyGoal.note!(:floor) if defined?(Engine::WeeklyGoal)
     bump_tracker!('run_floors_cleared')
     bump_tracker!('floors_since_climax')
     streak = tracker('floors_since_climax')
@@ -800,6 +866,8 @@ class Player < Sequel::Model(:players)
     # not just left for the floor stamp to invalidate.
     set_tracker!('rooms_floor_stamp', "#{current_cycle}:#{current_floor}")
     set_tracker!('rooms_on_floor', 0)
+    Engine::Residents.carry_sketch_on_descent!(self) if defined?(Engine::Residents)
+    Engine::LoreLife.tick_blessing!(self) if defined?(Engine::LoreLife)
     expired
   end
 
@@ -821,7 +889,9 @@ class Player < Sequel::Model(:players)
 
   def store_encounter!(snapshot)
     payload = snapshot.is_a?(Hash) ? snapshot : snapshot.to_h
-    update(in_combat: true, active_encounter: JSON.generate(payload))
+    stamp = tracker('combat_stamp') + 1
+    update(in_combat: true, active_encounter: JSON.generate(payload),
+           trackers: tracker_hash.merge('combat_stamp' => stamp))
   end
 
   def clear_encounter!
@@ -957,6 +1027,8 @@ class Player < Sequel::Model(:players)
   def take_damage!(amount)
     adjust_defiance!(-amount)
     if dead?
+      return :survived if try_cheat_death!([])
+
       reset_run!
       :died
     else
@@ -971,6 +1043,8 @@ class Player < Sequel::Model(:players)
   # Picks a curse the player does not already bear: first from the given
   # monster type's pool, then from any pool. Nil once every curse is borne.
   def curse_candidate_entry(monster_type = nil)
+    return nil if monster_type.to_s == 'human'
+
     owned = curses.map(&:name)
     pool = Engine::CurseCatalog.for_type(monster_type)
     unowned = pool.reject { |c| owned.include?(c[:name]) }
@@ -983,6 +1057,7 @@ class Player < Sequel::Model(:players)
   # Returns the same shape as apply_defeat_curse!, or nil when the roll
   # fails or the player already bears every curse in the catalogue.
   def apply_curse!(monster_type: nil, chance: 1.0)
+    return nil if monster_type.to_s == 'human'
     return nil if chance < 1.0 && rand >= chance
 
     Engine::CurseCatalog.sync_to_db!
@@ -1019,6 +1094,14 @@ class Player < Sequel::Model(:players)
     true
   end
 
+  # A shared weekly-goal gift. Flat LP, without climb multipliers.
+  def grant_weekly_goal_lp!(amount)
+    amount = amount.to_i
+    return if amount <= 0
+
+    update(lp: lp + amount, trackers: tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount))
+  end
+
   def gain_lp!(amount)
     amount = amount.to_i
     if amount.positive?
@@ -1028,9 +1111,15 @@ class Player < Sequel::Model(:players)
       amount = (amount * Engine::ThreatCalculator.lp_multiplier(self)).round
       # Support-server tag / booster — small cut for the devoted.
       amount = (amount * Engine::SupportBonuses.lp_multiplier(self)).round
+      amount = Engine::HardMode.lp_gain(self, amount) if defined?(Engine::HardMode)
     end
     attrs = { lp: lp + amount }
-    attrs[:trackers] = tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount) if amount.positive?
+    if amount.positive?
+      attrs[:trackers] = tracker_hash.merge(
+        'lp_earned' => tracker('lp_earned') + amount,
+        'run_lp_gained' => tracker('run_lp_gained') + amount
+      )
+    end
     update(attrs)
   end
 
@@ -1063,6 +1152,16 @@ class Player < Sequel::Model(:players)
     slots = outfit_slots.merge(slot.to_s => worn.map(&:id))
     set_tracker!('outfit_slots', slots)
     { ok: true, message: "Saved **Outfit #{slot}**: #{worn.map(&:name).join(', ')}." }
+  end
+
+  def delete_outfit!(slot)
+    slots = outfit_slots
+    ids = slots[slot.to_s]
+    return { ok: false, message: "Outfit #{slot} is already empty." } if ids.nil? || ids.empty?
+
+    slots.delete(slot.to_s)
+    set_tracker!('outfit_slots', slots)
+    { ok: true, message: "Outfit #{slot} is cleared. The gear itself stays in your pack." }
   end
 
   # Cursed pieces that loading this outfit would have to tear off: worn
@@ -1098,11 +1197,31 @@ class Player < Sequel::Model(:players)
                         "and you have #{lp}." }
     end
 
+    if target.any? { |item| Engine::ItemRarity.legendary?(item.name) }
+      worn = equipped_legendary
+      if worn&.cursed && target.none? { |item| item.id == worn.id }
+        return {
+          ok: false,
+          error: :legendary_limit,
+          message: "Outfit #{slot} includes a legendary, and **#{worn.name}** is still bound. " \
+                   "Tear it off first with `e,remove #{worn.name}`."
+        }
+      end
+    end
+
     spent = 0
     conflicts.each do |item|
       result = remove_cursed_equipment!(item.id)
       spent += cursed_removal_cost(item) if result[:ok]
       refresh
+    end
+
+    if target.any? { |item| Engine::ItemRarity.legendary?(item.name) }
+      worn = equipped_legendary
+      if worn && target.none? { |item| item.id == worn.id }
+        unequip_item(worn.id)
+        refresh
+      end
     end
 
     worn_now = equipped_items.reject { |item| item.slot.to_s == TROPHY_SLOT }
@@ -1129,7 +1248,7 @@ class Player < Sequel::Model(:players)
   LEVEL_DISCOUNT = 0.8
 
   def stat_upgrade_cost(stat)
-    5 + public_send(stat.to_sym).to_i
+    Engine::Tower.price(5 + public_send(stat.to_sym).to_i)
   end
 
   def level_upgrade_cost
@@ -1157,8 +1276,8 @@ class Player < Sequel::Model(:players)
     }
   end
 
-  def upgrade_level!
-    cost = lp_price(level_upgrade_cost)
+  def upgrade_level!(base_cost: nil)
+    cost = lp_price(base_cost.nil? ? level_upgrade_cost : base_cost)
     unless spend_lp!(cost, already_priced: true)
       return { ok: false, error: :insufficient_lp, message: "You need **#{cost}** LP to level up (you have `#{lp}`)." }
     end
@@ -1201,6 +1320,12 @@ class Player < Sequel::Model(:players)
     type = monster_type&.to_s
 
     if climax_denied?
+      if Engine::ChastitySystem.belt_breaks?(self)
+        lines << "_#{Engine::ChastitySystem.break_belt!(self)}_"
+      end
+    end
+
+    if climax_denied?
       update(lust: CLIMAX_THRESHOLD - 5)
       adjust_defiance!(-DENIAL_DEFIANCE_LOSS)
       gain_lp!(Engine::ChastitySystem::DENIAL_LP)
@@ -1232,8 +1357,6 @@ class Player < Sequel::Model(:players)
     end
 
     broken = defiance <= 0
-    immortal = type && curse_effect_flag?("#{type}_no_death")
-    broken = false if broken && !immortal && try_cheat_death!(lines)
     bump_tracker!('climaxes_survived') unless broken
 
     { lines: lines, broken: broken }
@@ -1321,8 +1444,9 @@ class Player < Sequel::Model(:players)
     update(defiance: [[defiance + delta, 0].max, max_defiance].min)
   end
 
-  CURSE_REMOVE_COST = 50
-  CURSE_SUPPRESS_COST = CURSE_REMOVE_COST / 2
+  CURSE_REMOVE_COST = 75
+  CURSE_SUPPRESS_COST = 120
+  CURSE_UNSUPPRESS_COST = 40
 
   def active_curses_ordered
     active_curses.sort_by { |c| [Engine::CurseCatalog.type_for(c.name).to_s, c.name] }
@@ -1344,7 +1468,20 @@ class Player < Sequel::Model(:players)
     DB[:player_curses].where(player_id: discord_id, curse_id: curse.id).delete.positive?
   end
 
+  def curse_ledger_locked_result
+    return nil unless defined?(Engine::SaintQuest) && Engine::SaintQuest.syn_gone?(self)
+
+    {
+      ok: false,
+      error: :syn_gone,
+      message: '**Berry** keeps the ledger shut. _"She is not here to take your coin, sugar. ' \
+               'I am not smothering or stripping a blessing while she is gone."_'
+    }
+  end
+
   def remove_curse_at!(index)
+    return locked if (locked = curse_ledger_locked_result)
+
     list = active_curses_ordered
     curse = list[index]
     return { ok: false, error: :invalid_index, message: 'That curse number is invalid.' } unless curse
@@ -1377,6 +1514,8 @@ class Player < Sequel::Model(:players)
   end
 
   def remove_all_curses!
+    return curse_ledger_locked_result if curse_ledger_locked_result
+
     list = active_curses_ordered
     return { ok: false, error: :no_curses, message: "You don't have any curses to remove!" } if list.empty?
 
@@ -1415,6 +1554,8 @@ class Player < Sequel::Model(:players)
   end
 
   def suppress_curse_at!(index)
+    return curse_ledger_locked_result if curse_ledger_locked_result
+
     curse = active_curses_ordered[index]
     return { ok: false, error: :invalid_index, message: 'That curse number is invalid.' } unless curse
 
@@ -1424,6 +1565,8 @@ class Player < Sequel::Model(:players)
     message =
       if result[:error] == :insufficient_lp
         "You don't have enough Lust Points! You need #{lp_price(CURSE_SUPPRESS_COST)} LP."
+      elsif result[:error] == :ink_unbound
+        result[:message]
       else
         'That curse is already suppressed.'
       end
@@ -1432,10 +1575,12 @@ class Player < Sequel::Model(:players)
 
   # Same fee as suppression. Wakes one smothered curse immediately.
   def unsuppress_curse!(curse_id)
+    return curse_ledger_locked_result if curse_ledger_locked_result
+
     curse = suppressed_curses.find { |c| c.id.to_i == curse_id.to_i }
     return { ok: false, error: :stale, message: 'That curse is not smothered.' } unless curse
 
-    priced = lp_price(CURSE_SUPPRESS_COST)
+    priced = lp_price(CURSE_UNSUPPRESS_COST)
     unless spend_lp!(priced, already_priced: true)
       return {
         ok: false,
@@ -1482,6 +1627,15 @@ class Player < Sequel::Model(:players)
   end
 
   def suppress_curse!(curse_id, cost:)
+    return curse_ledger_locked_result if curse_ledger_locked_result
+    if condition?('ink_unbound')
+      return {
+        ok: false,
+        error: :ink_unbound,
+        message: 'The ink will not hold. **Ink Unbound** keeps every curse awake, and Syn cannot smother one until it wears off.'
+      }
+    end
+
     priced = lp_price(cost)
     return { ok: false, error: :insufficient_lp } unless spend_lp!(priced, already_priced: true)
 
@@ -1542,9 +1696,21 @@ class Player < Sequel::Model(:players)
     DB[:player_equipment].where(player_id: discord_id, equipment_id: equipment_id).count.positive?
   end
 
+  # Owner-only. While on, cursed grants stay in the pack, and the Syn
+  # set is left alone when a defeat strips ordinary gear.
+  def syn_locked?
+    Engine::Dev.owner?(discord_id) && tracker('syn_lock').positive?
+  end
+
   def grant_equipment!(item, auto_equip: false)
     item = ::Equipment[item] unless item.is_a?(::Equipment)
     return { ok: false, error: :not_found, message: 'Item not found.' } unless item
+
+    if item.stat_modifiers.is_a?(Hash) && item.stat_modifiers['dev_only'] && !Engine::Dev.owner?(discord_id)
+      return { ok: false, error: :dev_only,
+               message: "**#{item.name}** stirs, recognises that you are not its maker, and will not " \
+                        'be worn. Some things have exactly one owner.' }
+    end
 
     if owns_equipment?(item.id)
       return { ok: false, error: :duplicate, message: "You already own **#{item.name}**." }
@@ -1562,8 +1728,12 @@ class Player < Sequel::Model(:players)
     end
 
     note_holiday_outfit!(item.name)
+    remember!('legendaries_obtained', item.name) if Engine::ItemRarity.legendary?(item.name)
 
-    if auto_equip || item.cursed
+    # A locked owner keeps every cursed grant in the pack, even when the
+    # caller also asked to auto-equip. Uncursed auto-equip still binds.
+    bind = item.cursed ? !syn_locked? : auto_equip
+    if bind
       equip_result = equip_item(item.id)
       if equip_result[:ok]
         return {
@@ -1595,6 +1765,23 @@ class Player < Sequel::Model(:players)
     ).first
   end
 
+  def equipped_legendary
+    equipped_items.find { |piece| Engine::ItemRarity.legendary?(piece.name) }
+  end
+
+  def enforce_one_legendary!
+    worn = equipped_items.select { |piece| Engine::ItemRarity.legendary?(piece.name) }
+    return if worn.size <= 1
+
+    worn.drop(1).each do |piece|
+      next if piece.cursed
+
+      DB[:player_equipment]
+        .where(player_id: discord_id, equipment_id: piece.id)
+        .update(is_equipped: false)
+    end
+  end
+
   def equip_item(equipment_id)
     item = equipment_dataset.where(Sequel[:equipment][:id] => equipment_id).first
     return { ok: false, error: :not_found, message: 'Item not found.' } unless item
@@ -1606,14 +1793,32 @@ class Player < Sequel::Model(:players)
     end
 
     current = equipment_for_slot(item.slot)
-    if current
-      if current.cursed && current.id != item.id
-        return {
-          ok: false,
-          error: :cursed_slot,
-          message: "Your **#{current.name}** won't come off normally. Use `e,remove #{current.name}` (costs LP)."
-        }
+    if current && current.cursed && current.id != item.id
+      return {
+        ok: false,
+        error: :cursed_slot,
+        message: "Your **#{current.name}** won't come off normally. Use `e,remove #{current.name}` (costs LP)."
+      }
+    end
+
+    if Engine::ItemRarity.legendary?(item.name)
+      worn = equipped_legendary
+      if worn && worn.id != item.id
+        if worn.cursed
+          return {
+            ok: false,
+            error: :legendary_limit,
+            message: "You can wear only one legendary at a time. Tear off **#{worn.name}** first " \
+                     "with `e,remove #{worn.name}`."
+          }
+        end
+        DB[:player_equipment]
+          .where(player_id: discord_id, equipment_id: worn.id)
+          .update(is_equipped: false)
       end
+    end
+
+    if current && current.id != item.id
       DB[:player_equipment]
         .where(player_id: discord_id, equipment_id: current.id)
         .update(is_equipped: false)
@@ -1623,6 +1828,7 @@ class Player < Sequel::Model(:players)
       .where(player_id: discord_id, equipment_id: equipment_id)
       .update(is_equipped: true)
     clamp_defiance!
+    Engine::ChastitySystem.reset_belt_denials!(self) if item.name.to_s == Engine::ChastitySystem::BELT_NAME
 
     { ok: true, message: "Equipped **#{item.name}**!" }
   end
@@ -1666,7 +1872,8 @@ class Player < Sequel::Model(:players)
     return { ok: false, error: :not_cursed, message: "**#{item.name}** isn't cursed — use `e,unequip`." } unless item.cursed
 
     surcharge = vex_exiled_for_pricing?
-    cost = lp_price(cursed_removal_cost(item))
+    free_tear = defined?(Engine::Residents) && Engine::Residents.covar_free_tear?(self)
+    cost = free_tear ? 0 : lp_price(cursed_removal_cost(item))
     unless spend_lp!(cost, already_priced: true)
       return {
         ok: false,
@@ -1677,13 +1884,16 @@ class Player < Sequel::Model(:players)
 
     DB[:player_equipment].where(player_id: discord_id, equipment_id: item.id).delete
     clamp_defiance!
+    Engine::ChastitySystem.reset_belt_denials!(self) if item.name.to_s == Engine::ChastitySystem::BELT_NAME
     first_time = !cursed_shop_unlocked?(item.name)
     remember!('mimics_removed', item.name)
+    set_tracker!('covar_free_tear_used', 1) if free_tear
     unlock = first_time ? "\n_**#{item.name}** is now available for free in the Cursed Shop (`/cursedshop`)._" : ''
+    spent = free_tear ? 'Covar tears it free for nothing, once, as thanks for the rings.' : "You spend **#{cost}** LP."
     {
       ok: true,
-      message: "You spend **#{cost}** LP. **#{item.name}** turns to dust as it is torn free.#{unlock}" \
-               "#{surcharge ? "\n_That's Covar's grief pricing — double, while Vex sits exiled from his back room and her dress stands empty. Restore the dress and he'll forgive the arithmetic._" : ''}"
+      message: "#{spent} **#{item.name}** turns to dust as it is torn free.#{unlock}" \
+               "#{surcharge && !free_tear ? "\n_That's Covar's grief pricing — double, while Vex sits exiled from his back room and her dress stands empty. Restore the dress and he'll forgive the arithmetic._" : ''}"
     }
   end
 
@@ -1715,17 +1925,27 @@ class Player < Sequel::Model(:players)
            .join(:equipment, id: :equipment_id)
            .where(player_id: discord_id)
            .where(Sequel[:equipment][:cursed] => false)
-           .select(Sequel[:equipment][:name], Sequel[:player_equipment][:id])
+           .select(Sequel[:equipment][:name], Sequel[:equipment][:stat_modifier_json],
+                   Sequel[:player_equipment][:id])
            .all
 
     # Holiday souvenirs stay — earned in-season, kept forever (also reclaimable free at Vex).
+    # The owner's locked Syn set stays worn too.
     keep = Engine::Seasons.holiday_outfit_names
-    lost = rows.reject { |r| keep.include?(r[:name].to_s) }
+    locked = syn_locked?
+    lost = rows.reject { |r| keep.include?(r[:name].to_s) || (locked && dev_only_gear?(r[:stat_modifier_json])) }
     ids = lost.map { |r| r[:id] }
     DB[:player_equipment].where(id: ids).delete unless ids.empty?
     # Still record ownership for anything we kept, in case the tracker lagged.
     rows.each { |r| note_holiday_outfit!(r[:name]) if keep.include?(r[:name].to_s) }
     lost.map { |r| r[:name] }
+  end
+
+  def dev_only_gear?(raw)
+    mods = raw.is_a?(Hash) ? raw : JSON.parse(raw.to_s)
+    mods.is_a?(Hash) && mods['dev_only']
+  rescue JSON::ParserError
+    false
   end
 
   MIMIC_CHORUS = [

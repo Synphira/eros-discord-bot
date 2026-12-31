@@ -2,9 +2,10 @@
 
 ## Lust Points (LP)
 
-Earn LP from combat, quests, clears, events, altars, and more. Spend it on:
+Earn LP from combat, quests, clears, events, altars, and more. **Hard Mode** doubles LP gains. Spend it on:
 
 - Levels and stats (`/levelup`)
+- Hibiki & Ruby’s training: stance retraining, and levels at a discount
 - Berry’s shop
 - Removing, suppressing, or unsuppressing curses
 - Syn’s parlour marks
