@@ -98,8 +98,8 @@ module Commands
     OWNER_ONLY = %w[mail syn synlock unchimera].freeze
 
     # Owner mail confirmations leave the channel the command was typed in.
-    MAIL_LOG_GUILD_ID = 1_552_733_580_067_872_798
-    MAIL_LOG_CHANNEL_ID = 1_588_315_006_683_054_171
+    MAIL_LOG_GUILD_ID = Engine::MailChannel::GUILD_ID
+    MAIL_LOG_CHANNEL_ID = Engine::MailChannel::CHANNEL_ID
 
     module_function
 
@@ -149,15 +149,8 @@ module Commands
     end
 
     def mail_log_channel(event)
-      return nil unless event.respond_to?(:bot) && event.bot
-
-      channel = event.bot.channel(MAIL_LOG_CHANNEL_ID)
-      return nil unless channel
-
-      server_id = channel.server&.id if channel.respond_to?(:server)
-      return nil if server_id && server_id.to_i != MAIL_LOG_GUILD_ID
-
-      channel
+      Engine::MailChannel.install!(event.bot) if event.respond_to?(:bot) && event.bot
+      Engine::MailChannel.channel
     rescue StandardError => e
       warn "[dev mail] could not resolve the mail log channel: #{e.message}"
       nil

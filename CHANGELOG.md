@@ -36,6 +36,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp. Season Regular marks three cleared season goals.
 - `/achievements` shows a total that includes secret achievements. Secrets stay unnamed, and the page says how many unnamed secrets are in that total.
 - If more than 3 achievements unlock at once, the notice says how many unlocked instead of listing each one.
+- When a weekly goal or a season goal clears, Syn posts a short note in the mail channel on the support server.
 
 ### Changed
 

@@ -16,6 +16,7 @@ require_relative 'lib/engine/weekly'
 require_relative 'lib/engine/weekly_goal'
 require_relative 'lib/engine/season_goal'
 require_relative 'lib/engine/mail'
+require_relative 'lib/engine/mail_channel'
 require_relative 'lib/engine/tower_life'
 require_relative 'lib/engine/halloween'
 require_relative 'lib/engine/labor_day'
@@ -177,6 +178,7 @@ end
 Presence.install!(bot)
 GuildWatch.install!(bot)
 Engine::SupportBonuses.install!(bot)
+Engine::MailChannel.install!(bot)
 
 puts 'Starting Endless Ruins of Sin Discord bot...'
 bot.run
