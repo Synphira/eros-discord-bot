@@ -52,6 +52,8 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Bot status lines are in Eros's voice. Off season they still rotate, and the count still appears sometimes. While a season is live, the status locks to that holiday's own line.
 - Trap, event, fight, Nectar shrine, and Covar bed scenes now name the worn hybrid form. If a sex scene never mentions ears, a tail, wings, or skin, it still adds a short beat from that form. Those beats now vary instead of repeating the same line, and each form has a fuller look list for the scenes to use. A leftover chimera save uses the primary form for those scenes.
 - Changing hybrid form drops the previous form's bond, including its chosen buffs. Only the form you are wearing keeps bond progress. Bonded Shape and Five Bonds still count every form that has reached stage 10.
+- `e,dev help` shows debug staff only the commands they can run. The owner still sees the full list, including mail and the other owner-only commands.
+- `e,dev unchimera`, `e,dev week <key>`, `e,dev weekgoal add`, and `e,dev seasongoal add` are owner only. Debug staff can still inspect the current week and the shared goals. Mail, the Syn set, and Syn lock stay owner only.
 
 ### Fixed
 

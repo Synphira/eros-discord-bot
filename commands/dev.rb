@@ -17,9 +17,8 @@ module Commands
       'floor' => :current_floor, 'cycle' => :current_cycle
     }.freeze
 
-    HELP_PAGES = [
+    STAFF_HELP = [
       [
-        '**Dev commands** · page 1/4 · prefix only',
         '`e,dev [user id] <command>` — target that delver, or yourself',
         '`e,dev help` — this list',
         '`e,dev debug` — one-hit kills, no monster turns, sure flee and satisfy',
@@ -28,7 +27,36 @@ module Commands
         '`e,dev heal` — full defiance, base lust'
       ],
       [
-        '**Dev commands** · page 2/4',
+        '`e,dev curse <name>` · `e,dev uncurse <name|all>`',
+        '`e,dev item <name>` · `e,dev unitem <name|all>`',
+        '`e,dev tracker <key> <n>`',
+        '`e,dev title <key|all>` · `e,dev achievement <id|all>` · `e,dev wipeprogress`',
+        '`e,dev hybrid <key|all|none>` — unlock or lock hybrid forms',
+        '`e,dev bond <0-10>` — set the worn form\'s bond stage',
+        '`e,dev unlockcursed` — unlock every Cursed Shop item',
+        '`e,dev conditions [clear]`'
+      ],
+      [
+        '`e,dev win` · `e,dev boss` · `e,dev relic <name>` · `e,dev finalboss`',
+        '`e,dev elite [affix]` · `e,dev event <key|list>` · `e,dev npc <id> [stage]`',
+        '`e,dev cycle` — finish the cycle now',
+        '`e,dev reset` — defeat reset, progression kept',
+        '`e,dev week` — show the current weekly or season override',
+        '`e,dev weekgoal` · `e,dev seasongoal` — show the shared goals',
+        '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
+      ]
+    ].freeze
+
+    OWNER_HELP = [
+      [
+        '`e,dev [user id] <command>` — target that delver, or yourself',
+        '`e,dev help` — this list',
+        '`e,dev debug` — one-hit kills, no monster turns, sure flee and satisfy',
+        '`e,dev info` — stats, run, combat, and lists',
+        '`e,dev set <stat> <n>` — level, lp, lust, defiance, str, agi, res, sub, floor, cycle',
+        '`e,dev heal` — full defiance, base lust'
+      ],
+      [
         '`e,dev curse <name>` · `e,dev uncurse <name|all>`',
         '`e,dev item <name>` · `e,dev unitem <name|all>`',
         '`e,dev tracker <key> <n>`',
@@ -40,7 +68,6 @@ module Commands
         '`e,dev conditions [clear]`'
       ],
       [
-        '**Dev commands** · page 3/4',
         '`e,dev win` · `e,dev boss` · `e,dev relic <name>` · `e,dev finalboss`',
         '`e,dev elite [affix]` · `e,dev event <key|list>` · `e,dev npc <id> [stage]`',
         '`e,dev cycle` — finish the cycle now',
@@ -52,7 +79,6 @@ module Commands
         '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
       ],
       [
-        '**Dev commands** · page 4/4 · mail, owner only',
         '`e,dev mail help` — this mail list',
         '`e,dev mail all lp <n> [note]`',
         '`e,dev mail all treat <season|name> <n> [note]`',
@@ -67,6 +93,8 @@ module Commands
         'Parcels wait on `/equipment` → Mail until the delver claims them'
       ]
     ].freeze
+
+    OWNER_ONLY = %w[mail syn synlock unchimera].freeze
 
     module_function
 
@@ -99,22 +127,23 @@ module Commands
     end
 
     def show_help(event, page = 0, notice: nil)
-      page = page.to_i.clamp(0, HELP_PAGES.size - 1)
+      pages = help_pages(event.user.id)
+      page = page.to_i.clamp(0, pages.size - 1)
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: notice) if notice
-        c.text_display(content: HELP_PAGES[page].join("\n"))
+        c.text_display(content: pages[page].join("\n"))
         c.row do |row|
           row.button(label: 'Prev', style: :secondary, custom_id: "eros:devhelp:#{page - 1}:#{event.user.id}",
                      disabled: page.zero?)
           row.button(label: 'Next', style: :secondary, custom_id: "eros:devhelp:#{page + 1}:#{event.user.id}",
-                     disabled: page >= HELP_PAGES.size - 1)
+                     disabled: page >= pages.size - 1)
         end
       end
     end
 
     button(custom_id: /^eros:devhelp:-?\d+:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
-      next unless Engine::Dev.developer?(event.user.id) || Engine::Dev.bug_tester?(event.user.id)
+      next unless Engine::Dev.developer?(event.user.id)
 
       page = event.custom_id[/\Aeros:devhelp:(-?\d+):\d+\z/, 1].to_i
       Commands::Dev.show_help(event, page)
@@ -139,6 +168,7 @@ module Commands
       end
       sub = sub.downcase
       return show_help(event, args[0]) if sub.empty? || sub == 'help'
+      return refuse_owner_only(event, sub) if owner_only_command?(sub, args) && !Engine::Dev.owner?(event.user.id)
       if sub == 'unchimera'
         count = Engine::TransformationSystem.unchimera_all!
         return reply(event, "Collapsed **#{count}** chimera#{count == 1 ? '' : 's'} to the primary form. The secondary form was dropped.")
@@ -477,7 +507,28 @@ module Commands
     MAKER_REFUSAL = "**Syn's gear** stirs, recognises that you are not its maker, and will not " \
                     'be worn. Some things have exactly one owner.'
 
-    MAIL_HELP = HELP_PAGES.last.join("\n")
+    MAIL_HELP = (['**Dev commands** · mail, owner only'] + OWNER_HELP.last).join("\n")
+
+    def help_pages(user_id)
+      source = Engine::Dev.owner?(user_id) ? OWNER_HELP : STAFF_HELP
+      total = source.size
+      source.each_with_index.map do |lines, index|
+        label = Engine::Dev.owner?(user_id) && index == total - 1 ? ' · mail, owner only' : ''
+        ["**Dev commands** · page #{index + 1}/#{total}#{label}"] + lines
+      end
+    end
+
+    def owner_only_command?(sub, args)
+      return true if OWNER_ONLY.include?(sub.to_s)
+      return true if sub.to_s == 'week' && !args[0].to_s.empty?
+      return true if %w[weekgoal seasongoal].include?(sub.to_s) && args[0].to_s == 'add'
+
+      false
+    end
+
+    def refuse_owner_only(event, sub)
+      reply(event, "`e,dev #{sub}` is owner only.")
+    end
 
     def send_mail(event, args, target_id)
       return reply(event, 'Mail is owner only.') unless Engine::Dev.owner?(event.user.id)
