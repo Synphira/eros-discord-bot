@@ -296,21 +296,16 @@ module Commands
 
       owned = player.owns_equipment?(item.id)
       unlocked = player.cursed_shop_unlocked?(item.name)
-      price = Engine::Treasure.covar_exclusive_price(player)
+      return unless owned || unlocked
+
       mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
       label, style, disabled, custom =
         if owned
           ['Bound', :secondary, true, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
-        elsif unlocked
-          ['Take', :danger, false, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
         else
-          ["Buy #{price} LP", :success, player.lp < price, "eros:cshop:buy:#{item.id}:#{owner_id}"]
+          ['Take', :danger, false, "eros:cshop:take:#{item.id}:weapon:0:#{owner_id}"]
         end
-      state =
-        if owned then ' _(already bound)_'
-        elsif unlocked then ' _(free to call back)_'
-        else " _(#{price} LP — only after the dress is on Covar)_"
-        end
+      state = owned ? ' _(already bound)_' : ' _(free to call back)_'
 
       container.section do |section|
         section.text_display(
@@ -336,9 +331,8 @@ module Commands
         return
       end
 
-      result = Engine::Treasure.buy_covar_exclusive!(player)
-      player.refresh
-      show(event, player, category: 'weapon', page: 0, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+      show(event, player, category: 'weapon', page: 0,
+                         notice: 'The Alraune Witch sells that blade from her legendary tab.')
     end
 
     def take(event, equipment_id, category: 'weapon', page: 0)

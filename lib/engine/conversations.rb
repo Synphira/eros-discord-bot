@@ -28,7 +28,7 @@ module Engine
     }.freeze
 
     CLERGY_PEOPLE = %w[broodmother queen king dryad lich alpha eros].freeze
-    RESIDENT_PEOPLE = %w[vex pip nectar cartographer].freeze
+    RESIDENT_PEOPLE = %w[vex pip nectar cartographer alraune].freeze
     FAIRY_PEOPLE = %w[berry syn].freeze
 
     # Talk person key → Seasons dress table key (named folk only).
@@ -36,6 +36,7 @@ module Engine
       'berry' => 'Berry', 'syn' => 'Syn', 'covar' => 'Covar',
       'vex' => 'Madame Vex', 'pip' => 'Pip',
       'nectar' => 'Sister Nectar', 'cartographer' => 'Fang',
+      'alraune' => 'The Alraune Witch',
       'broodmother' => 'Mimic Broodmother', 'queen' => 'Succubus Queen',
       'king' => 'Incubus King', 'dryad' => 'Verdant Dryad', 'lich' => 'Lich Lord',
       'alpha' => 'Alpha Beast', 'eros' => 'Eros'
@@ -93,6 +94,13 @@ module Engine
         heading: 'Talking with the Cartographer',
         intro: '_Fang does not look up from the map that is also his room. "The room moved again. Hold this ' \
                'corner — or ask. I\'m mid-line."_'
+      },
+      'alraune' => {
+        name: 'The Alraune Witch',
+        emoji: '🌿',
+        heading: 'Talking with the Alraune Witch',
+        intro: '_Roots in the floor, briar at her wrists, a robe open on purpose. "Ask. The books can wait. ' \
+               'The price will not."_'
       },
       'trainers' => {
         name: 'Hibiki & Ruby',
@@ -1038,6 +1046,20 @@ module Engine
         { key: 'pip_pants', label: 'Pip', category: 'residents', unlock: :always,
           question: 'Thoughts on Pip?',
           cartographer: '"I wish she would wear pants. The maps deserve dignity."' }
+      ],
+      'alraune' => [
+        { key: 'the_books', label: 'Her books', category: 'general', unlock: :always,
+          question: 'How do your books fight?',
+          alraune: '"They do not wound. Each cast stacks a willingness to be satisfied. Kill with steel if you ' \
+                   'like. Kneel with my ink if you can afford the shorter road."' },
+        { key: 'the_price', label: 'Her prices', category: 'general', unlock: :always,
+          question: 'Why so expensive?',
+          alraune: '"Berry sells steel a new delver can afford. I sell lust magic, and the tower taught me ' \
+                   'what that is worth. Pay it, or go buy a dagger."' },
+        { key: 'the_shelf', label: 'Legendaries', category: 'residents', unlock: :always,
+          question: 'Why do you keep the legendaries?',
+          alraune: '"Stories still unlock them. I keep the shelf. One legendary worn at a time. The tower is ' \
+                   'greedy, not stupid."' }
       ]
     }.freeze
 

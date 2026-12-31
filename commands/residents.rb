@@ -25,7 +25,7 @@ module Commands
                      Engine::SaintQuest.shop_closed_line
                    else
                      '_Not every soul is hunting you. Some settled, took a trade, and keep hours — Vex, Pip, ' \
-                     'Nectar, Fang. Berry points them out the way she points out her counters: proudly, with ' \
+                     'Nectar, Fang, and the Alraune Witch. Berry points them out the way she points out her counters: proudly, with ' \
                      'opinions, and a *good girl* if you treat them right._'
                    end
         )
@@ -52,7 +52,7 @@ module Commands
       end
     end
 
-    def show(event, id, notice: nil, rack_page: 0)
+    def show(event, id, notice: nil, rack_page: 0, tab: 'spells')
       player = ErosHelpers.require_player(event) or return
       spec = Engine::Residents.resident(id)
       return hub(event, notice: 'That resident has wandered off.') unless spec
@@ -130,11 +130,11 @@ module Commands
           case id.to_s
           when 'vex'
             vex_services(c, player, owner, rack_page: rack_page)
-            vex_legendary_counter(c, player, owner)
             vex_outfit_counter(c, player, owner, page: rack_page)
           when 'pip' then pip_services(c, player, owner)
           when 'nectar' then nectar_services(c, player, owner)
           when 'cartographer' then cartographer_services(c, player, owner)
+          when 'alraune' then alraune_counter(c, player, owner, tab: tab)
           end
 
           story_block(c, player, id, owner)
@@ -212,33 +212,6 @@ module Commands
       stock = Engine::Residents.vex_outfit_stock(player)
       index = stock.index { |spec| Engine::Residents.vex_outfit_record(spec)&.id.to_s == item_id.to_s }
       index ? index / RACK_PAGE_SIZE : 0
-    end
-
-    def vex_legendary_counter(c, player, owner)
-      Engine::Legendaries.sync_to_db!
-      spec = Engine::Legendaries.for_vendor(:vex).find { |entry| Engine::Legendaries.visible?(player, entry) }
-      return unless spec
-
-      item = ::Equipment.first(name: spec[:name])
-      return unless item
-
-      owned = player.owns_equipment?(item.id)
-      cost = Engine::Legendaries.price(player, spec)
-      mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
-      state = owned ? ' _(already owned)_' : " _(#{cost} LP — only after she keeps the Original)_"
-      c.separator(divider: true, spacing: :small)
-      c.section do |section|
-        section.text_display(
-          content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_\n" \
-                   "_#{item.description}_\n#{mods}\n-# One legendary worn at a time."
-        )
-        section.button(
-          label: owned ? 'Owned' : "Buy #{cost} LP",
-          style: owned ? :secondary : :success,
-          custom_id: "eros:resident:vex:legend:#{item.id}:#{owner}",
-          disabled: owned || player.lp < cost
-        )
-      end
     end
 
     def vex_outfit_counter(c, player, owner, page: 0)
@@ -353,6 +326,109 @@ module Commands
       end
     end
 
+    def alraune_counter(c, player, owner, tab: 'spells')
+      tab = %w[spells vestments legendaries].include?(tab.to_s) ? tab.to_s : 'spells'
+      Engine::Alraune.sync_to_db!
+      Engine::Legendaries.sync_to_db!
+      Engine::Treasure.sync_to_db!
+      c.separator(divider: true, spacing: :small)
+      c.text_display(
+        content: '**Her counter** — spell books cast instead of wounding. Each Fight stacks a willingness to be satisfied. ' \
+                 'Vestments soften lust, ease a kneel, and pay a submit. Legendaries sit on their own tab, and only after the story that earned them.'
+      )
+      c.row do |row|
+        { 'spells' => 'Spell books', 'vestments' => 'Vestments', 'legendaries' => 'Legendaries' }.each do |key, label|
+          row.button(label: label, style: tab == key ? :primary : :secondary,
+                     custom_id: "eros:resident:alraune:tab:#{key}:#{owner}")
+        end
+      end
+
+      if tab == 'legendaries'
+        alraune_legendaries(c, player, owner)
+        return
+      end
+
+      Engine::Alraune.stock(tab).each do |spec|
+        item = ::Equipment.first(name: spec[:name])
+        next unless item
+
+        owned = player.owns_equipment?(item.id)
+        cost = Engine::Alraune.price(player, spec)
+        mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+        state = owned ? ' _(already owned)_' : " _(#{cost} LP)_"
+        c.section do |section|
+          section.text_display(
+            content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_\n#{mods}"
+          )
+          section.button(
+            label: owned ? 'Owned' : "Buy #{cost} LP",
+            style: owned ? :secondary : :success,
+            custom_id: "eros:resident:alraune:buy:#{item.id}:#{owner}",
+            disabled: owned || player.lp < cost
+          )
+        end
+      end
+    end
+
+    def alraune_legendaries(c, player, owner)
+      Engine::Legendaries::ITEMS.each do |spec|
+        item = ::Equipment.first(name: spec[:name])
+        next unless item
+
+        owned = player.owns_equipment?(item.id)
+        cost = Engine::Legendaries.price(player, spec)
+        mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+        unlocked = Engine::Legendaries.unlocked?(player, spec)
+        state = if owned
+                  ' _(already owned)_'
+                elsif unlocked
+                  " _(#{cost} LP)_"
+                else
+                  " _(locked — #{Engine::Legendaries.locked_line(spec)})_"
+                end
+        c.section do |section|
+          section.text_display(
+            content: "**#{item.name}**#{state} — _Legendary_\n_#{item.description}_\n#{mods}\n-# One legendary worn at a time."
+          )
+          section.button(
+            label: owned ? 'Owned' : (unlocked ? "Buy #{cost} LP" : 'Locked'),
+            style: owned || !unlocked ? :secondary : :success,
+            custom_id: "eros:resident:alraune:legend:#{item.id}:#{owner}",
+            disabled: owned || !unlocked || player.lp < cost
+          )
+        end
+      end
+
+      item = ::Equipment.first(name: Engine::Treasure::COVAR_SEAM_RIPPER[:name])
+      return unless item
+
+      owned = player.owns_equipment?(item.id)
+      reclaimed = player.cursed_shop_unlocked?(item.name)
+      unlocked = Engine::Residents.vex_restored?(player) || owned || reclaimed
+      price = Engine::Treasure.covar_exclusive_price(player)
+      mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+      state = if owned
+                ' _(already bound)_'
+              elsif reclaimed
+                ' _(call it back at Covar for free)_'
+              elsif unlocked
+                " _(#{price} LP)_"
+              else
+                ' _(locked — only after the dress is restored onto Covar)_'
+              end
+      c.section do |section|
+        section.text_display(
+          content: "**#{item.name}**#{state} — _Legendary_\n_#{item.description}_\n#{mods}\n-# One legendary worn at a time."
+        )
+        section.button(
+          label: owned || reclaimed ? 'Owned' : (unlocked ? "Buy #{price} LP" : 'Locked'),
+          style: owned || reclaimed || !unlocked ? :secondary : :success,
+          custom_id: "eros:resident:alraune:seam:#{owner}",
+          disabled: owned || reclaimed || !unlocked || player.lp < price
+        )
+      end
+    end
+
     def cartographer_services(c, player, owner)
       c.text_display(content: Engine::Residents.rapport_line(player))
       warning = Engine::Residents.boss_warning(player)
@@ -450,16 +526,7 @@ module Commands
       player = Player[event.user.id]
       next unless player
 
-      item_id = event.custom_id[/\Aeros:resident:vex:legend:(\d+):\d+\z/, 1]
-      item = ::Equipment[item_id.to_i]
-      unless item && Engine::Legendaries.template_for(item.name)&.dig(:vendor) == :vex
-        Commands::Residents.show(event, 'vex', notice: 'That piece is not on Vex\'s bench.')
-        next
-      end
-
-      result = Engine::Legendaries.buy!(player, item.name)
-      player.refresh
-      Commands::Residents.show(event, 'vex', notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+      Commands::Residents.show(event, 'vex', notice: 'Legendary pieces are sold by the Alraune Witch, on her legendary tab.')
     end
 
     button(custom_id: /^eros:resident:vex:buy:\d+:\d+$/) do |event|
@@ -524,6 +591,63 @@ module Commands
       Commands::Residents.show(event, 'nectar', notice: "#{result[:ok] ? '' : '❌ '}#{result[:message]}")
     end
 
+    button(custom_id: /^eros:resident:alraune:tab:(spells|vestments|legendaries):\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      tab = event.custom_id[/\Aeros:resident:alraune:tab:(spells|vestments|legendaries):\d+\z/, 1]
+      Commands::Residents.show(event, 'alraune', tab: tab)
+    end
+
+    button(custom_id: /^eros:resident:alraune:buy:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      item_id = event.custom_id[/\Aeros:resident:alraune:buy:(\d+):\d+\z/, 1]
+      item = ::Equipment[item_id.to_i]
+      unless item && Engine::Alraune.template_for(item.name)
+        Commands::Residents.show(event, 'alraune', notice: 'That piece is not on her counter.')
+        next
+      end
+
+      result = Engine::Alraune.buy!(player, item.name)
+      player.refresh
+      tab = item.slot.to_s == 'weapon' ? 'spells' : 'vestments'
+      Commands::Residents.show(event, 'alraune', tab: tab, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
+    button(custom_id: /^eros:resident:alraune:legend:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      item_id = event.custom_id[/\Aeros:resident:alraune:legend:(\d+):\d+\z/, 1]
+      item = ::Equipment[item_id.to_i]
+      unless item && Engine::Legendaries.template_for(item.name)
+        Commands::Residents.show(event, 'alraune', tab: 'legendaries', notice: 'That piece is not on her shelf.')
+        next
+      end
+
+      result = Engine::Legendaries.buy!(player, item.name)
+      player.refresh
+      Commands::Residents.show(event, 'alraune', tab: 'legendaries',
+                                      notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
+    button(custom_id: /^eros:resident:alraune:seam:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      result = Engine::Treasure.buy_covar_exclusive!(player)
+      player.refresh
+      Commands::Residents.show(event, 'alraune', tab: 'legendaries',
+                                      notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
     button(custom_id: /^eros:resident:carto:buy:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -559,7 +683,7 @@ module Commands
       Commands::Residents.show(event, id, notice: "#{result[:ok] ? '' : '❌ '}#{result[:message]}")
     end
 
-    command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer") do |event|
+    command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, the Alraune Witch") do |event|
       Commands::Residents.hub(event)
     end
   end

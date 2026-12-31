@@ -10,10 +10,13 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Changed
 
+- Syn's marks each do more when worn. Every mark now carries a second effect that fits its job: a kneel, a slip, a kill, a softer touch, or a fuller purse.
 - Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
 
 ### Added
 
+- The Alraune Witch is a fifth resident. She sells costly spell books and slutty caster vestments. A spell book deals no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Her vestments soften lust, raise satisfy chance, and pay a submit.
+- Every legendary piece is sold from her legendary tab after the story that earns it: Covar's Seam Ripper, The Returned Needle, Vow of the Second Wedding, and Listener's Mantle. Syn, Vex, and Covar no longer sell those pieces. Covar still lets you call the Seam Ripper back for free once you own it.
 - Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.
 - Knight plate hits harder, and the full Knight set now also softens lust. Berry sells a ward charm for each monster type.
 - Rest no longer waits on a timer. After you rest, explore 5 rooms before you can rest again.

@@ -2,7 +2,7 @@
 
 ## Covar Zephyren
 
-Keeper of the **Cursed Shop**. Living gear, free reclaim of pieces you’ve torn off, Talk, and more intimate options if you want them. If the dress restoration ends with him wearing the Original, he sells **Covar's Seam Ripper**.
+Keeper of the **Cursed Shop**. Living gear, free reclaim of pieces you’ve torn off, Talk, and more intimate options if you want them. If the dress restoration ends with him wearing the Original, the Alraune Witch sells **Covar's Seam Ripper**. Covar still lets you call it back for free once you own it.
 
 `/cursedshop`
 
@@ -12,10 +12,11 @@ Open `/residents` for their panels, errands, and services.
 
 | Name | Title | What they offer |
 | --- | --- | --- |
-| **Madame Vex** | the Listener | Fittings for living clothing; seasonal souvenir outfits. Her fuller rack opens after either ending of her story. If she keeps the Original, she sells **Listener's Mantle** |
+| **Madame Vex** | the Listener | Fittings for living clothing; seasonal souvenir outfits. Her fuller rack opens after either ending of her story |
 | **Pip** | Self-Appointed Trapwright | Trap talk and errands; her season is **Pip's Slow Spell** |
 | **Sister Nectar** | Keeper of the Milking Shrine | Milking service (turn on Lactation in `/options` for the full scenes) |
 | **The Pale Cartographer** | Reader of the Dreaming Land | Reads what the next few rooms intend |
+| **The Alraune Witch** | Seller of Lustful Magic | Costly spell books and slutty caster vestments. Books stack satisfy instead of dealing damage. She sells every legendary after its story |
 
 During holidays they dress for the occasion — Covar included.
 

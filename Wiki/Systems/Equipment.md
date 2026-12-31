@@ -123,14 +123,30 @@ Cheap scraps you can pick up while exploring.
 
 ## Legendary pieces
 
-Quest rewards. Lost on defeat unless the piece is living gear. Buy them again from the same counter after the story is done. Wear only one legendary at a time.
+Quest rewards. Lost on defeat unless the piece is living gear. The Alraune Witch sells them from her legendary tab after the story is done. Wear only one legendary at a time.
 
 | Name | Slot | Cost | Where | Effects | Description |
 | --- | --- | ---: | --- | --- | --- |
-| **Covar's Seam Ripper** | weapon | 160 LP | Covar, after the dress is restored onto him | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
-| **The Returned Needle** | trophy | 220 LP | Syn — the hidden Saint story is finished. | lust taken ×0.82, lust resist +3, max defiance +12, RES +2, Appearance +3 | Syn's needle, brought back with her. It still remembers the water, and it keeps your will from going under with it. |
-| **Vow of the Second Wedding** | accessory | 200 LP | Syn — her second wedding. | +4 LP per fight ended, +2 LP on submit, lust resist +2, max defiance +8, Appearance +4 | A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise. |
-| **Listener's Mantle** | chest | 210 LP | Vex — she keeps the Original. | RES +4, lust taken ×0.88, max defiance +12, Appearance +5 | A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds. |
+| **Covar's Seam Ripper** | weapon | 160 LP | Alraune Witch, after the dress is restored onto Covar | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+| **The Returned Needle** | trophy | 220 LP | Buy it from the Alraune Witch after the hidden Saint story is finished. | lust taken ×0.82, lust resist +3, max defiance +12, RES +2, Appearance +3 | Syn's needle, brought back with her. It still remembers the water, and it keeps your will from going under with it. |
+| **Vow of the Second Wedding** | accessory | 200 LP | Buy it from the Alraune Witch after Syn's second wedding. | +4 LP per fight ended, +2 LP on submit, lust resist +2, max defiance +8, Appearance +4 | A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise. |
+| **Listener's Mantle** | chest | 210 LP | Buy it from the Alraune Witch after Madame Vex keeps the Original. | RES +4, lust taken ×0.88, max defiance +12, Appearance +5 | A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds. |
+
+## Alraune Witch
+
+Costly lust magic from `/residents`. Spell books deal no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Vestments soften lust, raise satisfy chance, and pay a submit.
+
+| Name | Slot | Cost | Rarity | Effects | Description |
+| --- | --- | ---: | --- | --- | --- |
+| **Primer of Soft Hunger** | weapon | 180 LP | Rare | satisfy +6% per cast, spell stacks up to 30%, Appearance +2 | A slim spell book. Each cast leaves the foe a little more willing to be satisfied, and deals no wound. |
+| **Codex of Open Knees** | weapon | 240 LP | Rare | satisfy +8% per cast, spell stacks up to 42%, satisfy +3%, Appearance +3 | A heavier book of kneeling rites. The stacks climb higher, and the rite itself makes a satisfy easier. |
+| **Grimoire of Willing Ruin** | weapon | 320 LP | Rare | satisfy +10% per cast, spell stacks up to 55%, satisfy +5%, +1 LP on submit, Appearance +4 | Her proudest book. A cast does not break a body. It ruins the will to keep standing, and submitting pays. |
+| **Briar Circlet** | head | 200 LP | Rare | lust resist +3, lust taken ×0.92, Appearance +4 | A circlet of living briar. Touches that reach your thoughts land softer. |
+| **Open Ritual Robe** | chest | 260 LP | Rare | satisfy +6%, +2 LP on submit, lust taken ×0.94, Appearance +8 | A slutty caster robe, open where a modest witch would close it. Lust lands softer, and a kneel pays. |
+| **Spell-silk Hose** | legs | 190 LP | Rare | lust resist +2, dodge +4%, Appearance +5 | Sheer hose inked with small wards. A grab is easier to slip, and the touch that lands hurts less. |
+| **Barefoot Casting Sandals** | feet | 170 LP | Rare | +2 LP on submit, +1 LP per floor, Appearance +4 | Sandals that leave the soles bare to the tower stone. The halls pay, and so does a submit. |
+| **Familiar Bell Collar** | accessory | 210 LP | Rare | satisfy +5%, Submission +1, Appearance +5 | A collar for a witch who likes being led. Monsters hear the bell and grow easier to satisfy. |
+| **Lustward Focus** | accessory | 230 LP | Rare | lust taken ×0.88, lust resist +2, Appearance +3 | A warm crystal worn against the skin. It drinks the edge off lust before the lust can drink you. |
 
 ## Hidden outfit sets
 

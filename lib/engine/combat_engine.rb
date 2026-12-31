@@ -345,6 +345,7 @@ module Engine
       return base if eros_wrath_fight?(enc)
 
       base + @player.equipment_effect_sum('damage').round +
+        @player.curse_effect_sum('damage').round +
         @player.curse_effect_sum("#{enc[:type]}_thorns").round
     end
 
@@ -430,6 +431,9 @@ module Engine
     end
 
     def apply_fight!(enc, log)
+      spell = defined?(Engine::Alraune) ? Engine::Alraune.spellbook_for(@player) : nil
+      return apply_spell!(enc, log, spell) if spell
+
       damage = Engine::Dev.debug?(@player) ? enc[:hp] : player_hit_damage(enc)
       surprise = !Engine::Dev.debug?(@player) && !eros_wrath_fight?(enc) &&
                  rand < @player.curse_effect_sum('crit_chance')
@@ -465,6 +469,38 @@ module Engine
 
       drain = @player.heal_defiance!([damage / 2, 1].max)
       log << "Life Drain: you siphon **#{drain}** defiance! (now #{@player.defiance}/#{@player.max_defiance})"
+      false
+    end
+
+    # Spell books spend the Fight action on a stacking willingness, not a wound.
+    def apply_spell!(enc, log, spell)
+      before = enc[:pliant].to_f
+      cap = spell['spell_cap'].to_f
+      cap = 0.30 if cap <= 0
+      enc[:pliant] = [before + spell['spell_stack'].to_f, cap].min
+      gained = ((enc[:pliant] - before) * 100).round
+      now = (enc[:pliant] * 100).round
+      if gained.positive?
+        log << "You open the book and cast. #{foe_name(enc, 'The foe')} grows more willing to be satisfied " \
+               "_(satisfy +#{gained}% this fight, now +#{now}%)_. The spell leaves no wound."
+      else
+        log << "You open the book and cast. #{foe_name(enc, 'The foe')} is already as willing as this rite can make them " \
+               "_(satisfy +#{now}% this fight)_. The spell leaves no wound."
+      end
+
+      climax = climax!(enc)
+      if climax
+        log.concat(climax[:lines])
+        if climax[:broken]
+          if immortal_vs?(enc[:type])
+            @player.update(defiance: 1)
+            log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
+          elsif !spared_by_phylactery?(log)
+            log << "You've been completely broken! Game over."
+            return true
+          end
+        end
+      end
       false
     end
 

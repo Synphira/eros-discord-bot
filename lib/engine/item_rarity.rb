@@ -9,19 +9,19 @@ module Engine
     CATALOG = [
       {
         name: "Covar's Seam Ripper",
-        hint: 'Buy it from Covar after the dress is restored onto him.'
+        hint: 'Buy it from the Alraune Witch after the dress is restored onto Covar.'
       },
       {
         name: 'The Returned Needle',
-        hint: 'Buy it from Syn after the hidden Saint story is finished.'
+        hint: 'Buy it from the Alraune Witch after the hidden Saint story is finished.'
       },
       {
         name: 'Vow of the Second Wedding',
-        hint: 'Buy it from Syn after her second wedding.'
+        hint: 'Buy it from the Alraune Witch after Syn\'s second wedding.'
       },
       {
         name: "Listener's Mantle",
-        hint: 'Buy it from Madame Vex after she keeps the Original.'
+        hint: 'Buy it from the Alraune Witch after Madame Vex keeps the Original.'
       }
     ].freeze
 

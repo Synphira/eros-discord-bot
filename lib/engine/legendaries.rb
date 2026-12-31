@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 module Engine
-  # Quest-tied legendary pieces. Covar's Seam Ripper stays on his counter;
-  # these three are sold only after the story that earns them.
+  # Quest-tied legendary pieces. The Alraune Witch sells them from her
+  # legendary tab, and only after the story that earns each piece.
   module Legendaries
     ITEMS = [
       {
         name: 'The Returned Needle',
-        vendor: :syn,
+        vendor: :alraune,
         unlock: :saint,
-        hint: 'Buy it from Syn after the hidden Saint story is finished.',
+        hint: 'Buy it from the Alraune Witch after the hidden Saint story is finished.',
         type: 'accessory',
         slot: 'trophy',
         cost: 220,
@@ -19,9 +19,9 @@ module Engine
       },
       {
         name: 'Vow of the Second Wedding',
-        vendor: :syn,
+        vendor: :alraune,
         unlock: :wedding,
-        hint: 'Buy it from Syn after her second wedding.',
+        hint: 'Buy it from the Alraune Witch after Syn\'s second wedding.',
         type: 'accessory',
         slot: 'accessory',
         cost: 200,
@@ -31,9 +31,9 @@ module Engine
       },
       {
         name: "Listener's Mantle",
-        vendor: :vex,
+        vendor: :alraune,
         unlock: :vex_keep,
-        hint: 'Buy it from Madame Vex after she keeps the Original.',
+        hint: 'Buy it from the Alraune Witch after Madame Vex keeps the Original.',
         type: 'armor',
         slot: 'chest',
         cost: 210,
@@ -92,8 +92,7 @@ module Engine
       spec = template_for(name)
       return { ok: false, message: 'That piece is not for sale.' } unless spec
       if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
-        vendor = spec[:vendor] == :vex ? 'vex' : 'syn'
-        return Engine::SaintQuest.shop_closed_result(player, vendor)
+        return Engine::SaintQuest.shop_closed_result(player, spec[:vendor].to_s)
       end
 
       sync_to_db!
@@ -125,28 +124,28 @@ module Engine
     def locked_line(spec)
       case spec[:unlock]
       when :saint
-        'Syn only sells that needle after the hidden Saint story is finished.'
+        'The Alraune Witch only sells that needle after the hidden Saint story is finished.'
       when :wedding
-        'Syn only sells that vow after her second wedding.'
+        'The Alraune Witch only sells that vow after Syn\'s second wedding.'
       when :vex_keep
-        'Vex only sells that mantle after she keeps the Original.'
+        'The Alraune Witch only sells that mantle after Madame Vex keeps the Original.'
       else
         'That piece is not for sale yet.'
       end
     end
 
-    def seller_name(spec)
-      spec[:vendor] == :vex ? 'Vex' : 'Syn'
+    def seller_name(_spec)
+      'The Alraune Witch'
     end
 
     def sale_line(spec)
       case spec[:name]
       when 'The Returned Needle'
-        'Syn sets **The Returned Needle** in your palm. It is warm, and it does not drip. "You brought me back," she says. "Wear what came with me."'
+        'The Alraune Witch sets **The Returned Needle** in your palm. It is warm, and it does not drip. "Syn came back with this," she says. "Wear what the water returned."'
       when 'Vow of the Second Wedding'
-        'Syn slides **Vow of the Second Wedding** onto the bench. "Berry cried. I pretended not to. Take it — family gets the matching piece."'
+        'The Alraune Witch slides **Vow of the Second Wedding** across the roots. "Berry cried. Syn pretended not to. The shelf keeps the matching piece."'
       when "Listener's Mantle"
-        'Vex settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "It is not the Original," she says. "It does not have to be."'
+        'The Alraune Witch settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "Vex kept the Original," she says. "This lesser sister is yours to buy."'
       else
         "You buy **#{spec[:name]}**."
       end

@@ -480,7 +480,7 @@ module Engine
     end
 
     def buy_covar_exclusive!(player)
-      return Engine::SaintQuest.shop_closed_result(player, 'covar') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
+      return Engine::SaintQuest.shop_closed_result(player, 'alraune') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       sync_to_db!
       tpl = COVAR_SEAM_RIPPER
@@ -488,7 +488,7 @@ module Engine
       return { ok: false, message: 'That blade is not on the counter.' } unless item
 
       unless Engine::Residents.vex_restored?(player)
-        return { ok: false, message: 'Covar only sells that blade after the dress is whole and on him.' }
+        return { ok: false, message: 'The Alraune Witch only sells that blade after the dress is whole and on Covar.' }
       end
       if player.owns_equipment?(item.id)
         return { ok: false, message: "You already own **#{item.name}**." }
@@ -502,7 +502,7 @@ module Engine
 
       price = covar_exclusive_price(player)
       unless player.spend_lp!(price, already_priced: true)
-        return { ok: false, message: "Covar wants **#{price} LP** for **#{item.name}**. You have #{player.lp}." }
+        return { ok: false, message: "The Alraune Witch wants **#{price} LP** for **#{item.name}**. You have #{player.lp}." }
       end
 
       grant = player.grant_equipment!(item)
@@ -513,8 +513,8 @@ module Engine
 
       player.remember!('mimics_removed', item.name)
       { ok: true,
-        message: "Covar lays **#{item.name}** in your hands. The edge shifts, pleased to be held. " \
-                 "\"Restoration special,\" he says. \"It only leaves this counter for the delver who put the dress on me.\" " \
+        message: "The Alraune Witch lays **#{item.name}** in your hands. The edge shifts, pleased to be held. " \
+                 "\"Restoration special,\" she says. \"It only leaves this shelf for the delver who put the dress on him.\" " \
                  "_(**#{price} LP**.)_\n#{grant[:message]}" }
     end
 
@@ -848,6 +848,8 @@ module Engine
       case
       when FLAT_LABELS.key?(stat) then "#{sign.call(amount)} #{FLAT_LABELS[stat]}"
       when PERCENT_LABELS.key?(stat) then "#{pct.call(amount)} #{PERCENT_LABELS[stat]}"
+      when stat == 'spell_stack' then "#{pct.call(amount)} satisfy per cast"
+      when stat == 'spell_cap' then "spell stacks up to #{(amount * 100).round}%"
       when stat == 'lust_resist' then "#{sign.call(-amount)} lust per hit"
       when stat == 'lust_mult' then "#{pct.call(amount - 1)} lust taken"
       when stat == 'encounter_rate' then "#{pct.call(amount - 1)} monster rooms"

@@ -3,8 +3,8 @@
 module Engine
   # The tower's settled residents: delvers and keepers who stopped
   # wandering and took up a trade. Unlike the NPCSystem's passing
-  # encounters, these four keep panels of their own — reached from the
-  # Shops menu — with talk, services, and (for two of them) a story.
+  # encounters, these five keep panels of their own — reached from the
+  # Shops menu — with talk, services, and (for some of them) a story.
   module Residents
     RESIDENTS = {
       'vex' => {
@@ -38,6 +38,15 @@ module Engine
         intro: '_White ink on black paper; rooms that do not exist yet. The Pale Cartographer does not look ' \
                'up. "The room moved again. Hold this corner — or ask. You walk a place that dreams itself. ' \
                'I take dictation."_'
+      },
+      'alraune' => {
+        name: 'The Alraune Witch', title: 'Seller of Lustful Magic', tag: nil,
+        blurb: 'A rooted witch who sells lust magic at a staggering price. Her books do not wound. They stack ' \
+               'a willingness to be satisfied. Her vestments soften lust, ease a kneel, and pay a submit. ' \
+               'Legendaries wait on her special tab.',
+        intro: '_Roots in the floor, briar at her wrists, a robe open on purpose. The Alraune Witch looks up ' \
+               'from a book that is breathing. "Steel is Berry\'s habit. I sell the other road. Pay what it ' \
+               'costs, then kneel pretty."_'
       }
     }.freeze
 
@@ -105,6 +114,19 @@ module Engine
           text: '"Deeper floors dream louder; dictation costs more where the dreaming is dense." He shrugs ' \
                 'one pale shoulder. "And descent voids the page. A sketch is for this floor, this cycle. ' \
                 'The land does not honour yesterday\'s dreams, and neither do I."' }
+      ],
+      'alraune' => [
+        { key: 'the_books', label: 'Her books',
+          text: '"A blade ends a fight by emptying a body. My books end it by emptying a refusal." She turns ' \
+                'a page that sighs. "Each cast stacks. The foe grows easier to satisfy. You will not kill ' \
+                'with my ink. You will make kneeling the shorter road."' },
+        { key: 'the_price', label: 'Her prices',
+          text: '"Lust magic is not a bargain bin." The briar at her wrist tightens, pleased. "Berry sells ' \
+                'steel a new delver can afford. I sell a road that pays when you submit, and I charge like ' \
+                'the tower taught me to."' },
+        { key: 'the_shelf', label: 'The legendary tab',
+          text: '"The rare pieces used to sit on other counters." She smiles, slow. "Stories still unlock ' \
+                'them. I keep the shelf. One legendary worn at a time — the tower is greedy, not stupid."' }
       ]
     }.freeze
 
@@ -421,8 +443,8 @@ module Engine
                  "he wears the Original at the counter from now on. Across the tower, in a rundown room " \
                  "with a kettle and strong opinions, Madame Vex has put her sign back up — her fees are " \
                  "doubled now, and she will tell you exactly whose rent is responsible.\n" \
-                 "On his counter, Covar has set out **Covar's Seam Ripper** — a living tailor's blade " \
-                 "he will sell only to the delver who put the dress on him.\n" \
+                 "The Alraune Witch has set out **Covar's Seam Ripper** on her legendary tab — a living " \
+                 "tailor's blade she will sell only to the delver who put the dress on him.\n" \
                  '_Kept, for the shelf: a spare button off the restored Original._' }
     end
 
