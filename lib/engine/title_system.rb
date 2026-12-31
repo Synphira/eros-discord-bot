@@ -180,7 +180,7 @@ module Engine
       'legendary_shelf' => {
         name: 'Legendary Shelf',
         requirement: { legendary_shelf_complete: true },
-        description: 'Every legendary the tower currently sells has passed through your hands'
+        description: 'Every legendary still open to you has passed through your hands'
       },
       'well_taught' => {
         name: 'Well Taught',
@@ -1286,7 +1286,7 @@ module Engine
         requirement: { admirer_fae: 3, admirer_eldritch: 3 }, reward: { lp: 200 } },
 
       { id: 'legendary_shelf', category: 'cursed_shop', name: 'The Full Shelf',
-        description: 'Obtain every legendary item',
+        description: 'Obtain every legendary still open to you',
         requirement: { legendary_shelf_complete: true }, reward: { lp: 250 } },
 
       { id: 'trainers_met', category: 'residents', name: 'Hired Help',

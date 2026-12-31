@@ -41,7 +41,7 @@ Seasonal titles from holiday achievements stay after the event.
 | **What Lingered** | Lingering Sin cleared: 1 | You beat or satisfied the leftover that still walks the halls after a certain deep errand |
 | **Downstairs Appointment** | roaming Syn cleared: 1 | Syn came downstairs herself, and you sent her back up spent |
 | **The Returned** | hidden Saint story finished | You finished the hidden Saint story and brought what was drowning back |
-| **Legendary Shelf** | every legendary obtained | Every legendary the tower currently sells has passed through your hands |
+| **Legendary Shelf** | every legendary obtained | Every legendary still open to you has passed through your hands |
 | **Well Taught** | Hibiki and Ruby met: 1 | Hibiki and Ruby found you in the halls and offered their training |
 | **Clicker-Trained** | stance rewrites bought: 1 | You paid Hibiki to rewrite your stance, and Ruby held still so you could watch |
 | **Feathered** | Feather Arrays survived: 3 | You lasted the Feather Array through to the last turn, more than once |

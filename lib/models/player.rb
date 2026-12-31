@@ -289,7 +289,7 @@ class Player < Sequel::Model(:players)
     when :mimics_removed_count then cursed_shop_unlocks.size
     when :legendaries_obtained then Engine::ItemRarity.obtained_names(self).size
     when :legendary_shelf_complete
-      names = Engine::ItemRarity::LEGENDARY_NAMES
+      names = Engine::ItemRarity.shelf_names(self)
       (names - Engine::ItemRarity.obtained_names(self)).empty? ? 1 : 0
     when :cursed_gear_collection_complete
       names = Engine::Treasure.all_mimic_templates.map { |t| t[:name].to_s }
