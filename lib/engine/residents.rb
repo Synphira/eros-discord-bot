@@ -45,8 +45,9 @@ module Engine
                'They stack a willingness to be satisfied. Her vestments soften lust, ease a kneel, and pay a submit. ' \
                'Legendaries wait on her special tab.',
         intro: '_Roots in the floor, briar at her wrists, petal-pale skin, a robe open on purpose. Nerys looks up ' \
-               'from a book that is breathing. "Alraune is what I am. Witch is the work. Steel is Berry\'s habit. ' \
-               'I sell the other road. Pay what it costs, then kneel pretty."_'
+               'from a book that is breathing and smiles like she already likes you. "Alraune is what I am. Witch ' \
+               'is the work. Come closer, sweet thing. Steel is Berry\'s habit. I sell the softer road — and I ' \
+               'charge what a kneel is worth."_'
       }
     }.freeze
 
@@ -117,16 +118,26 @@ module Engine
       ],
       'alraune' => [
         { key: 'what_she_is', label: 'What she is',
-          text: '"Alraune is the species. Witch is the trade." The roots under her shift, pleased to be named ' \
-                'properly. "I am not a flower that learned a trick. I am an Alraune, and I keep a witch\'s counter."' },
+          text: '"Alraune is the species. Witch is the trade." She says it sweetly, and the roots under her ' \
+                'shift as if pleased to be named properly. "I am not a flower that learned a trick, darling. ' \
+                'I am an Alraune, and I keep a witch\'s counter."' },
+        { key: 'her_mother', label: 'Her mother',
+          text: '"The Dryad." Soft, proud, a little homesick. "She grew me in the grove and then let me root ' \
+                'here, because a daughter who sells kneeling still comes home smelling of fruit. Tell her I ' \
+                'ate. She asks."' },
+        { key: 'the_fairies', label: 'Syn and Berry',
+          text: '"Syn is the closest thing I have to a second mother, and Berry feeds me like I might wilt." ' \
+                'Her smile goes fond and wicked at once. "They call me niece. Syn and I are closer than that ' \
+                'word likes to admit. Do not make her worry. She will pretend she is not."' },
         { key: 'the_books', label: 'Her books',
           text: '"A blade ends a fight by emptying a body. My books end it by emptying a refusal." She turns ' \
-                'a page that sighs. "Each cast stacks. The foe grows easier to satisfy. You will not kill ' \
-                'with my ink. You will make kneeling the shorter road."' },
+                'a page that sighs, and her voice stays sweet. "Each cast stacks. The foe grows easier to ' \
+                'satisfy. You will not kill with my ink. You will make kneeling the shorter road — and I will ' \
+                'be so pleased when you do."' },
         { key: 'the_price', label: 'Her prices',
-          text: '"Lust magic is not a bargain bin." The briar at her wrist tightens, pleased. "Berry sells ' \
-                'steel a new delver can afford. I sell a road that pays when you submit, and I charge like ' \
-                'the tower taught me to."' },
+          text: '"Lust magic is not a bargain bin, love." The briar at her wrist tightens, pleased. "Berry ' \
+                'sells steel a new delver can afford. I sell a road that pays when you submit, and I charge ' \
+                'like the tower taught me to. Sweet does not mean cheap."' },
         { key: 'the_shelf', label: 'The legendary tab',
           text: '"The rare pieces used to sit on other counters." She smiles, slow. "Stories still unlock ' \
                 'them. I keep the shelf. One legendary worn at a time — the tower is greedy, not stupid."' }

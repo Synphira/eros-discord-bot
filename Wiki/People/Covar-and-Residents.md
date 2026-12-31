@@ -16,7 +16,7 @@ Open `/residents` for their panels, errands, and services.
 | **Pip** | Self-Appointed Trapwright | Trap talk and errands; her season is **Pip's Slow Spell** |
 | **Sister Nectar** | Keeper of the Milking Shrine | Milking service (turn on Lactation in `/options` for the full scenes) |
 | **The Pale Cartographer** | Reader of the Dreaming Land | Reads what the next few rooms intend |
-| **Nerys** | Alraune Witch | An Alraune who practices as a witch. Costly spell books and slutty caster vestments. Books stack satisfy instead of dealing damage. She sells every legendary after its story |
+| **Nerys** | Alraune Witch | An Alraune who practices as a witch, and the Dryad’s daughter. Syn and Berry treat her as a niece. Costly spell books and slutty caster vestments. Books stack satisfy instead of dealing damage. She sells every legendary after its story |
 
 During holidays they dress for the occasion — Covar included.
 
