@@ -365,7 +365,7 @@ module Engine
         requirement: { is_developer: true },
         appearance: ['waist-length platinum-blonde hair, forever artfully messy', 'heavy-lidded violet eyes with smudged dark makeup',
                      'drooping smoked-glass black wings', 'skin inked and pierced like a parlour catalogue', 'an exhausted, knowing smirk'],
-        buff: 'The Original', buff_description: '+25% seduction chance, +15% dodge chance — and Eros looks at you very differently',
+        buff: 'The Original', buff_description: '+25% satisfy chance, +15% dodge chance — and Eros looks at you very differently',
         effects: { 'satisfy_bonus' => 0.25, 'dodge_bonus' => 0.15 },
         special_event: 'Parlour Needle',
         special_event_description: 'Sometimes you ink a binding sigil mid-fight, and the monster holds still to be decorated',
