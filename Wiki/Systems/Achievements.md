@@ -91,7 +91,7 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Behind the Curtain** | Take Covar to bed for the first time | 40 LP |
 | **Counter Regular** | Take Covar to bed 5 times | 100 LP |
 | **Covar's Devotion** | Take Covar to bed 10 times | 200 LP |
-| **The Full Shelf** | Obtain every legendary item | 250 LP |
+| **The Full Shelf** | Obtain every legendary still open to you | 250 LP |
 
 ### Curses
 
