@@ -40,7 +40,9 @@ module Commands
 
       old_lust = player.lust
       old_def = player.defiance
-      player.update(lust: 0, defiance: player.max_defiance)
+      missing = player.max_defiance - player.defiance
+      restored = defined?(Engine::Burdens) ? Engine::Burdens.rest_restore(player, missing) : missing
+      player.update(lust: 0, defiance: player.defiance + restored)
       player.set_tracker!('last_rest_at', now)
       Engine::TowerLife.note_rest!(player) if defined?(Engine::TowerLife)
       threat = Engine::ThreatCalculator.calculate(player)

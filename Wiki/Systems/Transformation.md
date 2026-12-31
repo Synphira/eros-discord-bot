@@ -9,8 +9,8 @@ Related scenes lean on matching `/options` themes (petplay, latex, and so on).
 | Form | Group | Buff | Effects | Weak to | How to unlock | Look |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Kitten** | Beast | *Feline Agility* — +30% dodge chance, +15% satisfy chance | dodge +30%, satisfy +15% | Beast | petplay events: 5; beast submissions: 10 | cat ears, flexible spine, retractable claws, cat tail |
-| **Puppy** | Beast | *Canine Loyalty* — take 38% less lust damage, submit LP ×1.225 | lust damage taken ×0.625, submit lp mult 1.225 | Plant | petplay events: 5; beast submissions: 10 | floppy ears, wagging tail, keen nose, padded palms |
-| **HuCow** | Beast | *Bovine Endurance* — take 45% less lust damage, +30% LP from being milked | lust damage taken ×0.55, lactation event lp mult 1.3 | Beast | being milked events: 3; lactation events: 3; weight gain events: 3 | multiple breasts, udder, small horns, cow tail |
+| **Puppy** | Beast | *Canine Loyalty* — take 38% less lust damage, submit LP ×1.225 | lust damage taken ×0.625, submit lp mult 1.225 | Plant | petplay events: 5; beast submissions: 10 | floppy ears, wagging tail, keen nose, padded palms, knotted cock |
+| **HuCow** | Beast | *Bovine Endurance* — take 45% less lust damage, +30% LP from being milked | lust damage taken ×0.55, lactation event lp mult 1.3 | Beast | being milked events: 3; lactation events: 3; weight gain events: 3 | heavier breasts, lactating, small horns, cow tail |
 | **Harpy** | Beast | *Avian Grace* — +38% dodge chance, +22% flee chance | dodge +38%, flee +22% | Plant | petplay events: 5; body growth events: 3; exhibitionism events: 3 | feathered arms/wings, clawed feet, lighter bones |
 | **Slimekin** | Beast | *Amorphous Form* — take 30% less lust damage, can squeeze through small openings | lust damage taken ×0.7 | Undead | slime submissions: 10; inflation events: 3 | semi-translucent skin, amorphous limbs, no fixed shape |
 | **Succubus** | Demon | *Seductive Power* — +45% satisfy chance, +15 LP from sexual acts | satisfy +45%, submit lp bonus 15 | Undead | demon submissions: 15; futanari events: 3 | small wings, small horns, supernatural beauty, tail |
