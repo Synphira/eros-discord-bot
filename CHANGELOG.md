@@ -30,6 +30,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Shop gear, potions, marks, Vex outfits, legendaries, training, level-ups, altar tithes, burden rerolls, NPC payments, and living-gear removal all cost twice what they did.
 - Removing a curse costs **75 LP**, up from 50. Suppressing one costs **120 LP**, up from 25, because smothering a curse was the cheaper way to keep its downside asleep. Waking a smothered curse costs **40 LP**.
 - The **Chastity Belt** holds through the first **3** denied orgasms. From the 4th denial on, it can break, and the chance rises by **5%** with each further denial, up to **75%**. A break destroys the belt, unlocks a free reclaim at Covar's counter, and lets that orgasm happen unless something else is still denying you. `/status` shows how many orgasms the belt has denied and the current break chance.
+- The **HuCow** form no longer lists multiple breasts or an udder. Its look is now heavier breasts, lactating, small horns, and a cow tail.
 
 
 ### Added

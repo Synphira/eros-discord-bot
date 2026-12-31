@@ -25,7 +25,7 @@ module Engine
         name: 'HuCow', group: 'Beast',
         description: "You've developed bovine features — heavy, leaking breasts and a docile, milkable body",
         requirement: { being_milked_events: 3, lactation_events: 3, weight_gain_events: 3 },
-        appearance: ['multiple breasts', 'udder', 'small horns', 'cow tail'],
+        appearance: ['heavier breasts', 'lactating', 'small horns', 'cow tail'],
         events: { 'lactation' => 35, 'weight_gain' => 25 },
         buff: 'Bovine Endurance', buff_description: 'Take 30% less lust damage, +20% LP from being milked',
         effects: { 'damage_reduction' => 0.7, 'lactation_event_lp_mult' => 1.2 }
