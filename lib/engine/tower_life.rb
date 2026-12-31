@@ -55,7 +55,9 @@ module Engine
       names = FORM_STOCK[player.active_transformation_key.to_s]
       return [] unless names
 
-      ::Equipment.where(name: names, cursed: false).all.select { |item| item.type.to_s == category.to_s || (category.to_s == 'armor' && item.type.to_s == 'armor') || (category.to_s == 'special' && item.type.to_s == 'special') }
+      ::Equipment.where(name: names, cursed: false).all
+                 .select { |item| item.type.to_s == category.to_s || (category.to_s == 'armor' && item.type.to_s == 'armor') || (category.to_s == 'special' && item.type.to_s == 'special') }
+                 .uniq(&:id)
     end
 
     def floor_mod(player)

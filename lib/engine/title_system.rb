@@ -262,7 +262,7 @@ module Engine
       'five_bonds' => {
         name: 'Five Bonds',
         requirement: { bonds_stage_10: 5 },
-        description: 'Five forms stayed with you until the bond reached stage 10'
+        description: 'You raised five form bonds to stage 10'
       },
       'contract_regular' => {
         name: 'Contract Regular',

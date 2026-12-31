@@ -4,7 +4,7 @@ Unlock forms by meeting their requirements, then manage them with `/transformati
 
 Trap, event, fight, shrine, and Covar bed scenes name the traits of the form you are wearing. A vaginal scene that never mentions ears or a tail still shows the worn form.
 
-Each form has a strong buff and a weakness to one monster type. That type deals **double lust damage**. Winning fights or satisfying monsters in the form raises its **bond**, up to stage 10. Stages 2, 4, 7, and 9 let you choose a bond buff. Stages 1, 3, 5, 6, and 8 grant a stat. Stage 10 lowers the weakness from double lust damage to **1.3 times** damage.
+Each form has a strong buff and a weakness to one monster type. That type deals **double lust damage**. Winning fights or satisfying monsters in the form raises its **bond**, up to stage 10. Stages 2, 4, 7, and 9 let you choose a bond buff. Stages 1, 3, 5, 6, and 8 grant a stat. Stage 10 lowers the weakness from double lust damage to **1.3 times** damage. Changing form drops the previous form's bond, including its chosen buffs. Only the form you are wearing keeps bond progress.
 
 Related scenes lean on matching `/options` themes (petplay, latex, and so on).
 

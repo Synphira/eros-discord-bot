@@ -145,16 +145,21 @@ module Commands
         end
         c.text_display(content: aisle)
         form_items = Engine::TowerLife.form_stock(player, category)
+        form_ids = form_items.map(&:id)
+        items = items.reject { |item| form_ids.include?(item.id) }
         if form_items.any?
           c.text_display(content: "**For your #{player.active_transformation_name}** — Berry set these aside.")
           form_items.each do |item|
-            ErosUI.attach_shop_item_section(c, item, player: player, category: category, page: page, owner_id: event.user.id)
+            ErosUI.attach_shop_item_section(
+              c, item,
+              player: player, category: category, page: page, owner_id: event.user.id, form: true
+            )
           end
         end
 
-        if items.empty?
+        if items.empty? && form_items.empty?
           c.text_display(content: '_Nothing in this aisle._')
-        else
+        elsif items.any?
           items.each do |item|
             ErosUI.attach_shop_item_section(
               c, item,

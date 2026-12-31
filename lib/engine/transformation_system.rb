@@ -686,6 +686,7 @@ module Engine
       before = deepen_stage(player, key)
       player.bump_tracker!("form_deepen_#{key}")
       after = deepen_stage(player, key)
+      note_bonded_forms!(player)
       return unless after > before
 
       form = active(player)
@@ -694,6 +695,70 @@ module Engine
       line += " — #{reward}" if reward
       line += '. Choose it in `/transformation`.' if BOND_PICK_STAGES.include?(after)
       log << line
+    end
+
+    # Career marks for forms that have reached stage 10. Current bond still
+    # lives only on the worn form.
+    def note_bonded_forms!(player)
+      data = player.tracker_hash.dup
+      dirty = false
+      keys = player.unlocked_transformations
+      keys |= [player.active_transformation_key.to_s] unless player.active_transformation_key.to_s.empty?
+      keys.each do |key|
+        next if key.to_s.empty?
+        next unless deepen_stage(player, key) >= 10
+
+        flag = "form_bonded_#{key}"
+        next if data[flag].to_i.positive?
+
+        data[flag] = 1
+        dirty = true
+      end
+      player.update(trackers: data) if dirty
+    end
+
+    def bonded_forms_count(player)
+      note_bonded_forms!(player)
+      keys = player.unlocked_transformations
+      keys |= [player.active_transformation_key.to_s] unless player.active_transformation_key.to_s.empty?
+      keys.count do |key|
+        player.tracker("form_bonded_#{key}").positive? || deepen_stage(player, key) >= 10
+      end
+    end
+
+    def clear_bond!(player, key)
+      key = key.to_s
+      return if key.empty?
+
+      note_bonded_forms!(player)
+      data = player.tracker_hash.dup
+      data.delete("form_deepen_#{key}")
+      data.delete("form_mutations_#{key}")
+      player.update(trackers: data)
+    end
+
+    # Only the worn form keeps bond progress. Older saves that maxed several
+    # forms lose the unused piles the next time progress is checked.
+    def drop_inactive_bonds!(player)
+      note_bonded_forms!(player)
+      active = player.active_transformation_key.to_s
+      data = player.tracker_hash.dup
+      dirty = false
+      data.keys.each do |raw|
+        name = raw.to_s
+        form =
+          if name.start_with?('form_deepen_')
+            name.delete_prefix('form_deepen_')
+          elsif name.start_with?('form_mutations_')
+            name.delete_prefix('form_mutations_')
+          end
+        next unless form
+        next if !active.empty? && form == active
+
+        data.delete(raw)
+        dirty = true
+      end
+      player.update(trackers: data) if dirty
     end
 
     # --- Resonance: monsters know their own kind ---------------------------
@@ -752,6 +817,8 @@ module Engine
           attrs[:active_transformation] = player.unlocked_transformations.include?(primary) ? primary : nil
         end
         player.update(attrs)
+        player.refresh
+        drop_inactive_bonds!(player)
         changed += 1
       end
       changed

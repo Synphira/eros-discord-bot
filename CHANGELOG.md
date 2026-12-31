@@ -51,9 +51,11 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Floor moods, Berry contracts, practice bouts, the floor-1 camp, worn-form Talk lines, lore crumbs, and later resident stories read in the same tower voice as the rest of the climb.
 - Bot status lines are in Eros's voice. Off season they still rotate, and the count still appears sometimes. While a season is live, the status locks to that holiday's own line.
 - Trap, event, fight, Nectar shrine, and Covar bed scenes now name the worn hybrid form. If a sex scene never mentions ears, a tail, wings, or skin, it still adds a short beat from that form. A leftover chimera save uses the primary form for those scenes.
+- Changing hybrid form drops the previous form's bond, including its chosen buffs. Only the form you are wearing keeps bond progress. Bonded Shape and Five Bonds still count every form that has reached stage 10.
 
 ### Fixed
 
+- Berry's aisle opens again while a matching form is worn. The pieces set aside for that form no longer reuse the same Buy button as the regular shelf.
 - Form weakness now deals ×2 lust damage once. It was being applied twice, so a weakness hit landed at ×4. Stage 10 still eases that to ×1.3.
 - Winning or satisfying a boss, roaming boss, or the tower clear now raises the worn form's bond. Hallway wins and hallway satisfies already did.
 - HuCow lactation LP and Pig weight-gain LP now apply on Nectar's shrine, the milking shrine event, and themed lactation or weight-gain rooms, matching the form buffs.

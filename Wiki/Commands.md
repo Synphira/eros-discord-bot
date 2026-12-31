@@ -53,7 +53,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/profile` | `e,profile [name]` | Your profile (menu: titles, badges, collections, and the rest), or look someone up |
 | `/titles` · `/title` | `e,titles` · `e,title` | View and wear titles |
 | `/achievements` | `e,achievements` | Achievements by category |
-| `/transformation` | `e,transformation` / `e,hybrid` | Hybrids. One form at a time |
+| `/transformation` | `e,transformation` / `e,hybrid` | Hybrids. One form at a time. Changing form drops the old bond |
 | `/leaderboard` | `e,leaderboard` | Top delvers. Unnamed delvers and the developer test account are hidden |
 | `/codex` | `e,codex` | Lore fragments, the event index, and the legendary catalogue |
 

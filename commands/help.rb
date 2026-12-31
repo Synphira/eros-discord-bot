@@ -56,7 +56,7 @@ module Commands
           ['/profile', 'e,profile [name]', 'Your profile menu — titles, badges, collections, and the rest — or look up another delver'],
           ['/titles · /title', 'e,titles · e,title [name|auto]', 'View and wear earned titles'],
           ['/achievements', 'e,achievements [category]', 'Achievements by category'],
-          ['/transformation', 'e,transformation [name|clear]', 'Hybrid forms. One form at a time'],
+          ['/transformation', 'e,transformation [name|clear]', 'Hybrid forms. One form at a time. Changing form drops the old bond'],
           ['/leaderboard', 'e,leaderboard [cycles|depth|level|kills|lp|admirers]', 'Top delvers, including admirers won'],
           ['/codex', 'e,codex', "Your delver's journal: lore fragments, the event index, and the legendary catalogue"]
         ]

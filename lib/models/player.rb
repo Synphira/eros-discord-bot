@@ -315,7 +315,7 @@ class Player < Sequel::Model(:players)
       subs = tracker('submissions')
       kills.zero? ? subs.to_f : subs.to_f / kills
     when :bonds_stage_10
-      unlocked_transformations.count { |key| Engine::TransformationSystem.deepen_stage(self, key) >= 10 }
+      Engine::TransformationSystem.bonded_forms_count(self)
     when :bestiary_met
       Hash(tracker_hash['bestiary']).size
     when :scenes_pinned
@@ -387,6 +387,7 @@ class Player < Sequel::Model(:players)
       Engine::Badges.grant_active!(self)
       Engine::Badges.sync_staff!(self)
     end
+    Engine::TransformationSystem.drop_inactive_bonds!(self) if defined?(Engine::TransformationSystem) && transformations_supported?
     note_highest_level!
     lines = []
     3.times do
@@ -463,9 +464,19 @@ class Player < Sequel::Model(:players)
   def select_transformation!(key)
     return { ok: false, message: 'Hybrid forms need `bundle exec rake db:migrate`.' } unless transformations_supported?
 
+    previous = active_transformation_key
+    previous_name = active_transformation_name
+    previous_bond = previous && Engine::TransformationSystem.deepen_count(self, previous).positive?
+
     if key.nil?
+      if previous
+        Engine::TransformationSystem.clear_bond!(self, previous)
+        bump_tracker!('run_form_changes')
+      end
       update(active_transformation: nil)
-      return { ok: true, message: 'Your body settles back into its human shape.' }
+      Engine::TransformationSystem.drop_inactive_bonds!(self)
+      fade = previous_bond ? " The **#{previous_name}** bond fades." : ''
+      return { ok: true, message: "Your body settles back into its human shape.#{fade}" }
     end
 
     if key.to_s == Engine::TransformationSystem::CHIMERA_KEY
@@ -476,9 +487,14 @@ class Player < Sequel::Model(:players)
     return { ok: false, message: 'Unknown transformation.' } unless entry
     return { ok: false, message: "You haven't unlocked **#{entry[:name]}** yet." } unless unlocked_transformations.include?(key.to_s)
 
-    bump_tracker!('run_form_changes') if active_transformation_key.to_s != key.to_s
+    if previous.to_s != key.to_s
+      Engine::TransformationSystem.clear_bond!(self, previous) if previous
+      bump_tracker!('run_form_changes')
+    end
     update(active_transformation: key.to_s)
-    { ok: true, message: "Your body shifts — you are now a **#{entry[:name]}** hybrid." }
+    Engine::TransformationSystem.drop_inactive_bonds!(self)
+    fade = previous_bond && previous.to_s != key.to_s ? " The **#{previous_name}** bond fades." : ''
+    { ok: true, message: "Your body shifts — you are now a **#{entry[:name]}** hybrid.#{fade}" }
   end
 
   def cycle_multiplier

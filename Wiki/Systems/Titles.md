@@ -197,7 +197,7 @@ Seasonal titles from holiday achievements stay after the event.
 | **Float Favourite** | Pride float / toast events: 3 | You marched. You toasted. Rainbow foil followed |
 | **Afterparty Mess** | pride_excess: 3 | You opted into the excess — and came back painted for more |
 | **Bonded Shape** | forms bonded to stage 10: 1 | You wore one form until the bond reached stage 10 |
-| **Five Bonds** | forms bonded to stage 10: 5 | Five forms stayed with you until the bond reached stage 10 |
+| **Five Bonds** | forms bonded to stage 10: 5 | You raised five form bonds to stage 10 |
 | **Faced the Weakness** | weakness fights cleared: 1 | You beat or satisfied the monster kind your form fears |
 | **Week Kept** | weekly goals cleared: 1 | You were in the tower when a weekly goal was cleared |
 | **Contract Hand** | climb contracts finished: 1 | You finished one of Berry's climb contracts |

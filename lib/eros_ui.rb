@@ -243,7 +243,7 @@ module ErosUI
 
   # One shop item as a Discord section: the item's text with its own Buy
   # button sitting beside it as the section accessory.
-  def attach_shop_item_section(container, item, player:, category:, page:, owner_id:)
+  def attach_shop_item_section(container, item, player:, category:, page:, owner_id:, form: false)
     owned = player.owns_equipment?(item.id) && item.type != 'special'
     tag = owned ? ' _(owned)_' : ''
     price = Engine::Shop.price_for(player, item)
@@ -256,12 +256,15 @@ module ErosUI
     content += replace
     content += stat_delta_line(player, item)
 
+    buy_id = "eros:shop:buy:#{item.id}:#{category}:#{page}:#{owner_id}"
+    buy_id = "#{buy_id}:form" if form
+
     container.section do |section|
       section.text_display(content: content)
       section.button(
         label: owned ? 'Owned' : 'Buy',
         style: owned ? :secondary : :success,
-        custom_id: "eros:shop:buy:#{item.id}:#{category}:#{page}:#{owner_id}",
+        custom_id: buy_id,
         disabled: owned || player.lp < price
       )
     end

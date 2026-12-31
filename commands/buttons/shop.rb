@@ -41,7 +41,7 @@ module Commands
         Commands::Shop.show(event, player, category: match[1], page: match[2].to_i)
       end
 
-      button(custom_id: /^eros:shop:buy:\d+:(weapon|armor|accessory|special):\d+:\d+$/) do |event|
+      button(custom_id: /^eros:shop:buy:\d+:(weapon|armor|accessory|special):\d+:\d+(?::form)?$/) do |event|
         next unless ErosHelpers.assert_button_owner!(event)
 
         player = Player[event.user.id]
@@ -53,7 +53,7 @@ module Commands
         end
 
         match = event.custom_id.match(
-          /\Aeros:shop:buy:(\d+):(weapon|armor|accessory|special):(\d+):(\d+)\z/
+          /\Aeros:shop:buy:(\d+):(weapon|armor|accessory|special):(\d+):(\d+)(?::form)?\z/
         )
         Commands::Shop.buy_by_id(
           event,

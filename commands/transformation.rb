@@ -22,7 +22,7 @@ module Commands
         content: "🧬 **Form bond** — Stage **#{stage}**/10" \
                  "#{chosen.any? ? " · buffs: #{chosen.map { |m| Engine::TransformationSystem::MUTATIONS[m][:name] }.join(', ')}" : ''}\n" \
                  "#{reward ? "-# Next: #{reward}\n" : ''}" \
-                 '-# Win fights or satisfy monsters in this form to raise the bond.'
+                 '-# Win fights or satisfy monsters in this form to raise the bond. Changing form drops it.'
       )
       return unless Engine::TransformationSystem.pending_mutations(player, active_key).positive?
 
