@@ -74,6 +74,14 @@ class Player < Sequel::Model(:players)
                     corruption run_kills run_rests run_shop_buys run_form_changes run_lp_gained
                     camp_pending climb_discount climb_contract climb_contract_progress climb_contract_rested].freeze
 
+  # Challenge and Pure counters. These belong to the current cycle, so a
+  # tower clear can start a fresh attempt without waiting for a defeat.
+  CYCLE_ATTEMPT_TRACKERS = %w[
+    run_flee_attempts run_submissions run_floors_cleared
+    run_kills run_rests run_shop_buys run_form_changes
+  ].freeze
+  CYCLE_ATTEMPT_STAMP = 'challenge_cycle'
+
   # Dropped on /restart (legacy save), kept through defeat. berry_quests_completed stays.
   CHARACTER_STORY_TRACKERS = %w[
     berry_story_step berry_story_start syn_story_accepted berry_quests_active
@@ -256,7 +264,39 @@ class Player < Sequel::Model(:players)
     tracker_hash[key.to_s].to_i
   end
 
+  def cycle_attempt_tracker?(key)
+    CYCLE_ATTEMPT_TRACKERS.include?(key.to_s)
+  end
+
+  # Align challenge counters with the current cycle. Cycle 1 saves that
+  # have never been stamped keep their current climb counts. Later cycles
+  # that still carry a previous cycle's counts start a clean attempt.
+  def sync_cycle_attempt!
+    cycle = [current_cycle.to_i, 1].max
+    stamp = tracker_hash[CYCLE_ATTEMPT_STAMP].to_i
+    return self if stamp == cycle
+
+    data = tracker_hash.dup
+    if stamp.zero? && cycle <= 1
+      data[CYCLE_ATTEMPT_STAMP] = cycle
+    else
+      CYCLE_ATTEMPT_TRACKERS.each { |name| data[name] = 0 }
+      data[CYCLE_ATTEMPT_STAMP] = cycle
+    end
+    update(trackers: data)
+    self
+  end
+
+  def reset_cycle_attempt!(cycle = current_cycle)
+    data = tracker_hash.dup
+    CYCLE_ATTEMPT_TRACKERS.each { |name| data[name] = 0 }
+    data[CYCLE_ATTEMPT_STAMP] = [cycle.to_i, 1].max
+    update(trackers: data)
+    self
+  end
+
   def bump_tracker!(key, by = 1)
+    sync_cycle_attempt! if cycle_attempt_tracker?(key)
     data = tracker_hash.dup
     data[key.to_s] = data[key.to_s].to_i + by
     update(trackers: data)
@@ -327,6 +367,7 @@ class Player < Sequel::Model(:players)
   end
 
   def set_tracker!(key, value)
+    sync_cycle_attempt! if cycle_attempt_tracker?(key)
     update(trackers: tracker_hash.merge(key.to_s => value))
   end
 
@@ -383,6 +424,7 @@ class Player < Sequel::Model(:players)
   end
 
   def check_progress!
+    sync_cycle_attempt!
     if defined?(Engine::Badges)
       Engine::Badges.grant_active!(self)
       Engine::Badges.sync_staff!(self)
@@ -546,6 +588,7 @@ class Player < Sequel::Model(:players)
       active_event: nil
     )
     note_floor_reached!(1)
+    reset_cycle_attempt!(cleared + 1)
     Engine::SaintQuest.note_cycle!(self) if deepen && defined?(Engine::SaintQuest)
     Engine::NPCSystem.reset_finished!(self)
     Engine::Burdens.apply_branded_start!(self)
@@ -866,7 +909,8 @@ class Player < Sequel::Model(:players)
       current_cycle: 1,
       conditions: [],
       trackers: tracker_hash.merge(RUN_TRACKERS.to_h { |k| [k, 0] })
-                            .merge('rooms_floor_stamp' => '1:1', 'rooms_on_floor' => 0)
+                            .merge('rooms_floor_stamp' => '1:1', 'rooms_on_floor' => 0,
+                                   CYCLE_ATTEMPT_STAMP => 1)
     }
     run_reset[:phylactery_uses] = 0 if self.class.columns.include?(:phylactery_uses)
     update(run_reset)

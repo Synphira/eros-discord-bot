@@ -55,6 +55,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Fixed
 
+- Challenge counters now reset when a cycle starts. Kneeling Road, Steel Road, No Escape, Pure, and the styled tower clears no longer stay locked because a delver has not been defeated since an earlier cycle. A clear still scores the cycle that just ended, then the next cycle begins a clean attempt. Saves already on cycle 2 or later start that clean attempt the next time the delver is loaded.
 - Berry's aisle opens again while a matching form is worn. The pieces set aside for that form no longer reuse the same Buy button as the regular shelf.
 - Buying from Nerys returns you to the same counter page you bought from.
 - Resident, Covar, and Syn errands now live on a **Quests** tab for the person who offers them, instead of sitting above Talk, above the Residents menu, or under the counter.

@@ -308,7 +308,7 @@ module Engine
       'pure' => {
         name: 'Pure',
         requirement: { run_floors_cleared: 30, run_submissions: { max: 0 } },
-        description: 'Clear 30 floors in a single run without ever submitting'
+        description: 'Clear 30 floors in a cycle without submitting'
       },
       'broken' => {
         name: 'Broken',
@@ -963,11 +963,11 @@ module Engine
       { id: 'mimic_broodmother_cursed', category: 'challenges', name: 'Mimic Seedbed',
         description: 'Defeat or satisfy the Mimic Broodmother while wearing 5 or more cursed items',
         requirement: { mimic_broodmother_cursed: true }, reward: { lp: 500 } },
-      { id: 'no_escape', category: 'challenges', name: 'No Escape', description: 'Reach floor 20 in a single run without trying to flee',
+      { id: 'no_escape', category: 'challenges', name: 'No Escape', description: 'Reach floor 20 in a cycle without trying to flee',
         requirement: { current_floor: 20, run_flee_attempts: { max: 0 } }, reward: { lp: 75 } },
-      { id: 'kneeling_road', category: 'challenges', name: 'Kneeling Road', description: 'Reach floor 15 without defeating a monster',
+      { id: 'kneeling_road', category: 'challenges', name: 'Kneeling Road', description: 'Reach floor 15 in a cycle without defeating a monster',
         requirement: { current_floor: 15, run_kills: { max: 0 }, run_submissions: 1 }, reward: { lp: 60 } },
-      { id: 'steel_road', category: 'challenges', name: 'Steel Road', description: 'Reach floor 15 without submitting',
+      { id: 'steel_road', category: 'challenges', name: 'Steel Road', description: 'Reach floor 15 in a cycle without submitting',
         requirement: { current_floor: 15, run_submissions: { max: 0 }, run_kills: 1 }, reward: { lp: 60 } },
       { id: 'kneeling_clear', category: 'challenges', name: 'Kneeling Clear', description: 'Clear the tower without defeating a monster',
         requirement: { kneeling_clears: 1 }, reward: { lp: 150 } },
@@ -1346,7 +1346,7 @@ module Engine
 
     TRACKER_LABELS = {
       floors_cleared: 'floors cleared',
-      run_floors_cleared: 'floors cleared this run',
+      run_floors_cleared: 'floors cleared this cycle',
       monsters_killed: 'monsters defeated',
       bosses_defeated: 'bosses cleared',
       bosses_satisfied: 'bosses satisfied',
@@ -1355,7 +1355,7 @@ module Engine
       unique_relic_bosses: 'different relic bosses faced',
       lp_earned: 'LP earned',
       submissions: 'submissions',
-      run_submissions: 'submissions this run',
+      run_submissions: 'submissions this cycle',
       curses_acquired: 'different curses acquired',
       curses_gained: 'curses gained',
       treasure_found: 'chests opened',
@@ -1402,7 +1402,7 @@ module Engine
       bestiary_met: 'monsters recorded',
       scenes_pinned: 'scenes pinned',
       camps_left: 'camps left',
-      run_kills: 'monsters defeated this run',
+      run_kills: 'monsters defeated this cycle',
       kneeling_clears: 'tower clears with no defeats',
       steel_clears: 'tower clears with no submissions',
       restless_clears: 'tower clears with no rests',
@@ -1488,7 +1488,7 @@ module Engine
       events_escaped: 'events escaped early',
       dildo_traps_encountered: 'dildo traps sprung',
       flee_attempts: 'flee attempts',
-      run_flee_attempts: 'flee attempts this run',
+      run_flee_attempts: 'flee attempts this cycle',
       submission_to_defeat_ratio: 'submit-to-kill ratio',
       max_curses_simultaneous: 'curses at once',
       climaxes_survived: 'orgasms survived',
@@ -1641,7 +1641,13 @@ module Engine
         have = player.progress_value(key)
         case needed
         when true then "#{label_for(key)}: #{have.positive? ? 'done' : 'not yet'}"
-        when Hash then "#{have} #{label_for(key)} (must stay ≤ #{needed[:max]})"
+        when Hash
+          cap = needed[:max]
+          if have > cap
+            "#{have} #{label_for(key)} (broken this cycle — must stay ≤ #{cap})"
+          else
+            "#{have} #{label_for(key)} (must stay ≤ #{cap})"
+          end
         when Float then "#{[have, needed].min.round(2)}/#{needed} #{label_for(key)}"
         else "#{[have, needed].min}/#{needed} #{label_for(key)}"
         end

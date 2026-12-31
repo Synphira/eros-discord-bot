@@ -101,7 +101,9 @@ module ErosHelpers
   end
 
   def find_player(discord_id)
-    Player[discord_id]
+    player = Player[discord_id]
+    player&.sync_cycle_attempt!
+    player
   end
 
   def require_player(event)

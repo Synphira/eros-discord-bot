@@ -17,6 +17,7 @@ When **Defiance** hits 0:
 Clear **floor 35 (Eros)** and you start a new **cycle**:
 
 - Same delver, gear, titles, and progress
+- Challenge counters start fresh: kills, submissions, flee attempts, rests, shop buys, form changes, and floors cleared this cycle
 - A clear bonus in LP
 - Monsters and bosses hit harder (about **×1.3** per cycle). LP rewards grow faster (about **×1.5** per cycle)
 - Shop prices, marks, training, and living-gear removal are higher than they used to be

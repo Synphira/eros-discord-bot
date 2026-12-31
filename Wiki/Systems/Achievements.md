@@ -12,9 +12,9 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | --- | --- | --- |
 | **Keeper of Relics** | Face 2 different relic bosses | 150 LP |
 | **Mimic Seedbed** | Defeat or satisfy the Mimic Broodmother while wearing 5 or more cursed items | 500 LP |
-| **No Escape** | Reach floor 20 in a single run without trying to flee | 75 LP |
-| **Kneeling Road** | Reach floor 15 without defeating a monster | 60 LP |
-| **Steel Road** | Reach floor 15 without submitting | 60 LP |
+| **No Escape** | Reach floor 20 in a cycle without trying to flee | 75 LP |
+| **Kneeling Road** | Reach floor 15 in a cycle without defeating a monster | 60 LP |
+| **Steel Road** | Reach floor 15 in a cycle without submitting | 60 LP |
 | **Kneeling Clear** | Clear the tower without defeating a monster | 150 LP |
 | **Steel Clear** | Clear the tower without submitting | 150 LP |
 | **Restless Clear** | Clear the tower without resting | 120 LP |

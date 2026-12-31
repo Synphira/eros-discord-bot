@@ -87,6 +87,7 @@ module Commands
 
     def find_player(event, discord_id = event.user.id)
       player = Player[discord_id.to_i]
+      player&.sync_cycle_attempt!
       return player if player
 
       if discord_id.to_i == event.user.id.to_i

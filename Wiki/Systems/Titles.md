@@ -47,7 +47,7 @@ Seasonal titles from holiday achievements stay after the event.
 | **Feathered** | Feather Arrays survived: 3 | You lasted the Feather Array through to the last turn, more than once |
 | **Tea Guest** | tea ceremonies finished: 3 | You sat for the tower tea until the cup started pouring back |
 | **Royal Consort** | demon royals cleared: 2; succubus submissions: 3; incubus submissions: 3 | You have known both the Succubus Queen and the Incubus King — and their kin |
-| **Pure** | floors cleared this run: 30; submissions this run ≤ 0 | Clear 30 floors in a single run without ever submitting |
+| **Pure** | floors cleared this cycle: 30; submissions this cycle ≤ 0 | Clear 30 floors in a cycle without submitting |
 | **Broken** | submissions: 100 | You've completely surrendered to your desires |
 | **Lust Addict** | LP earned: 2000; submissions: 50 | You crave the touch of monsters more than anything |
 | **Pit Survivor** | tentacle pits survived: 5 | You've been claimed by the pit and survived |
