@@ -33,7 +33,7 @@ module Commands
           c.text_display(content: notice) if notice
           c.text_display(content: Engine::SaintQuest.refusal(player, 'berry'))
           c.row do |row|
-            row.button(label: '🍓 Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{event.user.id}")
+            row.button(label: 'Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{event.user.id}")
             row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
           end
           if Engine::SaintQuest.needle_ready?(player)
@@ -103,8 +103,8 @@ module Commands
         end
 
         c.row do |row|
-          row.button(label: '🍓 Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{event.user.id}")
-          row.button(label: '🖤 Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
+          row.button(label: 'Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{event.user.id}")
+          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
         end
       end

@@ -108,8 +108,8 @@ module Commands
         end
 
         c.row do |row|
-          row.button(label: '🍓 Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
-          row.button(label: '🖤 Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
+          row.button(label: 'Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
+          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: '🍓 Quest Board', style: :secondary, custom_id: "eros:quests:view:#{event.user.id}")
           row.button(label: '◀ Journal', style: :primary, custom_id: "eros:codex:view:#{event.user.id}")
         end

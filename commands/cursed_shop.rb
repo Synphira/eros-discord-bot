@@ -40,7 +40,7 @@ module Commands
         c.text_display(content: notice) if notice
         c.text_display(content: Engine::SaintQuest.refusal(player, 'covar'))
         c.row do |row|
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{owner}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{owner}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
         end
       end
@@ -145,8 +145,8 @@ module Commands
         end
 
         c.row do |row|
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
-          row.button(label: '🛏️ Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Go to bed with Covar', style: :danger, custom_id: "eros:cshop:bed:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
           row.button(label: 'Equipment', style: :secondary, custom_id: "eros:cshop:equipment:#{event.user.id}")
         end
@@ -200,7 +200,7 @@ module Commands
         end
         c.row do |row|
           row.button(label: '◀ Cursed Shop', style: :secondary, custom_id: "eros:cshop:open:#{event.user.id}")
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
         end
       end
     end
@@ -261,13 +261,13 @@ module Commands
                      "delver. I like to be courted.\"_"
           )
           c.text_display(
-            content: "-# Get to know Covar: **#{heard}/#{required}** conversations heard at **🔮 Talk to " \
+            content: "-# Get to know Covar: **#{heard}/#{required}** conversations heard at **Talk to " \
                      'Covar**. Hear out five different topics and this bed is yours.'
           )
         end
 
         c.row do |row|
-          row.button(label: '🔮 Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
+          row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{event.user.id}")
           row.button(label: '◀ Cursed Shop', style: :secondary, custom_id: "eros:cshop:open:#{event.user.id}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
         end
