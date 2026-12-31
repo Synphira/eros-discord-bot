@@ -17,8 +17,12 @@ logs/
 # "Device or resource busy", and exits 1 before the bot ever starts.
 .trash/
 
-# Local-only: design docs + browser build (kept on disk, not published)
-docs/
+# Local-only: art briefs, generated prompts, reference images, browser build.
+# Lore is tracked so it can be read remotely.
+docs/*
+!docs/lore.md
+!docs/lore/
+!docs/lore/**
 webapp/
 
 # Syn-voice Discord paste fodder (player-facing announcements only)

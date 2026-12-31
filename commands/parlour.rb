@@ -59,7 +59,7 @@ module Commands
                               min_values: 1, max_values: 1) do |menu|
               offers.first(25).each do |key, m|
                 kind = m[:kind] == :tattoo ? 'Tattoo' : 'Piercing'
-                menu.option(label: "#{m[:name]} — #{m[:cost]} LP"[0, 100], value: key,
+                menu.option(label: "#{m[:name]} — #{Engine::Tower.price(m[:cost])} LP"[0, 100], value: key,
                             description: "#{kind}, #{m[:place]} · #{m[:perk]}"[0, 100])
               end
             end

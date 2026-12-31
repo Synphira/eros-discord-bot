@@ -30,6 +30,18 @@ module Engine
         stat_modifiers: { 'victory_lp_bonus' => 4, 'submit_lp_bonus' => 2, 'lust_resist' => 2, 'max_hp' => 8, 'appearance' => 4 }
       },
       {
+        name: 'Crown of the Seven Sins',
+        vendor: :alraune,
+        unlock: :sins,
+        hint: 'Buy it from Nerys after beating Lust at the end of the seven-sin climb.',
+        type: 'armor',
+        slot: 'head',
+        cost: 240,
+        rarity: 5,
+        description: 'A crown Eros had Berry keep for the delver who beat her sins given form. It sits warm, and the tower pays attention.',
+        stat_modifiers: { 'max_hp' => 14, 'resistance' => 2, 'lust_resist' => 2, 'victory_lp_bonus' => 3, 'appearance' => 4 }
+      },
+      {
         name: "Listener's Mantle",
         vendor: :alraune,
         unlock: :vex_keep,
@@ -68,6 +80,8 @@ module Engine
         defined?(Engine::Quests) && Engine::Quests.story_done?(player)
       when :vex_keep
         defined?(Engine::Residents) && Engine::Residents.vex_kept_dress?(player)
+      when :sins
+        defined?(Engine::SinQuest) && Engine::SinQuest.done?(player)
       else
         false
       end
@@ -129,6 +143,8 @@ module Engine
         'Nerys only sells that vow after Syn\'s second wedding.'
       when :vex_keep
         'Nerys only sells that mantle after Madame Vex keeps the Original.'
+      when :sins
+        'Nerys only sells that crown after you beat Lust on the seven-sin climb.'
       else
         'That piece is not for sale yet.'
       end
@@ -144,6 +160,8 @@ module Engine
         'Nerys sets **The Returned Needle** in your palm. It is warm, and it does not drip. "Syn came back with this," she says. "Wear what the water returned."'
       when 'Vow of the Second Wedding'
         'Nerys slides **Vow of the Second Wedding** across the roots. "Berry cried. Syn pretended not to. The shelf keeps the matching piece."'
+      when 'Crown of the Seven Sins'
+        'Nerys sets **Crown of the Seven Sins** on the roots and smiles. "She said you earned the pretty one. Wear it where the tower can see."'
       when "Listener's Mantle"
         'Nerys settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "Vex kept the Original," she says. "This lesser sister is yours to buy."'
       else
