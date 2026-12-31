@@ -1589,6 +1589,8 @@ module Engine
       when 'encounter_rate' then "monster rooms ×#{value}"
       when /_encounter_rate\z/ then "#{label.sub('vs ', '')} encounters ×#{value}"
       when 'deny_climax' then 'orgasms denied'
+      when 'spell_stack' then "satisfy #{pct.(value)} per cast"
+      when 'spell_cap' then "spell stacks up to #{(value * 100).round}%"
       else
         # Never leak a raw snake_case key into player-facing text.
         human = key.tr('_', ' ')

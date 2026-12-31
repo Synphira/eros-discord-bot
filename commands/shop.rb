@@ -70,8 +70,8 @@ module Commands
          "eros:parlour:view:#{event.user.id}"],
         ['The Residents',
          'The tower\'s settled souls and their trades: Madame Vex, who listens to living gear; Pip, who ' \
-         'worships the traps; Sister Nectar of the milking shrine; and the Pale Cartographer, who reads ' \
-         'the dreaming land.',
+         'worships the traps; Sister Nectar of the milking shrine; the Pale Cartographer, who reads ' \
+         'the dreaming land; and Nerys, an Alraune who practices as a witch and sells lust magic and legendaries.',
          "eros:residents:view:#{event.user.id}"]
       ]
 

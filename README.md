@@ -35,7 +35,7 @@ Support server: [discord.gg/fXWCsyCUyU](https://discord.gg/fXWCsyCUyU)
 - **Explore** rooms: monsters, traps, treasure, events, stairs, altars, strange rooms.
 - **Combat:** Fight, Flee, or Submit. Lust builds; climax drains Defiance. At 0 Defiance you break.
 - **Bosses** every 5 floors (and Eros at 35). Defeat *or* satisfy them to clear the gate. After a clear you can **Talk** with that lord on the victory screen.
-- **Shops & residents:** Berry’s counter and quests, Syn’s parlour (marks), Covar’s Cursed Shop (living gear), plus residents like Madame Vex, Pip, Sister Nectar, and the Cartographer.
+- **Shops & residents:** Berry’s counter and quests, Syn’s parlour (marks), Covar’s Cursed Shop (living gear), plus residents like Madame Vex, Pip, Sister Nectar, the Cartographer, and Nerys, an Alraune witch.
 - **Talk** with Syn, Berry, Covar, and residents (categories: General / Clergy / Residents / Temple). Clergy Talk is victory-only.
 - **Content options** (`/options`) — Core themes on by default; Bodies, Kinks, and Fetishes are opt-in. You choose intensity; you do **not** make the bot SFW.
 - **Support bonuses** (`/status` → Bonuses): wear this support server’s Discord **tag** for **+5% LP**; **boost** for another **+5% LP**, **10% off all LP prices**, and an **extra Lich's Phylactery** charge per run. Titles: Tagged Devotee / Tower Patron / Beloved of the Tower (revoked if you drop tag or boost). Works in DMs and other servers.

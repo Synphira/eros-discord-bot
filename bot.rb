@@ -39,6 +39,7 @@ require_relative 'lib/engine/saint_quest'
 require_relative 'lib/engine/talk_portraits'
 require_relative 'lib/engine/conversations'
 require_relative 'lib/engine/residents'
+require_relative 'lib/engine/alraune'
 require_relative 'lib/engine/wardrobe'
 require_relative 'lib/engine/codex'
 require_relative 'lib/engine/regard'
@@ -151,6 +152,7 @@ bot.ready do |_event|
     Engine::Shop.sync_to_db!
     Engine::Treasure.sync_to_db!
     Engine::Legendaries.sync_to_db!
+    Engine::Alraune.sync_to_db!
     Engine::BossFights.sync_trophies!
     Engine::Wardrobe.sync_dev_gear!
     puts "Shop / treasure inventory synced (#{Equipment.count} items)."

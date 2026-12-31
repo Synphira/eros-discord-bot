@@ -23,6 +23,7 @@ require_relative '../lib/engine/title_system'
 require_relative '../lib/engine/transformation_system'
 require_relative '../lib/engine/wardrobe'
 require_relative '../lib/engine/residents'
+require_relative '../lib/engine/alraune'
 
 WIKI = File.expand_path('../Wiki', __dir__)
 
@@ -241,20 +242,27 @@ shop_body << <<~MD
 
   ## Legendary pieces
 
-  Quest rewards. Lost on defeat unless the piece is living gear. Buy them again from the same counter after the story is done. Wear only one legendary at a time.
+  Quest rewards. Lost on defeat unless the piece is living gear. Nerys sells them from her legendary tab after the story is done. Wear only one legendary at a time.
 
   | Name | Slot | Cost | Where | Effects | Description |
   | --- | --- | ---: | --- | --- | --- |
-  | **Covar's Seam Ripper** | weapon | #{Engine::Tower.price(160)} LP | Covar, after the dress is restored onto him | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+  | **Covar's Seam Ripper** | weapon | #{Engine::Tower.price(160)} LP | Nerys, after the dress is restored onto Covar | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
 MD
 Engine::Legendaries::ITEMS.each do |item|
-  where =
-    case item[:vendor]
-    when :syn then "Syn — #{item[:hint].sub(/\ABuy it from Syn after /, '')}"
-    when :vex then "Vex — #{item[:hint].sub(/\ABuy it from Madame Vex after /, '')}"
-    else item[:hint]
-    end
-  shop_body << "| **#{item[:name]}** | #{item[:slot]} | #{Engine::Tower.price(item[:cost])} LP | #{where} | #{fmt_mods(item[:stat_modifiers])} | #{item[:description]} |\n"
+  shop_body << "| **#{item[:name]}** | #{item[:slot]} | #{Engine::Tower.price(item[:cost])} LP | #{item[:hint]} | #{fmt_mods(item[:stat_modifiers])} | #{item[:description]} |\n"
+end
+
+shop_body << <<~MD
+
+  ## Nerys
+
+  Nerys is an Alraune who practices as a witch. Costly lust magic from `/residents`. Spell books deal no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Vestments soften lust, raise satisfy chance, and pay a submit.
+
+  | Name | Slot | Cost | Rarity | Effects | Description |
+  | --- | --- | ---: | --- | --- | --- |
+MD
+Engine::Alraune::STOCK.each do |i|
+  shop_body << "| **#{i[:name]}** | #{i[:slot]} | #{Engine::Tower.price(i[:cost])} LP | #{rarity_stars(i[:rarity], i[:name])} | #{fmt_mods(i[:stat_modifiers])} | #{i[:description]} |\n"
 end
 
 shop_body << <<~MD
@@ -286,7 +294,7 @@ living = +<<~MD
   | --- | --- |
   | **Treasure chests / events** | Living pieces can bind you when your content options allow their theme |
   | **`/remove`** | Tear a piece free for LP — unlocks reclaim |
-  | **Covar's Cursed Shop** (`/cursedshop`) | Browse by aisle and take back anything you've torn free, **for free**. After the dress restoration, Covar also sells **Covar's Seam Ripper** |
+  | **Covar's Cursed Shop** (`/cursedshop`) | Browse by aisle and take back anything you've torn free, **for free**. After you own **Covar's Seam Ripper**, you can call it back here |
   | **Living Clothing** option | Must be on (or the piece's own required theme) or that item won't bind you |
 
   Some pieces also need a body part (breasts, anus, …). If your body doesn't have it, Covar won't hand it back.
@@ -313,7 +321,7 @@ living << <<~MD
   | --- | --- |
   | **Dagger of Aching Desire** | Steals LP on hit; sometimes floods *you* with lust |
   | **Whip of Will-Breaking** | Makes the foe easier to satisfy; sometimes lashes *you* into a submissive urge |
-  | **Covar's Seam Ripper** | Sold by Covar only after the dress is restored onto him. Makes the foe easier to satisfy; sometimes turns on you and raises lust |
+  | **Covar's Seam Ripper** | Sold by Nerys only after the dress is restored onto Covar. Makes the foe easier to satisfy; sometimes turns on you and raises lust |
 MD
 
 write!('Systems/Living-Gear.md', living)

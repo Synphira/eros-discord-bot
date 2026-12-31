@@ -3,8 +3,8 @@
 module Engine
   # The tower's settled residents: delvers and keepers who stopped
   # wandering and took up a trade. Unlike the NPCSystem's passing
-  # encounters, these four keep panels of their own — reached from the
-  # Shops menu — with talk, services, and (for two of them) a story.
+  # encounters, these five keep panels of their own — reached from the
+  # Shops menu — with talk, services, and (for some of them) a story.
   module Residents
     RESIDENTS = {
       'vex' => {
@@ -38,6 +38,16 @@ module Engine
         intro: '_White ink on black paper; rooms that do not exist yet. The Pale Cartographer does not look ' \
                'up. "The room moved again. Hold this corner — or ask. You walk a place that dreams itself. ' \
                'I take dictation."_'
+      },
+      'alraune' => {
+        name: 'Nerys', title: 'Alraune Witch', tag: nil,
+        blurb: 'An Alraune who practices as a witch. She sells lust magic at a staggering price. Her books do not wound. ' \
+               'They stack a willingness to be satisfied. Her vestments soften lust, ease a kneel, and pay a submit. ' \
+               'Legendaries wait on her special tab.',
+        intro: '_Roots in the floor, briar at her wrists, petal-pale skin, a robe open on purpose. Nerys looks up ' \
+               'from a book that is breathing and smiles like she already likes you. "Alraune is what I am. Witch ' \
+               'is the work. Come closer, sweet thing. Steel is Berry\'s habit. I sell the softer road — and I ' \
+               'charge what a kneel is worth."_'
       }
     }.freeze
 
@@ -105,6 +115,32 @@ module Engine
           text: '"Deeper floors dream louder; dictation costs more where the dreaming is dense." He shrugs ' \
                 'one pale shoulder. "And descent voids the page. A sketch is for this floor, this cycle. ' \
                 'The land does not honour yesterday\'s dreams, and neither do I."' }
+      ],
+      'alraune' => [
+        { key: 'what_she_is', label: 'What she is',
+          text: '"Alraune is the species. Witch is the trade." She says it sweetly, and the roots under her ' \
+                'shift as if pleased to be named properly. "I am not a flower that learned a trick, darling. ' \
+                'I am an Alraune, and I keep a witch\'s counter."' },
+        { key: 'her_mother', label: 'Her mother',
+          text: '"The Dryad." Soft, proud, a little homesick. "She grew me in the grove and then let me root ' \
+                'here, because a daughter who sells kneeling still comes home smelling of fruit. Tell her I ' \
+                'ate. She asks."' },
+        { key: 'the_fairies', label: 'Syn and Berry',
+          text: '"Syn is the closest thing I have to a second mother, and Berry feeds me like I might wilt." ' \
+                'Her smile goes fond and wicked at once. "They call me niece. Syn and I are closer than that ' \
+                'word likes to admit. Do not make her worry. She will pretend she is not."' },
+        { key: 'the_books', label: 'Her books',
+          text: '"A blade ends a fight by emptying a body. My books end it by emptying a refusal." She turns ' \
+                'a page that sighs, and her voice stays sweet. "Each cast stacks. The foe grows easier to ' \
+                'satisfy. You will not kill with my ink. You will make kneeling the shorter road — and I will ' \
+                'be so pleased when you do."' },
+        { key: 'the_price', label: 'Her prices',
+          text: '"Lust magic is not a bargain bin, love." The briar at her wrist tightens, pleased. "Berry ' \
+                'sells steel a new delver can afford. I sell a road that pays when you submit, and I charge ' \
+                'like the tower taught me to. Sweet does not mean cheap."' },
+        { key: 'the_shelf', label: 'The legendary tab',
+          text: '"The rare pieces used to sit on other counters." She smiles, slow. "Stories still unlock ' \
+                'them. I keep the shelf. One legendary worn at a time — the tower is greedy, not stupid."' }
       ]
     }.freeze
 
@@ -421,8 +457,8 @@ module Engine
                  "he wears the Original at the counter from now on. Across the tower, in a rundown room " \
                  "with a kettle and strong opinions, Madame Vex has put her sign back up — her fees are " \
                  "doubled now, and she will tell you exactly whose rent is responsible.\n" \
-                 "On his counter, Covar has set out **Covar's Seam Ripper** — a living tailor's blade " \
-                 "he will sell only to the delver who put the dress on him.\n" \
+                 "Nerys has set out **Covar's Seam Ripper** on her legendary tab — a living " \
+                 "tailor's blade she will sell only to the delver who put the dress on him.\n" \
                  '_Kept, for the shelf: a spare button off the restored Original._' }
     end
 

@@ -28,7 +28,7 @@ module Engine
     }.freeze
 
     CLERGY_PEOPLE = %w[broodmother queen king dryad lich alpha eros].freeze
-    RESIDENT_PEOPLE = %w[vex pip nectar cartographer].freeze
+    RESIDENT_PEOPLE = %w[vex pip nectar cartographer alraune].freeze
     FAIRY_PEOPLE = %w[berry syn].freeze
 
     # Talk person key → Seasons dress table key (named folk only).
@@ -36,6 +36,7 @@ module Engine
       'berry' => 'Berry', 'syn' => 'Syn', 'covar' => 'Covar',
       'vex' => 'Madame Vex', 'pip' => 'Pip',
       'nectar' => 'Sister Nectar', 'cartographer' => 'Fang',
+      'alraune' => 'Nerys',
       'broodmother' => 'Mimic Broodmother', 'queen' => 'Succubus Queen',
       'king' => 'Incubus King', 'dryad' => 'Verdant Dryad', 'lich' => 'Lich Lord',
       'alpha' => 'Alpha Beast', 'eros' => 'Eros'
@@ -93,6 +94,14 @@ module Engine
         heading: 'Talking with the Cartographer',
         intro: '_Fang does not look up from the map that is also his room. "The room moved again. Hold this ' \
                'corner — or ask. I\'m mid-line."_'
+      },
+      'alraune' => {
+        name: 'Nerys',
+        emoji: '🌿',
+        heading: 'Talking with Nerys',
+        intro: '_Roots in the floor, briar at her wrists, a robe open on purpose. She smiles like the room just ' \
+               'got warmer. "Ask, sweet thing. I am an Alraune, and the witchcraft can wait a breath. The price ' \
+               'will not — but I can be kind about collecting it."_'
       },
       'trainers' => {
         name: 'Hibiki & Ruby',
@@ -521,6 +530,14 @@ module Engine
                'wicked. "Then Syn put a wage in his hand and a wolf on a clicker, and suddenly he was staff. ' \
                'Ruby lets me scratch behind her ears if I ask him first. Good friends. Filthy professionals. ' \
                'If they offer you a cheaper level, take it — I would."'
+      },
+      {
+        key: 'nerys', label: 'Nerys', question: 'What about Nerys?',
+        category: 'residents',
+        covar: '"Darling girl," Covar says, fond and a little careful. "Alraune, witch, Dryad\'s daughter, and ' \
+               'Syn\'s niece in every way that matters. I like her. She smiles, the roots behave, and then she ' \
+               'charges like a priestess. If she sells you a book, pay her. If Syn asks whether I flirted, I ' \
+               'was discussing inventory."'
       }
     ].freeze
 
@@ -858,6 +875,17 @@ module Engine
              'excuses faster than maps."'
       },
       {
+        key: 'resident_nerys', label: 'Nerys', question: 'What about Nerys?',
+        category: 'residents', unlock: { requirement: { resident_met_alraune: 1 } },
+        unlock_text: 'Meet Nerys',
+        berry: '"Our niece," Berry says, instantly soft. "The Dryad\'s girl, rooted upstairs with her books and ' \
+               'that open robe. I feed her. I tell her the prices scare people. She kisses my cheek and charges ' \
+               'them anyway. Be sweet to her, sugar — and do not let her talk you into a kneel you cannot afford."',
+        syn: '"Nerys." The smirk goes quiet, then fond. "Dryad\'s daughter. My niece, if we are being polite. ' \
+             'We are closer than polite. She learned sweetness from the grove and the rest from me, and I will ' \
+             'not pretend I am sorry. Look after her. She looks after me when I forget to drink water."'
+      },
+      {
         key: 'strange_rooms', label: 'Strange rooms', question: 'What about the odd rooms — Confessor, Tea, doors…?',
         category: 'temple', unlock: { any: { 'tea_ceremonies' => 1, 'false_exits_opened' => 1, 'false_exits_knocked' => 1,
                                             'confessor_fights' => 1, 'gorgon_bargains' => 1, 'gorgon_negotiations' => 1,
@@ -980,7 +1008,12 @@ module Engine
         { key: 'listening', label: 'The Listener', category: 'general', unlock: :always,
           question: 'Why do they call you Listener?',
           vex: '"Because sitting still is a skill, and gear prefers an audience that doesn\'t flinch. Easy. ' \
-               'You don\'t have to perform — just talk."' }
+               'You don\'t have to perform — just talk."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          vex: '"I like her." Quiet, certain. "She does not perform for the room. The room leans toward her ' \
+               'anyway, and she is kind about it. Sweet, and a little dangerous. I listen when she visits. ' \
+               'The roots are polite. That is rarer than it sounds."' }
       ],
       'pip' => [
         { key: 'the_designers', label: 'The designers', category: 'clergy', unlock: :always,
@@ -1003,7 +1036,12 @@ module Engine
           question: 'About the pants…',
           pip: '"Fabric gets in the way of field testing." Completely sincere. "You want clean data on a ' \
                'dildo trap, you dress for the science. Berry can yell from the doorway — I\'m busy being ' \
-               'accurate."' }
+               'accurate."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          pip: '"She is very nice and I do not understand her." Pip frowns at a spring. "Books that do not ' \
+               'wound. Roots in the floor. She smiles like a trap that wants you comfortable first. I like ' \
+               'hinges. She likes kneeling. We nod at each other in the hall and I go check a plate."' }
       ],
       'nectar' => [
         { key: 'the_shrine', label: 'The shrine', category: 'temple', unlock: :always,
@@ -1021,7 +1059,12 @@ module Engine
         { key: 'holy', label: 'Holy, not kink', category: 'temple', unlock: :always,
           question: 'Is it really worship?',
           nectar: '"Milking is holy. Treat it like holy. Her Holiness Syn can put the joke away when she\'s ' \
-                  'in service."' }
+                  'in service."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          nectar: '"A dear thing." Warm, certain. "Alraune, witch, Dryad\'s daughter — and sweet enough that ' \
+                  'the tense ones leave her counter softer than they arrived. I send her fruit. She sends me ' \
+                  'people who need emptying. We understand giving."' }
       ],
       'cartographer' => [
         { key: 'the_dreaming', label: 'Dreaming land', category: 'temple', unlock: :always,
@@ -1037,7 +1080,44 @@ module Engine
                         'up. The ears are pink.' },
         { key: 'pip_pants', label: 'Pip', category: 'residents', unlock: :always,
           question: 'Thoughts on Pip?',
-          cartographer: '"I wish she would wear pants. The maps deserve dignity."' }
+          cartographer: '"I wish she would wear pants. The maps deserve dignity."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          cartographer: '"Her roots move the room while I am drawing it." He does not look up, and the ears ' \
+                        'are pink. "She is sweet. That is the problem. A sweet Alraune makes a margin lie. I ' \
+                        'file her under weather, and I do not visit unless the map insists."' }
+      ],
+      'alraune' => [
+        { key: 'what_she_is', label: 'What she is', category: 'general', unlock: :always,
+          question: 'Are you a witch, or an Alraune?',
+          alraune: '"Both, sweet thing, and not the same thing. Alraune is what I am. Witch is the work. Do ' \
+                   'not call the species a job, and do not call the job a flower."' },
+        { key: 'her_mother', label: 'Her mother', category: 'clergy', unlock: :always,
+          question: 'Who is your mother?',
+          alraune: '"The Dryad. She grew me in the grove, fed me fruit, and let me root up here with my books." ' \
+                   'Fond, a little homesick. "If you see her, tell her I ate. She asks."' },
+        { key: 'the_fairies', label: 'Syn and Berry', category: 'residents', unlock: :always,
+          question: 'What about Syn and Berry?',
+          alraune: '"Berry calls me niece and feeds me like I might wilt. Syn calls me niece when company is ' \
+                   'listening." Her smile goes soft, then wicked. "Syn and I are closer than that word. She ' \
+                   'taught me the rest of the sweetness. I make sure she drinks water."' },
+        { key: 'the_others', label: 'The other residents', category: 'residents', unlock: :always,
+          question: 'How do the others treat you?',
+          alraune: '"Vex likes me. Nectar loves me. Pip is weirded out and very polite about it. Fang files me ' \
+                   'under weather." She laughs, warm. "Covar calls me darling and then remembers Syn is ' \
+                   'listening. I adore them. Even the ones who check the floor after I leave."' },
+        { key: 'the_books', label: 'Her books', category: 'general', unlock: :always,
+          question: 'How do your books fight?',
+          alraune: '"They do not wound, love. Each cast stacks a willingness to be satisfied. Kill with steel ' \
+                   'if you like. Kneel with my ink if you can afford the shorter road. I will be so pleased."' },
+        { key: 'the_price', label: 'Her prices', category: 'general', unlock: :always,
+          question: 'Why so expensive?',
+          alraune: '"Berry sells steel a new delver can afford. I sell lust magic, and the tower taught me ' \
+                   'what that is worth." Sweet, unmoved. "Pay it, or go buy a dagger. I will still like you."' },
+        { key: 'the_shelf', label: 'Legendaries', category: 'residents', unlock: :always,
+          question: 'Why do you keep the legendaries?',
+          alraune: '"Stories still unlock them. I keep the shelf. One legendary worn at a time. The tower is ' \
+                   'greedy, not stupid — and I am only sweet about the price after you have paid it."' }
       ]
     }.freeze
 
@@ -1128,7 +1208,12 @@ module Engine
         { key: 'returnee', label: 'Coming back', category: 'temple', unlock: { requirement: { cycles_completed: 1 } },
           unlock_text: 'Complete a cycle',
           dryad: '"My leaf came back." Warmth like sun through canopy. "Plant yourself. I\'ll mourn you again ' \
-                 'when she pulls you free — and I\'ll still be glad you visited."' }
+                 'when she pulls you free — and I\'ll still be glad you visited."' },
+        { key: 'nerys', label: 'Nerys', category: 'residents', unlock: :always,
+          question: 'What about Nerys?',
+          dryad: '"My daughter." Soft, proud, a little worried. "An Alraune, and a witch by her own choosing. ' \
+                 'She rooted upstairs with her books because the grove could not hold a girl who wanted a ' \
+                 'counter. Syn and Berry keep her. I still send fruit. Tell her I asked if she ate."' }
       ],
       'lich' => [
         { key: 'self', label: 'Who he is', category: 'general', unlock: :always,

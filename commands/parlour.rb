@@ -82,7 +82,7 @@ module Commands
         end
 
         attach_story(c, player, event.user.id)
-        attach_legendaries(c, player, event.user.id)
+        c.text_display(content: '_Legendary pieces are sold by the Nerys, on her legendary tab, once the story that earned them is finished._')
 
         c.row do |row|
           row.button(label: '🍓 Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
@@ -127,40 +127,6 @@ module Commands
             row.button(label: "Report to Syn: #{spec[:name]} (#{spec[:reward]} LP)", style: :success,
                        custom_id: "eros:parlour:story_claim:#{owner_id}")
           end
-        end
-      end
-    end
-
-    def attach_legendaries(container, player, owner_id)
-      return if Engine::SaintQuest.syn_gone?(player)
-
-      Engine::Legendaries.sync_to_db!
-      offers = Engine::Legendaries.for_vendor(:syn).select { |spec| Engine::Legendaries.visible?(player, spec) }
-      return if offers.empty?
-
-      container.separator(divider: true, spacing: :small)
-      container.text_display(
-        content: '**Legendary pieces** — one legendary worn at a time. These stay on the bench once the story that earned them is finished.'
-      )
-      offers.each do |spec|
-        item = ::Equipment.first(name: spec[:name])
-        next unless item
-
-        owned = player.owns_equipment?(item.id)
-        cost = Engine::Legendaries.price(player, spec)
-        mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
-        state = owned ? ' _(already owned)_' : " _(#{cost} LP)_"
-        container.section do |section|
-          section.text_display(
-            content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_\n" \
-                     "_#{item.description}_\n#{mods}"
-          )
-          section.button(
-            label: owned ? 'Owned' : "Buy #{cost} LP",
-            style: owned ? :secondary : :success,
-            custom_id: "eros:parlour:legend:#{item.id}:#{owner_id}",
-            disabled: owned || player.lp < cost
-          )
         end
       end
     end
@@ -218,14 +184,7 @@ module Commands
 
       item_id = event.custom_id[/\Aeros:parlour:legend:(\d+):\d+\z/, 1]
       item = ::Equipment[item_id.to_i]
-      unless item && Engine::Legendaries.template_for(item.name)&.dig(:vendor) == :syn
-        Commands::Parlour.show(event, notice: 'That piece is not on Syn\'s bench.')
-        next
-      end
-
-      result = Engine::Legendaries.buy!(player, item.name)
-      player.refresh
-      Commands::Parlour.show(event, notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+      Commands::Parlour.show(event, notice: 'Legendary pieces are sold by the Nerys, on her legendary tab.')
     end
 
     button(custom_id: /^eros:parlour:view:\d+$/) do |event|

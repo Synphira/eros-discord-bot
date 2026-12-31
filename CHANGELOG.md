@@ -62,6 +62,8 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Hybrid forms hit harder. Each form's buff is stronger, and each form is weak to one monster type. That type deals double lust damage.
 - Form bond now runs to stage 10. Stages 2, 4, 7, and 9 let you choose a buff. Stages 1, 3, 5, 6, and 8 grant a stat. Stage 10 lowers the weakness from double lust damage to 1.3 times damage.
 - `e,dev bond <0-10>` sets the worn form's bond stage.
+- Nerys's talk fits the rest of the tower. She is sultry and sweet. She is the Dryad's daughter. Syn and Berry treat her as a niece, and Syn is close to her. Vex, Nectar, and Covar like her. Pip and the Cartographer are weirded out by her.
+- Syn's marks each do more when worn. Every mark now carries a second effect that fits its job: a kneel, a slip, a kill, a softer touch, or a fuller purse.
 
 
 ### Added
@@ -76,6 +78,8 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.
 - Knight plate hits harder, and the full Knight set now also softens lust. Berry sells a ward charm for each monster type.
 - Rest no longer waits on a timer. After you rest, explore 5 rooms before you can rest again.
+- **Nerys** is a fifth resident. She is an Alraune who practices as a witch. She sells costly spell books and slutty caster vestments. A spell book deals no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Her vestments soften lust, raise satisfy chance, and pay a submit.
+- Every legendary piece is sold from her legendary tab after the story that earns it: Covar's Seam Ripper, The Returned Needle, Vow of the Second Wedding, and Listener's Mantle. Syn, Vex, and Covar no longer sell those pieces. Covar still lets you call the Seam Ripper back for free once you own it.
 ## 1.20 — 2026-12-28
 
 ### Added

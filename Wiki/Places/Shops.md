@@ -8,14 +8,14 @@ Open `/shop` for the hub, or jump straight to a counter with the commands below.
 | --- | --- | --- |
 | Gear & potions | Berry | `/shop`, `/buy`, `/sell` |
 | Quest board | Berry | `/quests` |
-| Parlour | Syn | `/parlour` — marks, and legendary pieces after her stories |
+| Parlour | Syn | `/parlour` — marks |
 | Curse ledger | Syn | `/curses` |
 
 You can **Talk** with Syn and Berry from the shop and quest panels (General, Clergy, Residents, Temple — clergy Talk is mainly from boss victory).
 
 ## Covar’s Cursed Shop
 
-**Covar Zephyren** reclaims **living gear**. Torn pieces come back for free. If you finish the dress restoration and he ends up wearing the Original, he also sells **Covar's Seam Ripper**, a living weapon. You can Talk with him — or take him to bed.
+**Covar Zephyren** reclaims **living gear**. Torn pieces come back for free. If you already own **Covar's Seam Ripper**, you can call it back here. Nerys sells that blade after the dress is restored onto him. You can Talk with him — or take him to bed.
 
 `/cursedshop`
 
@@ -29,9 +29,10 @@ Wandering trainers, not a counter. From floor 26 they are guaranteed once per cy
 
 | Resident | Known for |
 | --- | --- |
-| **Madame Vex** | Living-clothing fittings and seasonal outfits. After she keeps the Original, she also sells **Listener's Mantle** |
+| **Madame Vex** | Living-clothing fittings and seasonal outfits |
 | **Pip** | Traps (self-appointed trapwright) |
 | **Sister Nectar** | The Milking Shrine |
 | **The Pale Cartographer** | Reading the next few rooms |
+| **Nerys** | An Alraune who practices as a witch. Costly lust-magic books and vestments. Spell books stack a willingness to be satisfied instead of dealing damage. She also sells every legendary piece after its story is finished |
 
 → [People](../People/Index.md) · [Equipment](../Systems/Equipment.md) · [Living gear](../Systems/Living-Gear.md) · [Outfits](../Systems/Outfits.md)
