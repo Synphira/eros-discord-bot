@@ -30,6 +30,18 @@ module Engine
         stat_modifiers: { 'victory_lp_bonus' => 4, 'submit_lp_bonus' => 2, 'lust_resist' => 2, 'max_hp' => 8, 'appearance' => 4 }
       },
       {
+        name: 'Crown of the Seven Sins',
+        vendor: :berry,
+        unlock: :sins,
+        hint: 'Buy it from Berry after beating Lust at the end of the seven-sin climb.',
+        type: 'armor',
+        slot: 'head',
+        cost: 240,
+        rarity: 5,
+        description: 'A crown Eros had Berry keep for the delver who beat her sins given form. It sits warm, and the tower pays attention.',
+        stat_modifiers: { 'max_hp' => 14, 'resistance' => 2, 'lust_resist' => 2, 'victory_lp_bonus' => 3, 'appearance' => 4 }
+      },
+      {
         name: "Listener's Mantle",
         vendor: :vex,
         unlock: :vex_keep,
@@ -68,6 +80,8 @@ module Engine
         defined?(Engine::Quests) && Engine::Quests.story_done?(player)
       when :vex_keep
         defined?(Engine::Residents) && Engine::Residents.vex_kept_dress?(player)
+      when :sins
+        defined?(Engine::SinQuest) && Engine::SinQuest.done?(player)
       else
         false
       end
@@ -84,7 +98,7 @@ module Engine
 
     def price(player, spec)
       spec = template_for(spec) unless spec.is_a?(Hash)
-      raw = [(spec[:cost].to_i * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      raw = [(Engine::Tower.price(spec[:cost]) * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
       player.lp_price(raw)
     end
 
@@ -92,7 +106,7 @@ module Engine
       spec = template_for(name)
       return { ok: false, message: 'That piece is not for sale.' } unless spec
       if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
-        vendor = spec[:vendor] == :vex ? 'vex' : 'syn'
+        vendor = { vex: 'vex', berry: 'berry' }.fetch(spec[:vendor], 'syn')
         return Engine::SaintQuest.shop_closed_result(player, vendor)
       end
 
@@ -130,13 +144,15 @@ module Engine
         'Syn only sells that vow after her second wedding.'
       when :vex_keep
         'Vex only sells that mantle after she keeps the Original.'
+      when :sins
+        'Berry only sells that crown after you beat Lust on the seven-sin climb.'
       else
         'That piece is not for sale yet.'
       end
     end
 
     def seller_name(spec)
-      spec[:vendor] == :vex ? 'Vex' : 'Syn'
+      { vex: 'Vex', berry: 'Berry' }.fetch(spec[:vendor], 'Syn')
     end
 
     def sale_line(spec)
@@ -145,6 +161,8 @@ module Engine
         'Syn sets **The Returned Needle** in your palm. It is warm, and it does not drip. "You brought me back," she says. "Wear what came with me."'
       when 'Vow of the Second Wedding'
         'Syn slides **Vow of the Second Wedding** onto the bench. "Berry cried. I pretended not to. Take it — family gets the matching piece."'
+      when 'Crown of the Seven Sins'
+        'Berry sets **Crown of the Seven Sins** on the counter and whistles. "She said you earned the pretty one. Wear it where the tower can see."'
       when "Listener's Mantle"
         'Vex settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "It is not the Original," she says. "It does not have to be."'
       else
@@ -167,7 +185,7 @@ module Engine
       record.slot = tpl[:slot]
       record.description = tpl[:description]
       record.stat_modifiers = tpl[:stat_modifiers] || {}
-      record.cost = tpl[:cost] || 0
+      record.cost = Engine::Tower.price(tpl[:cost] || 0)
       record.rarity = tpl[:rarity] || 5
       record.cursed = false
       record.violation_type = nil

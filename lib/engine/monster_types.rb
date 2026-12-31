@@ -103,8 +103,29 @@ module Engine
     ENCOUNTER_KEYS = {
       beast: %w[beast_encounter_rate],
       undead: %w[undead_tracking undead_encounter_rate],
-      plant: %w[plant_encounter_rate]
+      plant: %w[plant_encounter_rate],
+      fae: %w[fae_encounter_rate],
+      eldritch: %w[eldritch_encounter_rate]
     }.freeze
+
+    # Small combat differences by kind. Applied when the monster is rolled,
+    # and read again in the fight for dodge, flee, satisfy, and curses.
+    TRAITS = {
+      'beast' => { name: 'Hungry', line: 'Beasts hit with hungrier lust.', lust_mult: 1.15 },
+      'demon' => { name: 'Branding', line: 'Demons brand you more readily.', curse_bonus: 0.08 },
+      'slime' => { name: 'Yielding', line: 'Slimes are softer, and their touch runs hotter.', hp_mult: 0.9, lust_mult: 1.2 },
+      'undead' => { name: 'Enduring', line: 'The dead take more killing, and are harder to satisfy.', hp_mult: 1.15, satisfy_penalty: 0.05 },
+      'plant' => { name: 'Rooted', line: 'Plants hold the floor. Fleeing them is harder.', flee_penalty: 10 },
+      'mimic' => { name: 'Tougher', line: 'Mimics are tougher than they look.', hp_mult: 1.3, strength_mult: 1.15 },
+      'clown' => { name: 'Slippery', line: 'Clowns slip aside, and their mess runs hot.', lust_mult: 1.1, dodge: 0.12 },
+      'fae' => { name: 'Glamour', line: 'Fae have a natural chance to slip your blows.', dodge: 0.2 },
+      'eldritch' => { name: 'Wrong', line: 'Eldritch things hit harder, and their lust lands worse.', strength_mult: 1.1, lust_mult: 1.25 }
+    }.freeze
+
+    def trait(type)
+      TRAITS[type.to_s]
+    end
+    module_function :trait
 
     # Texture families: what a monster's body is actually like, so scene
     # text can match the creature in front of you instead of assuming
@@ -246,6 +267,12 @@ module Engine
         lust_damage = [(lust_damage * threat.lust_mult * cycle).round, 1].max
       end
 
+      if (kind = trait(type))
+        strength = [(strength * kind[:strength_mult]).round, 1].max if kind[:strength_mult]
+        hp = [(hp * kind[:hp_mult]).round, 8].max if kind[:hp_mult]
+        lust_damage = [(lust_damage * kind[:lust_mult]).round, 1].max if kind[:lust_mult]
+      end
+
       base_name = info[:common_monsters].sample || 'Nameless Eldritch'
       display = Engine::Seasons.monster_alias(base_name) || base_name
       monster = {
@@ -259,7 +286,9 @@ module Engine
         agility: agility,
         lust_damage: lust_damage,
         hp: hp,
-        max_hp: hp
+        max_hp: hp,
+        trait: trait(type)&.fetch(:name),
+        trait_line: trait(type)&.fetch(:line)
       }
       # The Marionette Mistress opens every fight with her strings down.
       monster[:tangled] = true if base_name == 'Marionette Mistress'
