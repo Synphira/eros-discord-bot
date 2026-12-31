@@ -8,6 +8,13 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ---
 
+## 1.22 — 2026-12-31
+
+### Changed
+
+- Talk answers no longer reuse the same seasonal closers. Repeated resident lines were rewritten.
+- Boss arrivals are shorter. Eros's introduction no longer recites her whole appearance; ask her about her shape in Talk instead.
+
 ## 1.21 — 2026-12-30
 
 ### Changed

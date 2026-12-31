@@ -184,7 +184,7 @@ module Engine
         **Floor #{player.current_floor}** — the water remembers a shape.
 
         You encounter **Lingering Sin** _(Roaming · Eldritch)_!
-        _What the tank could not keep still walks the hall: platinum hair ruined into ash-grey bangs, horns through a smudged tiara, violet eyes burning red, white tentacles and an inked needle arriving together. She is not the relic in the glass. She is what the glass left behind._
+        _What the tank could not keep still walks the hall. She is what the glass left behind._
 
         This foe is a roaming boss. Beat or satisfy her and the hall opens again — the floor does not.
         _(Threat #{threat.category.to_s.upcase} — ×#{threat.stat_mult} power · ×#{threat.lust_mult} lust#{cycle_note})_
@@ -198,7 +198,7 @@ module Engine
         **Floor #{player.current_floor}** — the parlour has come downstairs.
 
         You encounter **Syn** _(Roaming · Syn)_!
-        _She looks at you the way she looks at a curse that has gotten comfortable. Waist-length platinum hair, violet eyes, smoked-glass wings, needle already in her fingers. "You've gone long enough without falling," she says. "I came to ruin you myself."_
+        _Needle already in her fingers. "You've gone long enough without falling. I came to ruin you myself."_
 
         This fight is not a courtesy. Fleeing her is a rumour. Beat or satisfy her and the hall opens again — the floor does not.
         _(Threat #{threat.category.to_s.upcase} — ×#{threat.stat_mult} power · ×#{threat.lust_mult} lust#{cycle_note})_
