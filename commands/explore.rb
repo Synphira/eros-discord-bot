@@ -33,6 +33,7 @@ module Commands
       end
 
       result = Engine::Exploration.roll(player)
+      result.message = Engine::HybridScenes.annotate(player, result.message) if result.message
       progress = player.check_progress!
       if progress.any?
         if result.kind == :event && result.event_result
@@ -68,7 +69,7 @@ module Commands
           ErosUI.reply_v2(event, colour: result.colour, with_actions: :combat) do |c|
             c.text_display(content: result.message)
             c.separator(divider: true, spacing: :small)
-            c.text_display(content: started[:message])
+            c.text_display(content: Engine::HybridScenes.annotate(player, started[:message]))
           end
         end
       when :event
@@ -111,6 +112,7 @@ module Commands
       mode = result[:mode].to_sym
       colour = result[:colour] || Engine::RandomEvents::COLOUR
       log = Engine::ContentOptions.scrub!(player, Array(result[:log]).dup)
+      Engine::HybridScenes.annotate_log!(player, log)
 
       if mode == :combat
         started = Engine::CombatEngine.start_encounter(player, monster: result[:monster])
@@ -119,7 +121,7 @@ module Commands
           c.text_display(content: "## #{result[:name]}") if result[:name]
           ErosUI.append_action_log(c, log)
           c.separator(divider: true, spacing: :small)
-          c.text_display(content: started[:message])
+          c.text_display(content: Engine::HybridScenes.annotate(player, started[:message]))
         end
         return
       end

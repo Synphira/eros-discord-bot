@@ -17,7 +17,7 @@ module Engine
       'puppy' => PETKIN.merge(
         name: 'Puppy', group: 'Beast',
         description: "You've developed canine features — floppy ears, a wagging tail, and an eager-to-please heart",
-        appearance: ['floppy ears', 'wagging tail', 'keen nose', 'padded palms'],
+        appearance: ['floppy ears', 'wagging tail', 'keen nose', 'padded palms', 'knotted cock'],
         buff: 'Canine Loyalty', buff_description: 'Take 25% less lust damage, +15% LP gain from submission',
         effects: { 'damage_reduction' => 0.75, 'submit_lp_mult' => 1.15 }
       ),
@@ -25,7 +25,7 @@ module Engine
         name: 'HuCow', group: 'Beast',
         description: "You've developed bovine features — heavy, leaking breasts and a docile, milkable body",
         requirement: { being_milked_events: 3, lactation_events: 3, weight_gain_events: 3 },
-        appearance: ['multiple breasts', 'udder', 'small horns', 'cow tail'],
+        appearance: ['heavier breasts', 'lactating', 'small horns', 'cow tail'],
         events: { 'lactation' => 35, 'weight_gain' => 25 },
         buff: 'Bovine Endurance', buff_description: 'Take 30% less lust damage, +20% LP from being milked',
         effects: { 'damage_reduction' => 0.7, 'lactation_event_lp_mult' => 1.2 }
@@ -365,7 +365,7 @@ module Engine
         requirement: { is_developer: true },
         appearance: ['waist-length platinum-blonde hair, forever artfully messy', 'heavy-lidded violet eyes with smudged dark makeup',
                      'drooping smoked-glass black wings', 'skin inked and pierced like a parlour catalogue', 'an exhausted, knowing smirk'],
-        buff: 'The Original', buff_description: '+25% seduction chance, +15% dodge chance — and Eros looks at you very differently',
+        buff: 'The Original', buff_description: '+25% satisfy chance, +15% dodge chance — and Eros looks at you very differently',
         effects: { 'satisfy_bonus' => 0.25, 'dodge_bonus' => 0.15 },
         special_event: 'Parlour Needle',
         special_event_description: 'Sometimes you ink a binding sigil mid-fight, and the monster holds still to be decorated',

@@ -9,7 +9,9 @@ module Engine
       'demon' => 'Infernal',
       'slime' => 'Viscous',
       'undead' => 'Necrotic',
-      'plant' => 'Botanical'
+      'plant' => 'Botanical',
+      'fae' => 'Glamour',
+      'eldritch' => 'Outside'
     }.freeze
 
     CURSES = {
@@ -173,6 +175,60 @@ module Engine
           name: 'Photosynthesis',
           description: 'You regain 10 defiance at the start of each combat with plants, but take 20% more lust damage',
           effects: { 'plant_defiance_regen' => 10, 'plant_lust_mult' => 1.2 }
+        }
+      ],
+      'fae' => [
+        {
+          name: 'Court Glamour',
+          description: 'Your outline slips a little. Dodge chance rises by 10%, but fae find you 20% more often',
+          effects: { 'dodge_bonus' => 0.10, 'fae_encounter_rate' => 1.2 }
+        },
+        {
+          name: 'Borrowed Step',
+          description: 'You gain 2 agility, but fae deal 10% more lust damage',
+          effects: { 'agility' => 2, 'fae_lust_mult' => 1.1 }
+        },
+        {
+          name: 'Sweet Bargain',
+          description: 'Each fae victory pays 3 extra LP, but fae deal 10% more lust damage',
+          effects: { 'fae_lp_bonus' => 3, 'fae_lust_mult' => 1.1 }
+        },
+        {
+          name: 'Soft Favour',
+          description: 'Fae deal 15% less lust damage, but they find you 15% more often',
+          effects: { 'fae_lust_mult' => 0.85, 'fae_encounter_rate' => 1.15 }
+        },
+        {
+          name: 'Open Court',
+          description: 'Satisfy chance rises by 8%, but fae deal 10% more lust damage',
+          effects: { 'satisfy_bonus' => 0.08, 'fae_lust_mult' => 1.1 }
+        }
+      ],
+      'eldritch' => [
+        {
+          name: 'Wrong Angle',
+          description: 'Your dodge chance falls by 12%, and every monster deals 25% more lust damage',
+          effects: { 'dodge_bonus' => -0.12, 'lust_mult' => 1.25 }
+        },
+        {
+          name: 'Many Mouths',
+          description: 'Eldritch things deal 50% more lust damage, and your resistance falls by 3',
+          effects: { 'eldritch_lust_mult' => 1.5, 'resistance' => -3 }
+        },
+        {
+          name: 'Unnamed',
+          description: 'You cannot flee eldritch things, and they deal 30% more lust damage',
+          effects: { 'eldritch_no_flee' => true, 'eldritch_lust_mult' => 1.3 }
+        },
+        {
+          name: 'Hollow Choir',
+          description: 'Your max Defiance falls by 15, and satisfy chance falls by 10%',
+          effects: { 'max_hp_bonus' => -15, 'satisfy_bonus' => -0.10 }
+        },
+        {
+          name: 'Dreaming Depth',
+          description: 'Every monster deals 35% more lust damage, and your agility falls by 2',
+          effects: { 'lust_mult' => 1.35, 'agility' => -2 }
         }
       ]
     }.freeze

@@ -11,6 +11,8 @@ class Curse < Sequel::Model(:curses)
     Botanical
     Necrotic
     Mimetic
+    Glamour
+    Outside
   ].freeze
 
   plugin :timestamps, update_on_create: true
