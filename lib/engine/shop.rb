@@ -268,7 +268,16 @@ module Engine
       player.lp_price(raw)
     end
 
+    def note_buy!(player, result)
+      player.bump_tracker!('run_shop_buys') if result.is_a?(Hash) && result[:ok]
+      result
+    end
+
     def buy_item(player, item_id)
+      note_buy!(player, buy_item_now(player, item_id))
+    end
+
+    def buy_item_now(player, item_id)
       return Engine::SaintQuest.shop_closed_result(player, 'berry') if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
 
       item = ::Equipment[item_id]

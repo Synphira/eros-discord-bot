@@ -42,6 +42,7 @@ module Commands
       old_def = player.defiance
       player.update(lust: 0, defiance: player.max_defiance)
       player.set_tracker!('last_rest_at', now)
+      player.bump_tracker!('run_rests')
       Engine::TowerLife.note_rest!(player) if defined?(Engine::TowerLife)
       threat = Engine::ThreatCalculator.calculate(player)
 

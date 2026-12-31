@@ -884,6 +884,7 @@ module Engine
         Engine::TowerLife.note_weakness!(@player, enc[:type], satisfied: satisfied)
         Engine::TowerLife.note_contract!(@player, :kills, log) unless satisfied
       end
+      @player.bump_tracker!('run_kills') unless satisfied
       award_combat_end_bonus!(log)
       if defined?(Engine::WeeklyGoal)
         action = satisfied ? :satisfy : :victory

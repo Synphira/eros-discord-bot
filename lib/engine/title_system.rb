@@ -262,6 +262,31 @@ module Engine
         requirement: { bestiary_met: 25 },
         description: 'Twenty-five monsters have a line in your journal'
       },
+      'kneeling_clear' => {
+        name: 'Kneeling Clear',
+        requirement: { kneeling_clears: 1 },
+        description: 'You cleared the tower without defeating a monster'
+      },
+      'steel_clear' => {
+        name: 'Steel Clear',
+        requirement: { steel_clears: 1 },
+        description: 'You cleared the tower without submitting'
+      },
+      'restless_clear' => {
+        name: 'Restless Clear',
+        requirement: { restless_clears: 1 },
+        description: 'You cleared the tower without resting'
+      },
+      'human_clear' => {
+        name: 'Human Clear',
+        requirement: { human_clears: 1 },
+        description: 'You cleared the tower in your own skin, with no hybrid form worn'
+      },
+      'burdened_clear' => {
+        name: 'Burdened Clear',
+        requirement: { burdened_clears: 1 },
+        description: 'You cleared the tower while carrying all 3 burdens'
+      },
       'royal_consort' => {
         name: 'Royal Consort',
         requirement: { royal_demons_cleared: 2, succubus_submissions: 3, incubus_submissions: 3 },
@@ -928,6 +953,24 @@ module Engine
         requirement: { mimic_broodmother_cursed: true }, reward: { lp: 500 } },
       { id: 'no_escape', category: 'challenges', name: 'No Escape', description: 'Reach floor 20 in a single run without trying to flee',
         requirement: { current_floor: 20, run_flee_attempts: { max: 0 } }, reward: { lp: 75 } },
+      { id: 'kneeling_road', category: 'challenges', name: 'Kneeling Road', description: 'Reach floor 15 without defeating a monster',
+        requirement: { current_floor: 15, run_kills: { max: 0 }, run_submissions: 1 }, reward: { lp: 60 } },
+      { id: 'steel_road', category: 'challenges', name: 'Steel Road', description: 'Reach floor 15 without submitting',
+        requirement: { current_floor: 15, run_submissions: { max: 0 }, run_kills: 1 }, reward: { lp: 60 } },
+      { id: 'kneeling_clear', category: 'challenges', name: 'Kneeling Clear', description: 'Clear the tower without defeating a monster',
+        requirement: { kneeling_clears: 1 }, reward: { lp: 150 } },
+      { id: 'steel_clear', category: 'challenges', name: 'Steel Clear', description: 'Clear the tower without submitting',
+        requirement: { steel_clears: 1 }, reward: { lp: 150 } },
+      { id: 'restless_clear', category: 'challenges', name: 'Restless Clear', description: 'Clear the tower without resting',
+        requirement: { restless_clears: 1 }, reward: { lp: 120 } },
+      { id: 'empty_purse', category: 'challenges', name: 'Empty Purse', description: "Clear the tower without buying from Berry",
+        requirement: { empty_purse_clears: 1 }, reward: { lp: 100 } },
+      { id: 'human_clear', category: 'challenges', name: 'Human Clear', description: 'Clear the tower with no hybrid form worn',
+        requirement: { human_clears: 1 }, reward: { lp: 100 } },
+      { id: 'one_shape', category: 'challenges', name: 'One Shape', description: 'Clear the tower without changing the form you wore',
+        requirement: { unshifted_clears: 1 }, reward: { lp: 80 } },
+      { id: 'burdened_clear', category: 'challenges', name: 'Burdened Clear', description: 'Clear the tower while carrying 3 burdens',
+        requirement: { burdened_clears: 1 }, reward: { lp: 140 } },
       { id: 'depraved_one', category: 'challenges', name: 'Depraved One',
         description: 'Clear Eros, Goddess of Lust 7 times with every content theme enabled as you face her',
         requirement: { depraved_tower_clears: 7 }, reward: { lp: 1000 } },
@@ -1344,6 +1387,14 @@ module Engine
       bestiary_met: 'monsters recorded',
       scenes_pinned: 'scenes pinned',
       camps_left: 'camps left',
+      run_kills: 'monsters defeated this run',
+      kneeling_clears: 'tower clears with no defeats',
+      steel_clears: 'tower clears with no submissions',
+      restless_clears: 'tower clears with no rests',
+      empty_purse_clears: 'tower clears with no shop buys',
+      human_clears: 'tower clears with no form worn',
+      unshifted_clears: 'tower clears without changing form',
+      burdened_clears: 'tower clears with 3 burdens',
       oral_events: 'oral events',
       vaginal_events: 'vaginal events',
       anal_events: 'anal events',
