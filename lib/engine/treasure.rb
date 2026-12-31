@@ -296,7 +296,8 @@ module Engine
       },
       {
         name: 'Chastity Belt',
-        description: 'A locked steel belt humming with denial magic. Release is no longer yours to decide.',
+        description: 'A locked steel belt humming with denial magic. Release is no longer yours to decide. ' \
+                     'After 3 denied orgasms, each further denial can break it, and the chance rises with every denial.',
         type: 'armor',
         slot: 'groin',
         stat_modifiers: { 'submission' => 2, 'resistance' => 1, 'deny_climax' => true },
