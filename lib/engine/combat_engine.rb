@@ -420,9 +420,11 @@ module Engine
     def monster_lust_hit(enc)
       lust_resist = eros_wrath_fight?(enc) ? 0 : @player.effective_lust_resist
       base = (enc[:lust_damage] * resistance_factor(enc)) - lust_resist
-      base *= 0.9 if Engine::TransformationSystem.resonance?(@player, enc[:type])
+      weak = Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
+      base *= 0.9 if weak <= 1.0 && Engine::TransformationSystem.resonance?(@player, enc[:type])
       base = (base * @player.curse_effect_product("#{enc[:type]}_damage_mult", default: 1.0)).to_f
       base *= @player.lust_damage_multiplier(monster_type: enc[:type])
+      base *= Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
       base = base.round
       # Resistance can blunt a lust hit, but never below this fraction of
       # raw strength — deep-cycle delvers still feel the tower's touch.
@@ -875,6 +877,10 @@ module Engine
       assault_scene = (enc[:is_boss] && Engine::BossFights.scene(@player, enc[:name], :assault)) ||
                       MonsterScenes.generate_assault(@player, enc[:name], monster_type: enc[:type])
       log << { scene: assault_scene }
+      weak = Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
+      if weak > 1.0
+        log << "Your form's weakness answers — lust damage ×#{weak}."
+      end
       log << "Your lust rises by **#{lust_hit}**. (now #{@player.lust})"
       hit_lp = @player.curse_effect_sum('hit_lp').round
       if hit_lp.positive?
