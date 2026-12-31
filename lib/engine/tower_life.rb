@@ -113,6 +113,7 @@ module Engine
       return unless progress >= spec[:need]
 
       player.gain_lp!(spec[:reward])
+      player.bump_tracker!('climb_contracts_done')
       player.set_tracker!('climb_contract', '')
       player.set_tracker!('climb_contract_progress', 0)
       player.set_tracker!('climb_discount', 1)
@@ -165,6 +166,16 @@ module Engine
 
     def leave_camp!(player)
       player.set_tracker!('camp_pending', 0)
+      player.bump_tracker!('camps_left')
+    end
+
+    def note_weakness!(player, type, satisfied: false)
+      key = player.active_transformation_key
+      return unless key
+      return unless Engine::TransformationSystem.weakness_for(key).to_s == type.to_s
+
+      player.bump_tracker!('weakness_clears')
+      player.bump_tracker!('weakness_satisfies') if satisfied
     end
 
     def note_monster!(player, name, type, result)

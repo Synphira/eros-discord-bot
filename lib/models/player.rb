@@ -301,6 +301,14 @@ class Player < Sequel::Model(:players)
       kills = tracker('monsters_killed')
       subs = tracker('submissions')
       kills.zero? ? subs.to_f : subs.to_f / kills
+    when :bonds_stage_10
+      unlocked_transformations.count { |key| Engine::TransformationSystem.deepen_stage(self, key) >= 10 }
+    when :bestiary_met
+      Hash(tracker_hash['bestiary']).size
+    when :scenes_pinned
+      tracker_hash['pinned_scene'].to_s.empty? ? 0 : 1
+    when :seasons_kept
+      tracker_hash.keys.count { |key| key.to_s.start_with?('season_kept_') && tracker(key).positive? }
     else tracker(key)
     end
   end

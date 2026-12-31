@@ -202,6 +202,66 @@ module Engine
         requirement: { tea_ceremonies: 3 },
         description: 'You sat for the tower tea until the cup started pouring back'
       },
+      'bonded_shape' => {
+        name: 'Bonded Shape',
+        requirement: { bonds_stage_10: 1 },
+        description: 'You wore one form until the bond reached stage 10'
+      },
+      'weakness_faced' => {
+        name: 'Faced the Weakness',
+        requirement: { weakness_clears: 1 },
+        description: 'You beat or satisfied the monster kind your form fears'
+      },
+      'week_kept' => {
+        name: 'Week Kept',
+        requirement: { weekly_goals_cleared: 1 },
+        description: 'You were in the tower when a weekly goal was cleared'
+      },
+      'contract_hand' => {
+        name: 'Contract Hand',
+        requirement: { climb_contracts_done: 1 },
+        description: "You finished one of Berry's climb contracts"
+      },
+      'practice_hand' => {
+        name: 'Practice Hand',
+        requirement: { practice_bouts: 1 },
+        description: 'You finished a practice bout and left with nothing but the lesson'
+      },
+      'season_kept' => {
+        name: 'Season Kept',
+        requirement: { seasons_kept: 1 },
+        description: 'You played through a season goal until the tower marked you'
+      },
+      'bestiary_hand' => {
+        name: 'Bestiary Hand',
+        requirement: { bestiary_met: 10 },
+        description: 'Ten different monsters have a line in your journal'
+      },
+      'scene_kept' => {
+        name: 'Scene Kept',
+        requirement: { scenes_pinned: 1 },
+        description: 'You pinned a scene to the journal and kept it'
+      },
+      'camp_begun' => {
+        name: 'Camp Begun',
+        requirement: { camps_left: 1 },
+        description: 'You left the floor-1 camp and started the next climb'
+      },
+      'five_bonds' => {
+        name: 'Five Bonds',
+        requirement: { bonds_stage_10: 5 },
+        description: 'Five forms stayed with you until the bond reached stage 10'
+      },
+      'contract_regular' => {
+        name: 'Contract Regular',
+        requirement: { climb_contracts_done: 10 },
+        description: "Berry keeps a pin with your name on it"
+      },
+      'bestiary_shelf' => {
+        name: 'Bestiary Shelf',
+        requirement: { bestiary_met: 25 },
+        description: 'Twenty-five monsters have a line in your journal'
+      },
       'royal_consort' => {
         name: 'Royal Consort',
         requirement: { royal_demons_cleared: 2, succubus_submissions: 3, incubus_submissions: 3 },
@@ -968,7 +1028,15 @@ module Engine
         requirement: { eros_attention: 50 }, reward: { lp: 75 } },
 
       { id: 'chimera_born', category: 'forms', name: 'Chimera Born', description: 'Fuse two hybrid forms into a chimera',
-        requirement: { chimera_fused: true }, reward: { lp: 150 } },
+        requirement: { chimera_fused: true }, reward: { lp: 150 }, hidden: true, retired: true },
+      { id: 'bonded_shape', category: 'forms', name: 'Bonded Shape', description: 'Raise one form bond to stage 10',
+        requirement: { bonds_stage_10: 1 }, reward: { lp: 120 } },
+      { id: 'five_bonds', category: 'forms', name: 'Five Bonds', description: 'Raise 5 form bonds to stage 10',
+        requirement: { bonds_stage_10: 5 }, reward: { lp: 250 } },
+      { id: 'weakness_faced', category: 'forms', name: 'Faced the Weakness', description: "Defeat or satisfy a monster of your form's weakness",
+        requirement: { weakness_clears: 1 }, reward: { lp: 60 } },
+      { id: 'weakness_kept', category: 'forms', name: 'Weakness Kept', description: "Satisfy your form's weakness 10 times",
+        requirement: { weakness_satisfies: 10 }, reward: { lp: 80 }, hidden: true },
       { id: 'shapeshifter', category: 'forms', name: 'Shapeshifter', description: 'Unlock 10 hybrid forms',
         requirement: { forms_unlocked: 10 }, reward: { lp: 150 } },
       { id: 'menagerie', category: 'forms', name: 'Walking Menagerie', description: 'Unlock 20 hybrid forms',
@@ -1196,7 +1264,27 @@ module Engine
         requirement: { tea_ceremonies: 3 }, reward: { lp: 40 } },
       { id: 'false_exit', category: 'events', name: 'Wrong Door',
         description: 'Open a false exit',
-        requirement: { false_exits_opened: 1 }, reward: { lp: 30 } }
+        requirement: { false_exits_opened: 1 }, reward: { lp: 30 } },
+      { id: 'week_kept', category: 'challenges', name: 'Week Kept', description: 'Be in the tower when a weekly goal is cleared',
+        requirement: { weekly_goals_cleared: 1 }, reward: { lp: 40 } },
+      { id: 'contract_hand', category: 'residents', name: 'Contract Hand', description: "Finish a Berry climb contract",
+        requirement: { climb_contracts_done: 1 }, reward: { lp: 40 } },
+      { id: 'contract_regular', category: 'residents', name: 'Contract Regular', description: 'Finish 10 Berry climb contracts',
+        requirement: { climb_contracts_done: 10 }, reward: { lp: 120 } },
+      { id: 'practice_hand', category: 'combat', name: 'Practice Hand', description: 'Finish a practice bout',
+        requirement: { practice_bouts: 1 }, reward: { lp: 20 } },
+      { id: 'season_kept', category: 'challenges', name: 'Season Kept', description: 'Play through a shared season goal',
+        requirement: { seasons_kept: 1 }, reward: { lp: 50 } },
+      { id: 'bestiary_hand', category: 'exploration', name: 'Bestiary Hand', description: 'Record 10 different monsters in the bestiary',
+        requirement: { bestiary_met: 10 }, reward: { lp: 40 } },
+      { id: 'bestiary_shelf', category: 'exploration', name: 'Bestiary Shelf', description: 'Record 25 different monsters in the bestiary',
+        requirement: { bestiary_met: 25 }, reward: { lp: 90 } },
+      { id: 'scene_kept', category: 'exploration', name: 'Scene Kept', description: 'Pin a scene to the journal',
+        requirement: { scenes_pinned: 1 }, reward: { lp: 20 } },
+      { id: 'camp_begun', category: 'cycles', name: 'Camp Begun', description: 'Leave the floor-1 camp and start the next climb',
+        requirement: { camps_left: 1 }, reward: { lp: 25 } },
+      { id: 'three_seasons', category: 'challenges', name: 'Three Seasons Kept', description: 'Keep 3 season goals',
+        requirement: { seasons_kept: 3 }, reward: { lp: 150 }, hidden: true }
     ].concat(KINK_ACHIEVEMENTS).freeze
 
     TRACKER_LABELS = {
@@ -1246,6 +1334,16 @@ module Engine
       feather_arrays_survived: 'Feather Arrays survived',
       tea_ceremonies: 'tea ceremonies finished',
       false_exits_opened: 'false exits opened',
+      bonds_stage_10: 'forms bonded to stage 10',
+      weakness_clears: 'weakness fights cleared',
+      weakness_satisfies: 'weakness monsters satisfied',
+      weekly_goals_cleared: 'weekly goals cleared',
+      climb_contracts_done: 'climb contracts finished',
+      practice_bouts: 'practice bouts finished',
+      seasons_kept: 'season goals kept',
+      bestiary_met: 'monsters recorded',
+      scenes_pinned: 'scenes pinned',
+      camps_left: 'camps left',
       oral_events: 'oral events',
       vaginal_events: 'vaginal events',
       anal_events: 'anal events',
@@ -1408,8 +1506,18 @@ module Engine
 
     ROLE_KEYS = %i[is_developer is_bug_tester].freeze
 
+    def countable_achievements(player)
+      done = player.earned_achievements
+      ACHIEVEMENTS.select { |a| !a[:retired] && (a[:hidden] || done.include?(a[:id]) || visible?(player, a)) }
+    end
+
+    def unnamed_secrets(player)
+      done = player.earned_achievements
+      countable_achievements(player).count { |a| a[:hidden] && !done.include?(a[:id]) }
+    end
+
     def visible?(player, entry)
-      return false if entry[:hidden]
+      return false if entry[:hidden] || entry[:retired]
 
       Hash(entry[:requirement]).keys.all? do |key|
         next player.progress_value(key).positive? if ROLE_KEYS.include?(key.to_sym)
