@@ -46,6 +46,7 @@ module Commands
         '`e,dev cycle` — finish the cycle now',
         '`e,dev reset` — defeat reset, progression kept',
         '`e,dev week [key|auto]`',
+        '`e,dev weekgoal` · `e,dev weekgoal add <n>` — show or advance the weekly goal',
         '`e,dev syn` · `e,dev synlock` — owner only',
         '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
       ]
@@ -127,6 +128,14 @@ module Commands
       end
       return debug_for(event, target_id) if sub == 'debug'
       return set_week(event, args[0].to_s.downcase) if sub == 'week'
+      if sub == 'weekgoal'
+        return reply(event, 'Weekly goals need `bundle exec rake db:migrate`.') unless Engine::WeeklyGoal.supported?
+        if args[0].to_s == 'add'
+          row = Engine::WeeklyGoal.add_progress!(args[1].to_i)
+          return reply(event, row ? Engine::WeeklyGoal.status_line : 'No weekly goal is active.')
+        end
+        return reply(event, Engine::WeeklyGoal.status_line || 'No weekly goal is active.')
+      end
 
       if SELF_ONLY.include?(sub) && target_id != event.user.id.to_i
         return reply(event, "`#{sub}` plays out on your own screen. Run it without a user id.")
