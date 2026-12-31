@@ -38,6 +38,7 @@ module Commands
 
       result[:log].concat(player.check_progress!)
       Engine::ContentOptions.scrub!(player, result[:log])
+      Engine::HybridScenes.annotate_log!(player, result[:log])
 
       if result[:tower_cleared]
         Eros.clear_encounter!(player)
