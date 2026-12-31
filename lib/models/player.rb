@@ -992,6 +992,8 @@ class Player < Sequel::Model(:players)
   # Picks a curse the player does not already bear: first from the given
   # monster type's pool, then from any pool. Nil once every curse is borne.
   def curse_candidate_entry(monster_type = nil)
+    return nil if monster_type.to_s == 'human'
+
     owned = curses.map(&:name)
     pool = Engine::CurseCatalog.for_type(monster_type)
     unowned = pool.reject { |c| owned.include?(c[:name]) }
@@ -1004,6 +1006,7 @@ class Player < Sequel::Model(:players)
   # Returns the same shape as apply_defeat_curse!, or nil when the roll
   # fails or the player already bears every curse in the catalogue.
   def apply_curse!(monster_type: nil, chance: 1.0)
+    return nil if monster_type.to_s == 'human'
     return nil if chance < 1.0 && rand >= chance
 
     Engine::CurseCatalog.sync_to_db!

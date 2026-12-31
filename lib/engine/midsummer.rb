@@ -300,8 +300,20 @@ module Engine
       'Void Polyp' => 'Solstice Void Polyp',
       'Will-o-Wisp' => 'Solstice Will-o-Wisp',
       'Willow Vine' => 'Solstice Willow Vine',
-      'Wine Slime' => 'Solstice Wine Slime'
-    }.freeze
+      'Wine Slime' => 'Solstice Wine Slime',
+      'Delver' => 'Solstice Delver',
+      'Rogue' => 'Solstice Rogue',
+      'Bandit' => 'Solstice Bandit',
+      'Cutpurse' => 'Solstice Cutpurse',
+      'Sellsword' => 'Solstice Sellsword',
+      'Hedge Witch' => 'Solstice Hedge Witch',
+      'Fallen Knight' => 'Solstice Fallen Knight',
+      'Camp Thief' => 'Solstice Camp Thief',
+      'Toll Taker' => 'Solstice Toll Taker',
+      'Deserter' => 'Solstice Deserter',
+      'Bounty Hunter' => 'Solstice Bounty Hunter',
+      'Shrine Robber' => 'Solstice Shrine Robber'
+  }.freeze
 
     module_function
 

@@ -299,7 +299,19 @@ module Engine
     "Void Polyp" => "Maypole Void Polyp",
     "Will-o-Wisp" => "Maypole Will-o-Wisp",
     "Willow Vine" => "Maypole Willow Vine",
-    "Wine Slime" => "Maypole Wine Slime"
+    "Wine Slime" => "Maypole Wine Slime",
+    "Delver" => "Maypole Delver",
+    "Rogue" => "Maypole Rogue",
+    "Bandit" => "Maypole Bandit",
+    "Cutpurse" => "Maypole Cutpurse",
+    "Sellsword" => "Maypole Sellsword",
+    "Hedge Witch" => "Maypole Hedge Witch",
+    "Fallen Knight" => "Maypole Fallen Knight",
+    "Camp Thief" => "Maypole Camp Thief",
+    "Toll Taker" => "Maypole Toll Taker",
+    "Deserter" => "Maypole Deserter",
+    "Bounty Hunter" => "Maypole Bounty Hunter",
+    "Shrine Robber" => "Maypole Shrine Robber"
   }.freeze
 
     module_function

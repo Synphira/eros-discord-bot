@@ -8,6 +8,13 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ---
 
+## 1.22 — 2026-12-31
+
+### Added
+
+- Humans now walk the halls: delvers, rogues, bandits, and other people, rolled as a man or a woman.
+- Humans leave no curse. Beating one pays ×1.5 LP. Losing to one still restarts the run, and they take 20% of your LP.
+
 ## 1.21 — 2026-12-30
 
 ### Changed

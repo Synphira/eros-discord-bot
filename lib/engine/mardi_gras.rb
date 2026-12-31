@@ -299,7 +299,19 @@ module Engine
     "Void Polyp" => "Carnival Void Polyp",
     "Will-o-Wisp" => "Carnival Will-o-Wisp",
     "Willow Vine" => "Carnival Willow Vine",
-    "Wine Slime" => "Carnival Wine Slime"
+    "Wine Slime" => "Carnival Wine Slime",
+    "Delver" => "Feathered Delver",
+    "Rogue" => "Feathered Rogue",
+    "Bandit" => "Feathered Bandit",
+    "Cutpurse" => "Feathered Cutpurse",
+    "Sellsword" => "Feathered Sellsword",
+    "Hedge Witch" => "Feathered Hedge Witch",
+    "Fallen Knight" => "Feathered Fallen Knight",
+    "Camp Thief" => "Feathered Camp Thief",
+    "Toll Taker" => "Feathered Toll Taker",
+    "Deserter" => "Feathered Deserter",
+    "Bounty Hunter" => "Feathered Bounty Hunter",
+    "Shrine Robber" => "Feathered Shrine Robber"
   }.freeze
 
     module_function

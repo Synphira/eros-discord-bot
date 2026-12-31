@@ -21,7 +21,7 @@ module Commands
 
     # The Desire Magnet's kinds: every pool type. Fae and eldritch only
     # appear once a delver can actually meet them (cycle 5+).
-    MAGNET_KINDS = %w[beast demon slime undead plant mimic clown fae eldritch].freeze
+    MAGNET_KINDS = %w[beast demon slime undead plant mimic clown fae eldritch human].freeze
 
     module_function
 

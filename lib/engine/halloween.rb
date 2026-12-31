@@ -237,7 +237,19 @@ module Engine
       "Void Polyp" => "Samhain Void Polyp",
       "Will-o-Wisp" => "Samhain Will-o-Wisp",
       "Willow Vine" => "Samhain Willow Vine",
-      "Wine Slime" => "Samhain Wine Slime"
+      "Wine Slime" => "Samhain Wine Slime",
+      "Delver" => "Samhain Delver",
+      "Rogue" => "Samhain Rogue",
+      "Bandit" => "Samhain Bandit",
+      "Cutpurse" => "Samhain Cutpurse",
+      "Sellsword" => "Samhain Sellsword",
+      "Hedge Witch" => "Samhain Hedge Witch",
+      "Fallen Knight" => "Samhain Fallen Knight",
+      "Camp Thief" => "Samhain Camp Thief",
+      "Toll Taker" => "Samhain Toll Taker",
+      "Deserter" => "Samhain Deserter",
+      "Bounty Hunter" => "Samhain Bounty Hunter",
+      "Shrine Robber" => "Samhain Shrine Robber"
   }.freeze
 
     PUMPKIN_BLESSING = {

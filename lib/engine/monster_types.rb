@@ -97,6 +97,16 @@ module Engine
                           'Ink Tendril', 'Hollow Choir', 'Unnamed Depth', 'Prism Leech'],
         color: 0x5c0a2e,
         requires_cycle: 5
+      },
+      # Other people in the halls. They leave no curse, pay better, and
+      # take LP with them if they put you down.
+      human: {
+        name: 'Human',
+        description: 'Other delvers, rogues, and bandits working the same halls',
+        common_monsters: ['Delver', 'Rogue', 'Bandit', 'Cutpurse', 'Sellsword', 'Hedge Witch',
+                          'Fallen Knight', 'Camp Thief', 'Toll Taker', 'Deserter',
+                          'Bounty Hunter', 'Shrine Robber'],
+        color: 0xc4a574
       }
     }.freeze
 
@@ -181,13 +191,18 @@ module Engine
       # Eldritch
       'Star Spawn' => :smooth, 'Void Polyp' => :smooth, 'Many-Angled One' => :smooth,
       'Dreaming Maw' => :smooth, 'Ink Tendril' => :smooth, 'Hollow Choir' => :smooth,
-      'Unnamed Depth' => :smooth, 'Prism Leech' => :smooth
+      'Unnamed Depth' => :smooth, 'Prism Leech' => :smooth,
+      # Human
+      'Delver' => :human, 'Rogue' => :human, 'Bandit' => :human, 'Cutpurse' => :human,
+      'Sellsword' => :human, 'Hedge Witch' => :human, 'Fallen Knight' => :human,
+      'Camp Thief' => :human, 'Toll Taker' => :human, 'Deserter' => :human,
+      'Bounty Hunter' => :human, 'Shrine Robber' => :human
     }.freeze
 
     DEFAULT_FAMILIES = {
       'beast' => :furred, 'demon' => :hellish, 'slime' => :gelatinous,
       'undead' => :corporeal, 'plant' => :floral, 'mimic' => :object,
-      'clown' => :painted, 'fae' => :fae, 'eldritch' => :smooth
+      'clown' => :painted, 'fae' => :fae, 'eldritch' => :smooth, 'human' => :human
     }.freeze
 
     module_function
@@ -248,11 +263,15 @@ module Engine
 
       base_name = info[:common_monsters].sample || 'Nameless Eldritch'
       display = Engine::Seasons.monster_alias(base_name) || base_name
+      gender = type == :human ? %w[male female].sample : nil
+      type_name = info[:name]
+      type_name = "#{info[:name]} · #{gender == 'female' ? 'Woman' : 'Man'}" if gender
       monster = {
         name: display,
         base_name: base_name,
         type: type.to_s,
-        type_name: info[:name],
+        type_name: type_name,
+        gender: gender,
         type_description: info[:description],
         color: info[:color],
         strength: strength,

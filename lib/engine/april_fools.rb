@@ -298,7 +298,19 @@ module Engine
     "Void Polyp" => "Joker Void Polyp",
     "Will-o-Wisp" => "Joker Will-o-Wisp",
     "Willow Vine" => "Joker Willow Vine",
-    "Wine Slime" => "Joker Wine Slime"
+    "Wine Slime" => "Joker Wine Slime",
+    "Delver" => "Joker Delver",
+    "Rogue" => "Joker Rogue",
+    "Bandit" => "Joker Bandit",
+    "Cutpurse" => "Joker Cutpurse",
+    "Sellsword" => "Joker Sellsword",
+    "Hedge Witch" => "Joker Hedge Witch",
+    "Fallen Knight" => "Joker Fallen Knight",
+    "Camp Thief" => "Joker Camp Thief",
+    "Toll Taker" => "Joker Toll Taker",
+    "Deserter" => "Joker Deserter",
+    "Bounty Hunter" => "Joker Bounty Hunter",
+    "Shrine Robber" => "Joker Shrine Robber"
   }.freeze
 
     module_function

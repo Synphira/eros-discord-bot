@@ -236,7 +236,19 @@ module Engine
       "Void Polyp" => "Shift Void Polyp",
       "Will-o-Wisp" => "Shift Will-o-Wisp",
       "Willow Vine" => "Shift Willow Vine",
-      "Wine Slime" => "Shift Wine Slime"
+      "Wine Slime" => "Shift Wine Slime",
+      "Delver" => "Shift Delver",
+      "Rogue" => "Shift Rogue",
+      "Bandit" => "Shift Bandit",
+      "Cutpurse" => "Shift Cutpurse",
+      "Sellsword" => "Shift Sellsword",
+      "Hedge Witch" => "Shift Hedge Witch",
+      "Fallen Knight" => "Shift Fallen Knight",
+      "Camp Thief" => "Shift Camp Thief",
+      "Toll Taker" => "Shift Toll Taker",
+      "Deserter" => "Shift Deserter",
+      "Bounty Hunter" => "Shift Bounty Hunter",
+      "Shrine Robber" => "Shift Shrine Robber"
   }.freeze
 
     # Traps + trap-like events Pip can be caught in while the season runs.
