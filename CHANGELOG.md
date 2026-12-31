@@ -64,6 +64,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - `e,dev bond <0-10>` sets the worn form's bond stage.
 - Nerys's talk fits the rest of the tower. She is sultry and sweet. She is the Dryad's daughter. Syn and Berry treat her as a niece, and Syn is close to her. Vex, Nectar, and Covar like her. Pip and the Cartographer are weirded out by her.
 - Syn's marks each do more when worn. Every mark now carries a second effect that fits its job: a kneel, a slip, a kill, a softer touch, or a fuller purse.
+- Sister Nectar's shrine ending now changes the visit. A place of worship gives less lust, more defiance back, and a longer Milked Dry that also resists lust. A place of plenty pays more LP, raises more lust, leaves a stronger Milked Dry, and allows a second shrine visit each floor.
 
 
 ### Added

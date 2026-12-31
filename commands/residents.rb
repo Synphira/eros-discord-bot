@@ -316,9 +316,14 @@ module Commands
     def nectar_services(c, player, owner)
       c.separator(divider: true, spacing: :small)
       milkings = player.tracker('nectar_milkings')
+      rite = Engine::Residents.shrine_rite(player)
+      limit = Engine::Residents.shrine_visit_limit(player)
+      used = Engine::Residents.shrine_visits_used(player)
+      visits = limit > 1 ? "Twice per floor (#{used}/#{limit} used)." : 'Once per floor.'
       c.text_display(
-        content: "**The shrine provides** — be milked by Sister Nectar herself: LP, a little defiance " \
-                 "back, and **Milked Dry** for 2 floors. Once per floor. _Sessions kept by her: #{milkings}_"
+        content: "**The shrine provides** — be milked by Sister Nectar herself: LP, defiance back, " \
+                 "and **Milked Dry** for #{rite[:floors]} floors. #{visits} _Sessions kept by her: #{milkings}_" \
+                 "#{rite[:note] ? "\n_#{rite[:note]}_" : ''}"
       )
       c.row do |row|
         row.button(label: 'Be milked at the shrine', style: :primary,
