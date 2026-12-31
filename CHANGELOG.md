@@ -18,6 +18,10 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
 
+### Changed
+
+- Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
+
 ### Added
 
 - Challenge achievements cover styled runs: kneeling or steel roads, and tower clears with no defeats, no submissions, no rests, no shop buys, no form, one unchanged form, or 3 burdens.

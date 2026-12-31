@@ -245,7 +245,7 @@ shop_body << <<~MD
 
   | Name | Slot | Cost | Where | Effects | Description |
   | --- | --- | ---: | --- | --- | --- |
-  | **Covar's Seam Ripper** | weapon | #{Engine::Tower.price(160)} LP | Covar, after the dress is restored onto him | damage 5, AGI +1, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+  | **Covar's Seam Ripper** | weapon | #{Engine::Tower.price(160)} LP | Covar, after the dress is restored onto him | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
 MD
 Engine::Legendaries::ITEMS.each do |item|
   where =
