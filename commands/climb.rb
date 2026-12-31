@@ -7,6 +7,10 @@ module Commands
 
     module_function
 
+    def combat_repeat?(action)
+      %w[fight flee submit fight_titania fight_oberon submit_titania submit_oberon].include?(action.to_s)
+    end
+
     button(custom_id: /^eros:status_path:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -26,7 +30,7 @@ module Commands
       next unless player
 
       last = player.tracker_hash['last_combat_action'].to_s
-      if Eros.encounter_for(player) && %w[fight flee submit].include?(last)
+      if Eros.encounter_for(player) && Commands::Climb.combat_repeat?(last)
         Commands::Combat.run_action(event, last)
       else
         Commands::Explore.run(event)
@@ -103,7 +107,7 @@ module Commands
       next unless player
 
       last = player.tracker_hash['last_combat_action'].to_s
-      if Eros.encounter_for(player) && %w[fight flee submit].include?(last)
+      if Eros.encounter_for(player) && Commands::Climb.combat_repeat?(last)
         Commands::Combat.run_action(event, last)
       else
         Commands::Explore.run(event)

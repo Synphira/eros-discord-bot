@@ -16,6 +16,7 @@ module Commands
       end
 
       Engine::TowerLife.note_season!(player) if defined?(Engine::TowerLife)
+      Engine::Badges.grant_active!(player) if defined?(Engine::Badges)
 
       if player.tracker('eros_intro_pending').positive? && Eros.encounter_for(player)
         show_eros_intro(event, player)

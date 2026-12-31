@@ -9,6 +9,8 @@ When **Defiance** hits 0:
 - Ordinary gear is usually lost
 - You **keep** LP, curses, living gear, marks, titles, achievements, hybrids, and long progress
 - A loss to a Human still restarts the run, and they take **20%** of your LP
+- A worn **Lich's Phylactery** can spend a charge and keep you in the fight
+- A **Purity Token** spends itself on the next loss: defiance returns to full, lust clears, and you continue. Tokens are mailed gifts, not shop stock
 
 ## Cycles
 

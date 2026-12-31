@@ -31,6 +31,10 @@ module Commands
                      custom_id: "eros:equip:view:inventory:#{event.user.id}")
           row.button(label: 'Outfits', style: view == :outfits ? :primary : :secondary,
                      custom_id: "eros:equip:outfits:#{event.user.id}")
+          mail_n = Engine::Mail.unclaimed_count(player)
+          mail_label = mail_n.positive? ? "Mail (#{mail_n})" : 'Mail'
+          row.button(label: mail_label, style: view == :mail ? :primary : :secondary,
+                     custom_id: "eros:equip:mail:0:#{event.user.id}")
         end
         c.text_display(content: notice) if notice
         c.separator(divider: true, spacing: :small)
@@ -39,6 +43,8 @@ module Commands
           render_inventory(c, player, by_slot, equipped_ids, slot, page, event.user.id)
         elsif view == :outfits
           render_outfits(c, player, event.user.id)
+        elsif view == :mail
+          render_mail(c, player, page, event.user.id)
         else
           c.text_display(content: Engine::ThreatCalculator.appearance_line(player))
           c.separator(divider: true, spacing: :small)
@@ -46,10 +52,15 @@ module Commands
         end
 
         c.separator(divider: false, spacing: :small)
-        c.text_display(
-          content: '-# Inventory pages hold 3 pieces. Equip and Unequip are on each piece. ' \
-                   '`e,remove [name]` destroys living gear for LP · one trophy at a time · one legendary at a time; trophies are lost on defeat.'
-        )
+        footer =
+          if view == :mail
+            '-# Mail pages hold 3 parcels. Claim takes one. Claim all takes every parcel that fits right now. ' \
+            'Treats that do not fit stay in the mail until you eat some.'
+          else
+            '-# Inventory pages hold 3 pieces. Equip and Unequip are on each piece. ' \
+            '`e,remove [name]` destroys living gear for LP · one trophy at a time · one legendary at a time; trophies are lost on defeat.'
+          end
+        c.text_display(content: footer)
       end
     end
 
@@ -114,6 +125,10 @@ module Commands
           end
         lines << "_Lich's Phylactery: **#{status}**_"
       end
+      tokens = player.purity_token_count
+      if tokens.positive?
+        lines << "_Purity Token#{tokens == 1 ? '' : 's'}: **#{tokens}** — the next loss restores full defiance and clears lust._"
+      end
       container.text_display(content: lines.join("\n"))
 
       sets = Engine::Wardrobe.active_sets(player)
@@ -123,6 +138,54 @@ module Commands
         content: (["**Something about the whole outfit…**"] +
                   sets.map { |key, spec| Engine::Wardrobe.describe_set(key, spec) }).join("\n")
       )
+    end
+
+    def render_mail(container, player, page, owner_id)
+      unless Engine::Mail.supported?
+        container.text_display(content: '_Mail is not ready yet. The tower still needs its latest migration._')
+        return
+      end
+
+      parcels = Engine::Mail.unclaimed(player)
+      if parcels.empty?
+        container.text_display(content: '_Your mail is empty._')
+        return
+      end
+
+      pages = [(parcels.size.to_f / Engine::Mail::PAGE_SIZE).ceil, 1].max
+      page = page.to_i.clamp(0, pages - 1)
+      slice = parcels.slice(page * Engine::Mail::PAGE_SIZE, Engine::Mail::PAGE_SIZE) || []
+
+      container.text_display(content: "### Mail — page #{page + 1}/#{pages}")
+      slice.each do |row|
+        container.section do |section|
+          section.text_display(content: Engine::Mail.describe(row))
+          section.button(
+            label: 'Claim',
+            style: :success,
+            custom_id: "eros:equip:mailclaim:#{row[:id]}:#{page}:#{owner_id}"
+          )
+        end
+      end
+
+      container.row do |row|
+        row.button(label: 'Claim all', style: :primary,
+                   custom_id: "eros:equip:mailall:#{page}:#{owner_id}")
+      end
+
+      return if pages <= 1
+
+      container.row do |row|
+        row.button(label: '◀ Prev', style: :secondary,
+                   custom_id: "eros:equip:mail:#{page - 1}:#{owner_id}",
+                   disabled: page <= 0)
+        row.button(label: "Page #{page + 1}/#{pages}", style: :secondary,
+                   custom_id: "eros:equip:mail:#{page}:#{owner_id}",
+                   disabled: true)
+        row.button(label: 'Next ▶', style: :secondary,
+                   custom_id: "eros:equip:mail:#{page + 1}:#{owner_id}",
+                   disabled: page >= pages - 1)
+      end
     end
 
     def render_inventory(container, player, by_slot, equipped_ids, slot, page, owner_id)
@@ -256,6 +319,46 @@ module Commands
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Equipment.run(event, view: :outfits)
+    end
+
+    button(custom_id: /^eros:equip:mail:-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      page = event.custom_id[/\Aeros:equip:mail:(-?\d+):\d+\z/, 1].to_i
+      Commands::Equipment.run(event, view: :mail, page: page)
+    end
+
+    button(custom_id: /^eros:equip:mailclaim:\d+:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      mail_id, page = event.custom_id.match(/\Aeros:equip:mailclaim:(\d+):(\d+):\d+\z/).captures
+      result = Engine::Mail.claim!(player, mail_id.to_i)
+      player.refresh
+      notice = "#{result[:ok] ? '✅' : '❌'} #{result[:message]}"
+      Commands::Equipment.run(event, view: :mail, page: page.to_i, notice: notice)
+    end
+
+    button(custom_id: /^eros:equip:mailall:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      player = Player[event.user.id]
+      next unless player
+
+      page = event.custom_id[/\Aeros:equip:mailall:(\d+):\d+\z/, 1].to_i
+      result = Engine::Mail.claim_all!(player)
+      player.refresh
+      lines = result[:messages].first(6)
+      extra = result[:messages].size - lines.size
+      lines << "_#{extra} more parcels settled._" if extra.positive?
+      if result[:left].to_i.positive?
+        lines << "_#{result[:left]} parcel#{result[:left] == 1 ? '' : 's'} still waiting._"
+      end
+      notice = lines.join("\n")
+      notice = 'Nothing in the mail could be claimed right now.' if notice.to_s.empty?
+      Commands::Equipment.run(event, view: :mail, page: page, notice: notice)
     end
 
     button(custom_id: /^eros:equip:outfit:(save|load|delete):[123]:\d+$/) do |event|

@@ -59,21 +59,29 @@ module Engine
     end
 
     # Called from Player#bump_tracker! after the counter increases.
-    # Seasonal counters only move while their pack is active, so this does
-    # not check the calendar itself.
+    # Treats can still be eaten after a season ends, so the badge only
+    # lands while that season is the one currently running.
     def note_tracker!(player, key)
       season = SEASON_BY_TRACKER[key.to_s]
       return unless season
       return unless player.tracker(key).positive?
-      return if holds?(player, season)
+      return unless season_running?(season)
 
-      player.remember!('badges', season)
+      grant!(player, season)
     end
 
-    # While a season is the one currently running, progress already on the
-    # delver counts. Counters only move during the event, and they are not
-    # read once that event is over, so a past season does not grant itself
-    # in the off-week.
+    def note_play!(player)
+      return unless player
+
+      pack = Engine::Seasons.active
+      return unless pack.respond_to?(:key)
+
+      grant!(player, pack.key.to_s)
+    end
+
+    # While a season is the one currently running, play already done this
+    # window counts: souvenir counters, a shared-goal play mark, or a
+    # holiday outfit bought while the pack is live.
     def grant_active!(player)
       return unless player
 
@@ -83,9 +91,28 @@ module Engine
       row = SEASONS.find { |season| season[:key] == pack.key.to_s }
       return unless row
       return if holds?(player, row[:key])
-      return unless row[:trackers].any? { |tracker| player.tracker(tracker).positive? }
+      return unless played_active?(player, row, pack)
 
-      player.remember!('badges', row[:key])
+      grant!(player, row[:key])
+    end
+
+    def grant!(player, season)
+      return if holds?(player, season)
+
+      player.remember!('badges', season.to_s)
+    end
+
+    def season_running?(season)
+      pack = Engine::Seasons.active
+      pack.respond_to?(:key) && pack.key.to_s == season.to_s
+    end
+
+    def played_active?(player, row, pack)
+      return true if row[:trackers].any? { |tracker| player.tracker(tracker).positive? }
+      return true if defined?(Engine::SeasonGoal) && Engine::SeasonGoal.played?(player, pack)
+      return true if player.tracker("season_played_#{pack.key}").positive?
+
+      false
     end
 
     def sync_staff!(player)

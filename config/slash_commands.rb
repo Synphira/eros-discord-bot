@@ -36,7 +36,7 @@ module SlashCommands
     { name: 'buy', description: 'Buy an item from the shop', options: [opt('item', 'Item name', required: true)] },
     { name: 'sell', description: 'Sell an item from your pack', options: [opt('item', 'Item name', required: true)] },
     { name: 'cursedshop', description: 'Covar: reclaim torn living gear, or buy his seam ripper' },
-    { name: 'equipment', description: 'View your gear, trophy, and inventory' },
+    { name: 'equipment', description: 'View your gear, trophy, inventory, and mail' },
     { name: 'equip', description: 'Equip an item', options: [opt('item', 'Item name', required: true)] },
     { name: 'unequip', description: 'Unequip an item', options: [opt('item', 'Item name', required: true)] },
     { name: 'remove', description: 'Destroy cursed living gear for LP', options: [opt('item', 'Item name', required: true)] },
@@ -52,6 +52,7 @@ module SlashCommands
       options: [opt('category', 'Category', choices: choices('combat', 'submission', 'exploration', 'cycles', 'events', 'residents', 'curses', 'cursed_shop', 'lust', 'marks', 'fortune', 'kinks', 'forms', 'challenges'))] },
     { name: 'leaderboard', description: 'Top delvers by cycles, depth, highest level, kills, LP earned, or admirers won',
       options: [opt('stat', 'Ranking', choices: choices('cycles', 'depth', 'level', 'kills', 'lp', 'admirers'))] },
+    { name: 'codex', description: "Your delver's journal: lore fragments, events, bestiary, and legendaries" },
     { name: 'options', description: 'Content preferences (fetish toggles)' },
     { name: 'fetish_options', description: 'Toggle one content theme on or off (no option = list all)',
       options: [opt('option', 'Theme key or name, e.g. bimbofication'), opt('state', 'On or off', choices: choices('on', 'off'))] }

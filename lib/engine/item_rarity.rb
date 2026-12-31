@@ -22,6 +22,10 @@ module Engine
       {
         name: "Listener's Mantle",
         hint: 'Buy it from Nerys after Madame Vex keeps the Original.'
+      },
+      {
+        name: 'Crown of the Seven Sins',
+        hint: 'Buy it from Nerys after beating Lust at the end of the seven-sin climb.'
       }
     ].freeze
 

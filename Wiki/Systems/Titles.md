@@ -204,6 +204,8 @@ Seasonal titles from holiday achievements stay after the event.
 | **Contract Regular** | climb contracts finished: 10 | Berry keeps a pin with your name on it |
 | **Practice Hand** | practice bouts finished: 1 | You finished a practice bout and left with nothing but the lesson |
 | **Season Kept** | season goals kept: 1 | You played through a season goal until the tower marked you |
+| **Before the Tower Turned** | mailed to delvers who played before 2.0 | You walked these halls before the ruins remade themselves |
+| **Season Regular** | season goals cleared: 3 | You were in the tower when three shared season goals were cleared |
 | **Bestiary Hand** | monsters recorded: 10 | Ten different monsters have a line in your journal |
 | **Bestiary Shelf** | monsters recorded: 25 | Twenty-five monsters have a line in your journal |
 | **Scene Kept** | scenes pinned: 1 | You pinned a scene to the journal and kept it |

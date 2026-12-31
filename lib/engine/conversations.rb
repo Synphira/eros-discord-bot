@@ -1325,6 +1325,7 @@ module Engine
         return Array(player.tracker_hash['relic_bosses_seen']).map(&:to_s).include?(unlock[:relic].to_s)
       end
       return Engine::TitleSystem.met?(player, unlock[:requirement]) if unlock[:requirement]
+      return temple_revealed?(player) if unlock[:temple]
       if unlock[:any]
         return unlock[:any].any? { |key, need| player.tracker(key) >= need.to_i }
       end

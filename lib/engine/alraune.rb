@@ -11,7 +11,7 @@ module Engine
     ID = 'alraune'
     NAME = 'Nerys'
     TITLE = 'Alraune Witch'
-    PAGE_SIZE = 6
+    PAGE_SIZE = 4
 
     STOCK = [
       { name: 'Primer of Soft Hunger', type: 'weapon', slot: 'weapon', cost: 180, rarity: 3,

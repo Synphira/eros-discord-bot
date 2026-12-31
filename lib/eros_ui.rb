@@ -58,6 +58,9 @@ module ErosUI
       begin
         update_v2(event, **panel, &block)
       rescue StandardError => e
+        # discordrb logs the API rejection, then this rescue swallows it, so
+        # the event handler never reaches ErrorReporter unless we report here.
+        ErrorReporter.report(e) if defined?(ErrorReporter)
         warn "[panel] Editing the message failed (#{e.message.to_s.lines.map(&:strip).reject(&:empty?).join(' — ')}); " \
              'sending a new message instead.'
         respond_or_send(event, **panel, &block)
@@ -105,16 +108,20 @@ module ErosUI
     end
 
     keep, upload = attachment_plan(event, wanted)
-    files = upload.map { |path| File.open(path, 'rb') }
     begin
-      send_component_update(event, view.to_a, keep + upload_attachment_meta(upload), files)
-    ensure
-      files.each { |file| file.close unless file.closed? }
+      send_attachment_update(event, view.to_a, keep, upload)
+    rescue StandardError => e
+      raise unless keep.any? && upload.empty? && referenced_attachment_missing?(e)
+
+      # The keep list did not satisfy Discord. Re-upload the portrait on the
+      # same interaction; a failed callback does not acknowledge it.
+      send_attachment_update(event, view.to_a, [], wanted)
     end
   end
 
-  # Keep a portrait that is already on the message. Re-uploading it on every
-  # Talk click makes Discord reject the edit, and the panel falls back to a new message.
+  # Keep a portrait that is already on the message. Re-uploading through
+  # discordrb's update_message omits the attachments list Discord needs on
+  # an edit, so the thumbnail's attachment:// URL is rejected.
   def attachment_plan(event, paths)
     existing = Array(event.respond_to?(:message) ? event.message&.attachments : nil)
     keep = []
@@ -123,7 +130,7 @@ module ErosUI
       name = File.basename(path)
       found = existing.find { |attachment| attachment.filename.to_s == name }
       if found
-        keep << { id: found.id, filename: name }
+        keep << { id: found.id.to_s }
       else
         upload << path
       end
@@ -135,16 +142,36 @@ module ErosUI
     paths.each_with_index.map { |path, index| { id: index, filename: File.basename(path) } }
   end
 
+  def referenced_attachment_missing?(error)
+    details = error.respond_to?(:errors) ? Array(error.errors).join(' ') : ''
+    "#{error.message} #{details}".match?(/referenced attachment/i)
+  end
+
+  def send_attachment_update(event, components, keep, upload_paths)
+    files = upload_paths.map { |path| File.open(path, 'rb') }
+    begin
+      send_component_update(event, components, keep + upload_attachment_meta(upload_paths), files)
+    ensure
+      files.each { |file| file.close unless file.closed? }
+    end
+  end
+
+  # Discord binds a new upload to attachments[].id through the files[n] field.
+  # Numeric keys work on a first reply; an edit that names attachments needs files[n].
+  def component_update_request(components, attachments, files)
+    data = { flags: (1 << 15), components: components, attachments: attachments }
+    payload = { type: 7, data: data }
+    if files.empty?
+      [payload.to_json, { content_type: :json }]
+    else
+      file_fields = files.each_with_index.to_h { |file, index| ["files[#{index}]", file] }
+      [file_fields.merge(payload_json: payload.to_json), {}]
+    end
+  end
+
   def send_component_update(event, components, attachments, files)
     interaction = event.interaction
-    data = { flags: (1 << 15), components: components, attachments: attachments }
-    body = if files.empty?
-             { type: 7, data: data }.to_json
-           else
-             file_fields = files.each_with_index.to_h { |file, index| [index.to_s, file] }
-             file_fields.merge(payload_json: { type: 7, data: data }.to_json)
-           end
-    headers = files.empty? ? { content_type: :json } : {}
+    body, headers = component_update_request(components, attachments, files)
     Discordrb::API.request(
       :interactions_iid_token_callback,
       interaction.id,
@@ -388,12 +415,43 @@ module ErosUI
   end
 
   def attach_combat_buttons(container, owner_id)
-    stamp = Player[owner_id]&.tracker('combat_stamp').to_i
+    player = Player[owner_id]
+    stamp = player&.tracker('combat_stamp').to_i
+    encounter = player&.encounter_data
+    if encounter && Engine::Minibosses.court?(encounter)
+      attach_court_buttons(container, owner_id, stamp, player, encounter)
+      return
+    end
+
     container.row do |row|
       row.button(label: 'Fight', style: :danger, custom_id: "eros:fight:#{stamp}:#{owner_id}")
       row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{stamp}:#{owner_id}")
       row.button(label: 'Submit', style: :primary, custom_id: "eros:submit:#{stamp}:#{owner_id}")
-      player = Player[owner_id]
+      if player && player.tracker('defiance_potion').positive?
+        row.button(label: "Potion (#{player.tracker('defiance_potion')})", style: :success,
+                   custom_id: "eros:potion:#{stamp}:#{owner_id}")
+      end
+    end
+  end
+
+  def attach_court_buttons(container, owner_id, stamp, player, encounter)
+    living = Engine::Minibosses.active_partners(encounter)
+    container.row do |row|
+      living.each_key do |key|
+        name = key.capitalize
+        row.button(label: "Fight #{name}", style: :danger,
+                   custom_id: "eros:fight:#{key}:#{stamp}:#{owner_id}")
+      end
+    end
+    container.row do |row|
+      living.each_key do |key|
+        name = key.capitalize
+        row.button(label: "Submit to #{name}", style: :primary,
+                   custom_id: "eros:submit:#{key}:#{stamp}:#{owner_id}")
+      end
+    end
+    container.row do |row|
+      row.button(label: 'Flee', style: :secondary, custom_id: "eros:flee:#{stamp}:#{owner_id}")
       if player && player.tracker('defiance_potion').positive?
         row.button(label: "Potion (#{player.tracker('defiance_potion')})", style: :success,
                    custom_id: "eros:potion:#{stamp}:#{owner_id}")
@@ -701,6 +759,12 @@ module ErosUI
     potions = player.tracker('defiance_potion')
     container.text_display(content: left.positive? ? "-# Rest ready after #{left} more room#{left == 1 ? '' : 's'}." : '-# Rest is ready.')
     container.text_display(content: "-# Defiance Potions carried: **#{potions}/3**.") if potions.positive?
+    tokens = player.purity_token_count
+    if tokens.positive?
+      container.text_display(
+        content: "-# Purity Token#{tokens == 1 ? '' : 's'}: **#{tokens}**. The next loss restores full defiance and clears lust."
+      )
+    end
     if (form = Engine::TransformationSystem.active(player))
       key = player.active_transformation_key
       weak = Engine::TransformationSystem.weakness_for(key)

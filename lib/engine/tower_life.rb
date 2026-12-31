@@ -78,6 +78,10 @@ module Engine
       [(weight * mult).round, 1].max
     end
 
+    def event_rate(player)
+      floor_mod(player).dig(:rooms, :event) || 1.0
+    end
+
     def monster_weight(player, type)
       floor_mod(player).dig(:monsters, type.to_sym) || 1.0
     end
@@ -356,55 +360,26 @@ module Engine
     end
 
     def season_goal_supported?
-      DB.table_exists?(:season_goals)
+      defined?(Engine::SeasonGoal) && Engine::SeasonGoal.supported?
     end
 
     def note_season!(player)
-      return unless season_goal_supported?
+      return unless player && defined?(Engine::SeasonGoal)
 
-      pack = Engine::Seasons.active
-      return unless pack
-
-      key = pack.key.to_s
-      row = DB[:season_goals].where(season_key: key).first
-      unless row
-        DB[:season_goals].insert(season_key: key, progress: 0, target: 80, cleared: false)
-        row = DB[:season_goals].where(season_key: key).first
-      end
-      player.set_tracker!("season_played_#{key}", 1)
-      return if row[:cleared]
-
-      DB[:season_goals].where(season_key: key, cleared: false).update(progress: Sequel[:progress] + 1)
-      row = DB[:season_goals].where(season_key: key).first
-      return unless row[:progress].to_i >= row[:target].to_i
-
-      updated = DB[:season_goals].where(season_key: key, cleared: false).update(cleared: true)
-      return unless updated.positive?
-
-      Player.each do |delver|
-        delver.set_tracker!("season_kept_#{key}", 1) if delver.tracker("season_played_#{key}").positive?
-      end
+      Engine::SeasonGoal.note_play!(player)
     end
 
     def season_goal_line
-      return nil unless season_goal_supported?
+      return nil unless defined?(Engine::SeasonGoal)
 
-      pack = Engine::Seasons.active
-      return nil unless pack
-
-      row = DB[:season_goals].where(season_key: pack.key.to_s).first
-      progress = row ? row[:progress].to_i : 0
-      target = row ? row[:target].to_i : 80
-      if row && row[:cleared]
-        "### Season goal\nCleared. Delvers who played this season keep a mark on their profile."
-      else
-        "### Season goal\nThe tower is filling a shared meter: **#{progress}/#{target}** rooms."
-      end
+      Engine::SeasonGoal.status_line
     end
 
     def season_cosmetic(player)
       Engine::Seasons.season_keys.filter_map do |key|
-        next unless player.tracker("season_kept_#{key}").positive?
+        kept = player.tracker("season_kept_#{key}").positive? ||
+               player.tracker_hash.keys.any? { |name| name.to_s.start_with?("season_kept_#{key}") && player.tracker(name).positive? }
+        next unless kept
 
         "Kept #{key.to_s.tr('_', ' ')}"
       end.first

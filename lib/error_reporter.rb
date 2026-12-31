@@ -18,6 +18,7 @@ module ErrorReporter
 
   HINTS = [
     [/cannot exceed 40/i, 'A panel has more than 40 components. Trim what that screen renders.'],
+    [/referenced attachment/i, 'A panel pointed at an uploaded image Discord could not find. Keep the existing file on edit, or re-upload it as files[n].'],
     [/4000|content.*length|must be 4000/i, 'A message has more than 4000 characters. Shorten or split.'],
     [/Unknown interaction|10062/i, 'Interaction expired (>3s) or was answered twice.'],
     [/already been acknowledged|40060/i, 'Interaction answered twice (e.g. respond after update).'],

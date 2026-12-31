@@ -309,7 +309,10 @@ module Engine
     end
 
     def note_buy!(player, result)
-      player.bump_tracker!('run_shop_buys') if result.is_a?(Hash) && result[:ok]
+      if result.is_a?(Hash) && result[:ok]
+        player.bump_tracker!('run_shop_buys')
+        Engine::TowerLife.spend_discount!(player) if defined?(Engine::TowerLife)
+      end
       result
     end
 

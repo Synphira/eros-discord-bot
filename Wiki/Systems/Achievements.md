@@ -149,7 +149,8 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Bestiary Shelf** | Record 25 different monsters in the bestiary | 90 LP |
 | **Scene Kept** | Pin a scene to the journal | 20 LP |
 | **Week Kept** | Be in the tower when a weekly goal is cleared | 40 LP |
-| **Season Kept** | Play through a shared season goal | 50 LP |
+| **Season Kept** | Play through a shared season goal | 80 LP |
+| **Season Regular** | Play through 3 shared season goals | 120 LP |
 | **Contract Hand** | Finish a Berry climb contract | 40 LP |
 | **Contract Regular** | Finish 10 Berry climb contracts | 120 LP |
 | **Practice Hand** | Finish a practice bout | 20 LP |

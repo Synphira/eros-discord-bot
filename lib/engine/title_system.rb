@@ -232,6 +232,18 @@ module Engine
         requirement: { seasons_kept: 1 },
         description: 'You played through a season goal until the tower marked you'
       },
+      'before_the_tower_turned' => {
+        name: 'Before the Tower Turned',
+        mail: true,
+        hidden: true,
+        requirement: {},
+        description: 'You walked these halls before the ruins remade themselves'
+      },
+      'season_regular' => {
+        name: 'Season Regular',
+        requirement: { season_goals_cleared: 3 },
+        description: 'You were in the tower when three shared season goals were cleared'
+      },
       'bestiary_hand' => {
         name: 'Bestiary Hand',
         requirement: { bestiary_met: 10 },
@@ -680,7 +692,7 @@ module Engine
     ).freeze
 
     TITLE_PRIORITY = %w[
-      original_syn sin_sculptor climax_checker depraved_one silver_delver endless_legend cycle_sovereign tenfold eternal mythic legendary master royal_consort covars_favourite_customer mimic_seedbed
+      original_syn sin_sculptor climax_checker before_the_tower_turned depraved_one silver_delver endless_legend cycle_sovereign tenfold eternal mythic legendary master royal_consort covars_favourite_customer mimic_seedbed
       hard_climber legendary_shelf the_returned downstairs_appointment what_lingered
       support_beloved support_boost support_tag
       survivor experienced novice cursed lustful submissive rich
@@ -1317,7 +1329,9 @@ module Engine
       { id: 'practice_hand', category: 'combat', name: 'Practice Hand', description: 'Finish a practice bout',
         requirement: { practice_bouts: 1 }, reward: { lp: 20 } },
       { id: 'season_kept', category: 'challenges', name: 'Season Kept', description: 'Play through a shared season goal',
-        requirement: { seasons_kept: 1 }, reward: { lp: 50 } },
+        requirement: { seasons_kept: 1 }, reward: { lp: 80 } },
+      { id: 'season_regular', category: 'challenges', name: 'Season Regular', description: 'Play through 3 shared season goals',
+        requirement: { season_goals_cleared: 3 }, reward: { lp: 120 } },
       { id: 'bestiary_hand', category: 'exploration', name: 'Bestiary Hand', description: 'Record 10 different monsters in the bestiary',
         requirement: { bestiary_met: 10 }, reward: { lp: 40 } },
       { id: 'bestiary_shelf', category: 'exploration', name: 'Bestiary Shelf', description: 'Record 25 different monsters in the bestiary',
@@ -1384,6 +1398,7 @@ module Engine
       climb_contracts_done: 'climb contracts finished',
       practice_bouts: 'practice bouts finished',
       seasons_kept: 'season goals kept',
+      season_goals_cleared: 'season goals cleared',
       bestiary_met: 'monsters recorded',
       scenes_pinned: 'scenes pinned',
       camps_left: 'camps left',

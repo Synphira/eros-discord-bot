@@ -10,7 +10,7 @@ Defeating or satisfying hallway monsters fills a hidden count. At 100, the next 
 
 | Kind | Mini-boss | What stands out |
 | --- | --- | --- |
-| Fae | **Titania & Oberon** | Fight or submit to either. Titania is hard to satisfy and has less HP. Oberon is easy to satisfy and has a lot of HP. |
+| Fae | **Titania & Oberon** | Both are in the fight at once. Fight or submit to each of them. Titania is hard to satisfy and has less HP. Oberon is easy to satisfy and has a lot of HP. The court falls only when both are beaten or spent. |
 | Eldritch | **Nyarlathotep** | An eldritch horror and a sexy woman. Low HP, easy to satisfy, high dodge, extra lust damage. |
 | Beast | **Fenrir** | High HP, high lust damage, submits easily. |
 | Mimic | **Broodswarm** | Nearly impossible to satisfy. Ten hits instead of ordinary HP. |

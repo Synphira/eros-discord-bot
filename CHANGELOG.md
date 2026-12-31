@@ -4,65 +4,69 @@ All notable changes to **Endless Ruins of Sin** are recorded here.
 
 Format: newest entries first. Dates use the day the work landed in this repo.
 
-Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Each later dated update is the next 1.x.
+Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. Each later dated update is the next 2.x.
 
 ---
 
-## 1.22 — 2026-12-31
+## 2.0 — 2026-12-31
 
 ### Added
 
+- Humans now walk the halls: delvers, rogues, bandits, and other people, rolled as a man or a woman. Humans leave no curse. Beating one pays ×1.5 LP. Losing to one still restarts the run, and they take 20% of your LP.
 - Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
-- Humans now walk the halls: delvers, rogues, bandits, and other people, rolled as a man or a woman.
-- Humans leave no curse. Beating one pays ×1.5 LP. Losing to one still restarts the run, and they take 20% of your LP.
-
-### Added
-
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
-
-### Changed
-
-- The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
-- Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
-- Talk answers no longer reuse the same seasonal closers. Repeated resident lines were rewritten.
-- Boss arrivals are shorter. Eros's introduction no longer recites her whole appearance; ask her about her shape in Talk instead.
-
-### Added
-
+- Berry climb contracts, practice bouts, floor moods, a floor-1 camp after a clear, resident lines for the worn form, and a shared season goal.
+- While a season is running, the tower posts a shared season goal. Submits, events, treats, traps, and stairs all feed one community meter. Clearing it pays every delver **1,000–3,000 LP**, scaled to how long the season lasts. Delvers who played receive that same purse again, so a participant takes home **2,000–5,000 LP**, plus seasonal treats where that season has them, and the Season Kept mark. Treats that do not fit a full stash wait in `/equipment` → Mail. `/status` → Events shows the count. `e,dev seasongoal` shows it, and `e,dev seasongoal add <n>` advances it.
+- `/equipment` has a Mail tab. Parcels wait there until claimed, a page at a time, with Claim on each parcel and Claim all. Run `bundle exec rake db:migrate` so mail can be stored.
+- The owner can post mail to every delver, or to one delver, with `e,dev mail`. Parcels can carry LP, seasonal treats, equipment, titles, achievements, curses, hybrid forms, a tracker value, or a Purity Token. The command is locked to the same owner id as the Syn set.
+- A **Purity Token** is an unobtainable gift. It is not sold, dropped, or found. Tokens stack with no cap. Each loss in the tower spends one: defiance returns to full, lust clears, and the fight or climb continues. `/status` and `/equipment` show how many tokens a delver holds.
+- Mail parcels can carry a note. LP, treats, purity tokens, titles, achievements, hybrids, and trackers take the note after the parcel. Equipment and curses take a note after `--`.
+- The title **Before the Tower Turned** is for delvers who played before 2.0. It is mailed, not earned by play.
 - Talk now carries short lore crumbs: Sister Lacta, relic gossip, named pack and living minds, extras after the later resident stories, who made the temple after the reveal, a cycle-5 regular line, Berry's festival stall, and the First Altar story.
 - After a wandering delver's floor story ends, that person can randomly appear when you visit a shop or resident. Lillia and Elara stay parlour echoes.
 - Short lore errands open from those beats: Wander's shelf, Needlekin stays high, Tobin's blessing, Mira's no, names in the dens, who made the hinge, and the First Altar. Each one leaves a small climb change.
 - Residents now have later stories that change a service you already use. Nerys's **Grove Counter** opens after you meet her and face the Dryad: stay at the counter, and her prices climb more slowly on later cycles; spend a season in the grove, and plant lust lands softer on floors 16–20. Pip's **Frame** opens after the signed note: Queen-watching free twice a floor, or wedges that stay at the scholar price. Fang's **Blank Wing** opens after 5 sketches: the next sketch can survive one descent, or each sketch shows 4 rooms. After Nectar's shrine choice, **Lacta's Frame** gives the Milking Station a smaller version of that ending. After 5 of Covar's conversations, **The Runaway Rings** gives one free tear-free, once.
 - Delivering Pip's signed note now also makes Queen-watching free once each floor. After 10 catches, her wedges use the scholar price she already promised.
-
-### Changed
-
-- Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
-
-### Added
-
-- Challenge achievements cover styled runs: kneeling or steel roads, and tower clears with no defeats, no submissions, no rests, no shop buys, no form, one unchanged form, or 3 burdens.
-- If more than 3 achievements unlock at once, the notice says how many unlocked instead of listing each one.
-- Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp.
-- `/achievements` shows a total that includes secret achievements. Secrets stay unnamed, and the page says how many unnamed secrets are in that total.
 - Climb panels now offer Status, Shop, and Climb beside Explore. Climb repeats the last combat choice. Rest cooldown shows on the status sheet. Defeat and cycle clears print a short ledger.
 - Combat names dodge, satisfy, and form weakness. Status shows the worn form, bond, floor mood, and next unlocks. Form pages list unlock progress and required content options.
-- Inventory sorts by rarity. Shops say what a piece replaces. Codex gains a bestiary, unfinished stories, and a pinned scene.
-- Berry climb contracts, practice bouts, floor moods, a floor-1 camp after a clear, resident lines for the worn form, and a shared season goal.
-- Inventory can filter by rarity and sort by what fits the current build. Shops show the stat change against the piece a purchase replaces, including Covar's counter. Wearing a form puts a few matching pieces at the top of Berry's aisle.
-- A satisfied monster offers **Pin this scene**. Stale fight buttons reopen the current fight instead of acting on an old panel.
-- Profile shelves also count seasonal outfits kept.
-- `/profile` compares form, title, cycle, and Hard Mode. The weekly board can rank deepest floor this week. `e,e`, `e,s`, and Help → Right now cover the actions people repeat.
-- Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
+- Inventory can filter by rarity and sort by rarity or by what fits the current build. Shops say what a piece replaces and show the stat change against that piece, including Covar's counter. Wearing a form puts a few matching pieces at the top of Berry's aisle.
+- Codex gains a bestiary, unfinished stories, and a pinned scene. A satisfied monster offers **Pin this scene**. Stale fight buttons reopen the current fight instead of acting on an old panel.
+- `/profile` compares form, title, cycle, and Hard Mode. Profile shelves also count seasonal outfits kept. The weekly board can rank deepest floor this week. `e,e`, `e,s`, and Help → Right now cover the actions people repeat.
+- Challenge achievements cover styled runs: kneeling or steel roads, and tower clears with no defeats, no submissions, no rests, no shop buys, no form, one unchanged form, or 3 burdens.
+- Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp. Season Regular marks three cleared season goals.
+- `/achievements` shows a total that includes secret achievements. Secrets stay unnamed, and the page says how many unnamed secrets are in that total.
+- If more than 3 achievements unlock at once, the notice says how many unlocked instead of listing each one.
 
 ### Changed
 
+- Mini-boss arrivals describe the body in the hall instead of reciting the fight's numbers.
+- Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
+- The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
 - The status burden screen now lists only the burdens and oaths you are carrying. Burdens and Oaths open the full lists with descriptions, and Back returns to that screen.
-
+- Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
+- Talk answers no longer reuse the same seasonal closers. Repeated resident lines were rewritten.
+- Boss arrivals are shorter. Eros's introduction no longer recites her whole appearance; ask her about her shape in Talk instead.
 
 ### Fixed
 
-- Choosing a Talk subject, and asking about a topic, now edits the same message instead of posting a new one.
+- Choosing a Talk subject, and asking about a topic, now edits the same message instead of posting a new one. The portrait stays on that message: the edit keeps the uploaded file, and re-uploads it if Discord no longer has it.
+- A panel edit that Discord rejects is written to the error log and posted to the error channel. Those failures used to stay on the host console only.
+- Titania and Oberon now fight together. The court panel has Fight and Submit for each of them, and the fight ends only when both are beaten or spent.
+- Mini-boss openings, dodges, and rewards stay on the encounter for the whole fight.
+- Climb, camp, lore errand, and combat Potion buttons now answer. Those handlers were loaded and never registered.
+- Talk's **Who made the temple** crumb unlocks after Syn names the temple.
+- Practice bouts stay practice for the whole fight. They no longer pay LP, advance a floor, or reset a run.
+- A leftover hallway fight on a boss floor no longer counts as another boss clear.
+- Satisfying a boss or roaming boss now offers **Pin this scene**, and a failed submit no longer counts as a satisfy in the bestiary.
+- Berry's Demon Kneeling contract counts satisfies. Her kinder next price is spent on the next purchase.
+- Quiet Floor raises the random-event rate. The weekly deepest-floor board records a delver as soon as they explore that week.
+- The bestiary lists every recorded monster, a page at a time. `/codex` is registered as a slash command.
+- Covar's front counter and Nerys's vestment tab stay under Discord's component cap when lore errands and later stories are also on the panel.
+- Loading an outfit honours Covar's one free tear. The defeat ledger's **LP this climb** resets with the run.
+- Season goals key by year, so a later year's season can fill the meter again. Midnight Oath keeps one key across New Year's Eve and New Year's Day.
+- Season badges unlock from play during the live season: exploring, submitting, finishing a seasonal event, eating a treat, or buying a holiday outfit. Eating a leftover treat after the season ends no longer grants the badge. Run `bundle exec rake db:migrate` so the season goal can pay its reward and mail can hold overflow treats.
+- Help lists rest as 5 explored rooms, matching the cooldown.
+
 ## 1.21 — 2026-12-30
 
 ### Changed

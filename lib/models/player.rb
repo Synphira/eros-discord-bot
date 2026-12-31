@@ -71,7 +71,8 @@ class Player < Sequel::Model(:players)
   end
 
   RUN_TRACKERS = %w[run_flee_attempts run_submissions run_floors_cleared run_climaxes climax_addicted floors_since_climax
-                    corruption run_kills run_rests run_shop_buys run_form_changes].freeze
+                    corruption run_kills run_rests run_shop_buys run_form_changes run_lp_gained
+                    camp_pending climb_discount climb_contract climb_contract_progress climb_contract_rested].freeze
 
   # Dropped on /restart (legacy save), kept through defeat. berry_quests_completed stays.
   CHARACTER_STORY_TRACKERS = %w[
@@ -389,7 +390,7 @@ class Player < Sequel::Model(:players)
     note_highest_level!
     lines = []
     3.times do
-      new_titles = Engine::TitleSystem::TITLES.reject { |k, t| earned_titles.include?(k) || t[:support] }
+      new_titles = Engine::TitleSystem::TITLES.reject { |k, t| earned_titles.include?(k) || t[:support] || t[:mail] }
                                               .select { |_, t| Engine::TitleSystem.met?(self, t[:requirement]) }
       new_achievements = Engine::TitleSystem::ACHIEVEMENTS.reject { |a| earned_achievements.include?(a[:id]) }
                                                           .select { |a| Engine::TitleSystem.met?(self, a[:requirement]) }
@@ -768,7 +769,26 @@ class Player < Sequel::Model(:players)
     [phylactery_max_uses - phylactery_uses_count, 0].max
   end
 
+  def purity_token_count
+    tracker('purity_tokens')
+  end
+
+  def grant_purity_tokens!(amount = 1)
+    amount = amount.to_i
+    return purity_token_count if amount <= 0
+
+    set_tracker!('purity_tokens', purity_token_count + amount)
+    purity_token_count
+  end
+
   def try_cheat_death!(lines)
+    return :phylactery if try_phylactery!(lines)
+    return :purity if try_purity_token!(lines)
+
+    false
+  end
+
+  def try_phylactery!(lines)
     return false unless equipment_effect_flag?('cheat_death')
     return false if phylactery_charges_left <= 0
 
@@ -786,6 +806,19 @@ class Player < Sequel::Model(:players)
       end
     lines << "**Lich's Phylactery** cracks and pulls your soul back! Defiance restored to **#{restored}** " \
              "#{charge_note}."
+    true
+  end
+
+  def try_purity_token!(lines)
+    have = purity_token_count
+    return false if have <= 0
+
+    set_tracker!('purity_tokens', have - 1)
+    update(defiance: max_defiance, lust: 0)
+    left = purity_token_count
+    left_note = left.positive? ? " _(#{left} left)_" : ''
+    lines << "**Purity Token** flares and spends itself. Defiance restored to **#{max_defiance}** · " \
+             "lust cleared.#{left_note} You stay in the tower."
     true
   end
 
@@ -854,6 +887,10 @@ class Player < Sequel::Model(:players)
   def advance_floor!
     bump_tracker!('floors_cleared')
     Engine::WeeklyGoal.note!(:floor) if defined?(Engine::WeeklyGoal)
+    if defined?(Engine::SeasonGoal)
+      Engine::SeasonGoal.note_play!(self)
+      Engine::SeasonGoal.note!(:floor)
+    end
     bump_tracker!('run_floors_cleared')
     bump_tracker!('floors_since_climax')
     streak = tracker('floors_since_climax')
@@ -1181,7 +1218,12 @@ class Player < Sequel::Model(:players)
   end
 
   def outfit_swap_cost(slot)
-    outfit_swap_conflicts(slot).sum { |item| cursed_removal_cost(item) }
+    free = defined?(Engine::Residents) && Engine::Residents.covar_free_tear?(self)
+    outfit_swap_conflicts(slot).each_with_index.sum do |item, index|
+      next 0 if free && index.zero?
+
+      lp_price(cursed_removal_cost(item))
+    end
   end
 
   def load_outfit!(slot)
@@ -1189,7 +1231,7 @@ class Player < Sequel::Model(:players)
     return { ok: false, message: "Outfit #{slot} is empty — save what you are wearing into it first." } if target.nil?
 
     conflicts = outfit_swap_conflicts(slot)
-    cost = conflicts.sum { |item| cursed_removal_cost(item) }
+    cost = outfit_swap_cost(slot)
     if cost.positive? && lp < cost
       names = conflicts.map { |item| "**#{item.name}** (#{cursed_removal_cost(item)} LP)" }.join(', ')
       return { ok: false, error: :insufficient_lp, cost: cost,
@@ -1917,6 +1959,8 @@ class Player < Sequel::Model(:players)
     return name if list.include?(name)
 
     set_tracker!('holiday_outfits', list + [name])
+    Engine::Badges.note_play!(self) if defined?(Engine::Badges)
+    Engine::SeasonGoal.note_play!(self) if defined?(Engine::SeasonGoal)
     name
   end
 

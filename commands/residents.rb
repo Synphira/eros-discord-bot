@@ -53,7 +53,7 @@ module Commands
       end
     end
 
-    def show(event, id, notice: nil, rack_page: 0, tab: 'spells')
+    def show(event, id, notice: nil, rack_page: 0, tab: 'spells', stock_page: 0)
       player = ErosHelpers.require_player(event) or return
       spec = Engine::Residents.resident(id)
       return hub(event, notice: 'That resident has wandered off.') unless spec
@@ -136,7 +136,7 @@ module Commands
           when 'pip' then pip_services(c, player, owner)
           when 'nectar' then nectar_services(c, player, owner)
           when 'cartographer' then cartographer_services(c, player, owner)
-          when 'alraune' then alraune_counter(c, player, owner, tab: tab)
+          when 'alraune' then alraune_counter(c, player, owner, tab: tab, page: stock_page)
           end
 
           story_block(c, player, id, owner)
@@ -342,7 +342,7 @@ module Commands
       end
     end
 
-    def alraune_counter(c, player, owner, tab: 'spells')
+    def alraune_counter(c, player, owner, tab: 'spells', page: 0)
       tab = %w[spells vestments legendaries].include?(tab.to_s) ? tab.to_s : 'spells'
       Engine::Alraune.sync_to_db!
       Engine::Legendaries.sync_to_db!
@@ -372,7 +372,10 @@ module Commands
         return
       end
 
-      Engine::Alraune.stock(tab).each do |spec|
+      stock = Engine::Alraune.stock(tab)
+      pages = [(stock.size.to_f / Engine::Alraune::PAGE_SIZE).ceil, 1].max
+      page = [[page.to_i, 0].max, pages - 1].min
+      stock.slice(page * Engine::Alraune::PAGE_SIZE, Engine::Alraune::PAGE_SIZE).to_a.each do |spec|
         item = ::Equipment.first(name: spec[:name])
         next unless item
 
@@ -390,6 +393,20 @@ module Commands
             custom_id: "eros:resident:alraune:buy:#{item.id}:#{owner}",
             disabled: owned || player.lp < cost
           )
+        end
+      end
+      return unless pages > 1
+
+      c.row do |row|
+        if page.positive?
+          row.button(label: '◀ Prev', style: :secondary,
+                     custom_id: "eros:resident:alraune:page:#{tab}:#{page - 1}:#{owner}")
+        end
+        row.button(label: "Pg #{page + 1}/#{pages}", style: :secondary,
+                   custom_id: "eros:resident:alraune:page:#{tab}:#{page}:#{owner}", disabled: true)
+        if page < pages - 1
+          row.button(label: 'Next ▶', style: :secondary,
+                     custom_id: "eros:resident:alraune:page:#{tab}:#{page + 1}:#{owner}")
         end
       end
     end
@@ -647,6 +664,13 @@ module Commands
 
       tab = event.custom_id[/\Aeros:resident:alraune:tab:(spells|vestments|legendaries):\d+\z/, 1]
       Commands::Residents.show(event, 'alraune', tab: tab)
+    end
+
+    button(custom_id: /^eros:resident:alraune:page:(spells|vestments):\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      tab, page = event.custom_id.match(/\Aeros:resident:alraune:page:(spells|vestments):(\d+):\d+\z/).captures
+      Commands::Residents.show(event, 'alraune', tab: tab, stock_page: page.to_i)
     end
 
     button(custom_id: /^eros:resident:alraune:buy:\d+:\d+$/) do |event|

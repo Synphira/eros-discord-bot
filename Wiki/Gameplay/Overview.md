@@ -42,7 +42,7 @@ Every `/options` theme has choice rooms. Most themes also have a timed ordeal, a
 - `/levelup` — spend LP on STR, AGI, RES, or a whole level
 - Hibiki & Ruby — from floor 26, once per cycle guaranteed: paid stance retraining, and levels at a discount
 - `/shop` — Berry’s gear and potions, Covar’s living gear, Syn’s parlour, Berry’s quests
-- `/status` — sheet, Threat, burdens, support bonuses, [conditions](../Systems/Conditions.md), seasonal treats, and the weekly goal
+- `/status` — sheet, Threat, burdens, support bonuses, [conditions](../Systems/Conditions.md), seasonal treats, the weekly goal, and the season goal
 - `/options` — content themes, and **Hard Mode** on floor 1 after a cleared cycle
 
 ## What survives a break

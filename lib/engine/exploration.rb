@@ -396,6 +396,10 @@ module Engine
       when 'let_it_happen'
         player.bump_tracker!('traps_triggered')
         player.set_tracker!('last_trap_name', trap[:name])
+        if defined?(Engine::SeasonGoal)
+          Engine::SeasonGoal.note_play!(player)
+          Engine::SeasonGoal.note!(:trap)
+        end
         if trap[:effect].to_s == 'feather'
           result = start_feather_array!(player, trap)
           result[:log] = ["You see the **#{trap[:name]}** coming — and stay exactly where you are."] +
@@ -698,6 +702,7 @@ module Engine
       @player.bump_tracker!('rooms_since_rest')
       @departed_admirers = Engine::Admirers.tick_rooms!(@player)
       Engine::RandomEvents.tick_longing!(@player)
+      Engine::TowerLife.note_week_floor!(@player) if defined?(Engine::TowerLife)
     end
 
     def sanctuary_room
@@ -779,13 +784,6 @@ module Engine
 
       monster = self.class.generate_monster(@player.current_floor, player: @player)
       if (mini = Engine::Minibosses.maybe_room(@player, monster))
-        if mini[:event]
-          return event_room(
-            ok: true, mode: :choice, name: 'Titania & Oberon',
-            colour: mini[:colour], log: mini[:log], choices: mini[:choices]
-          )
-        end
-
         return RoomResult.new(
           kind: :monster,
           monster: mini[:monster],
@@ -898,6 +896,10 @@ module Engine
 
       @player.bump_tracker!('traps_triggered')
       @player.set_tracker!('last_trap_name', trap[:name])
+      if defined?(Engine::SeasonGoal)
+        Engine::SeasonGoal.note_play!(@player)
+        Engine::SeasonGoal.note!(:trap)
+      end
       if trap[:effect].to_s == 'feather' && @player.tracker('pip_wedges').to_i <= 0
         result = self.class.start_feather_array!(@player, trap)
         result[:log] = [

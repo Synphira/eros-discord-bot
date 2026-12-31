@@ -19,7 +19,7 @@ module Commands
 
     HELP_PAGES = [
       [
-        '**Dev commands** · page 1/3 · prefix only',
+        '**Dev commands** · page 1/4 · prefix only',
         '`e,dev [user id] <command>` — target that delver, or yourself',
         '`e,dev help` — this list',
         '`e,dev debug` — one-hit kills, no monster turns, sure flee and satisfy',
@@ -28,7 +28,7 @@ module Commands
         '`e,dev heal` — full defiance, base lust'
       ],
       [
-        '**Dev commands** · page 2/3',
+        '**Dev commands** · page 2/4',
         '`e,dev curse <name>` · `e,dev uncurse <name|all>`',
         '`e,dev item <name>` · `e,dev unitem <name|all>`',
         '`e,dev tracker <key> <n>`',
@@ -40,15 +40,31 @@ module Commands
         '`e,dev conditions [clear]`'
       ],
       [
-        '**Dev commands** · page 3/3',
+        '**Dev commands** · page 3/4',
         '`e,dev win` · `e,dev boss` · `e,dev relic <name>` · `e,dev finalboss`',
         '`e,dev elite [affix]` · `e,dev event <key|list>` · `e,dev npc <id> [stage]`',
         '`e,dev cycle` — finish the cycle now',
         '`e,dev reset` — defeat reset, progression kept',
         '`e,dev week [key|auto]`',
         '`e,dev weekgoal` · `e,dev weekgoal add <n>` — show or advance the weekly goal',
-        '`e,dev syn` · `e,dev synlock` — owner only',
+        '`e,dev seasongoal` · `e,dev seasongoal add <n>` — show or advance the season goal',
+        '`e,dev syn` · `e,dev synlock` · `e,dev mail` — owner only',
         '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
+      ],
+      [
+        '**Dev commands** · page 4/4 · mail, owner only',
+        '`e,dev mail help` — this mail list',
+        '`e,dev mail all lp <n> [note]`',
+        '`e,dev mail all treat <season|name> <n> [note]`',
+        '`e,dev mail all equipment <name> [-- note]` · `item` also works',
+        '`e,dev mail all title <key> [note]` · `e,dev mail all achievement <id> [note]`',
+        '`e,dev mail all curse <name> [-- note]` · `e,dev mail all hybrid <key> [note]`',
+        '`e,dev mail all tracker <key> <n> [note]`',
+        '`e,dev mail all purity [n] [note]` · `token` also works',
+        '`e,dev mail all title before_the_tower_turned [note]` — pre-2.0 delvers',
+        '`e,dev mail <user id> <kind> …` — one delver instead of everyone',
+        'Treat keys: valentines/hearts, mardi_gras/cake, easter/eggs, april_fools/sweets, may_day/wine, midsummer/honey, pride/glitter, halloween, thanksgiving/leftovers, christmas, new_year/bubbles',
+        'Parcels wait on `/equipment` → Mail until the delver claims them'
       ]
     ].freeze
 
@@ -136,6 +152,15 @@ module Commands
         end
         return reply(event, Engine::WeeklyGoal.status_line || 'No weekly goal is active.')
       end
+      if sub == 'seasongoal'
+        return reply(event, 'Season goals need `bundle exec rake db:migrate`.') unless Engine::SeasonGoal.supported?
+        if args[0].to_s == 'add'
+          row = Engine::SeasonGoal.add_progress!(args[1].to_i)
+          return reply(event, row ? Engine::SeasonGoal.status_line : 'No season goal is active.')
+        end
+        return reply(event, Engine::SeasonGoal.status_line || 'No season goal is active.')
+      end
+      return send_mail(event, args, target_id) if sub == 'mail'
 
       if SELF_ONLY.include?(sub) && target_id != event.user.id.to_i
         return reply(event, "`#{sub}` plays out on your own screen. Run it without a user id.")
@@ -450,6 +475,73 @@ module Commands
 
     MAKER_REFUSAL = "**Syn's gear** stirs, recognises that you are not its maker, and will not " \
                     'be worn. Some things have exactly one owner.'
+
+    MAIL_HELP = HELP_PAGES.last.join("\n")
+
+    def send_mail(event, args, target_id)
+      return reply(event, 'Mail is owner only.') unless Engine::Dev.owner?(event.user.id)
+      return reply(event, 'Mail needs `bundle exec rake db:migrate`.') unless Engine::Mail.supported?
+
+      head = args[0].to_s.downcase
+      return reply(event, MAIL_HELP) if head.empty? || head == 'help'
+
+      recipient = head
+      rest = args[1..] || []
+      if target_id.to_i != event.user.id.to_i && Engine::Mail::KINDS.include?(head)
+        recipient = target_id.to_s
+        rest = args
+      end
+
+      players =
+        if recipient == 'all'
+          Player.all
+        elsif (id = snowflake(recipient))
+          player = Player[id]
+          return reply(event, "No delver for `#{id}`.") unless player
+
+          [player]
+        else
+          return reply(event, "Name `all` or a user id, then the parcel. `e,dev mail help` lists the kinds.")
+        end
+
+      kind = rest[0].to_s
+      parcel = Engine::Mail.parse_parcel(kind, rest[1..] || [])
+      return reply(event, parcel[:error]) if parcel[:error]
+
+      sent = 0
+      skipped = 0
+      players.each do |player|
+        if mail_blocked?(player, parcel)
+          skipped += 1
+          next
+        end
+        next if Engine::Mail.deliver!(player, **parcel).nil?
+
+        sent += 1
+      end
+
+      whose = recipient == 'all' ? 'every delver' : "`#{recipient}`"
+      skip_note = skipped.positive? ? " Skipped **#{skipped}** who cannot hold that parcel." : ''
+      parcel_line = Engine::Mail.describe(
+        kind: parcel[:kind], amount: parcel[:amount], item_key: parcel[:item_key],
+        subject: parcel[:subject], note: parcel[:note]
+      )
+      reply(event, "Mailed #{parcel_line} to #{whose} — **#{sent}** inbox#{sent == 1 ? '' : 'es'}.#{skip_note}")
+    end
+
+    def mail_blocked?(player, parcel)
+      case parcel[:kind]
+      when 'equipment'
+        item = ::Equipment[parcel[:item_key].to_i]
+        item && item.stat_modifiers.is_a?(Hash) && item.stat_modifiers['dev_only'] && !Engine::Dev.owner?(player.discord_id)
+      when 'title'
+        parcel[:item_key].to_s == 'original_syn' && !Engine::Dev.owner?(player.discord_id)
+      when 'hybrid'
+        parcel[:item_key].to_s == 'syn_fae' && !Engine::Dev.owner?(player.discord_id)
+      else
+        false
+      end
+    end
 
     def grant_syn_set(event, player)
       return reply(event, MAKER_REFUSAL) unless Engine::Dev.owner?(event.user.id)

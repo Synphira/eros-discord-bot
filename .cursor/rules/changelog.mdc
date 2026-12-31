@@ -15,7 +15,7 @@ Whenever you **add**, **change**, or **fix** behavior in this repo, update the m
 
 ## How to update (`CHANGELOG.md` / web)
 
-1. Put entries under today’s date. Bot headings are `## 1.x — YYYY-MM-DD` (newest first). If today’s heading is missing, create it with the next minor version after the newest `1.x` already in the file. Pre-release headings stay as they are. Web changelog headings stay `## YYYY-MM-DD`.
+1. Put entries under today’s date. Bot headings are `## MAJOR.MINOR — YYYY-MM-DD` (newest first). The current line is 2.x; 2.0 is 2026-12-31. If today’s heading is missing, create it with the next minor version after the newest numbered heading already in the file. Pre-release headings stay as they are. Web changelog headings stay `## YYYY-MM-DD`.
 2. Use sections as needed: `### Added`, `### Changed`, `### Fixed`, `### Removed`.
 3. Write short, user-facing bullets (what a player or operator notices), not file dumps.
 4. Mention migrations, new commands, or breaking behavior when relevant.

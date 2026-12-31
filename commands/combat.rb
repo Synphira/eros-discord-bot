@@ -55,13 +55,18 @@ module Commands
     def run_action(event, action)
 
       player = ErosHelpers.require_player(event) or return
-      stamp = event.respond_to?(:custom_id) ? event.custom_id.to_s[/\Aeros:(?:fight|flee|submit):(\d+):\d+\z/, 1] : nil
+      stamp = event.respond_to?(:custom_id) ? event.custom_id.to_s[/\Aeros:(?:fight|flee|submit)(?::(?:titania|oberon))?:(\d+):\d+\z/, 1] : nil
       if stamp && player.tracker('combat_stamp').to_i != stamp.to_i
         enc = Eros.encounter_for(player)
         if enc
           ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
             c.text_display(content: 'That fight has moved on. This is the current fight.')
-            c.text_display(content: "**#{enc[:name]}** · HP `#{enc[:hp]}/#{enc[:max_hp]}`")
+            hp_line = if Engine::Minibosses.court?(enc)
+                        Engine::Minibosses.court_status_line(enc)
+                      else
+                        "HP `#{enc[:hp]}/#{enc[:max_hp]}`"
+                      end
+            c.text_display(content: "**#{enc[:name]}** · #{hp_line}")
           end
         else
           ErosUI.reply_v2(event, ephemeral: true, with_actions: :explore) do |c|
@@ -152,9 +157,14 @@ module Commands
       ErosUI.reply_v2(event, colour: colour, with_actions: actions) do |c|
         ErosUI.append_action_log(c, result[:log])
         c.separator(divider: true, spacing: :small)
+        hp_line = if Engine::Minibosses.court?(enc)
+                    Engine::Minibosses.court_status_line(enc)
+                  else
+                    "HP `#{enc[:hp]}/#{enc[:max_hp]}` · STR `#{enc[:strength]}`"
+                  end
         c.text_display(
-          content: "**#{enc[:name]}** _(#{enc[:type_name]})_ HP `#{enc[:hp]}/#{enc[:max_hp]}` · " \
-                   "STR `#{enc[:strength]}` · Your Defiance `#{player.defiance}/#{player.max_defiance}` · " \
+          content: "**#{enc[:name]}** _(#{enc[:type_name]})_ #{hp_line} · " \
+                   "Your Defiance `#{player.defiance}/#{player.max_defiance}` · " \
                    "Lust `#{player.lust}`\n" \
                    "#{Engine::CombatEngine.new(player).combat_readout(enc)}"
         )

@@ -7,6 +7,7 @@ module Commands
 
     COLOUR = 0x6b4a8b
     EVENTS_PER_PAGE = 12
+    BESTIARY_PER_PAGE = 12
 
     module_function
 
@@ -61,7 +62,7 @@ module Commands
           section.text_display(
             content: "**Bestiary** — monsters met, killed, and satisfied.\n-# Recorded: **#{beasts.size}**"
           )
-          section.button(label: 'Browse Bestiary', style: :primary, custom_id: "eros:codex:bestiary:#{event.user.id}")
+          section.button(label: 'Browse Bestiary', style: :primary, custom_id: "eros:codex:bestiary:0:#{event.user.id}")
         end
         c.section do |section|
           section.text_display(content: "**Unfinished stories**\n#{Engine::TowerLife.unfinished_stories(player).join("\n")}")
@@ -199,18 +200,43 @@ module Commands
       Commands::Codex.show(event)
     end
 
+    def bestiary(event, page: 0)
+      player = ErosHelpers.require_player(event) or return
+
+      beasts = Engine::TowerLife.bestiary(player)
+      pages = [(beasts.size.to_f / BESTIARY_PER_PAGE).ceil, 1].max
+      page = [[page.to_i, 0].max, pages - 1].min
+      slice = beasts.slice(page * BESTIARY_PER_PAGE, BESTIARY_PER_PAGE) || []
+      lines = slice.map do |name, row|
+        "**#{name}** _(#{row['type']})_ — met #{row['met']}, killed #{row['killed']}, satisfied #{row['satisfied']}"
+      end
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "## Bestiary\n#{lines.empty? ? '_No monsters recorded yet._' : lines.join("\n")}")
+        if pages > 1
+          c.row do |row|
+            row.button(label: '◀ Prev', style: :secondary, custom_id: "eros:codex:bestiary:#{page - 1}:#{event.user.id}")
+            row.button(label: "Page #{page + 1}/#{pages}", style: :secondary,
+                       custom_id: "eros:codex:bestiary:info:#{event.user.id}", disabled: true)
+            row.button(label: 'Next ▶', style: :secondary, custom_id: "eros:codex:bestiary:#{page + 1}:#{event.user.id}")
+          end
+        end
+        c.row do |row|
+          row.button(label: '◀ Journal', style: :primary, custom_id: "eros:codex:view:#{event.user.id}")
+        end
+      end
+    end
+
+    button(custom_id: /^eros:codex:bestiary:-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      page = event.custom_id[/\Aeros:codex:bestiary:(-?\d+):\d+\z/, 1]
+      Commands::Codex.bestiary(event, page: page.to_i)
+    end
+
     button(custom_id: /^eros:codex:bestiary:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
-      player = Player[event.user.id]
-      next unless player
-
-      lines = Engine::TowerLife.bestiary(player).first(20).map do |name, row|
-        "**#{name}** _(#{row['type']})_ — met #{row['met']}, killed #{row['killed']}, satisfied #{row['satisfied']}"
-      end
-      ErosUI.reply_v2(event, colour: Commands::Codex::COLOUR) do |c|
-        c.text_display(content: "## Bestiary\n#{lines.empty? ? '_No monsters recorded yet._' : lines.join("\n")}")
-      end
+      Commands::Codex.bestiary(event)
     end
 
     button(custom_id: /^eros:codex:stories:\d+$/) do |event|

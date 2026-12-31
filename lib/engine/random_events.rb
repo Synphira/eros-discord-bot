@@ -83,6 +83,7 @@ module Engine
 
       chance = trigger_chance(player.current_floor) * Engine::TransformationSystem.event_rate(player) *
                Engine::Weekly.special('event_rate')
+      chance *= Engine::TowerLife.event_rate(player) if defined?(Engine::TowerLife)
       rand <= [chance, 0.6].min
     end
 
@@ -170,6 +171,10 @@ module Engine
       reset_longing!(player, key)
       note_seen!(player, key)
       Engine::WeeklyGoal.note!(:event) if defined?(Engine::WeeklyGoal)
+      if defined?(Engine::SeasonGoal)
+        Engine::SeasonGoal.note_play!(player)
+        Engine::SeasonGoal.note!(:event)
+      end
       level = player.current_floor
       Array(LEGACY_TRACKERS[key]).each { |t| player.bump_tracker!(t) }
       case key

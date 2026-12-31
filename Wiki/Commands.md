@@ -38,7 +38,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | --- | --- | --- |
 | `/shop` | `e,shop [category]` | Shop hub. Counters stay shut while Syn is gone in the hidden Drowned Sin story |
 | `/buy` · `/sell` | `e,buy` · `e,sell` | Buy or sell by name |
-| `/equipment` | `e,equipment` | Gear, trophy, paged inventory with Equip and Unequip, saved outfits |
+| `/equipment` | `e,equipment` | Gear, trophy, paged inventory with Equip and Unequip, saved outfits, and Mail with Claim and Claim all |
 | `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear or remove gear. One trophy at a time, and one legendary at a time |
 | `/remove` | `e,remove [item]` | Tear off living gear |
 | `/cursedshop` | `e,cursedshop` | Covar — reclaim living gear |

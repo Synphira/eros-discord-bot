@@ -114,6 +114,7 @@ module Commands
 
     def events(event)
       player = ErosHelpers.require_player(event) or return
+      Engine::Badges.grant_active!(player) if defined?(Engine::Badges)
 
       ErosUI.reply_v2(event, colour: 0x9b59b6) do |c|
         ErosUI.build_events_container(c, player)
@@ -188,6 +189,11 @@ module Commands
     end
 
     def reply_after_eat(event, player, result)
+      if result[:ok] && defined?(Engine::SeasonGoal)
+        Engine::SeasonGoal.note_play!(player)
+        Engine::SeasonGoal.note!(:treat)
+      end
+      Engine::Badges.grant_active!(player) if defined?(Engine::Badges)
       player.refresh if player.respond_to?(:refresh)
       notice = result[:ok] ? "✅ #{result[:message]}" : "❌ #{result[:message]}"
       threat = Engine::ThreatCalculator.calculate(player)

@@ -53,6 +53,9 @@ module Engine
     Encounter = Struct.new(
       :name, :type, :type_name, :color, :strength, :agility, :lust_damage, :hp, :max_hp,
       :special, :enraged, :is_boss, :elite, :relic, :roaming, :gender,
+      :miniboss, :miniboss_key, :satisfy_mod, :no_satisfy, :dodge, :heal,
+      :hits_needed, :opening, :hits_landed, :submits, :court, :partners,
+      :practice,
       keyword_init: true
     )
 
@@ -122,7 +125,10 @@ module Engine
         hits_needed: (h[:hits_needed] || h['hits_needed']).to_i,
         opening: h[:opening] || h['opening'],
         hits_landed: (h[:hits_landed] || h['hits_landed']).to_i,
-        submits: (h[:submits] || h['submits']).to_i
+        submits: (h[:submits] || h['submits']).to_i,
+        court: h[:court] || h['court'],
+        partners: h[:partners] || h['partners'],
+        practice: h[:practice] || h['practice']
       }
     end
 
@@ -147,12 +153,29 @@ module Engine
         hp: hp,
         max_hp: max_hp,
         elite: template[:elite],
-        gender: template[:gender] || template['gender']
+        is_boss: template[:is_boss] || template['is_boss'],
+        relic: template[:relic] || template['relic'],
+        roaming: template[:roaming] || template['roaming'],
+        practice: template[:practice] || template['practice'],
+        gender: template[:gender] || template['gender'],
+        miniboss: template[:miniboss] || template['miniboss'],
+        miniboss_key: template[:miniboss_key] || template['miniboss_key'],
+        satisfy_mod: template[:satisfy_mod] || template['satisfy_mod'],
+        no_satisfy: template[:no_satisfy] || template['no_satisfy'],
+        dodge: template[:dodge] || template['dodge'],
+        heal: template[:heal] || template['heal'],
+        hits_needed: template[:hits_needed] || template['hits_needed'],
+        opening: template[:opening] || template['opening'],
+        hits_landed: template[:hits_landed] || template['hits_landed'],
+        submits: template[:submits] || template['submits'],
+        court: template[:court] || template['court'],
+        partners: template[:partners] || template['partners']
       )
       Engine::HardMode.scale_encounter!(@player, encounter) if defined?(Engine::HardMode)
       if template[:miniboss] || template['miniboss']
         encounter.hp = template[:hp].to_i
         encounter.max_hp = template[:max_hp].to_i
+        encounter.partners = template[:partners] || template['partners'] if template[:court] || template['court']
       end
 
       snapshot = self.class.encounter_snapshot(encounter)
@@ -162,8 +185,9 @@ module Engine
       if template[:miniboss] || template['miniboss']
         snapshot.merge!(self.class.encounter_snapshot(template).slice(
           :miniboss, :miniboss_key, :satisfy_mod, :no_satisfy, :dodge, :heal,
-          :hits_needed, :opening, :hits_landed, :submits
+          :hits_needed, :opening, :hits_landed, :submits, :court, :partners, :gender
         ))
+        Engine::Minibosses.sync_court!(snapshot) if snapshot[:court]
       end
       start_lines = @player.apply_combat_start_effects!(type)
       if (stance = submission_stance_line)
@@ -205,13 +229,18 @@ module Engine
       log = []
       @climaxed_this_turn = false
       @phylactery_held = false
+      @purity_held = false
 
       if action.to_sym == :flee
         @player.bump_tracker!('flee_attempts')
         @player.bump_tracker!('run_flee_attempts')
       end
 
-      is_boss = enc[:is_boss] || (@player.current_floor % 5).zero?
+      if Engine::Minibosses.court?(enc)
+        return act_court!(action, enc, log)
+      end
+
+      is_boss = enc[:is_boss]
 
       phase_choice = PHASE_ACTIONS.include?(action.to_sym)
       if enc[:phase] == 'pending' && !phase_choice
@@ -286,6 +315,85 @@ module Engine
       { ok: true, ongoing: true, encounter: enc, log: log }
     end
 
+    def act_court!(action, enc, log)
+      Engine::Minibosses.sync_court!(enc)
+      who, verb = Engine::Minibosses.court_action(action)
+      verb = action.to_sym if who.nil?
+
+      if verb == :flee
+        flee_result = apply_flee!(enc, log)
+        return finish_flee!(enc, log) if flee_result == :fled
+      elsif %i[fight submit].include?(verb)
+        unless who
+          return { ok: false, error: :court_target, encounter: enc,
+                   log: ['Both of them are in this fight. Choose Titania or Oberon.'] }
+        end
+        unless Engine::Minibosses.overlay_partner!(enc, who)
+          Engine::Minibosses.sync_court!(enc)
+          return { ok: false, error: :court_target, encounter: enc,
+                   log: ["#{who.capitalize} is already out of this fight. Choose the one still standing."] }
+        end
+
+        if verb == :fight
+          broken = apply_fight!(enc, log)
+          Engine::Minibosses.writeback_partner!(enc)
+          return finish_broken!(enc, log) if broken == true
+        else
+          outcome = apply_submit!(enc, log)
+          if outcome == :satisfied
+            Engine::Minibosses.mark_satisfied!(enc, who)
+            log << "_#{who.capitalize} is spent. The other one is still in the fight._" unless Engine::Minibosses.court_cleared?(enc)
+          else
+            Engine::Minibosses.writeback_partner!(enc)
+          end
+          return finish_broken!(enc, log) if outcome == :broken
+        end
+      else
+        return { ok: false, error: :unknown_action, log: ['Unknown action.'] }
+      end
+
+      if Engine::Minibosses.court_cleared?(enc)
+        if Engine::Minibosses.court_all_satisfied?(enc)
+          return finish_satisfied!(enc, log)
+        end
+
+        return finish_victory!(enc, log)
+      end
+
+      broken = apply_court_turns!(enc, log, verb)
+      return finish_broken!(enc, log) if broken
+
+      @player.check_mimic_violations!(log)
+      broken = climax_from_mimics?(enc, log)
+      return finish_broken!(enc, log) if broken
+
+      if @player.defiance <= 0
+        if immortal_vs?(enc[:type])
+          @player.update(defiance: 1)
+          log << 'A curse keeps you conscious — you cannot be finished by this foe (defiance holds at **1**).'
+        elsif !spared_by_phylactery?(log)
+          return finish_defeat!(enc, log)
+        end
+      end
+
+      Engine::Minibosses.sync_court!(enc)
+      @player.store_encounter!(enc)
+      { ok: true, ongoing: true, encounter: enc, log: log }
+    end
+
+    def apply_court_turns!(enc, log, action)
+      first = true
+      Engine::Minibosses.active_partners(enc).each_key do |key|
+        Engine::Minibosses.overlay_partner!(enc, key)
+        broken = apply_monster_turn!(enc, log, action, skip_prep: !first)
+        Engine::Minibosses.writeback_partner!(enc)
+        return true if broken
+
+        first = false
+      end
+      false
+    end
+
     private
 
     # "The Drowned Sin" already carries its article. Other foes do not.
@@ -293,6 +401,7 @@ module Engine
       name = enc[:name].to_s
       return name.sub(/\Athe\b/i, article) if name.match?(/\Athe\b/i)
       return name if Engine::BossFights::PROPER_NAMES.include?(name)
+      return name if Engine::Minibosses::BOSSES.values.any? { |spec| spec[:name] == name }
 
       "#{article} #{name}"
     end
@@ -326,8 +435,22 @@ module Engine
         satisfaction: (encounter[:satisfaction] || encounter['satisfaction']).to_i,
         pliant: (encounter[:pliant] || encounter['pliant']).to_f,
         tangled: encounter[:tangled] || encounter['tangled'],
-        gaze_averted: encounter[:gaze_averted] || encounter['gaze_averted']
-      }
+        gaze_averted: encounter[:gaze_averted] || encounter['gaze_averted'],
+        miniboss: encounter[:miniboss] || encounter['miniboss'],
+        miniboss_key: encounter[:miniboss_key] || encounter['miniboss_key'],
+        satisfy_mod: (encounter[:satisfy_mod] || encounter['satisfy_mod']).to_f,
+        no_satisfy: encounter[:no_satisfy] || encounter['no_satisfy'],
+        dodge: (encounter[:dodge] || encounter['dodge']).to_f,
+        heal: (encounter[:heal] || encounter['heal']).to_f,
+        hits_needed: (encounter[:hits_needed] || encounter['hits_needed']).to_i,
+        opening: encounter[:opening] || encounter['opening'],
+        hits_landed: (encounter[:hits_landed] || encounter['hits_landed']).to_i,
+        submits: (encounter[:submits] || encounter['submits']).to_i,
+        court: encounter[:court] || encounter['court'],
+        partners: encounter[:partners] || encounter['partners'],
+        practice: encounter[:practice] || encounter['practice'],
+        potion_used: encounter[:potion_used] || encounter['potion_used']
+      }.tap { |enc| Engine::Minibosses.sync_court!(enc) if enc[:court] }
     end
 
     def eros_wrath_fight?(enc)
@@ -595,6 +718,11 @@ module Engine
     end
 
     def finish_flee!(enc, log)
+      if defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+        @player.clear_encounter!
+        log << '_Practice ends. Nothing was earned, and nothing was lost._'
+        return { ok: true, fled: true, encounter: enc, log: log }
+      end
       @player.clear_encounter!
       { ok: true, fled: true, encounter: enc, log: log }
     end
@@ -609,19 +737,27 @@ module Engine
       lp_reward = (lp_reward * @player.lp_cycle_multiplier).round
       lp_reward = [lp_reward, 1].max
       lp_reward = (lp_reward * HUMAN_LP_MULT).round if enc[:type].to_s == 'human'
-      @player.gain_lp!(lp_reward)
-      @player.bump_tracker!('submissions')
-      Engine::WeeklyGoal.note!(:submit, log, type: enc[:type]) if defined?(Engine::WeeklyGoal)
-      @player.bump_tracker!('run_submissions')
-      @player.bump_tracker!("#{enc[:type]}_submissions")
-      Engine::Seasons.note_submit!(@player)
-      demon_kind = demon_kind(enc)
-      @player.bump_tracker!("#{demon_kind}_submissions") if demon_kind
-      log << "You submit to #{foe_name(enc, 'the')}, gaining **#{lp_reward}** Lust Points for your willingness."
+      practice = defined?(Engine::TowerLife) && Engine::TowerLife.practice?(enc)
+      unless practice
+        @player.gain_lp!(lp_reward)
+        @player.bump_tracker!('submissions')
+        Engine::WeeklyGoal.note!(:submit, log, type: enc[:type]) if defined?(Engine::WeeklyGoal)
+        if defined?(Engine::SeasonGoal)
+          Engine::SeasonGoal.note_play!(@player)
+          Engine::SeasonGoal.note!(:submit, log)
+        end
+        @player.bump_tracker!('run_submissions')
+        @player.bump_tracker!("#{enc[:type]}_submissions")
+        Engine::Seasons.note_submit!(@player)
+        demon_kind = demon_kind(enc)
+        @player.bump_tracker!("#{demon_kind}_submissions") if demon_kind
+        log << "You submit to #{foe_name(enc, 'the')}, gaining **#{lp_reward}** Lust Points for your willingness."
+      else
+        log << "You submit to #{foe_name(enc, 'the')}. Practice pays nothing."
+      end
       log << "_Satisfy chance this turn: **#{(monster_satisfy_chance(enc) * 100).round}%**._"
       if defined?(Engine::TowerLife)
-        Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :satisfied)
-      Engine::TowerLife.note_contract!(@player, :satisfy_demon, log) if enc[:type].to_s == 'demon'
+        Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :met)
       end
 
       boss_scene = enc[:is_boss] && Engine::BossFights.scene(@player, enc[:name], :willing)
@@ -836,6 +972,7 @@ module Engine
       if defined?(Engine::TowerLife)
         Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], :satisfied)
         Engine::TowerLife.note_weakness!(@player, enc[:type], satisfied: true)
+        Engine::TowerLife.note_contract!(@player, :satisfy_demon, log) if enc[:type].to_s == 'demon'
       end
       Engine::TransformationSystem.record_deepen!(@player, log)
       if defined?(Engine::WeeklyGoal)
@@ -891,17 +1028,19 @@ module Engine
       true
     end
 
-    def apply_monster_turn!(enc, log, action = nil)
+    def apply_monster_turn!(enc, log, action = nil, skip_prep: false)
       return false if enc[:hp] <= 0
       return false if Engine::Dev.debug?(@player)
 
-      Engine::Minibosses.heal!(enc, log)
+      unless skip_prep
+        Engine::Minibosses.heal!(enc, log)
 
-      regen = (@player.equipment_effect_sum('defiance_regen') +
-               Engine::Wardrobe.effect_sum(@player, 'defiance_regen')).round
-      if regen.positive?
-        gained = @player.heal_defiance!(regen)
-        log << "Your gear restores **#{gained}** defiance. (now #{@player.defiance}/#{@player.max_defiance})" if gained.positive?
+        regen = (@player.equipment_effect_sum('defiance_regen') +
+                 Engine::Wardrobe.effect_sum(@player, 'defiance_regen')).round
+        if regen.positive?
+          gained = @player.heal_defiance!(regen)
+          log << "Your gear restores **#{gained}** defiance. (now #{@player.defiance}/#{@player.max_defiance})" if gained.positive?
+        end
       end
 
       return false if Engine::TransformationSystem.combat_special!(@player, enc, log) == :skip
@@ -974,13 +1113,15 @@ module Engine
         @player.clear_encounter!
         @player.bump_tracker!('practice_bouts')
         log << '_Practice ends. Nothing was earned, and nothing was lost._'
-        return { ok: true, victory: true, encounter: enc, log: log }
+        return { ok: true, victory: true, satisfied: satisfied, encounter: enc, log: log }
       end
       if defined?(Engine::TowerLife)
         Engine::TowerLife.note_monster!(@player, enc[:name], enc[:type], satisfied ? :satisfied : :killed)
         Engine::TowerLife.note_weakness!(@player, enc[:type], satisfied: satisfied)
         Engine::TowerLife.note_contract!(@player, :kills, log) unless satisfied
+        Engine::TowerLife.note_contract!(@player, :satisfy_demon, log) if satisfied && enc[:type].to_s == 'demon'
       end
+      Engine::Admirers.record_satisfaction!(@player, enc, log) if satisfied
       @player.bump_tracker!('run_kills') unless satisfied
       award_combat_end_bonus!(log)
       if defined?(Engine::WeeklyGoal)
@@ -989,7 +1130,7 @@ module Engine
       end
       @player.clear_encounter!
 
-      is_boss = enc[:is_boss] || (@player.current_floor % 5).zero?
+      is_boss = enc[:is_boss]
       unless satisfied
         @player.bump_tracker!("#{enc[:type]}_defeats") if enc[:type]
         kind = demon_kind(enc)
@@ -1010,7 +1151,7 @@ module Engine
         log << '_The hall is only a hall again. The floor does not open._'
         roll_curse!(enc, log, CURSE_CHANCE_BOSS,
                     "Even spent, #{foe_name(enc, 'the')} leaves a mark on you")
-        return { ok: true, victory: true, encounter: enc, log: log }
+        return { ok: true, victory: true, satisfied: satisfied, encounter: enc, log: log }
       end
 
       if is_boss
@@ -1104,7 +1245,7 @@ module Engine
           roll_curse!(enc, log,
                       Engine::Elites.elite?(enc) ? CURSE_CHANCE_ELITE_VICTORY : CURSE_CHANCE_VICTORY,
                       "As #{foe_name(enc, 'the')} yields, the tower slips its brand into you")
-          return { ok: true, victory: true, encounter: enc, log: log, lp_gained: 0 }
+          return { ok: true, victory: true, satisfied: satisfied, encounter: enc, log: log, lp_gained: 0 }
         end
 
         lp_gain = (lp_gain * @player.lp_cycle_multiplier).round
@@ -1122,7 +1263,7 @@ module Engine
                     "As #{foe_name(enc, 'the')} yields, the tower slips its brand into you")
       end
       
-      { ok: true, victory: true, encounter: enc, log: log }
+      { ok: true, victory: true, satisfied: satisfied, encounter: enc, log: log }
     end
 
     BROODMOTHER_CURSED_ITEMS = 5
@@ -1166,7 +1307,7 @@ module Engine
       log << worn if worn
       log.concat(Engine::TowerLife.ledger_lines(@player, 'Clear')) if defined?(Engine::TowerLife)
       log << '_Camp is open on floor 1. Talk, spend, then begin the next climb._' if defined?(Engine::TowerLife)
-      { ok: true, victory: true, tower_cleared: true, encounter: enc, log: log }
+      { ok: true, victory: true, satisfied: satisfied, tower_cleared: true, encounter: enc, log: log }
     end
 
     def finish_defeat!(enc, log)
@@ -1264,9 +1405,19 @@ module Engine
         end
         return true
       end
-      return false unless @player.try_cheat_death!(log)
+      if @purity_held
+        if @player.defiance <= 0 || @player.lust.positive?
+          @player.update(defiance: @player.max_defiance, lust: 0)
+          log << '_The purity token is still spent. It holds you at full defiance and no lust._'
+        end
+        return true
+      end
 
-      @phylactery_held = true
+      saved = @player.try_cheat_death!(log)
+      return false unless saved
+
+      @phylactery_held = true if saved == :phylactery
+      @purity_held = true if saved == :purity
       true
     end
 
@@ -1306,7 +1457,19 @@ module Engine
       end
     end
 
+    public
+
     def combat_readout(encounter)
+      if Engine::Minibosses.court?(encounter)
+        bits = Engine::Minibosses.active_partners(encounter).map do |key, partner|
+          overlay = encounter.merge(partner.merge(miniboss: true, miniboss_key: key, type: encounter[:type] || encounter['type']))
+          "#{partner[:name]} satisfy **#{(monster_satisfy_chance(overlay) * 100).round}%**"
+        end
+        weak = Engine::TransformationSystem.weakness_lust_mult(@player, encounter[:type] || encounter['type'])
+        bits << "Weakness **×#{weak}** lust" if weak > 1.0
+        return bits.join(' · ')
+      end
+
       weak = Engine::TransformationSystem.weakness_lust_mult(@player, encounter[:type])
       bits = [
         "Dodge **#{(dodge_chance(encounter) * 100).round}%**",
@@ -1318,6 +1481,19 @@ module Engine
 
     def build_start_message(encounter)
       elite = Engine::Elites.intro(encounter)
+      snap = encounter.respond_to?(:to_h) ? encounter.to_h : encounter
+      if Engine::Minibosses.court?(snap)
+        return <<~MSG.strip
+          **Combat!** What do you want to do?#{elite ? "\n\n#{elite}" : ''}
+
+          **#{encounter.name}** _(#{encounter.type_name})_ — #{Engine::Minibosses.court_status_line(snap)}
+          Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{fight_strength(encounter)} · AGI #{fight_agility(encounter)} · RES #{fight_resistance(encounter)}
+
+          Both of them are in this fight. Choose **Fight Titania**, **Fight Oberon**, **Submit to Titania**, or **Submit to Oberon**. Flee if you can.
+          #{combat_readout(snap)}
+        MSG
+      end
+
       <<~MSG.strip
         **Combat!** What do you want to do?#{elite ? "\n\n#{elite}" : ''}
 

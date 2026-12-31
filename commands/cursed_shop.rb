@@ -19,6 +19,7 @@ module Commands
     # piece is a section (section + text + button ≈ 3). Keep the page small
     # and put long Covar flavour on page 0 only so later pages stay under budget.
     PAGE_SIZE = 3
+    FRONT_PAGE_SIZE = 1
 
     module_function
 
@@ -53,7 +54,7 @@ module Commands
       items = stock_for(player, category)
       pages = page_count(items)
       page = [[page.to_i, 0].max, pages - 1].min
-      page_items = items.slice(page * PAGE_SIZE, PAGE_SIZE) || []
+      page_items = page_slice(items, page)
       label = CATEGORY_LABELS[category]
       unlocked_total = (player.cursed_shop_unlocks & stock_names).size
       front = page.zero?
@@ -392,7 +393,17 @@ module Commands
     end
 
     def page_count(items)
-      [(items.size + PAGE_SIZE - 1) / PAGE_SIZE, 1].max
+      return 1 if items.empty?
+      return 1 if items.size <= FRONT_PAGE_SIZE
+
+      1 + ((items.size - FRONT_PAGE_SIZE + PAGE_SIZE - 1) / PAGE_SIZE)
+    end
+
+    def page_slice(items, page)
+      return items.slice(0, FRONT_PAGE_SIZE) || [] if page.to_i.zero?
+
+      start = FRONT_PAGE_SIZE + ((page.to_i - 1) * PAGE_SIZE)
+      items.slice(start, PAGE_SIZE) || []
     end
 
     # -- handlers ---------------------------------------------------------

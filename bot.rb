@@ -14,6 +14,8 @@ require_relative 'lib/engine/hard_mode'
 require_relative 'lib/engine/seasons'
 require_relative 'lib/engine/weekly'
 require_relative 'lib/engine/weekly_goal'
+require_relative 'lib/engine/season_goal'
+require_relative 'lib/engine/mail'
 require_relative 'lib/engine/tower_life'
 require_relative 'lib/engine/halloween'
 require_relative 'lib/engine/labor_day'
@@ -134,11 +136,14 @@ Dir[File.expand_path('commands/**/*.rb', __dir__)].sort.each { |path| require pa
   Commands::Options,
   Commands::CursedShop,
   Commands::Dev,
+  Commands::Climb,
+  Commands::LoreLife,
   Commands::Buttons::CreateCharacter,
   Commands::Buttons::ExplorePath,
   Commands::Buttons::Fight,
   Commands::Buttons::Flee,
   Commands::Buttons::Submit,
+  Commands::Buttons::Potion,
   Commands::Buttons::LevelUp,
   Commands::Buttons::Curses,
   Commands::Buttons::RandomEvent,

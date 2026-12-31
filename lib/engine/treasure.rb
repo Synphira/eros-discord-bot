@@ -616,6 +616,7 @@ module Engine
       sync_to_db!
       level = [player.current_floor, 1].max
       Engine::WeeklyGoal.note!(:chest) if defined?(Engine::WeeklyGoal)
+      Engine::SeasonGoal.note_play!(player) if defined?(Engine::SeasonGoal)
       Engine::TowerLife.note_contract!(player, :chests) if defined?(Engine::TowerLife)
       lines = ['You pry open the chest and find:']
 

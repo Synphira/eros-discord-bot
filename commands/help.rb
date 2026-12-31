@@ -25,7 +25,7 @@ module Commands
         commands: [
           ['/explore', 'e,explore', 'Enter the next room: monster, trap, chest, event or stairs'],
           ['/fight · /flee · /submit', 'e,fight · e,flee · e,submit', 'Combat actions (also buttons)'],
-          ['/rest', 'e,rest', 'Clear all lust and fully restore defiance, once every 5 minutes'],
+          ['/rest', 'e,rest', 'Clear all lust and fully restore defiance, then 5 explored rooms before the next rest'],
           ['/levelup', 'e,levelup [stat|level]', 'Spend LP on STR, AGI, RES or a whole level']
         ]
       },
@@ -42,7 +42,7 @@ module Commands
         commands: [
           ['/shop', 'e,shop [category]', 'The Shops menu — pick a counter (gear, potions, cursed gear, quests, parlour), or jump straight to an aisle'],
           ['/buy · /sell', 'e,buy [item] · e,sell [item]', 'Buy a shop item or sell normal gear by name'],
-          ['/equipment', 'e,equipment', 'Your gear, trophy and inventory'],
+          ['/equipment', 'e,equipment', 'Your gear, trophy, inventory, and mail'],
           ['/equip · /unequip', 'e,equip [item] · e,unequip [item]', 'Wear or take off gear (one trophy at a time, one legendary at a time)'],
           ['/remove', 'e,remove [item]', 'Tear off living gear for LP'],
           ['/cursedshop', 'e,cursedshop [weapon|armor|accessory]', "Covar Zephyren's counter: browse living gear by aisle, take back what you've torn free for free, and buy his seam ripper after the dress is on him — talk to him, or take him to bed"],
