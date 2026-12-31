@@ -108,7 +108,7 @@ module Engine
     end
 
     def reward_lp(player)
-      (LP_BASE * player.cycle_multiplier).round
+      (LP_BASE * player.lp_cycle_multiplier).round
     end
 
     def maybe_room(player, rolled)

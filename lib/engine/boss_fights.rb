@@ -1873,7 +1873,7 @@ module Engine
           when 30 then 500
           else 100 * (floor / 5)
           end
-        return { lp: (base_lp * player.cycle_multiplier).round, special_item: relic[:trophy] }
+        return { lp: (base_lp * player.lp_cycle_multiplier).round, special_item: relic[:trophy] }
       end
 
       base =
@@ -1886,7 +1886,7 @@ module Engine
         when 30 then { lp: 500, special_item: 'Alpha Beast Trophy' }
         else { lp: 100 * (floor / 5), special_item: 'Boss Trophy' }
         end
-      base.merge(lp: (base[:lp] * player.cycle_multiplier).round)
+      base.merge(lp: (base[:lp] * player.lp_cycle_multiplier).round)
     end
   end
 end
