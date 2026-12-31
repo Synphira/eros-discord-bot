@@ -6,6 +6,7 @@ require_relative 'boss_fights'
 require_relative 'treasure'
 require_relative 'random_events'
 require_relative 'roaming_bosses'
+require_relative 'minibosses'
 require_relative 'trainers'
 
 module Engine
@@ -772,6 +773,22 @@ module Engine
       end
 
       monster = self.class.generate_monster(@player.current_floor, player: @player)
+      if (mini = Engine::Minibosses.maybe_room(@player, monster))
+        if mini[:event]
+          return event_room(
+            ok: true, mode: :choice, name: 'Titania & Oberon',
+            colour: mini[:colour], log: mini[:log], choices: mini[:choices]
+          )
+        end
+
+        return RoomResult.new(
+          kind: :monster,
+          monster: mini[:monster],
+          colour: mini[:monster][:color] || COLOURS[:monster],
+          with_actions: true,
+          message: mini[:message]
+        )
+      end
 
       # A Basilisk is met eyes-first: the fight waits on your nerve.
       if monster[:name].to_s.include?('Basilisk')

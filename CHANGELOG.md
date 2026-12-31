@@ -37,6 +37,8 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Hallway monsters now fight by kind. Beasts hit with hungrier lust, demons brand more readily, slimes are softer and hotter, the dead are harder to kill and satisfy, plants are harder to flee, mimics are tougher, clowns can slip a blow, fae can slip your blows, and eldritch things hit harder. The encounter names the trait.
 - Fae and Eldritch each have their own curse pool. Fae curses lean helpful, with a small cost. Eldritch curses are severe.
 - The **Unbinding Seal** trap wakes every smothered curse and leaves **Ink Unbound** for 3 floors. While that lasts, Syn cannot suppress a curse.
+- Defeating or satisfying a hallway monster adds to a hidden count. At **100**, the next hallway fight is a mini-boss. These fights are harder than a normal pest and weaker than a floor boss or relic. Each one has a hidden opening: after a few hits, or after one submit, the fight gets much easier.
+- Mini-bosses by kind: **Titania & Oberon** (Fae; fight or submit to either — Titania is hard to satisfy and has less HP, Oberon is easy to satisfy and has a lot of HP), **Nyarlathotep** (Eldritch), **Fenrir** (Beast), **Broodswarm** (Mimic; ten hits, nearly impossible to satisfy), **Loki** (Clown; 1 HP, one submit, 80% dodge), **Lilith** (Demon), **Charon** (Undead; cannot be satisfied), **Gaia** (Plant), and the **Slime King** (heals each turn).
 ## 1.20 — 2026-12-28
 
 ### Added
