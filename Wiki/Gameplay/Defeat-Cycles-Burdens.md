@@ -5,9 +5,10 @@
 When **Defiance** hits 0:
 
 - You’re sent back to **floor 1** at **level 1**
-- You take a new **curse**
+- You take a new **curse**, unless the foe was a **Human** — they leave no curse
 - Ordinary gear is usually lost
 - You **keep** LP, curses, living gear, marks, titles, achievements, hybrids, and long progress
+- A loss to a Human still restarts the run, and they take **20%** of your LP
 
 ## Cycles
 

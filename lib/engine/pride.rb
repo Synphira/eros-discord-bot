@@ -314,7 +314,19 @@ module Engine
     "Void Polyp" => "Rainbow Void Polyp",
     "Will-o-Wisp" => "Rainbow Will-o-Wisp",
     "Willow Vine" => "Rainbow Willow Vine",
-    "Wine Slime" => "Rainbow Wine Slime"
+    "Wine Slime" => "Rainbow Wine Slime",
+    "Delver" => "Rainbow Delver",
+    "Rogue" => "Rainbow Rogue",
+    "Bandit" => "Rainbow Bandit",
+    "Cutpurse" => "Rainbow Cutpurse",
+    "Sellsword" => "Rainbow Sellsword",
+    "Hedge Witch" => "Rainbow Hedge Witch",
+    "Fallen Knight" => "Rainbow Fallen Knight",
+    "Camp Thief" => "Rainbow Camp Thief",
+    "Toll Taker" => "Rainbow Toll Taker",
+    "Deserter" => "Rainbow Deserter",
+    "Bounty Hunter" => "Rainbow Bounty Hunter",
+    "Shrine Robber" => "Rainbow Shrine Robber"
   }.freeze
 
     module_function

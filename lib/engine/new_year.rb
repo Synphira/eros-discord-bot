@@ -297,7 +297,19 @@ module Engine
     "Void Polyp" => "Midnight Void Polyp",
     "Will-o-Wisp" => "Midnight Will-o-Wisp",
     "Willow Vine" => "Midnight Willow Vine",
-    "Wine Slime" => "Midnight Wine Slime"
+    "Wine Slime" => "Midnight Wine Slime",
+    "Delver" => "Midnight Delver",
+    "Rogue" => "Midnight Rogue",
+    "Bandit" => "Midnight Bandit",
+    "Cutpurse" => "Midnight Cutpurse",
+    "Sellsword" => "Midnight Sellsword",
+    "Hedge Witch" => "Midnight Hedge Witch",
+    "Fallen Knight" => "Midnight Fallen Knight",
+    "Camp Thief" => "Midnight Camp Thief",
+    "Toll Taker" => "Midnight Toll Taker",
+    "Deserter" => "Midnight Deserter",
+    "Bounty Hunter" => "Midnight Bounty Hunter",
+    "Shrine Robber" => "Midnight Shrine Robber"
   }.freeze
 
     module_function

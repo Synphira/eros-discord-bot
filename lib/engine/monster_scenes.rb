@@ -57,7 +57,7 @@ module Engine
       DEMON_TRAITS.fetch(family_for(monster_name, 'demon'), DEMON_TRAITS[:hellish])
     end
 
-    def generate(player, monster_name, monster_type: nil)
+    def generate(player, monster_name, monster_type: nil, gender: nil)
       parts = Engine::ChastitySystem.scene_parts(player)
       scenes =
         case monster_type.to_s
@@ -70,6 +70,7 @@ module Engine
         when 'clown' then generate_clown_scene(parts, monster_name)
         when 'fae' then generate_fae_scene(parts, monster_name)
         when 'eldritch' then generate_eldritch_scene(parts, monster_name)
+        when 'human' then generate_human_scene(parts, monster_name, gender)
         else []
         end
       scenes += Engine::ChastitySystem.lines_for(player, :monster, actor: monster_name)
@@ -77,7 +78,7 @@ module Engine
       Engine::ContentOptions.pick(player, scenes, fallback: generic_scenes(monster_name))
     end
 
-    def generate_assault(player, monster_name, monster_type: nil)
+    def generate_assault(player, monster_name, monster_type: nil, gender: nil)
       parts = Engine::ChastitySystem.scene_parts(player)
       scenes =
         case monster_type.to_s
@@ -90,6 +91,7 @@ module Engine
         when 'clown' then generate_clown_assault(parts, monster_name)
         when 'fae' then generate_fae_assault(parts, monster_name)
         when 'eldritch' then generate_eldritch_assault(parts, monster_name)
+        when 'human' then generate_human_assault(parts, monster_name, gender)
         else []
         end
       scenes += Engine::ChastitySystem.lines_for(player, :monster, actor: monster_name)
@@ -586,6 +588,8 @@ module Engine
                     "Pollen fogs your head, but you hold your breath and strike at the %<name>s's stalk, forcing it to recoil."],
         'mimic' => ["Its tongue slithers toward you, but you kick the %<name>s's lid shut and pound on it until it stops rattling.",
                     "You yank your arm out of the %<name>s's sticky interior and slam a blow into its side, denting the wood."],
+        'human' => ['The %<name>s grabs for your belt, but you knock the hand aside and drive a blow into their ribs.',
+                    'You catch the %<name>s reaching for you and hit them hard enough to send them stumbling back.'],
         nil => ['You grit your teeth against the heat building inside you and strike the %<name>s, forcing it back.',
                 'You push its hands away from your body and land a solid blow on the %<name>s.']
       },
@@ -633,7 +637,7 @@ module Engine
                                   fallback: generic.map { |l| format(l, name: name) })
     end
 
-    def generate_willing_scene(player, monster_name, monster_type: nil)
+    def generate_willing_scene(player, monster_name, monster_type: nil, gender: nil)
       parts = Engine::ChastitySystem.scene_parts(player)
       scenes =
         case monster_type.to_s
@@ -646,6 +650,7 @@ module Engine
         when 'clown' then generate_clown_willing(parts, monster_name)
         when 'fae' then generate_fae_willing(parts, monster_name)
         when 'eldritch' then generate_eldritch_willing(parts, monster_name)
+        when 'human' then generate_human_willing(parts, monster_name, gender)
         else []
         end
       scenes += Engine::ChastitySystem.lines_for(player, :willing, actor: monster_name)
@@ -693,6 +698,11 @@ module Engine
         '"A fair bargain," the %<name>s purrs, glitter still wet on your skin. "You paid beautifully."',
         'The %<name>s tucks a stolen kiss behind your ear and smiles like the court just applauded.',
         'The %<name>s traces a glowing sigil on your thigh. "Come find me again. I collect favourites."'
+      ],
+      'human' => [
+        'The %<name>s smirks and wipes a thumb across your lip. "Keep the change. You earned it."',
+        'The %<name>s pats your cheek, still breathing hard. "Not bad for someone who walks these halls alone."',
+        'The %<name>s straightens their kit and looks you over like a job well finished. "Next time, bring a better purse."'
       ],
       'eldritch' => [
         'The %<name>s folds a few of its extra angles shut and leaves you wet, shaking, and briefly sure the hallway has more corners than it did.',
@@ -1170,6 +1180,80 @@ module Engine
         scenes << "You hold your breasts together for a tendril to thrust between, gasping when it pulses mid-stroke."
       end
 
+      scenes
+    end
+
+    def human_pronouns(gender)
+      if gender.to_s == 'female'
+        { sub: 'she', obj: 'her', pos: 'her' }
+      else
+        { sub: 'he', obj: 'him', pos: 'his' }
+      end
+    end
+
+    def generate_human_assault(parts, monster_name, gender)
+      p = human_pronouns(gender)
+      scenes = []
+      if parts.include?('vagina')
+        scenes << "The #{monster_name} pins your wrists and pushes into your cunt, fucking you like the hall belongs to #{p[:obj]}."
+        scenes << "#{p[:sub].capitalize} spreads your thighs with a knee and takes your pussy in hard, practiced strokes."
+      end
+      if parts.include?('penis')
+        scenes << "The #{monster_name} wraps a hand around your cock and strokes you while #{p[:sub]} laughs at how fast you leak."
+        scenes << "#{p[:sub].capitalize} shoves you down and rides your shaft, using you until your knees shake."
+      end
+      if parts.include?('anus')
+        scenes << "The #{monster_name} slicks #{p[:pos]} fingers, then fucks your ass open with no patience for begging."
+        scenes << "#{p[:sub].capitalize} holds you bent and fills your hole, one hand already checking your purse."
+      end
+      if parts.include?('breasts')
+        scenes << "The #{monster_name} yanks your top aside and mouths your breasts while #{p[:pos]} other hand works between your legs."
+        scenes << "#{p[:sub].capitalize} pinches your nipples and grinds against you, treating your body like loot."
+      end
+      scenes
+    end
+
+    def generate_human_scene(parts, monster_name, gender)
+      p = human_pronouns(gender)
+      scenes = []
+      if parts.include?('vagina')
+        scenes << "The #{monster_name} kisses you hard and eases into your cunt, watching your face the whole time."
+        scenes << "#{p[:sub].capitalize} fucks your pussy slow, one hand braced beside your head, the other on your hip."
+      end
+      if parts.include?('penis')
+        scenes << "The #{monster_name} strokes your cock with a thief's patience, thumb circling the head until you twitch."
+        scenes << "#{p[:sub].capitalize} takes you into #{p[:pos]} mouth and sucks until your thighs shake."
+      end
+      if parts.include?('anus')
+        scenes << "The #{monster_name} works you open with slick fingers, then fucks your ass in a steady rhythm."
+        scenes << "#{p[:sub].capitalize} holds you close and fills your hole, breath hot against your ear."
+      end
+      if parts.include?('breasts')
+        scenes << "The #{monster_name} cups your breasts and rolls your nipples while #{p[:sub]} kisses down your throat."
+        scenes << "#{p[:sub].capitalize} mouths your tits and grinds against you, unhurried and sure."
+      end
+      scenes
+    end
+
+    def generate_human_willing(parts, monster_name, gender)
+      p = human_pronouns(gender)
+      scenes = []
+      if parts.include?('vagina')
+        scenes << "You pull the #{monster_name} down and sink onto #{p[:obj]}, riding until #{p[:sub]} groans."
+        scenes << "You spread for #{p[:obj]} and take #{p[:pos]} cock, begging #{p[:obj]} not to stop."
+      end
+      if parts.include?('penis')
+        scenes << "You guide your cock to the #{monster_name}'s mouth and let #{p[:obj]} suck you."
+        scenes << "You fuck the #{monster_name}'s hand, then #{p[:pos]} mouth, until you spill."
+      end
+      if parts.include?('anus')
+        scenes << "You bend for the #{monster_name} and push back onto #{p[:obj]}, asking #{p[:obj]} to use your ass."
+        scenes << "You take #{p[:pos]} fingers, then #{p[:obj]}, and moan when #{p[:sub]} fills you."
+      end
+      if parts.include?('breasts')
+        scenes << "You press your breasts into the #{monster_name}'s hands and let #{p[:obj]} play with your nipples."
+        scenes << "You straddle #{p[:obj]} and rub your tits against #{p[:pos]} mouth until you shake."
+      end
       scenes
     end
 

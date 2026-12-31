@@ -12,6 +12,8 @@ require_relative 'minibosses'
 module Engine
   class CombatEngine
     VICTORY_LP = 15
+    HUMAN_LP_MULT = 1.5
+    HUMAN_LP_LOSS = 0.2
     BOSS_SATISFY_NEEDED = 3
     BOSS_SATISFY_LP_MULT = 1.75
 
@@ -50,7 +52,7 @@ module Engine
 
     Encounter = Struct.new(
       :name, :type, :type_name, :color, :strength, :agility, :lust_damage, :hp, :max_hp,
-      :special, :enraged, :is_boss, :elite, :relic, :roaming,
+      :special, :enraged, :is_boss, :elite, :relic, :roaming, :gender,
       keyword_init: true
     )
 
@@ -103,6 +105,7 @@ module Engine
         elite: h[:elite] || h['elite'],
         relic: h[:relic] || h['relic'],
         roaming: h[:roaming] || h['roaming'],
+        gender: h[:gender] || h['gender'],
         phase: h[:phase] || h['phase'],
         satisfaction: (h[:satisfaction] || h['satisfaction']).to_i,
         negation_used: h[:negation_used] || h['negation_used'],
@@ -143,7 +146,8 @@ module Engine
         lust_damage: template[:lust_damage].to_i,
         hp: hp,
         max_hp: max_hp,
-        elite: template[:elite]
+        elite: template[:elite],
+        gender: template[:gender] || template['gender']
       )
       Engine::HardMode.scale_encounter!(@player, encounter) if defined?(Engine::HardMode)
       if template[:miniboss] || template['miniboss']
@@ -316,6 +320,7 @@ module Engine
         elite: encounter[:elite] || encounter['elite'],
         relic: encounter[:relic] || encounter['relic'],
         roaming: encounter[:roaming] || encounter['roaming'],
+        gender: encounter[:gender] || encounter['gender'],
         phase: encounter[:phase] || encounter['phase'],
         negation_used: encounter[:negation_used] || encounter['negation_used'],
         satisfaction: (encounter[:satisfaction] || encounter['satisfaction']).to_i,
@@ -446,6 +451,8 @@ module Engine
     end
 
     def roll_curse!(enc, log, base_chance, flavour)
+      return if enc[:type].to_s == 'human'
+
       result = @player.apply_curse!(monster_type: enc[:type], chance: curse_chance(base_chance, enc))
       return unless result && result[:curse]
 
@@ -601,6 +608,7 @@ module Engine
                    Engine::Elites.submit_lp_mult(enc)).round
       lp_reward = (lp_reward * @player.lp_cycle_multiplier).round
       lp_reward = [lp_reward, 1].max
+      lp_reward = (lp_reward * HUMAN_LP_MULT).round if enc[:type].to_s == 'human'
       @player.gain_lp!(lp_reward)
       @player.bump_tracker!('submissions')
       Engine::WeeklyGoal.note!(:submit, log, type: enc[:type]) if defined?(Engine::WeeklyGoal)
@@ -620,7 +628,7 @@ module Engine
       if boss_scene
         log << { scene: boss_scene }
       else
-        log << { scene: MonsterScenes.generate_willing_scene(@player, enc[:name], monster_type: enc[:type]) }
+        log << { scene: MonsterScenes.generate_willing_scene(@player, enc[:name], monster_type: enc[:type], gender: enc[:gender]) }
         log << { scene: MonsterScenes.generate_praise(@player, enc[:name], enc[:type]) }
       end
 
@@ -931,7 +939,7 @@ module Engine
                "#{foe_name(enc, 'The')} closes in and gets its hands on you!"
              end
       assault_scene = (enc[:is_boss] && Engine::BossFights.scene(@player, enc[:name], :assault)) ||
-                      MonsterScenes.generate_assault(@player, enc[:name], monster_type: enc[:type])
+                      MonsterScenes.generate_assault(@player, enc[:name], monster_type: enc[:type], gender: enc[:gender])
       log << { scene: assault_scene }
       weak = Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
       if weak > 1.0
@@ -1102,11 +1110,13 @@ module Engine
         lp_gain = (lp_gain * @player.lp_cycle_multiplier).round
         lp_gain = Engine::Minibosses.reward_lp(@player) if Engine::Minibosses.miniboss?(enc)
         lp_gain *= Engine::Elites::VICTORY_LP_MULT if Engine::Elites.elite?(enc)
+        lp_gain = (lp_gain * HUMAN_LP_MULT).round if enc[:type].to_s == 'human'
         lp_gain = 1 if lp_gain < 1
         @player.gain_lp!(lp_gain)
         @player.bump_tracker!('elites_defeated') if Engine::Elites.elite?(enc)
         elite_note = Engine::Elites.elite?(enc) ? " _(×#{Engine::Elites::VICTORY_LP_MULT} for an elite)_" : ''
-        log << "You defeated #{foe_name(enc, 'the')}! You gain **#{lp_gain}** Lust Points!#{elite_note}"
+        human_note = enc[:type].to_s == 'human' ? " _(×#{HUMAN_LP_MULT} for a human)_" : ''
+        log << "You defeated #{foe_name(enc, 'the')}! You gain **#{lp_gain}** Lust Points!#{elite_note}#{human_note}"
         roll_curse!(enc, log,
                     Engine::Elites.elite?(enc) ? CURSE_CHANCE_ELITE_VICTORY : CURSE_CHANCE_VICTORY,
                     "As #{foe_name(enc, 'the')} yields, the tower slips its brand into you")
@@ -1179,11 +1189,12 @@ module Engine
       log << { scene: MonsterScenes.combat_line(@player, :defeated, enc[:name], enc[:type]) }
       @player.set_tracker!('depraved_armed', 0)
       Engine::SaintQuest.note_death!(@player, enc) if defined?(Engine::SaintQuest)
-      result = @player.apply_defeat_curse!(monster_type: enc[:type])
+      result = human_foe?(enc) ? { curse: nil, entry: nil, newly_afflicted: false } : @player.apply_defeat_curse!(monster_type: enc[:type])
       loss = @player.reset_run!
       @player.clear_encounter!
 
-      log << curse_affliction_line(result[:curse], result[:entry], result[:newly_afflicted])
+      log << curse_affliction_line(result[:curse], result[:entry], result[:newly_afflicted]) unless human_foe?(enc)
+      log << human_lp_loss_line!(enc) if human_foe?(enc)
 
       if loss[:level_lost] > 0 || loss[:str_lost] > 0
         log << "The dungeon's power strips your growth: back to **Level 1** " \
@@ -1198,7 +1209,7 @@ module Engine
         log << "Your suppressed curses **reawaken**: #{loss[:curses_reactivated].map { |n| "**#{n}**" }.join(', ')}."
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
-      log << 'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
+      log << human_reset_line(enc)
       if defined?(Engine::TowerLife)
         log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
       end
@@ -1218,10 +1229,11 @@ module Engine
       end
 
       log << { scene: MonsterScenes.combat_line(@player, :broken, enc[:name], enc[:type]) }
-      result = @player.apply_defeat_curse!(monster_type: enc[:type])
+      result = human_foe?(enc) ? { curse: nil, entry: nil, newly_afflicted: false } : @player.apply_defeat_curse!(monster_type: enc[:type])
       loss = @player.reset_run!
       @player.clear_encounter!
-      log << curse_affliction_line(result[:curse], result[:entry], result[:newly_afflicted])
+      log << curse_affliction_line(result[:curse], result[:entry], result[:newly_afflicted]) unless human_foe?(enc)
+      log << human_lp_loss_line!(enc) if human_foe?(enc)
       if loss[:level_lost] > 0 || loss[:str_lost] > 0
         log << "The dungeon's power strips your growth: back to **Level 1** " \
                "(−#{loss[:level_lost]} Lv · −#{loss[:str_lost]} STR · " \
@@ -1234,7 +1246,7 @@ module Engine
         log << "Your suppressed curses **reawaken**: #{loss[:curses_reactivated].map { |n| "**#{n}**" }.join(', ')}."
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
-      log << 'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
+      log << human_reset_line(enc)
       if defined?(Engine::TowerLife)
         log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
       end
@@ -1260,6 +1272,28 @@ module Engine
 
     def immortal_vs?(type)
       @player.curse_effect_flag?("#{type}_no_death")
+    end
+
+    def human_foe?(enc)
+      enc[:type].to_s == 'human'
+    end
+
+    def human_lp_loss_line!(enc)
+      have = @player.lp.to_i
+      lost = [(have * HUMAN_LP_LOSS).round, have].min
+      @player.update(lp: have - lost) if lost.positive?
+      who = foe_name(enc, 'the')
+      return "#{who.capitalize} searches you and finds no LP worth taking." if lost <= 0
+
+      "#{who.capitalize} takes **#{lost} LP** off you before leaving you on the floor. (now #{@player.lp})"
+    end
+
+    def human_reset_line(enc)
+      if human_foe?(enc)
+        'Floor, defiance, and lust reset — curses and living (cursed) gear persist. The LP they took does not.'
+      else
+        'Floor, defiance, and lust reset — LP, curses, and living (cursed) gear persist.'
+      end
     end
 
     def curse_affliction_line(curse, entry, newly)

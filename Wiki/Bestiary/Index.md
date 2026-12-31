@@ -33,6 +33,7 @@ Defeating or satisfying hallway monsters fills a hidden count. At 100, the next 
 | **Clown** | Carnival pests | Only if **Clowns** is on in `/options` |
 | **Fae** | Glamoured court pests | From **cycle 5** onward |
 | **Eldritch** | Lesser wrong-angled pests | From **cycle 5** onward |
+| **Human** | Delvers, rogues, bandits | Man or woman. No curses. Win pays more LP; a loss takes LP |
 
 ## Roster by type
 
@@ -73,3 +74,9 @@ Fae Trickster and Djinn still wander as **Demon** pests. True Fae are a separate
 ### Eldritch (cycle 5+)
 
 Star Spawn, Void Polyp, Many-Angled One, Dreaming Maw, Ink Tendril, Hollow Choir, Unnamed Depth, Prism Leech
+
+### Human
+
+Delver, Rogue, Bandit, Cutpurse, Sellsword, Hedge Witch, Fallen Knight, Camp Thief, Toll Taker, Deserter, Bounty Hunter, Shrine Robber
+
+Each one is rolled as a man or a woman. They do not brand curses. A win pays **×1.5** LP. A loss still restarts the run, and they take **20%** of your LP.

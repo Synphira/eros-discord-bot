@@ -299,7 +299,19 @@ module Engine
     "Void Polyp" => "Yule Void Polyp",
     "Will-o-Wisp" => "Yule Will-o-Wisp",
     "Willow Vine" => "Yule Willow Vine",
-    "Wine Slime" => "Yule Wine Slime"
+    "Wine Slime" => "Yule Wine Slime",
+    "Delver" => "Yule Delver",
+    "Rogue" => "Yule Rogue",
+    "Bandit" => "Yule Bandit",
+    "Cutpurse" => "Yule Cutpurse",
+    "Sellsword" => "Yule Sellsword",
+    "Hedge Witch" => "Yule Hedge Witch",
+    "Fallen Knight" => "Yule Fallen Knight",
+    "Camp Thief" => "Yule Camp Thief",
+    "Toll Taker" => "Yule Toll Taker",
+    "Deserter" => "Yule Deserter",
+    "Bounty Hunter" => "Yule Bounty Hunter",
+    "Shrine Robber" => "Yule Shrine Robber"
   }.freeze
 
     module_function

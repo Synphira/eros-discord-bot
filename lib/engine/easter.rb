@@ -301,7 +301,19 @@ module Engine
     "Void Polyp" => "Lily Void Polyp",
     "Will-o-Wisp" => "Lily Will-o-Wisp",
     "Willow Vine" => "Lily Willow Vine",
-    "Wine Slime" => "Lily Wine Slime"
+    "Wine Slime" => "Lily Wine Slime",
+    "Delver" => "Lily Delver",
+    "Rogue" => "Lily Rogue",
+    "Bandit" => "Lily Bandit",
+    "Cutpurse" => "Lily Cutpurse",
+    "Sellsword" => "Lily Sellsword",
+    "Hedge Witch" => "Lily Hedge Witch",
+    "Fallen Knight" => "Lily Fallen Knight",
+    "Camp Thief" => "Lily Camp Thief",
+    "Toll Taker" => "Lily Toll Taker",
+    "Deserter" => "Lily Deserter",
+    "Bounty Hunter" => "Lily Bounty Hunter",
+    "Shrine Robber" => "Lily Shrine Robber"
   }.freeze
 
     module_function

@@ -295,7 +295,19 @@ module Engine
     "Void Polyp" => "Harvest Void Polyp",
     "Will-o-Wisp" => "Harvest Will-o-Wisp",
     "Willow Vine" => "Harvest Willow Vine",
-    "Wine Slime" => "Harvest Wine Slime"
+    "Wine Slime" => "Harvest Wine Slime",
+    "Delver" => "Harvest Delver",
+    "Rogue" => "Harvest Rogue",
+    "Bandit" => "Harvest Bandit",
+    "Cutpurse" => "Harvest Cutpurse",
+    "Sellsword" => "Harvest Sellsword",
+    "Hedge Witch" => "Harvest Hedge Witch",
+    "Fallen Knight" => "Harvest Fallen Knight",
+    "Camp Thief" => "Harvest Camp Thief",
+    "Toll Taker" => "Harvest Toll Taker",
+    "Deserter" => "Harvest Deserter",
+    "Bounty Hunter" => "Harvest Bounty Hunter",
+    "Shrine Robber" => "Harvest Shrine Robber"
   }.freeze
 
     FEAST_BLESSING = {
