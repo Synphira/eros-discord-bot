@@ -11,13 +11,15 @@ Defeat, climaxing in combat, satisfying a monster, and sometimes winning. Deeper
 | Command | Cost | Effect |
 | --- | --- | --- |
 | `/curses` | — | Syn's ledger |
-| `/removecurse` | 50 LP | Remove for good |
-| `/suppresscurse` | 25 LP | Silence until next defeat |
-| `/curses` → **Unsuppress** | 25 LP | Wake one smothered curse now (same fee as suppression) |
+| `/removecurse` | 75 LP | Remove for good |
+| `/suppresscurse` | 120 LP | Silence until next defeat |
+| `/curses` → **Unsuppress** | 40 LP | Wake one smothered curse now |
+
+An **Unbinding Seal** trap wakes every smothered curse and leaves **Ink Unbound** for 3 floors. While that lasts, Syn cannot suppress a curse.
 
 ## Catalog by monster type
 
-When a curse is rolled from a fight, it usually matches that monster's type (mimics have their own pool too).
+When a curse is rolled from a fight, it usually matches that monster's type. Mimics, Fae, and Eldritch have their own pools too. Fae curses lean helpful. Eldritch curses are severe.
 
 ### Beast
 
@@ -78,3 +80,23 @@ When a curse is rolled from a fight, it usually matches that monster's type (mim
 | **Blooming Scent** | Your scent attracts pollinators, reducing plant encounters by 30% but increasing all other encounter rates by 15% |
 | **Rooted Feet** | Your feet partially transform into roots, giving you 3 resistance but reducing your agility by 2 |
 | **Photosynthesis** | You regain 10 defiance at the start of each combat with plants, but take 20% more lust damage |
+
+### Fae
+
+| Name | What it does |
+| --- | --- |
+| **Court Glamour** | Your outline slips a little. Dodge chance rises by 10%, but fae find you 20% more often |
+| **Borrowed Step** | You gain 2 agility, but fae deal 10% more lust damage |
+| **Sweet Bargain** | Each fae victory pays 3 extra LP, but fae deal 10% more lust damage |
+| **Soft Favour** | Fae deal 15% less lust damage, but they find you 15% more often |
+| **Open Court** | Satisfy chance rises by 8%, but fae deal 10% more lust damage |
+
+### Eldritch
+
+| Name | What it does |
+| --- | --- |
+| **Wrong Angle** | Your dodge chance falls by 12%, and every monster deals 25% more lust damage |
+| **Many Mouths** | Eldritch things deal 50% more lust damage, and your resistance falls by 3 |
+| **Unnamed** | You cannot flee eldritch things, and they deal 30% more lust damage |
+| **Hollow Choir** | Your max Defiance falls by 15, and satisfy chance falls by 10% |
+| **Dreaming Depth** | Every monster deals 35% more lust damage, and your agility falls by 2 |

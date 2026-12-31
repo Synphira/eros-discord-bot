@@ -9,6 +9,7 @@ require 'json'
 # Minimal boot: engine modules only (no Discord / DB).
 $LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
 
+require_relative '../lib/engine/tower'
 require_relative '../lib/engine/content_options'
 require_relative '../lib/engine/monster_types'
 require_relative '../lib/engine/fetish_events'
@@ -190,8 +191,6 @@ shop_body = +<<~MD
 
   Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Legendary** pieces are quest rewards. You can wear only **one legendary at a time**.
 
-  Common gear is a small, real lean: a first kill, a cleaner head, a faster escape. Uncommon and rare pieces push that lean harder. Each piece is meant to change how you fight, flee, kneel, or get paid.
-
 MD
 
 %w[weapon armor accessory special].each do |cat|
@@ -204,10 +203,10 @@ MD
                end
   Engine::Shop::INVENTORY.select { |i| i[:type] == cat }.each do |i|
     if cat == 'special'
-      shop_body << "| **#{i[:name]}** | #{i[:cost]} LP | #{i[:description]} |\n"
+      shop_body << "| **#{i[:name]}** | #{Engine::Tower.price(i[:cost])} LP | #{i[:description]} |\n"
     else
       mods = fmt_mods(i[:stat_modifiers])
-      shop_body << "| **#{i[:name]}** | #{i[:slot]} | #{i[:cost]} LP | #{rarity_stars(i[:rarity], i[:name])} | #{mods} | #{i[:description]} |\n"
+      shop_body << "| **#{i[:name]}** | #{i[:slot]} | #{Engine::Tower.price(i[:cost])} LP | #{rarity_stars(i[:rarity], i[:name])} | #{mods} | #{i[:description]} |\n"
     end
   end
 end
@@ -246,7 +245,7 @@ shop_body << <<~MD
 
   | Name | Slot | Cost | Where | Effects | Description |
   | --- | --- | ---: | --- | --- | --- |
-  | **Covar's Seam Ripper** | weapon | 160 LP | Covar, after the dress is restored onto him | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
+  | **Covar's Seam Ripper** | weapon | #{Engine::Tower.price(160)} LP | Covar, after the dress is restored onto him | damage 5, AGI +2, satisfy +4%, Appearance +3 | A living tailor's blade. See [Living gear](Living-Gear.md). |
 MD
 Engine::Legendaries::ITEMS.each do |item|
   where =
@@ -255,7 +254,7 @@ Engine::Legendaries::ITEMS.each do |item|
     when :vex then "Vex — #{item[:hint].sub(/\ABuy it from Madame Vex after /, '')}"
     else item[:hint]
     end
-  shop_body << "| **#{item[:name]}** | #{item[:slot]} | #{item[:cost]} LP | #{where} | #{fmt_mods(item[:stat_modifiers])} | #{item[:description]} |\n"
+  shop_body << "| **#{item[:name]}** | #{item[:slot]} | #{Engine::Tower.price(item[:cost])} LP | #{where} | #{fmt_mods(item[:stat_modifiers])} | #{item[:description]} |\n"
 end
 
 shop_body << <<~MD
@@ -303,7 +302,7 @@ MD
 (Engine::Treasure::MIMIC_TEMPLATES + Engine::Treasure::EVENT_MIMICS).each do |t|
   opt = option_label(t[:requires]) || '—'
   opt += " · needs #{t[:part]}" if t[:part]
-  living << "| **#{t[:name]}** | #{t[:slot]} | #{t[:removal_cost]} LP | #{opt} | #{fmt_mods(t[:stat_modifiers])} | #{t[:description]} |\n"
+  living << "| **#{t[:name]}** | #{t[:slot]} | #{Engine::Tower.price(t[:removal_cost])} LP | #{opt} | #{fmt_mods(t[:stat_modifiers])} | #{t[:description]} |\n"
 end
 
 living << <<~MD
@@ -350,7 +349,7 @@ Engine::Residents::VEX_OUTFITS.group_by { |s| s[:tier] }.each do |tier, list|
   outfits << "### #{tier_label[tier] || tier}\n\n"
   outfits << "| Name | Slot | Cost | Effects | Description |\n| --- | --- | ---: | --- | --- |\n"
   list.each do |s|
-    outfits << "| **#{s[:name]}** | #{s[:slot]} | #{s[:cost]} LP | #{fmt_mods(s[:stat_modifiers])} | #{s[:description]} |\n"
+    outfits << "| **#{s[:name]}** | #{s[:slot]} | #{Engine::Tower.price(s[:cost])} LP | #{fmt_mods(s[:stat_modifiers])} | #{s[:description]} |\n"
   end
   outfits << "\n"
 end
@@ -388,7 +387,7 @@ Engine::Marks::MARKS.each_value do |m|
   needs << option_label(m[:requires]) if m[:requires]
   needs << m[:part].to_s if m[:part]
   needs << 'story' if m[:story]
-  marks << "| **#{m[:name]}** | #{m[:kind]} | #{m[:place]} | #{m[:cost]} LP | #{m[:perk]} | #{needs.empty? ? '—' : needs.join(', ')} |\n"
+  marks << "| **#{m[:name]}** | #{m[:kind]} | #{m[:place]} | #{Engine::Tower.price(m[:cost])} LP | #{m[:perk]} | #{needs.empty? ? '—' : needs.join(', ')} |\n"
 end
 
 write!('Systems/Marks.md', marks)
@@ -408,12 +407,15 @@ curses = +<<~MD
   | Command | Cost | Effect |
   | --- | --- | --- |
   | `/curses` | — | Syn's ledger |
-  | `/removecurse` | 50 LP | Remove for good |
-  | `/suppresscurse` | 25 LP | Silence until next defeat |
+  | `/removecurse` | 75 LP | Remove for good |
+  | `/suppresscurse` | 120 LP | Silence until next defeat |
+  | `/curses` → **Unsuppress** | 40 LP | Wake one smothered curse now |
+
+  An **Unbinding Seal** trap wakes every smothered curse and leaves **Ink Unbound** for 3 floors. While that lasts, Syn cannot suppress a curse.
 
   ## Catalog by monster type
 
-  When a curse is rolled from a fight, it usually matches that monster's type (mimics have their own pool too).
+  When a curse is rolled from a fight, it usually matches that monster's type. Mimics, Fae, and Eldritch have their own pools too. Fae curses lean helpful. Eldritch curses are severe.
 
 MD
 
