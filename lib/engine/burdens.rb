@@ -190,7 +190,7 @@ module Engine
     end
 
     def reroll_price(player)
-      player.lp_price(REROLL_BASE + (REROLL_STEP * rerolls_this_climb(player)))
+      player.lp_price(Engine::Tower.price(REROLL_BASE + (REROLL_STEP * rerolls_this_climb(player))))
     end
 
     # Pool for a shuffle: never a burden already carried, never an oath,

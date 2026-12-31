@@ -99,8 +99,8 @@ works for phones that auto-capitalise).
 | `/fight` · `/flee` · `/submit` | `e,fight` · `e,flee` · `e,submit` | Combat (also buttons) |
 | `/levelup` | `e,levelup [stat\|level]` | Spend LP on STR / AGI / RES or a level |
 | `/curses` | `e,curses` | Syn’s curse ledger |
-| `/removecurse` | `e,removecurse [N]` | Purge a curse (**50 LP**) |
-| `/suppresscurse` | `e,suppresscurse [N]` | Silence a curse until defeat (**25 LP**) |
+| `/removecurse` | `e,removecurse [N]` | Purge a curse (**75 LP**) |
+| `/suppresscurse` | `e,suppresscurse [N]` | Silence a curse until defeat (**120 LP**) |
 | `/shop` | `e,shop [category]` | Shops menu (gear, potions, cursed, quests, parlour) |
 | `/buy` · `/sell` | `e,buy` · `e,sell` | Buy / sell by name (living gear cannot be sold) |
 | `/equipment` | `e,equipment` | Gear, trophy, inventory |

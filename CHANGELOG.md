@@ -26,7 +26,16 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - The lore bible in `docs/lore/` and the `docs/lore.md` index are no longer gitignored, so the design lore can be read from the remote repo. Art briefs, generated prompts, and reference images stay local.
 - The hidden Drowned Saint story now opens after **3** talks at the glass, down from 5. The third talk is the one where she asks you to bring Syn. Saves that already sat through three or four of the old talks get that speaking line on the next Talk, and saves that already finished the fifth talk stay where they are.
 - Syn's developer gear now says what each piece does. The set bonus names its numbers: +8% satisfy chance, +3 LP per victory, and +3 LP when you submit. The Syn Fae form's buff says **satisfy chance** instead of seduction chance. That bonus was always the satisfy roll.
+- LP rewards grow faster each cycle, about ×1.5, while monster stats still grow about ×1.3. The tower-clear bonus grows with that faster LP curve too.
+- Shop gear, potions, marks, Vex outfits, legendaries, training, level-ups, altar tithes, burden rerolls, NPC payments, and living-gear removal all cost twice what they did.
+- Removing a curse costs **75 LP**, up from 50. Suppressing one costs **120 LP**, up from 25, because smothering a curse was the cheaper way to keep its downside asleep. Waking a smothered curse costs **40 LP**.
 
+
+### Added
+
+- Hallway monsters now fight by kind. Beasts hit with hungrier lust, demons brand more readily, slimes are softer and hotter, the dead are harder to kill and satisfy, plants are harder to flee, mimics are tougher, clowns can slip a blow, fae can slip your blows, and eldritch things hit harder. The encounter names the trait.
+- Fae and Eldritch each have their own curse pool. Fae curses lean helpful, with a small cost. Eldritch curses are severe.
+- The **Unbinding Seal** trap wakes every smothered curse and leaves **Ink Unbound** for 3 floors. While that lasts, Syn cannot suppress a curse.
 ## 1.20 — 2026-12-28
 
 ### Added

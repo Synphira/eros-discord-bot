@@ -415,6 +415,7 @@ module Engine
       chance = base.to_f
       chance += CURSE_CHANCE_PER_CYCLE * (@player.current_cycle.to_i - 1)
       chance += 0.10 if Engine::Elites.elite?(enc)
+      chance += Engine::MonsterTypes.trait(enc[:type])&.fetch(:curse_bonus, 0).to_f
       chance = [chance, CURSE_CHANCE_CAP].min
       defined?(Engine::HardMode) ? Engine::HardMode.curse_chance(@player, chance) : chance
     end
@@ -428,6 +429,12 @@ module Engine
     end
 
     def apply_fight!(enc, log)
+      slip = Engine::MonsterTypes.trait(enc[:type])&.fetch(:dodge, 0).to_f
+      if !Engine::Dev.debug?(@player) && slip.positive? && rand < slip
+        log << "#{foe_name(enc, 'The')} slips the blow. _(#{(slip * 100).round}% chance)_"
+        return false
+      end
+
       damage = Engine::Dev.debug?(@player) ? enc[:hp] : player_hit_damage(enc)
       surprise = !Engine::Dev.debug?(@player) && !eros_wrath_fight?(enc) &&
                  rand < @player.curse_effect_sum('crit_chance')
@@ -494,6 +501,7 @@ module Engine
       flee_chance *= @player.curse_effect_product("#{enc[:type]}_escape_penalty", default: 1.0)
       bind = @player.curse_effect_product("#{enc[:type]}_bind_bonus", default: 1.0)
       flee_chance /= bind if bind.positive?
+      flee_chance -= Engine::MonsterTypes.trait(enc[:type])&.fetch(:flee_penalty, 0).to_i
       flee_chance = [[flee_chance.round, 1].max, 100].min
       if (cap = Engine::RoamingBosses.flee_cap(enc))
         flee_chance = [flee_chance, cap].min
@@ -527,6 +535,7 @@ module Engine
       lp_reward += submission_submit_lp_bonus
       lp_reward = (lp_reward * @player.curse_effect_product('submit_lp_mult', default: 1.0) *
                    Engine::Elites.submit_lp_mult(enc)).round
+      lp_reward = (lp_reward * @player.lp_cycle_multiplier).round
       lp_reward = [lp_reward, 1].max
       @player.gain_lp!(lp_reward)
       @player.bump_tracker!('submissions')
@@ -625,7 +634,7 @@ module Engine
       spec = Engine::BossFights.phase(enc[:name])
       log << { scene: Engine::BossFights.phase_line(@player, enc[:name], :intro) }
       cost = [(@player.max_defiance * PHASE_RESIST_COST).round, 1].max
-      lp = (PHASE_GIVE_LP * @player.cycle_multiplier).round
+      lp = (PHASE_GIVE_LP * @player.lp_cycle_multiplier).round
       give_hint = "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)"
       log << "**The #{enc[:name].delete_prefix('The ')} changes tactics!** " \
              "**#{spec[:resist_label]}** _(−#{cost} defiance, a heavy blow, but it fights harder after)_ or " \
@@ -648,7 +657,7 @@ module Engine
         return nil
       end
 
-      lp = (PHASE_GIVE_LP * @player.cycle_multiplier).round
+      lp = (PHASE_GIVE_LP * @player.lp_cycle_multiplier).round
       heal = [(enc[:max_hp] * PHASE_GIVE_HEAL).round, 1].max
       @player.gain_lust!(PHASE_GIVE_LUST)
       @player.gain_lp!(lp)
@@ -707,6 +716,7 @@ module Engine
       chance += 0.08 if Engine::TransformationSystem.resonance?(@player, enc[:type])
       chance -= 0.05 * (@player.current_cycle.to_i - 1)
       chance -= 0.05 if enc[:is_boss]
+      chance -= Engine::MonsterTypes.trait(enc[:type])&.fetch(:satisfy_penalty, 0).to_f
       cap = (0.70 - (0.02 * (@player.current_cycle.to_i - 1))).clamp(0.40, 0.70)
       chance = chance.clamp(0.05, cap)
       chance = 1.0 if Engine::Dev.debug?(@player)
@@ -964,7 +974,7 @@ module Engine
           return { ok: true, victory: true, encounter: enc, log: log, lp_gained: 0 }
         end
 
-        lp_gain = (lp_gain * @player.cycle_multiplier).round
+        lp_gain = (lp_gain * @player.lp_cycle_multiplier).round
         lp_gain *= Engine::Elites::VICTORY_LP_MULT if Engine::Elites.elite?(enc)
         lp_gain = 1 if lp_gain < 1
         @player.gain_lp!(lp_gain)
@@ -1010,8 +1020,8 @@ module Engine
       log << "Tower clear reward: **+#{clear[:lp]} LP**."
       log << "The ruins twist and reset around you. You awaken on **Floor 1** of **Cycle #{clear[:new_cycle]}** — " \
              'your level, stats, LP, and every piece of gear come with you.'
-      log << "_Monsters now have ×#{@player.cycle_multiplier.round(2)} base stats, and LP rewards grow to match. " \
-             'Fall, and you return to Cycle 1._'
+      log << "_Monsters now have ×#{@player.cycle_multiplier.round(2)} base stats, and LP rewards grow faster, " \
+             "at ×#{@player.lp_cycle_multiplier.round(2)}. Fall, and you return to Cycle 1._"
       worn = Player.worn_off_line(clear[:conditions_expired])
       log << worn if worn
       { ok: true, victory: true, tower_cleared: true, encounter: enc, log: log }

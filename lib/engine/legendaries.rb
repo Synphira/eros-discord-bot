@@ -84,7 +84,7 @@ module Engine
 
     def price(player, spec)
       spec = template_for(spec) unless spec.is_a?(Hash)
-      raw = [(spec[:cost].to_i * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      raw = [(Engine::Tower.price(spec[:cost]) * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
       player.lp_price(raw)
     end
 
@@ -167,7 +167,7 @@ module Engine
       record.slot = tpl[:slot]
       record.description = tpl[:description]
       record.stat_modifiers = tpl[:stat_modifiers] || {}
-      record.cost = tpl[:cost] || 0
+      record.cost = Engine::Tower.price(tpl[:cost] || 0)
       record.rarity = tpl[:rarity] || 5
       record.cursed = false
       record.violation_type = nil
