@@ -234,7 +234,7 @@ module Engine
     def choices(_player)
       [
         { key: 'pray', label: 'Pray', text: 'Kneel and pray (a little of her Attention, a little Defiance back)', style: :primary },
-        { key: 'tithe', label: "Tithe #{TITHE_COST} LP", text: 'Offer Lust Points for her Favour blessing (and some of her Attention)', style: :success },
+        { key: 'tithe', label: "Tithe #{Engine::Tower.price(TITHE_COST)} LP", text: 'Offer Lust Points for her Favour blessing (and some of her Attention)', style: :success },
         { key: 'kneel', label: 'Kneel and offer yourself', text: 'Offer your body to the altar (+25 Lust, the most of her Attention)', style: :danger },
         { key: 'leave', label: 'Leave', text: 'Back away respectfully', style: :secondary }
       ]
@@ -288,7 +288,7 @@ module Engine
                "Attention **#{attention(player)}/#{MAX_ATTENTION}**."
         grant_seasonal_altar_treat!(player, log, dress)
       when 'tithe'
-        tithe = player.lp_price(TITHE_COST)
+        tithe = player.lp_price(Engine::Tower.price(TITHE_COST))
         unless player.spend_lp!(tithe, already_priced: true)
           log << "Your pockets are too empty for a tithe (#{tithe} LP). The stone goddess's smile turns pitying."
           return

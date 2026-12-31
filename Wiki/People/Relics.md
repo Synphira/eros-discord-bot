@@ -12,6 +12,8 @@ From **cycle 2**, a domain lord’s chamber is sometimes empty. What’s left be
 | Hoardheart Dragon |
 | Drowned Saint |
 
+After 3 clears, beating Eros again can unlock a climb against the seven sins. See [Seven sins](Seven-Sins.md).
+
 Clear them like any boss (defeat or satisfy). Each drops a trophy piece. They’re sacred objects the tower keeps — not members of the clergy.
 
 → [Domain lords](Clergy.md)

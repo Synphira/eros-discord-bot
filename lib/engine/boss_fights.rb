@@ -810,11 +810,17 @@ module Engine
     end
 
     def start_boss_encounter(player, floor)
-      boss = boss_for_floor(floor)
+      boss = if defined?(Engine::SinQuest) && (sin = Engine::SinQuest.boss_spec(player, floor))
+               sin
+             else
+               boss_for_floor(floor)
+             end
       return nil unless boss
 
-      if (relic_key = relic_assignment(player, floor))
-        return start_relic_encounter(player, floor, boss, RELICS[relic_key], relic_key)
+      unless boss[:sin]
+        if (relic_key = relic_assignment(player, floor))
+          return start_relic_encounter(player, floor, boss, RELICS[relic_key], relic_key)
+        end
       end
 
       threat = ThreatCalculator.monster_modifiers(player)
@@ -882,7 +888,7 @@ module Engine
       combat_banner += "\n_Every desire stands laid bare before her — clear her like this and it counts toward **Depraved One**._" if depraved_armed
       combat_banner += "\n#{start_lines.join("\n")}" if start_lines.any?
 
-      if boss[:final]
+      if boss[:final] && !boss[:sin]
         # The goddess gets a curtain, not a wall: her dialogue stands
         # alone behind a Continue button, and the fight only begins
         # when the delver has actually read her.
@@ -1876,7 +1882,7 @@ module Engine
           when 30 then 500
           else 100 * (floor / 5)
           end
-        return { lp: (base_lp * player.cycle_multiplier).round, special_item: relic[:trophy] }
+        return { lp: (base_lp * player.lp_cycle_multiplier).round, special_item: relic[:trophy] }
       end
 
       base =
@@ -1889,7 +1895,7 @@ module Engine
         when 30 then { lp: 500, special_item: 'Alpha Beast Trophy' }
         else { lp: 100 * (floor / 5), special_item: 'Boss Trophy' }
         end
-      base.merge(lp: (base[:lp] * player.cycle_multiplier).round)
+      base.merge(lp: (base[:lp] * player.lp_cycle_multiplier).round)
     end
   end
 end

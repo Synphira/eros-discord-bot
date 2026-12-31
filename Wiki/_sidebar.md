@@ -34,6 +34,7 @@
   * [Covar & residents](People/Covar-and-Residents.md)
   * [Hibiki & Ruby](People/Trainers.md)
   * [Relics](People/Relics.md)
+  * [Seven sins](People/Seven-Sins.md)
 
 * **Reference**
   * [Calendar](Calendar/Index.md)

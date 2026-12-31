@@ -6,10 +6,15 @@ module Engine
     FINAL_BOSS_FLOOR = 35
     BOSS_FLOORS = [5, 10, 15, 20, 25, 30, FINAL_BOSS_FLOOR].freeze
 
-    # Monster/boss stats (and their LP rewards) compound per cycle, so deep
-    # cycles out-scale even heavily levelled delvers: x1.3, x1.69, x2.2, ...
+    # Monster/boss stats compound per cycle, so deep cycles out-scale even
+    # heavily levelled delvers: x1.3, x1.69, x2.2, ...
     CYCLE_GROWTH = 1.3
+    # LP grows faster than monster stats, so a deeper cycle is worth more
+    # than the harder fights alone.
+    LP_CYCLE_GROWTH = 1.5
     CLEAR_LP_PER_CYCLE = 500
+    # Shop shelves, services, marks, training, and living-gear removal.
+    PRICE_SCALE = 2
 
     module_function
 
@@ -26,8 +31,20 @@ module Engine
       (CYCLE_GROWTH**([cycle.to_i, 1].max - 1)).round(3)
     end
 
+    def lp_cycle_multiplier(cycle)
+      (LP_CYCLE_GROWTH**([cycle.to_i, 1].max - 1)).round(3)
+    end
+
     def clear_reward_lp(cycle)
-      CLEAR_LP_PER_CYCLE * [cycle.to_i, 1].max
+      cycle = [cycle.to_i, 1].max
+      (CLEAR_LP_PER_CYCLE * cycle * lp_cycle_multiplier(cycle)).round
+    end
+
+    def price(base)
+      amount = base.to_i
+      return 0 if amount <= 0
+
+      [(amount * PRICE_SCALE), 1].max
     end
 
     # Hallway and boss HP scale gently with delver level so deep levels

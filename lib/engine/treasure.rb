@@ -296,7 +296,8 @@ module Engine
       },
       {
         name: 'Chastity Belt',
-        description: 'A locked steel belt humming with denial magic. Release is no longer yours to decide.',
+        description: 'A locked steel belt humming with denial magic. Release is no longer yours to decide. ' \
+                     'After 3 denied orgasms, each further denial can break it, and the chance rises with every denial.',
         type: 'armor',
         slot: 'groin',
         stat_modifiers: { 'submission' => 2, 'resistance' => 2, 'lust_resist' => 2, 'deny_climax' => true },
@@ -467,7 +468,7 @@ module Engine
     ].freeze
 
     def covar_exclusive_price(player)
-      raw = [(COVAR_SEAM_RIPPER[:cost] * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
+      raw = [(Engine::Tower.price(COVAR_SEAM_RIPPER[:cost]) * Engine::ThreatCalculator.price_multiplier(player)).round, 1].max
       player.lp_price(raw)
     end
 
@@ -533,11 +534,11 @@ module Engine
       record.slot = tpl[:slot]
       record.description = tpl[:description]
       record.stat_modifiers = tpl[:stat_modifiers] || {}
-      record.cost = tpl[:cost] || 0
+      record.cost = Engine::Tower.price(tpl[:cost] || 0)
       record.rarity = tpl[:rarity] || 1
       record.cursed = tpl.key?(:violation_type)
       record.violation_type = tpl[:violation_type]
-      record.removal_cost = tpl[:removal_cost] || 0
+      record.removal_cost = Engine::Tower.price(tpl[:removal_cost] || 0)
     end
     module_function :apply_template!
 
@@ -843,7 +844,8 @@ module Engine
     def format_stat_changes(stats)
       return '_none_' if stats.nil? || stats.empty?
 
-      stats.map { |stat, amount| format_stat(stat.to_s, amount) }.join(', ')
+      stats.reject { |stat, _amount| stat.to_s == 'dev_only' }
+           .map { |stat, amount| format_stat(stat.to_s, amount) }.join(', ')
     end
 
     def format_stat(stat, amount)

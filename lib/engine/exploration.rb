@@ -6,6 +6,7 @@ require_relative 'boss_fights'
 require_relative 'treasure'
 require_relative 'random_events'
 require_relative 'roaming_bosses'
+require_relative 'minibosses'
 require_relative 'trainers'
 
 module Engine
@@ -55,7 +56,8 @@ module Engine
       { name: 'Compliment Ward', effect: :compliment, value: 5, tag: 'body_writing' },
       { name: 'Feather Array', effect: :feather, value: 3, tag: 'tickling' },
       { name: 'Alarm Bells', effect: :alarm, value: 12, tag: 'exhibitionism' },
-      { name: 'Waxworks', effect: :wax, value: 3, tag: 'temperature' }
+      { name: 'Waxworks', effect: :wax, value: 3, tag: 'temperature' },
+      { name: 'Unbinding Seal', effect: :unbinding, value: 3 }
     ].freeze
 
     def self.trap_pool
@@ -199,6 +201,8 @@ module Engine
                'below, things are already turning to listen.']
           s << 'It is, objectively, a wonderful sound. That is the worst part. You can feel yourself starting to move like someone being listened to.'
           s
+        when 'Unbinding Seal'
+          ['A pale seal kisses the ink Syn left on you. The smothered lines wake hot and bright, and the seal stays in the skin: for a while, no new smothering will hold.']
         when 'Waxworks'
           s = ['The wax takes your legs to the knee and sets its terms: warm, slow, and thorough. It climbs ' \
                'as you wade, sheeting over you in smooth, heavy layers, hands of it shaping as it goes — ' \
@@ -345,6 +349,21 @@ module Engine
         result = start_feather_array!(player, trap)
         lines = result[:log].map { |e| e.is_a?(Hash) ? (e[:scene] || e['scene']).to_s : e.to_s }
         [lines.join("\n"), result[:broken] ? true : false]
+      when 'unbinding'
+        woken = player.reactivate_suppressed_curses!
+        player.add_condition!(
+          'ink_unbound', name: 'Ink Unbound', floors: trap[:value].to_i,
+          effects: {},
+          summary: 'Suppressed curses wake, and Syn cannot smother a curse while this lasts'
+        )
+        lines = trap_scenes(player, trap)
+        if woken.any?
+          lines << "The seal wakes every smothered blessing: #{woken.map { |n| "**#{n}**" }.join(', ')}."
+        else
+          lines << 'The seal finds no smothered blessing to wake.'
+        end
+        lines << "**Ink Unbound** for **#{trap[:value].to_i} floors** — Syn cannot suppress a curse until it wears off."
+        [lines.join("\n"), false]
       when 'themed'
         Engine::ThemedEvents.apply_trap!(player, trap)
       when 'agility'
@@ -760,6 +779,22 @@ module Engine
       end
 
       monster = self.class.generate_monster(@player.current_floor, player: @player)
+      if (mini = Engine::Minibosses.maybe_room(@player, monster))
+        if mini[:event]
+          return event_room(
+            ok: true, mode: :choice, name: 'Titania & Oberon',
+            colour: mini[:colour], log: mini[:log], choices: mini[:choices]
+          )
+        end
+
+        return RoomResult.new(
+          kind: :monster,
+          monster: mini[:monster],
+          colour: mini[:monster][:color] || COLOURS[:monster],
+          with_actions: true,
+          message: mini[:message]
+        )
+      end
 
       # A Basilisk is met eyes-first: the fight waits on your nerve.
       if monster[:name].to_s.include?('Basilisk')
@@ -822,6 +857,7 @@ module Engine
           #{monster[:name].to_s.include?('Door Mimic') ? 'The door ahead of you opens its eyes. The exit was the monster, and it has been waiting with its handle politely still for someone to try to leave.' : ''}
           You encounter a **#{monster[:name]}** _(#{monster[:type_name]})_!
           _#{monster[:type_description]}_
+          #{monster[:trait_line] ? "_#{monster[:trait]} — #{monster[:trait_line]}_" : ''}
           #{Engine::ThreatCalculator.monster_opener(@player)}
           It looks hungry...
           HP #{monster[:hp]}/#{monster[:max_hp]} · STR #{monster[:strength]} · AGI #{monster[:agility]} · Lust hit #{monster[:lust_damage]}

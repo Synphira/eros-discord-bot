@@ -48,7 +48,9 @@ module Commands
 
       old_lust = player.lust
       old_def = player.defiance
-      player.update(lust: 0, defiance: player.max_defiance)
+      missing = player.max_defiance - player.defiance
+      restored = defined?(Engine::Burdens) ? Engine::Burdens.rest_restore(player, missing) : missing
+      player.update(lust: 0, defiance: player.defiance + restored)
       bonus = defined?(Engine::LoreLife) ? Engine::LoreLife.rest_bonus(player) : 0
       player.heal_defiance!(bonus) if bonus.positive?
       pour = defined?(Engine::Legendaries) ? Engine::Legendaries.rest_bonus(player) : 0

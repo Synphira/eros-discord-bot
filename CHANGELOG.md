@@ -4,9 +4,24 @@ All notable changes to **Endless Ruins of Sin** are recorded here.
 
 Format: newest entries first. Dates use the day the work landed in this repo.
 
+Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Each later dated update is the next 1.x.
+
 ---
 
-## 2026-12-30
+## 1.22 — 2026-12-31
+
+### Added
+
+- Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
+
+### Added
+
+- Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
+
+### Changed
+
+- The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
+- Talk to Berry, Talk to Syn, Talk to Covar, and Go to bed with Covar no longer carry emojis on their buttons.
 
 ### Changed
 
@@ -25,18 +40,10 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Changed
 
-- Sister Nectar's shrine ending now changes the visit. A place of worship gives less lust, more defiance back, and a longer Milked Dry that also resists lust. A place of plenty pays more LP, raises more lust, leaves a stronger Milked Dry, and allows a second shrine visit each floor.
-- Nerys's talk fits the rest of the tower. She is sultry and sweet. She is the Dryad's daughter. Syn and Berry treat her as a niece, and Syn is close to her. Vex, Nectar, and Covar like her. Pip and the Cartographer are weirded out by her.
-- Syn's marks each do more when worn. Every mark now carries a second effect that fits its job: a kneel, a slip, a kill, a softer touch, or a fuller purse.
 - Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
 
 ### Added
 
-- **Nerys** is a fifth resident. She is an Alraune who practices as a witch. She sells costly spell books and slutty caster vestments. A spell book deals no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Her vestments soften lust, raise satisfy chance, and pay a submit.
-- Every legendary piece is sold from her legendary tab after the story that earns it: Covar's Seam Ripper, The Returned Needle, Vow of the Second Wedding, and Listener's Mantle. Syn, Vex, and Covar no longer sell those pieces. Covar still lets you call the Seam Ripper back for free once you own it.
-- Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.
-- Knight plate hits harder, and the full Knight set now also softens lust. Berry sells a ward charm for each monster type.
-- Rest no longer waits on a timer. After you rest, explore 5 rooms before you can rest again.
 - Challenge achievements cover styled runs: kneeling or steel roads, and tower clears with no defeats, no submissions, no rests, no shop buys, no form, one unchanged form, or 3 burdens.
 - If more than 3 achievements unlock at once, the notice says how many unlocked instead of listing each one.
 - Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp.
@@ -53,14 +60,48 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Changed
 
+- The status burden screen now lists only the burdens and oaths you are carrying. Burdens and Oaths open the full lists with descriptions, and Back returns to that screen.
+
+## 1.21 — 2026-12-30
+
+### Changed
+
+- Off season, the bot status rotates through tower lines and still shows the user and tower count sometimes. During a season it keeps the count and the season line. Friday the 13th still adds its tag.
+- The lore bible in `docs/lore/` and the `docs/lore.md` index are no longer gitignored, so the design lore can be read from the remote repo. Art briefs, generated prompts, and reference images stay local.
+- The hidden Drowned Saint story now opens after **3** talks at the glass, down from 5. The third talk is the one where she asks you to bring Syn. Saves that already sat through three or four of the old talks get that speaking line on the next Talk, and saves that already finished the fifth talk stay where they are.
+- Syn's developer gear now says what each piece does. The set bonus names its numbers: +8% satisfy chance, +3 LP per victory, and +3 LP when you submit. The Syn Fae form's buff says **satisfy chance** instead of seduction chance. That bonus was always the satisfy roll.
+- LP rewards grow faster each cycle, about ×1.5, while monster stats still grow about ×1.3. The tower-clear bonus grows with that faster LP curve too.
+- Shop gear, potions, marks, Vex outfits, legendaries, training, level-ups, altar tithes, burden rerolls, NPC payments, and living-gear removal all cost twice what they did.
+- Removing a curse costs **75 LP**, up from 50. Suppressing one costs **120 LP**, up from 25, because smothering a curse was the cheaper way to keep its downside asleep. Waking a smothered curse costs **40 LP**.
+- The **Chastity Belt** holds through the first **3** denied orgasms. From the 4th denial on, it can break, and the chance rises by **5%** with each further denial, up to **75%**. A break destroys the belt, unlocks a free reclaim at Covar's counter, and lets that orgasm happen unless something else is still denying you. `/status` shows how many orgasms the belt has denied and the current break chance.
+- The **HuCow** form no longer lists multiple breasts or an udder. Its look is now heavier breasts, lactating, small horns, and a cow tail.
+- Trap, event, and fight text that mentions your body now weaves in the matching traits of the hybrid form you are wearing. A line about your cock can become a line about your knotted cock. A HuCow line about your breasts can become a line about your heavier, lactating breasts. Chimera scenes use both forms' traits.
 - Chimera forms are gone. A delver wears one hybrid form. The Chimera button and menu are off the form page, and `e,transformation fuse` no longer fuses.
 - `e,dev unchimera` drops the secondary form from every chimera and leaves the primary form in place.
 - `e,dev help` is split into pages with Prev and Next, instead of one long list.
 - Hybrid forms hit harder. Each form's buff is stronger, and each form is weak to one monster type. That type deals double lust damage.
 - Form bond now runs to stage 10. Stages 2, 4, 7, and 9 let you choose a buff. Stages 1, 3, 5, 6, and 8 grant a stat. Stage 10 lowers the weakness from double lust damage to 1.3 times damage.
 - `e,dev bond <0-10>` sets the worn form's bond stage.
+- Nerys's talk fits the rest of the tower. She is sultry and sweet. She is the Dryad's daughter. Syn and Berry treat her as a niece, and Syn is close to her. Vex, Nectar, and Covar like her. Pip and the Cartographer are weirded out by her.
+- Syn's marks each do more when worn. Every mark now carries a second effect that fits its job: a kneel, a slip, a kill, a softer touch, or a fuller purse.
+- Sister Nectar's shrine ending now changes the visit. A place of worship gives less lust, more defiance back, and a longer Milked Dry that also resists lust. A place of plenty pays more LP, raises more lust, leaves a stronger Milked Dry, and allows a second shrine visit each floor.
 
-## 2026-12-28
+
+### Added
+
+- Hallway monsters now fight by kind. Beasts hit with hungrier lust, demons brand more readily, slimes are softer and hotter, the dead are harder to kill and satisfy, plants are harder to flee, mimics are tougher, clowns can slip a blow, fae can slip your blows, and eldritch things hit harder. The encounter names the trait.
+- Fae and Eldritch each have their own curse pool. Fae curses lean helpful, with a small cost. Eldritch curses are severe.
+- The **Unbinding Seal** trap wakes every smothered curse and leaves **Ink Unbound** for 3 floors. While that lasts, Syn cannot suppress a curse.
+- Defeating or satisfying a hallway monster adds to a hidden count. At **100**, the next hallway fight is a mini-boss. These fights are harder than a normal pest and weaker than a floor boss or relic. Each one has a hidden opening: after a few hits, or after one submit, the fight gets much easier.
+- Mini-bosses by kind: **Titania & Oberon** (Fae; fight or submit to either — Titania is hard to satisfy and has less HP, Oberon is easy to satisfy and has a lot of HP), **Nyarlathotep** (Eldritch), **Fenrir** (Beast), **Broodswarm** (Mimic; ten hits, nearly impossible to satisfy), **Loki** (Clown; 1 HP, one submit, 80% dodge), **Lilith** (Demon), **Charon** (Undead; cannot be satisfied), **Gaia** (Plant), and the **Slime King** (heals each turn).
+- After **3** tower clears, beating Eros again lets her offer a climb against her sins given form. Accept, and the next climb's floor bosses are **Pride** on floor 5, **Gluttony** on 10, **Sloth** on 15, **Envy** on 20, **Greed** on 25, **Wrath** on 30, and **Lust** on 35. Those fights are harder than the usual bosses.
+- Beating Lust finishes the climb. Eros praises you, Berry sells the legendary **Crown of the Seven Sins**, and the seven sins can appear as roaming bosses near the floors where you fought them. The roaming fights are weaker than the throne fights.
+- Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.
+- Knight plate hits harder, and the full Knight set now also softens lust. Berry sells a ward charm for each monster type.
+- Rest no longer waits on a timer. After you rest, explore 5 rooms before you can rest again.
+- **Nerys** is a fifth resident. She is an Alraune who practices as a witch. She sells costly spell books and slutty caster vestments. A spell book deals no damage. Each Fight stacks a willingness to be satisfied, up to that book's cap. Her vestments soften lust, raise satisfy chance, and pay a submit.
+- Every legendary piece is sold from her legendary tab after the story that earns it: Covar's Seam Ripper, The Returned Needle, Vow of the Second Wedding, and Listener's Mantle. Syn, Vex, and Covar no longer sell those pieces. Covar still lets you call the Seam Ripper back for free once you own it.
+## 1.20 — 2026-12-28
 
 ### Added
 
@@ -84,7 +125,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - During the hidden Saint story, the angry fight with Eros no longer shaves a stacked delver's stats. Combat STR, AGI, and RES are forced to set numbers for that fight, and her HP, speed, and lust are scaled to a fixed difficulty. The fight no longer explains how kneeling will go.
 - Equipping a legendary now takes off the legendary you were already wearing, unless that piece is living gear. Living legendaries still have to be torn free first.
 
-## 2026-12-26
+## 1.19 — 2026-12-26
 
 ### Changed
 
@@ -108,13 +149,13 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - **First Legendary**: obtain 1 legendary item (+75 LP). If you already own one, opening `/equipment` unlocks it.
 - After the dress restoration, Covar sells **Covar's Seam Ripper**, a living weapon. It is not in chests and does not count toward the 24-piece Cursed Shop collection. Once bought, it can be called back for free like other living gear. Re-register slash commands if the `/cursedshop` description should update.
 
-## 2026-12-25
+## 1.18 — 2026-12-25
 
 ### Fixed
 
 - Tobin's **Buy honey** choice lists the 15 LP cost once, and says the jar restores 15 defiance.
 
-## 2026-11-05
+## 1.17 — 2026-11-05
 
 ### Added
 
@@ -128,19 +169,19 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 - Season and staff badges use custom icons. The Pull, earned by finishing the Drowned Sin story, uses Dark Secrets.
 
-## 2026-11-04
+## 1.16 — 2026-11-04
 
 ### Fixed
 
 - Asking someone a question during a season no longer repeats their outfit line in the same message. It stays once, above the answer.
 
-## 2026-11-03
+## 1.15 — 2026-11-03
 
 ### Fixed
 
 - **Lich's Phylactery** spends one charge on the blow that would end the run, and that charge covers the rest of the same action. A follow-up orgasm in that same click no longer dumps you back to cycle 1 while a charge was still sitting there.
 
-## 2026-11-02
+## 1.14 — 2026-11-02
 
 ### Added
 
@@ -158,7 +199,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - Fight lines no longer say "The The Drowned Sin." Her name already includes its article.
 - The bot starts again. The `e,dev info` category menu is registered on the event container, which is what provides select menus.
 
-## 2026-11-01
+## 1.13 — 2026-11-01
 
 ### Changed
 
@@ -176,14 +217,14 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 - Gateway disconnects (`Connection reset by peer` and `SSL_read: unexpected eof while reading`) no longer post to the error channel. Discord closed the socket; the bot reconnects on its own. A reset raised from our own code still reports.
 
-## 2026-10-30
+## 1.12 — 2026-10-30
 
 ### Fixed
 
 - **Vex’s counter** no longer fails with Discord’s 40-component cap. Her rack is six pieces a page (◀ Rack / Rack ▶), and negotiating or refitting a worn living piece is a menu instead of one button row per piece.
 - **Unsuppress a curse** from Syn’s ledger (**Unsuppress**, same **25 LP** as suppression). That page lists only smothered curses, with one Unsuppress button each. Waking the last one returns you to the main ledger.
 
-## 2026-10-28
+## 1.11 — 2026-10-28
 
 ### Fixed
 
@@ -200,7 +241,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - **Combat rebalance (Fight + Submission):** Fight damage uses a softcap plus a linear STR share (deep-cycle AGI can no longer erase high STR). Hallway monsters are a bit tougher (`20 + floor×5` HP, `7 + floor` lust) and gain a light **level HP mult**; bosses/relics use the same mult. Lust hits never drop below **22%** of raw. **Submission** now matters: Resistant softens lust taken; Eager takes more lust, satisfies easier (existing curve), and earns bonus Submit LP. Create blurbs spell out the tradeoff. No stat wipe.
 
 
-## 2026-10-27
+## 1.10 — 2026-10-27
 
 ### Added
 
@@ -224,7 +265,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - **Holiday outfits keep forever:** seasonal Vex pieces (e.g. All Hallows' Masque) are **not stripped on defeat**, stay in your `holiday_outfits` tracker through `/restart`, and remain on Madame Vex's rack **free to reclaim** anytime after you've earned them (in-season still sells normally until owned).
 - **Fat Tuesday calendar:** `Seasons.fat_tuesday` now uses calendar-day math so DST no longer shifts the date a day early.
 
-## 2026-10-26
+## 1.9 — 2026-10-26
 
 ### Changed
 
@@ -254,13 +295,13 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - **Cursed Shop page overflow:** Discord’s 40-component cap no longer blows up on later aisles — 3 pieces per page, and Covar’s long flavour stays on page 1 only.
 - **Keepsake duplicates:** the shelf can no longer hold the same memento twice; existing duplicate lists self-heal when next read.
 
-## 2026-10-25
+## 1.8 — 2026-10-25
 
 ### Changed
 
 - **Covar art brief / NovelAI prompt:** lean-muscular male incubus (short messy pale hair, harder masculine face, C-cup + cock), dark cropped halter + buckled loincloth, lean-over-counter rear three-quarter pose.
 
-## 2026-10-24
+## 1.7 — 2026-10-24
 
 ### Added
 
@@ -289,7 +330,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - **/restart story-quest wipe:** Syn’s second wedding, Madame Vex / Covar / resident stories (and their keepsakes / Wedding Mark) now reset when you restart a delver. They still persist through defeat. **Berry’s total quests completed** (and titles/achievements) still carry over.
 - **Shop & venue voice:** Berry / Syn / Covar / residents intros (and Berry Regard lines) tuned to match the lore bible — including Covar wearing the Original when restored.
 
-## 2026-10-23
+## 1.6 — 2026-10-23
 
 ### Added
 
@@ -306,7 +347,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - **Lore:** **Eros floor-35 scene beats** locked (greet → mark-trace → climax variants → dismiss-return; return is the gift) in `docs/lore/temple.md`.
 - **Lore:** named Syn-made living-gear minds locked — **Wander**, **Velvet**, **Click**, **Drip**, **Needlekin** (all defer to the Original) in `docs/lore/temple.md`.
 
-## 2026-10-22
+## 1.5 — 2026-10-22
 
 ### Added
 
@@ -332,7 +373,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - **The Pale Cartographer's sketches are exact now**: the three rooms he draws are the rooms you meet, in order. Altars, wandering souls, and tower events no longer step in front of a sketched room (a boss floor, a bottled sanctuary, and the tower's guaranteed stairs still take precedence — without consuming the sketch), a sketched descent can no longer dissolve into an empty room if your threat shifted after he drew it, and he has stopped hedging: no more "Probably."
 - **NSFW gate now honours age-restricted servers**: in a server Discord has age-restricted as a whole, every channel counts as NSFW even though each channel's own toggle reads off — the bot answers there again. Threads and forum posts also count when their parent channel is marked NSFW (Discord doesn't flag the thread itself). Blocked attempts now leave a `[channel-gate]` line in the bot console naming the channel type and flags, for diagnosing any channel shape that still misreads.
 
-## 2026-10-21
+## 1.4 — 2026-10-21
 
 ### Added
 
@@ -441,7 +482,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 - **Curse Purification Scroll**: no longer sold. Curses are Syn's ledger work now — purge or suppress them through `/curses`.
 
-## 2026-10-20
+## 1.3 — 2026-10-20
 
 ### Added
 
@@ -481,7 +522,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 - **Floor descent is now threat- and cycle-scaled**: stairs take a smaller share of the room pool as threat climbs (about 18% of rooms at low threat, ~9% at medium, ~3% at high), can never appear before a threat-scaled minimum (5 rooms at low threat, 10 at medium, 15 at high), and are guaranteed by a threat-scaled maximum (20/30/40 rooms). Both the minimum and the maximum grow by +5 rooms per cycle after the first — so a medium-threat cycle-6 floor hides its stairs for at least 35 rooms and guarantees them by 55. Room rolls are normalized, so monster spawn boosts can dilute the stairs but never crowd them out entirely
 
-## 2026-10-19
+## 1.2 — 2026-10-19
 
 ### Fixed
 
@@ -557,13 +598,13 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 - **Egg-laying events now put the eggs in your ass**, as intended: the Egg Chamber, the Oviposition Chamber and the Spawning Pool no longer use your pussy/womb (that's still the Breeding events' job). The Egg Chamber's scene was also rewritten — the ovipositor eases in slick and slow instead of forcing its way in
 
-## 2026-10-14
+## 1.1 — 2026-10-14
 
 ### Changed
 
 - **The final boss is now Eros, Goddess of Lust.** The Tower Lord on floor 35 has been replaced by the goddess who built the tower as her temple. She has a new entrance, new explicit scenes for every body part (forced and willing), new reactions as you satisfy her (or bore her), her own orgasm and defeat lines, a new half-HP choice (**Refuse her** or **Kneel and be hers**) and new flavour for her door-slamming, heat and enraged abilities. Her stats, abilities and rewards are unchanged. The Depraved One title and achievement, the `/help` tutorial and `e,dev finalboss` now name her. Fights against the Tower Lord that were already in progress carry on with her new scenes
 
-## 2026-10-04
+## 1.0 — 2026-10-04
 
 ### Added
 
@@ -614,7 +655,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 - **Turning off Oral no longer hides scenes about sitting in someone's lap**: the filter treated the word "lap" as oral. It now only catches licking ("laps at", "lapping")
 - **Combat no longer says "the The Tower Lord"** when a monster's name already starts with "The"
 
-## 2026-10-03
+## Pre-release — 2026-10-03
 
 ### Changed
 
@@ -649,7 +690,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
-## 2026-10-02
+## Pre-release — 2026-10-02
 
 ### Fixed
 
@@ -696,7 +737,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
-## 2026-09-30
+## Pre-release — 2026-09-30
 
 ### Added
 
@@ -746,7 +787,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
-## 2026-09-29
+## Pre-release — 2026-09-29
 
 ### Added
 
@@ -788,7 +829,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 - Run `bundle exec rake db:migrate` (migration **015**: preferences, body sizes, legacy progress, one trophy per player), then `bundle exec rake commands:register` (27 slash commands), then restart the bot
 
-## 2026-09-28
+## Pre-release — 2026-09-28
 
 ### Added
 
@@ -816,7 +857,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
-## 2026-09-26
+## Pre-release — 2026-09-26
 
 ### Added
 
@@ -884,7 +925,7 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ---
 
-## Earlier (pre-changelog)
+## Pre-release — Earlier (pre-changelog)
 
 Notable work already in the project before this file existed (summary only):
 
