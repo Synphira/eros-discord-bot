@@ -95,6 +95,7 @@ module Commands
       result = Engine::CombatEngine.act!(player, action, enc)
 
       unless result[:ok]
+        Engine::HybridScenes.annotate_log!(player, result[:log])
         actions = result[:phase] ? { phase: result[:phase] } : nil
         ErosUI.reply_v2(event, ephemeral: true, with_actions: actions) do |c|
           ErosUI.append_action_log(c, result[:log])

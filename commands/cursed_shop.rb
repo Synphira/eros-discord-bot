@@ -282,7 +282,8 @@ module Commands
       result = Engine::Conversations.covar_sex(player, part)
       notice =
         if result[:ok]
-          "#{result[:text]}\n\n**Lust drained: #{result[:lust_cleared]} → 0** — and your defiance never " \
+          scene = Engine::HybridScenes.annotate(player, result[:text], sex: true)
+          "#{scene}\n\n**Lust drained: #{result[:lust_cleared]} → 0** — and your defiance never " \
             'wavered. Covar adjusts his shirt like that was a business transaction.'
         else
           result[:message]

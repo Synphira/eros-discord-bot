@@ -144,7 +144,8 @@ module Engine
         log << { scene: 'At last the rhythm eases and the pumps fall silent, leaving your cock throbbing, untouched, behind ' \
                         'its cage — milked dry without ever being freed, as the shrine hums its approval.' }
       end
-      reward!(player, 3 + (level / 3) + (bonus / 2), 10 + (level / 2) + bonus, log)
+      lp = Engine::TransformationSystem.tagged_event_lp(player, 'lactation', 3 + (level / 3) + (bonus / 2))
+      reward!(player, lp, 10 + (level / 2) + bonus, log)
     end
 
     def swelling!(player, level, log)

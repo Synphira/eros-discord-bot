@@ -119,6 +119,7 @@ module Engine
       Array(data[:tracker]).each { |tracker| player.bump_tracker!(tracker) }
       gain = finish[:lp].to_i
       gain += level.to_i / 3 if finish[:lp_floor]
+      gain = Engine::TransformationSystem.tagged_event_lp(player, data[:tag], gain)
       if gain.positive?
         player.gain_lp!(gain)
         log << "You endured it to the end. **+#{gain} LP**."
@@ -138,6 +139,7 @@ module Engine
       Array(data[:tracker]).each { |tracker| player.bump_tracker!(tracker) }
       lp = data[:lp].to_i
       lp += level.to_i / 3 if data[:lp_floor]
+      lp = Engine::TransformationSystem.tagged_event_lp(player, data[:tag], lp)
       player.gain_lp!(lp) if lp.positive?
       lust = data[:lust].to_i
       player.gain_lust!(lust) if lust.positive?

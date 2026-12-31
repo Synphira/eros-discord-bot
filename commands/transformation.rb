@@ -66,7 +66,7 @@ module Commands
           c.text_display(
             content: "**#{form[:name]}** — _#{form[:description]}_\n" \
                      "**Appearance** #{form[:appearance].join(' · ')}\n" \
-                     "**Effects** #{Engine::TransformationSystem.effect_lines(form).join(' · ')}"
+                     "**Effects** #{Engine::TransformationSystem.effect_lines(form, player: player, key: active_key).join(' · ')}"
           )
         end
         attach_deepening(c, player, event.user.id) if active_key
@@ -75,7 +75,7 @@ module Commands
         lines = slice.map do |key, t|
           if owned.include?(key)
             marker = key == active_key ? '**▶**' : '◆'
-            "#{marker} **#{t[:name]}** _(#{t[:group]})_ — #{Engine::TransformationSystem.effect_lines(t).join(' · ')}"
+            "#{marker} **#{t[:name]}** _(#{t[:group]})_ — #{Engine::TransformationSystem.effect_lines(t, player: player, key: key).join(' · ')}"
           else
             checks = Engine::TowerLife.form_checklist(player, key).join('; ')
             "◇ #{t[:name]} _(#{t[:group]})_ — _#{checks}_"

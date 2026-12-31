@@ -769,10 +769,11 @@ module ErosUI
       key = player.active_transformation_key
       weak = Engine::TransformationSystem.weakness_for(key)
       weak_label = Engine::TransformationSystem::MONSTER_LABELS[weak.to_s.to_sym] || weak
+      weak_mult = Engine::TransformationSystem.weakness_lust_mult(player, weak)
       bond = Engine::TransformationSystem.deepen_stage(player, key)
       container.text_display(
         content: "**Form** #{form[:name]} — #{form[:buff_description]}\n" \
-                 "Weak to **#{weak_label}** · Bond **#{bond}**/10" \
+                 "Weak to **#{weak_label}** ×#{weak_mult} lust · Bond **#{bond}**/10" \
                  "#{Engine::TowerLife.bond_cosmetic(player) ? " · #{Engine::TowerLife.bond_cosmetic(player)}" : ''}"
       )
     end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'hybrid_scenes'
+
 module Engine
   # The tower's settled residents: delvers and keepers who stopped
   # wandering and took up a trade. Unlike the NPCSystem's passing
@@ -1442,6 +1444,7 @@ module Engine
       player.set_tracker!('nectar_stamp', shrine_stamp(player))
       player.set_tracker!('nectar_shrine_visits', used + 1)
       lp = 15 + player.current_floor.to_i + rite[:lp_bonus]
+      lp = Engine::TransformationSystem.tagged_event_lp(player, 'lactation', lp)
       player.gain_lp!(lp)
       player.gain_lust!(rite[:lust])
       extra_steady = defined?(Engine::LoreLife) ? Engine::LoreLife.shrine_bonus(player) : 0
@@ -1465,6 +1468,7 @@ module Engine
           'when it pulls," she instructs, and the cups seal and begin: a slow, rhythmic insistence that ' \
           'works you over until you are drained, flushed, and entirely hers until the humming stops.'
         end
+      scene = Engine::HybridScenes.annotate(player, scene, sex: true)
       extra = rite[:note] ? "\n_#{rite[:note]}_" : ''
       steady = extra_steady.positive? ? " · Mira's no left you steadier (**+#{extra_steady}**)" : ''
       { ok: true, message: "#{scene}\n**+#{lp} LP** · Lust **+#{rite[:lust]}** · Defiance **+#{rite[:defiance] + extra_steady}**#{steady} · **Milked Dry** for #{rite[:floors]} floors.#{extra}" }

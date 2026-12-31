@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'hybrid_scenes'
+
 module Engine
   # Conversations with Syn and Berry. Topics unlock as a delver experiences
   # the tower: beating (or satisfying) a boss opens that boss as a topic with
@@ -1457,7 +1459,8 @@ module Engine
       cleared = player.lust.to_i
       player.update(lust: 0)
       player.bump_tracker!('covar_trysts')
-      { ok: true, part: part.to_s, lust_cleared: cleared, text: covar_text(player, part, spec) }
+      { ok: true, part: part.to_s, lust_cleared: cleared,
+        text: Engine::HybridScenes.annotate(player, covar_text(player, part, spec), sex: true) }
     end
 
     # The bead curtain should feel like a relationship, not a vending

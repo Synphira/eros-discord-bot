@@ -869,7 +869,14 @@ module Engine
       dealt
     end
 
-    def effect_lines(entry)
+    def tagged_event_lp(player, tag, lp)
+      amount = lp.to_i
+      return amount if amount <= 0 || tag.to_s.empty?
+
+      (amount * player.curse_effect_product("#{tag}_event_lp_mult", default: 1.0)).round
+    end
+
+    def effect_lines(entry, player: nil, key: nil)
       lines = []
       if entry[:monster_rate] && entry[:monster_rate] != 1.0
         lines << "Monster rooms #{signed_pct(entry[:monster_rate])}"
@@ -884,7 +891,9 @@ module Engine
       lines << "**#{entry[:buff]}:** #{entry[:buff_description]}" if entry[:buff]
       if entry[:weak_to]
         label = MONSTER_LABELS.fetch(entry[:weak_to].to_sym, entry[:weak_to].to_s.capitalize)
-        lines << "**Weak to #{label}:** ×2 lust damage"
+        worn = player && key && player.active_transformation_key.to_s == key.to_s
+        mult = worn ? weakness_lust_mult(player, entry[:weak_to]) : WEAKNESS_MULT
+        lines << "**Weak to #{label}:** ×#{mult} lust damage"
       end
       lines << "**#{entry[:special_event]}:** #{entry[:special_event_description]}" if entry[:special_event]
       lines

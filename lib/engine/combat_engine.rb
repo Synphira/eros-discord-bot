@@ -553,7 +553,7 @@ module Engine
       base *= 0.9 if weak <= 1.0 && Engine::TransformationSystem.resonance?(@player, enc[:type])
       base = (base * @player.curse_effect_product("#{enc[:type]}_damage_mult", default: 1.0)).to_f
       base *= @player.lust_damage_multiplier(monster_type: enc[:type])
-      base *= Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
+      base *= weak
       base *= Engine::Residents.grove_plant_mult(@player, enc[:type]) if defined?(Engine::Residents)
       base = base.round
       # Resistance can blunt a lust hit, but never below this fraction of
@@ -1122,6 +1122,7 @@ module Engine
         Engine::TowerLife.note_contract!(@player, :satisfy_demon, log) if satisfied && enc[:type].to_s == 'demon'
       end
       Engine::Admirers.record_satisfaction!(@player, enc, log) if satisfied
+      Engine::TransformationSystem.record_deepen!(@player, log)
       @player.bump_tracker!('run_kills') unless satisfied
       award_combat_end_bonus!(log)
       if defined?(Engine::WeeklyGoal)
@@ -1231,7 +1232,6 @@ module Engine
         else
           Engine::Minibosses.note_clear!(@player, enc)
         end
-        Engine::TransformationSystem.record_deepen!(@player, log)
         Engine::Admirers.gift!(@player, log)
         if enc[:name].to_s.include?('Champagne Slime')
           bonus = 10 + @player.current_floor.to_i

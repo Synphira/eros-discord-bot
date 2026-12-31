@@ -656,7 +656,9 @@ module Commands
 
       result = Engine::Residents.shrine_visit!(player)
       player.refresh
-      Commands::Residents.show(event, 'nectar', notice: "#{result[:ok] ? '' : '❌ '}#{result[:message]}")
+      notice = "#{result[:ok] ? '' : '❌ '}#{result[:message]}"
+      notice = Engine::HybridScenes.annotate(player, notice, sex: true) if result[:ok]
+      Commands::Residents.show(event, 'nectar', notice: notice)
     end
 
     button(custom_id: /^eros:resident:alraune:tab:(spells|vestments|legendaries):\d+$/) do |event|

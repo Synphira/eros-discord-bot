@@ -50,9 +50,14 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Human hallway arrivals now name the person in front of you. Each human has their own look, a mortal trait line, and a closer that treats them as a person. Women no longer take a man's body in the scene text.
 - Floor moods, Berry contracts, practice bouts, the floor-1 camp, worn-form Talk lines, lore crumbs, and later resident stories read in the same tower voice as the rest of the climb.
 - Bot status lines are in Eros's voice. Off season they still rotate, and the count still appears sometimes. While a season is live, the status locks to that holiday's own line.
+- Trap, event, fight, Nectar shrine, and Covar bed scenes now name the worn hybrid form. If a sex scene never mentions ears, a tail, wings, or skin, it still adds a short beat from that form. A leftover chimera save uses the primary form for those scenes.
 
 ### Fixed
 
+- Form weakness now deals ×2 lust damage once. It was being applied twice, so a weakness hit landed at ×4. Stage 10 still eases that to ×1.3.
+- Winning or satisfying a boss, roaming boss, or the tower clear now raises the worn form's bond. Hallway wins and hallway satisfies already did.
+- HuCow lactation LP and Pig weight-gain LP now apply on Nectar's shrine, the milking shrine event, and themed lactation or weight-gain rooms, matching the form buffs.
+- Status and the worn form page show the current weakness multiplier, including ×1.3 after bond stage 10.
 - Choosing a Talk subject, and asking about a topic, now edits the same message instead of posting a new one. The portrait stays on that message: the edit keeps the uploaded file, and re-uploads it if Discord no longer has it.
 - A panel edit that Discord rejects is written to the error log and posted to the error channel. Those failures used to stay on the host console only.
 - Titania and Oberon now fight together. The court panel has Fight and Submit for each of them, and the fight ends only when both are beaten or spent.
