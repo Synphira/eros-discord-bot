@@ -17,34 +17,38 @@ module Commands
       'floor' => :current_floor, 'cycle' => :current_cycle
     }.freeze
 
-    HELP = <<~TXT.strip
-      **Dev commands** (prefix only, developer + bug testers)
-      `e,dev [user id] <command>` — that delver; leave the id off to target yourself
-      `win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` always play on your own screen
-      `e,dev debug` — toggle debug mode (one-hit kills, monsters never act, guaranteed flee/satisfy, traps avoided)
-      `e,dev syn` — grant and wear the whole Syn set (owner only)
-      `e,dev synlock` — toggle the Syn lock: cursed gear stays in the pack, and the set survives defeat (owner only)
-      `e,dev info` — one panel; the menu jumps between stats, run, combat, submissions, events, and lists
-      `e,dev set <level|lp|lust|defiance|str|agi|res|sub|floor|cycle> <n>`
-      `e,dev heal` — full defiance, base lust
-      `e,dev curse <name>` · `e,dev uncurse <name|all>`
-      `e,dev item <name>` · `e,dev unitem <name|all>` — grant / delete gear (cursed auto-binds)
-      `e,dev tracker <key> <n>` — set any tracker
-      `e,dev title <key|all>` · `e,dev achievement <id|all>` · `e,dev wipeprogress`
-      `e,dev hybrid <key|all|none>` — unlock hybrid forms (none = lock them all)
-      `e,dev unlockcursed` — unlock every Cursed Shop item
-      `e,dev win` — kill the current monster (runs the normal victory path)
-      `e,dev boss` — jump to the next boss floor and start the fight
-      `e,dev relic <name>` — jump to a floor that relic can hold and start that fight
-      `e,dev finalboss` — jump to Eros (final boss)
-      `e,dev cycle` — complete the current cycle instantly
-      `e,dev reset` — run a defeat reset (keeps progression)
-      `e,dev event <key|list>` — start a specific random event (ignores content toggles)
-      `e,dev npc <id> [stage]` · `e,dev npc reset` — start an NPC encounter (ignores floor; without a stage it continues from your progress), or wipe NPC progress
-      `e,dev conditions [clear]` — show or clear temporary conditions
-      `e,dev elite [rutting|slick|towering|insatiable|alluring]` — start a fight with an elite monster
-      `e,dev week [key|auto]` — show or override this week's tower modifier (until restart)
-    TXT
+    HELP_PAGES = [
+      [
+        '**Dev commands** · page 1/3 · prefix only',
+        '`e,dev [user id] <command>` — target that delver, or yourself',
+        '`e,dev help` — this list',
+        '`e,dev debug` — one-hit kills, no monster turns, sure flee and satisfy',
+        '`e,dev info` — stats, run, combat, and lists',
+        '`e,dev set <stat> <n>` — level, lp, lust, defiance, str, agi, res, sub, floor, cycle',
+        '`e,dev heal` — full defiance, base lust'
+      ],
+      [
+        '**Dev commands** · page 2/3',
+        '`e,dev curse <name>` · `e,dev uncurse <name|all>`',
+        '`e,dev item <name>` · `e,dev unitem <name|all>`',
+        '`e,dev tracker <key> <n>`',
+        '`e,dev title <key|all>` · `e,dev achievement <id|all>` · `e,dev wipeprogress`',
+        '`e,dev hybrid <key|all|none>` — unlock or lock hybrid forms',
+        '`e,dev unchimera` — drop the secondary form from every chimera and leave the primary',
+        '`e,dev unlockcursed` — unlock every Cursed Shop item',
+        '`e,dev conditions [clear]`'
+      ],
+      [
+        '**Dev commands** · page 3/3',
+        '`e,dev win` · `e,dev boss` · `e,dev relic <name>` · `e,dev finalboss`',
+        '`e,dev elite [affix]` · `e,dev event <key|list>` · `e,dev npc <id> [stage]`',
+        '`e,dev cycle` — finish the cycle now',
+        '`e,dev reset` — defeat reset, progression kept',
+        '`e,dev week [key|auto]`',
+        '`e,dev syn` · `e,dev synlock` — owner only',
+        '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
+      ]
+    ].freeze
 
     module_function
 
@@ -75,6 +79,28 @@ module Commands
       nil
     end
 
+    def show_help(event, page = 0, notice: nil)
+      page = page.to_i.clamp(0, HELP_PAGES.size - 1)
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: notice) if notice
+        c.text_display(content: HELP_PAGES[page].join("\n"))
+        c.row do |row|
+          row.button(label: 'Prev', style: :secondary, custom_id: "eros:devhelp:#{page - 1}:#{event.user.id}",
+                     disabled: page.zero?)
+          row.button(label: 'Next', style: :secondary, custom_id: "eros:devhelp:#{page + 1}:#{event.user.id}",
+                     disabled: page >= HELP_PAGES.size - 1)
+        end
+      end
+    end
+
+    button(custom_id: /^eros:devhelp:-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+      next unless Engine::Dev.developer?(event.user.id) || Engine::Dev.bug_tester?(event.user.id)
+
+      page = event.custom_id[/\Aeros:devhelp:(-?\d+):\d+\z/, 1].to_i
+      Commands::Dev.show_help(event, page)
+    end
+
     def debug_for(event, target_id)
       unless Engine::Dev.developer?(target_id)
         return reply(event, 'Debug mode only applies to a developer, co-developer, or bug tester.')
@@ -93,7 +119,11 @@ module Commands
         sub = args.shift.to_s
       end
       sub = sub.downcase
-      return reply(event, HELP) if sub.empty? || sub == 'help'
+      return show_help(event, args[0]) if sub.empty? || sub == 'help'
+      if sub == 'unchimera'
+        count = Engine::TransformationSystem.unchimera_all!
+        return reply(event, "Collapsed **#{count}** chimera#{count == 1 ? '' : 's'} to the primary form. The secondary form was dropped.")
+      end
       return debug_for(event, target_id) if sub == 'debug'
       return set_week(event, args[0].to_s.downcase) if sub == 'week'
 
@@ -152,7 +182,7 @@ module Commands
         list = player.condition_list.map { |c| "• **#{c['name']}** (#{c['floors']} floors) — #{c['summary']}" }
         reply(event, list.empty? ? 'No active conditions.' : list.join("\n"))
       else
-        reply(event, "Unknown dev command `#{sub}`.\n\n#{HELP}")
+        show_help(event, 0, notice: "Unknown dev command `#{sub}`.")
       end
     ensure
       Thread.current[:eros_dev_target] = nil

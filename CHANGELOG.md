@@ -32,6 +32,9 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - The **Chastity Belt** holds through the first **3** denied orgasms. From the 4th denial on, it can break, and the chance rises by **5%** with each further denial, up to **75%**. A break destroys the belt, unlocks a free reclaim at Covar's counter, and lets that orgasm happen unless something else is still denying you. `/status` shows how many orgasms the belt has denied and the current break chance.
 - The **HuCow** form no longer lists multiple breasts or an udder. Its look is now heavier breasts, lactating, small horns, and a cow tail.
 - Trap, event, and fight text that mentions your body now weaves in the matching traits of the hybrid form you are wearing. A line about your cock can become a line about your knotted cock. A HuCow line about your breasts can become a line about your heavier, lactating breasts. Chimera scenes use both forms' traits.
+- Chimera forms are gone. A delver wears one hybrid form. The Chimera button and menu are off the form page, and `e,transformation fuse` no longer fuses.
+- `e,dev unchimera` drops the secondary form from every chimera and leaves the primary form in place.
+- `e,dev help` is split into pages with Prev and Next, instead of one long list.
 
 
 ### Added

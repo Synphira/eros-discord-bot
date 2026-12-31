@@ -1,6 +1,6 @@
 # Transformations & hybrids
 
-Unlock forms by meeting their requirements, then manage them with `/transformation` (also `e,hybrid`). Fuse two into a **Chimera**. Forms survive defeat.
+Unlock forms by meeting their requirements, then manage them with `/transformation` (also `e,hybrid`). You can wear one form at a time. Forms survive defeat.
 
 Related scenes lean on matching `/options` themes (petplay, latex, and so on).
 
