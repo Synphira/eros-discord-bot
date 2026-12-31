@@ -569,7 +569,7 @@ class Player < Sequel::Model(:players)
   # Gear keys not already read through equipment_effect_sum/product.
   GEAR_BAG_KEYS = %w[crit_chance lifesteal dodge_bonus satisfy_bonus victory_lp_bonus explore_lp treasure_lp
                      trap_avoid_bonus intimidate_chance hit_lp submit_lp_bonus].freeze
-  GEAR_TYPED_KEY = /\A(beast|demon|slime|undead|plant|mimic)_(thorns|lust_mult|dodge_bonus)\z/
+  GEAR_TYPED_KEY = /\A(beast|demon|slime|undead|plant|mimic|clown|fae|eldritch)_(thorns|lust_mult|dodge_bonus)\z/
 
   def gear_bag_key?(key)
     GEAR_BAG_KEYS.include?(key.to_s) || GEAR_TYPED_KEY.match?(key.to_s)

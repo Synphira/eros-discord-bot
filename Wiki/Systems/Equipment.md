@@ -49,10 +49,10 @@ Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Legendary** p
 | **Abyssal Plate** | chest | 80 LP | Rare | RES +5, max hp 15, Appearance +1 | Armor forged in the deepest parts of the abyss. |
 | **Chaste Plate** | chest | 120 LP | Rare | RES +4, lust taken ×0.88, AGI -1, Appearance -4 | Cold, heavy steel that dulls every touch that reaches you. |
 | **Crown of Defiance** | head | 160 LP | Rare | max hp 10, RES +2, intimidate +10%, Appearance +2 | A crown of black iron. Some monsters lose their nerve and back off without touching you. |
-| **Knight's Helm** | head | 70 LP | Rare | RES +2, max hp 5, Appearance +1 | A polished helm with the visor permanently raised. The tower prefers to see your face. |
-| **Knight's Cuirass** | chest | 95 LP | Rare | RES +4, max hp 8, Appearance +1 | Bright plate fitted close and polished to a mirror shine. It reflects whoever is looking. |
-| **Knight's Greaves** | legs | 65 LP | Rare | RES +3, Appearance +1 | Articulated steel for the legs, engraved with a vow nobody remembers taking. |
-| **Knight's Sabatons** | feet | 55 LP | Uncommon | RES +2, Appearance +1 | Steel shoes that ring on the tower stone like small bells announcing you. |
+| **Knight's Helm** | head | 70 LP | Rare | RES +2, max hp 8, lust resist 1, Appearance +1 | A polished helm with the visor permanently raised. The tower prefers to see your face. |
+| **Knight's Cuirass** | chest | 95 LP | Rare | RES +5, max hp 12, Appearance +1 | Bright plate fitted close and polished to a mirror shine. It reflects whoever is looking. |
+| **Knight's Greaves** | legs | 65 LP | Rare | RES +3, max hp 5, Appearance +1 | Articulated steel for the legs, engraved with a vow nobody remembers taking. |
+| **Knight's Sabatons** | feet | 55 LP | Uncommon | RES +2, AGI +1, Appearance +1 | Steel shoes that ring on the tower stone like small bells announcing you. |
 
 ## Accessories
 
@@ -64,12 +64,22 @@ Every piece has a rarity: **Common**, **Uncommon**, or **Rare**. **Legendary** p
 | **Ring of Sustenance** | accessory | 45 LP | Rare | defiance regen 3 | A ring that slowly restores your vitality every combat round. |
 | **Sacred Rosary** | accessory | 90 LP | Rare | lust resist 2, lust taken ×0.92, Appearance +4 | Prayer beads that cool your blood whenever a monster touches you. |
 | **Trophy Hunter's Charm** | accessory | 110 LP | Rare | +4 LP per fight ended, crit chance +5%, Appearance +1 | A string of claws and fangs. The tower pays well for every kill you add to it. |
+| **Beastward Charm** | accessory | 55 LP | Uncommon | lust taken vs beasts ×0.8 | A tooth on a cord. Beasts hit your lust less hard. |
+| **Demonward Charm** | accessory | 55 LP | Uncommon | lust taken vs demons ×0.8 | A cold bead. Demons hit your lust less hard. |
+| **Slimeward Charm** | accessory | 55 LP | Uncommon | lust taken vs slimes ×0.8 | A sealed vial. Slimes hit your lust less hard. |
+| **Graveward Charm** | accessory | 55 LP | Uncommon | lust taken vs undead ×0.8 | A grave nail. The dead hit your lust less hard. |
+| **Rootward Charm** | accessory | 55 LP | Uncommon | lust taken vs plants ×0.8 | A dry seed. Plants hit your lust less hard. |
+| **Mimicward Charm** | accessory | 55 LP | Uncommon | lust taken vs mimics ×0.8 | A false key. Mimics hit your lust less hard. |
+| **Clownward Charm** | accessory | 55 LP | Uncommon | lust taken vs clowns ×0.8 | A dull bell. Clowns hit your lust less hard. |
+| **Faeward Charm** | accessory | 70 LP | Rare | lust taken vs fae ×0.8 | A bent pin. Fae hit your lust less hard. |
+| **Deepward Charm** | accessory | 70 LP | Rare | lust taken vs eldritch ×0.8 | A shut eye. Eldritch things hit your lust less hard. |
 
 ## Potions
 
 | Name | Cost | What it does |
 | --- | ---: | --- |
 | **Defiance Draught** | 30 LP | Drink on the spot: restores 40% of your max defiance. |
+| **Defiance Potion** | 35 LP | Carry up to 3. In a fight, drink one to restore 30% of max defiance. Once per fight. |
 | **Cooling Elixir** | 25 LP | Drink on the spot: −40 lust. |
 | **Bottled Sanctuary** | 75 LP | Your next exploration is safe: no monsters, traps, or events. |
 | **Bottled Ceremony** | 60 LP | Carry it (up to 3): your next monster starts charmed by the tea — far easier to satisfy. Berry also bottles what delvers decant at tea ceremonies. |

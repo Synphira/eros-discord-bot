@@ -673,6 +673,7 @@ module Engine
     def note_room_explored!
       @player.set_tracker!('rooms_floor_stamp', floor_stamp)
       @player.set_tracker!('rooms_on_floor', rooms_on_floor + 1)
+      @player.bump_tracker!('rooms_since_rest')
       @departed_admirers = Engine::Admirers.tick_rooms!(@player)
       Engine::RandomEvents.tick_longing!(@player)
     end

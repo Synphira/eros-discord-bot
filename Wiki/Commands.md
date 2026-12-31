@@ -20,7 +20,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | --- | --- | --- |
 | `/explore` | `e,explore` | Next room |
 | `/fight` · `/flee` · `/submit` | `e,fight` · `e,flee` · `e,submit` | Combat |
-| `/rest` | `e,rest` | Clear lust, full Defiance (5-minute cooldown) |
+| `/rest` | `e,rest` | Clear lust, full Defiance, then 5 explored rooms before the next rest |
 | `/levelup` | `e,levelup [stat\|level]` | Spend LP on STR, AGI, RES, or a level |
 
 ## Curses

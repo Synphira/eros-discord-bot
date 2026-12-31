@@ -7,6 +7,51 @@ module Commands
 
     module_function
 
+    def drink_potion(event)
+      player = ErosHelpers.require_player(event) or return
+      stamp = event.custom_id.to_s[/\Aeros:potion:(\d+):\d+\z/, 1]
+      if stamp && player.tracker('combat_stamp').to_i != stamp.to_i
+        ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
+          c.text_display(content: 'That fight has moved on. This is the current fight.')
+        end
+        return
+      end
+
+      enc = Eros.encounter_for(player)
+      unless enc
+        ErosUI.reply_v2(event, ephemeral: true, with_actions: :explore) do |c|
+          c.text_display(content: 'You are not in combat.')
+        end
+        return
+      end
+      if player.tracker('defiance_potion') <= 0
+        ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
+          c.text_display(content: 'You have no Defiance Potion.')
+        end
+        return
+      end
+      if enc[:potion_used] || enc['potion_used']
+        ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
+          c.text_display(content: 'You already drank a Defiance Potion in this fight.')
+        end
+        return
+      end
+      if player.defiance >= player.max_defiance
+        ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
+          c.text_display(content: 'Your defiance is already full.')
+        end
+        return
+      end
+
+      player.bump_tracker!('defiance_potion', -1)
+      gained = player.heal_defiance!((player.max_defiance * 0.3).round)
+      enc[:potion_used] = true
+      Eros.set_encounter!(player, enc)
+      ErosUI.reply_v2(event, colour: 0x4a7c59, with_actions: :combat) do |c|
+        c.text_display(content: "You drink a Defiance Potion. **+#{gained} Defiance** (now `#{player.defiance}/#{player.max_defiance}`). Carried **#{player.tracker('defiance_potion')}/3**.")
+      end
+    end
+
     def run_action(event, action)
 
       player = ErosHelpers.require_player(event) or return

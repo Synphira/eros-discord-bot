@@ -10,6 +10,9 @@ Format: newest entries first. Dates use the day the work landed in this repo.
 
 ### Added
 
+- Berry sells **Defiance Potion** for 35 LP. You can carry 3. In a fight, drink one to restore 30% of max Defiance, once per fight. Defiance Draught is still the between-fight drink.
+- Knight plate hits harder, and the full Knight set now also softens lust. Berry sells a ward charm for each monster type.
+- Rest no longer waits on a timer. After you rest, explore 5 rooms before you can rest again.
 - Challenge achievements cover styled runs: kneeling or steel roads, and tower clears with no defeats, no submissions, no rests, no shop buys, no form, one unchanged form, or 3 burdens.
 - If more than 3 achievements unlock at once, the notice says how many unlocked instead of listing each one.
 - Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp.
