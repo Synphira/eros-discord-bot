@@ -642,7 +642,7 @@ module Engine
     def choices(player, id, stage_index)
       stage = stage_for(id, stage_index) or return []
       stage_choices(player, stage).map do |c|
-        cost = c[:cost].to_i
+        cost = Engine::Tower.price(c[:cost])
         style = LEAVE_KEYS.include?(c[:key]) ? :secondary : (c[:fight] ? :danger : :primary)
         if cost.positive?
           { key: c[:key], label: "#{c[:label]} (#{cost} LP)", text: c[:text], style: style, disabled: player.lp < cost }
@@ -661,7 +661,7 @@ module Engine
       opt = stage_choices(player, stage).find { |c| c[:key] == key.to_s }
       return { ok: false } unless opt
 
-      cost = opt[:cost].to_i
+      cost = Engine::Tower.price(opt[:cost])
       if cost.positive?
         return { ok: false, message: "You need **#{cost} LP** for that (you have #{player.lp})." } unless player.spend_lp!(cost)
 

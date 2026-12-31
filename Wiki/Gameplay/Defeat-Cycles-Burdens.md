@@ -15,7 +15,8 @@ Clear **floor 35 (Eros)** and you start a new **cycle**:
 
 - Same delver, gear, titles, and progress
 - A clear bonus in LP
-- Monsters and bosses hit harder and pay better (about **×1.3** per cycle)
+- Monsters and bosses hit harder (about **×1.3** per cycle). LP rewards grow faster (about **×1.5** per cycle)
+- Shop prices, marks, training, and living-gear removal are higher than they used to be
 - Curses brand more readily
 - Relic bosses can appear from cycle 2
 - From **cycle 5**, **Fae** and **Eldritch** hallway pests start spawning with their own rosters
@@ -26,15 +27,20 @@ Climb, clear, climb hungrier — that’s the long game.
 
 At the start of a cycle on **floor 1**, open `/status` and take or shed up to **3 burdens** (**+25% LP** each). Once you leave floor 1, those three stay locked until you clear the tower.
 
-The five torments:
+The ten torments:
 
-- **Hungry Tower**
-- **Glass Defiance**
-- **Slow Feet**
-- **Tempting Dark**
-- **Branded Start**
+- **Hungry Tower** — monsters’ lust hits land 15% harder
+- **Glass Defiance** — max Defiance capped at 30
+- **Slow Feet** — you cannot flee, and traps always catch you
+- **Tempting Dark** — monster rooms are 25% more common
+- **Branded Start** — begin the cycle wearing a fresh curse
+- **Thin Skin** — Resistance −2
+- **Open Knees** — Submission +2
+- **Soft Will** — lust resistance −2
+- **Clumsy Grip** — Agility −2
+- **Shallow Rest** — rest restores only half of missing Defiance
 
-Exact effects are written on the status panel.
+Open `/status`, then **Burdens**. The burden screen lists what you are carrying. **Burdens** and **Oaths** open the full lists with descriptions.
 
 ### Oaths and rerolls
 

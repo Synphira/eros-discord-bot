@@ -29,6 +29,7 @@ These do not need a content option.
 | **Afterglow Exhaustion** | 2 | STR -1, AGI -1 | Orgasm in combat, unless you are an Orgasm Addict | None |
 | **Orgasm High** | 2 | STR +1, satisfy +5%, +2 LP on submit | Orgasm after you become an Orgasm Addict (10 orgasms in one run) | None |
 | **Honey-Slowed** | 1 | AGI -2, beast encounters ×1.5 | Honey Floor trap | None |
+| **Ink Unbound** | 3 | Wakes smothered curses, and Syn cannot suppress a curse | Unbinding Seal trap | None |
 | **Clinging Breastplate** | 3 | RES +1, lust taken ×1.1 | Thomas — Give him LP | None |
 | **Bee-Warm** | 2 | lust taken ×1.1 | Tobin — Tease a forager | None |
 | **Hive-Sweet** | 4 | lust taken vs beasts ×0.85, +2 LP submitting vs beasts | Tobin — Eat the black honey | None |
