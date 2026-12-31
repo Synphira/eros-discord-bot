@@ -18,6 +18,11 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
 
+### Added
+
+- Residents now have later stories that change a service you already use. Nerys's **Grove Counter** opens after you meet her and face the Dryad: stay at the counter, and her prices climb more slowly on later cycles; spend a season in the grove, and plant lust lands softer on floors 16–20. Pip's **Frame** opens after the signed note: Queen-watching free twice a floor, or wedges that stay at the scholar price. Fang's **Blank Wing** opens after 5 sketches: the next sketch can survive one descent, or each sketch shows 4 rooms. After Nectar's shrine choice, **Lacta's Frame** gives the Milking Station a smaller version of that ending. After 5 of Covar's conversations, **The Runaway Rings** gives one free tear-free, once.
+- Delivering Pip's signed note now also makes Queen-watching free once each floor. After 10 catches, her wedges use the scholar price she already promised.
+
 ### Changed
 
 - Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.

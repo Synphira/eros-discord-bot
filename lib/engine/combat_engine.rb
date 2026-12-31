@@ -426,6 +426,7 @@ module Engine
       base = (base * @player.curse_effect_product("#{enc[:type]}_damage_mult", default: 1.0)).to_f
       base *= @player.lust_damage_multiplier(monster_type: enc[:type])
       base *= Engine::TransformationSystem.weakness_lust_mult(@player, enc[:type])
+      base *= Engine::Residents.grove_plant_mult(@player, enc[:type]) if defined?(Engine::Residents)
       base = base.round
       # Resistance can blunt a lust hit, but never below this fraction of
       # raw strength — deep-cycle delvers still feel the tower's touch.

@@ -28,7 +28,7 @@ These are hooks for later development, not final specifications:
 - ~~Are there temple systems whose creators are unassigned?~~ Closed: see Who Made What — every system is attributed.
 - ~~What exactly did young Syn find in the ruins~~ Decided: ruined outdoor altar; prior worshippers unknown (stone remembers); they failed by offering love not depravity. Stone now rests before Eros's throne on 35; may wake as First Altar relic. Syn knows it claims her — embarrassed and flattered. Reveal unlocks the story for delvers.
 - ~~What does Eros think of Syn?~~ Decided: possessive — Syn is her favourite little fairy slut.
-- ~~Residents' personalities and origins?~~ Written: Vex, Pip, Sister Nectar, Cartographer (Fang); see The Residents. Art briefs in `art_reference.md`.
+- ~~Residents' personalities and origins?~~ Written: Vex, Pip, Sister Nectar, Cartographer (Fang), Nerys (Alraune witch, Dryad's daughter); see The Residents. Art briefs in `art_reference.md`.
 - ~~Wandering NPC personalities?~~ Written: Mira, Lillia, Elara, Marcus, Thomas, Alex, Tobin, Technician, Trapped Delver rules; see Wandering NPCs.
 - ~~Relic boss lore?~~ Written: all seven; see Relic Bosses.
 - ~~Do the clergy know cycles are a launch?~~ Decided: Syn yes (proud); Lich yes (modelled); Berry told by Syn and stays; others no/half-guess; Drowned Saint hitchhikes. Outside = soft apocalypse, morally ambiguous, timeline fuzzy.
@@ -40,7 +40,7 @@ These are hooks for later development, not final specifications:
 - ~~Pip's origin?~~ Sealed forever (writers included). Queen knows something unspoken; Syn doesn't care; players never learn; redirect line locked.
 - ~~Alpha pack culture?~~ Written: dozens; sapient mates + stock; Alpha absolute; mate = claim not monogamy; satisfied delvers = temporary mates + scent-mark; Berry gets Syn treatment.
 - ~~Named pack mates?~~ Written: **Bran** (lieutenant), **Lumen** (den-mother), **Nettle** (favourite pup / family-dumb stock); Syn/Berry Ask-abouts unlock names; art briefs for three, crowd silhouette.
-- ~~Voice samples (Residents)?~~ Written: one soft UI-safe signature each — Vex, Pip, Nectar, Fang, Covar, Lacta.
+- ~~Voice samples (Residents)?~~ Written: one soft UI-safe signature each — Vex, Pip, Nectar, Fang, Covar, Lacta, Nerys.
 - ~~Voice samples (Clergy)?~~ Written: one soft UI-safe signature each — Broodmother, Queen, King, Dryad, Lich, Alpha.
 - ~~Voice samples (Relics)?~~ Written: short UI-safe whispers — Bride, Mirror, Confessional, Chalice, First Altar, Hoardheart; Saint stays mute/pressure.
 - ~~Day-in-the-life (Syn)?~~ Written: morning Berry leash → parlour peak (ink + alone soft beat) → wind-down wife duty; cozy+work comedy; delver footnote; 3 ambient lines.
@@ -63,7 +63,7 @@ These are hooks for later development, not final specifications:
 - ~~Strange-rooms Ask-abouts?~~ Written: omnibus topic; met→short / 3+ or fight→deep; Syn tinkerer+Confessor flirt; Berry Tea soft / Confessor+Exit sharp / Gorgon+Spring mom; Syn+Berry line each for all six.
 - ~~Soft-favourite dialogue rules?~~ Written: Syn+Berry+Covar+Eros; warmer = domestic crumbs + clearer claim (never > Berry); Berry protective+jealousy jokes; Covar sibling-in-law rib; Eros mark/possessive amusement; hard bounds (no Syn romance past guest-family; no sealed dumps; ≠ resident).
 - ~~Berry before (flashbacks)?~~ Written: homebody+strays; estranged family; festival-stall meet; misses nothing; hometown forgotten on purpose; tender only if Syn isn't listening.
-- ~~Syn's runaway rings?~~ Written: Syn-made minds; sulk from underfed attention; end at Covar's; Berry wants them stopped + glad they're gone; cameo now, return-quest later.
+- ~~Syn's runaway rings?~~ Written: Syn-made minds; sulk from underfed attention; end at Covar's; Berry wants them stopped + glad they're gone. Return quest shipped: after five Covar conversations, the rings nest in his bins again and the reward is one free tear-free.
 - ~~Altar theology edges?~~ Written: tithe=Berry / offer=Syn; visit spends Attention down; validate-vs-enjoy kept open; First Altar older channel; hard to offend; fairies rib each other.
 - ~~Visit gifts / Favour?~~ Written: Favour = surrender lubricant; LP = well energy; purge = bored of a brand; heal = restore the toy; whim weather; count = possessive + fond.
 - ~~Residents Ask-about outline?~~ Checklist written: omnibus first; meet=short / story=deep; reveal variants; story extras; Syn/Berry angle lines locked.
