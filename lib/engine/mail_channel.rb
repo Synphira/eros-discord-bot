@@ -38,6 +38,20 @@ module Engine
       post!(season_text(goal, row))
     end
 
+    def announce_boost!(tier)
+      post!(boost_text(tier))
+    end
+
+    def boost_text(tier)
+      boosts = tier[:boosts].to_i
+      reward = tier[:reward].to_i
+      pretty = reward.to_s.reverse.gsub(/(\d{3})(?=\d)/, '\\1,').reverse
+      "The support server reached **#{boosts} boosts**.\n\n" \
+        "Every delver has **#{pretty} LP** waiting in `/equipment` → Mail. " \
+        "Play here and the tower pays a little more. Boosters feel it too.\n\n" \
+        'I counted every one. Come claim it.'
+    end
+
     def weekly_text(goal, row)
       name = goal[:name]
       reward = row[:reward].to_i

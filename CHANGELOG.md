@@ -13,6 +13,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 ### Added
 
 - When a weekly goal or a season goal clears, Syn posts a short note in the mail channel on the support server.
+- Playing inside the support server grants **+5% LP**. The support server's boost count raises that bonus, and the booster bonus, at **3, 5, 10, 13, and 20** boosts. Each tier also mails every delver **3,000 / 5,000 / 10,000 / 13,000 / 20,000 LP**. If boosts fall back below a tier and the server reaches it again, that mail is sent again. Syn posts the milestone in the mail channel. Run `bundle exec rake db:migrate` so the tier can be remembered.
 
 ### Changed
 
