@@ -107,6 +107,13 @@ module Commands
 
         c.row do |row|
           if player.active_curse_count > 1
+            suppress_cost = player.suppress_all_curses_cost
+            row.button(
+              label: "Suppress ALL #{player.active_curse_count} · #{suppress_cost} LP",
+              style: :primary,
+              custom_id: "eros:curses:suppress_all:#{page}:#{event.user.id}",
+              disabled: player.lp < suppress_cost
+            )
             cost = player.remove_all_curses_cost
             row.button(
               label: "Remove ALL #{player.active_curse_count} · #{cost} LP",
@@ -123,7 +130,6 @@ module Commands
             )
           end
           row.button(label: "Syn's terms", style: :secondary, custom_id: "eros:curses:terms:#{event.user.id}")
-          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
 
@@ -190,7 +196,6 @@ module Commands
         c.row do |row|
           row.button(label: "Unsuppress (#{suppressed.size})", style: :primary,
                      custom_id: "eros:curses:wake:#{event.user.id}")
-          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
       end
@@ -258,7 +263,6 @@ module Commands
 
         c.row do |row|
           row.button(label: '◀ Ledger', style: :secondary, custom_id: "eros:curses:page:0:#{event.user.id}")
-          row.button(label: 'Talk to Syn', style: :secondary, custom_id: "eros:talk:syn:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
 
@@ -324,6 +328,24 @@ module Commands
 
       result = player.remove_all_curses!
       show(event, page: page, notice: syn_bulk_notice(result))
+    end
+
+    def apply_suppress_all(event, page: 0)
+      player = ErosHelpers.require_player(event) or return
+
+      if Engine::SaintQuest.syn_gone?(player)
+        return show_sealed(event, player)
+      end
+
+      if Eros.encounter_for(player)
+        ErosUI.reply_v2(event, ephemeral: true, with_actions: :combat) do |c|
+          c.text_display(content: '_Syn\'s voice, flat: "Not mid-fight, pet."_')
+        end
+        return
+      end
+
+      result = player.suppress_all_curses!
+      show(event, page: page, notice: syn_suppress_all_notice(result))
     end
 
     def syn_result_notice(result, action)
@@ -398,6 +420,24 @@ module Commands
         "(**#{result[:count]} blessings** destroyed · #{result[:cost]} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
     end
 
+    def syn_suppress_all_notice(result)
+      unless result[:ok]
+        return result[:message] if result[:error] == :syn_gone
+        return "_🖤 **Syn:** \"Not so fast, pet.\" #{result[:message]}_" if result[:error] == :ink_unbound
+        if result[:error] == :insufficient_lp
+          return "_🖤 **Syn:** \"No.\" She closes the ledger. \"Your Lust Points are the only reason " \
+                 "I agree to this vandalism, pet. #{result[:message]}\"_"
+        end
+
+        return "_🖤 **Syn:** \"Not so fast, pet.\" #{result[:message]}_"
+      end
+
+      lp_left = result[:message][/LP left: (\d+)/, 1]
+      "_🖤 **Syn:** \"Fine.\" She smothers the whole gallery under her ink, mouth tight. \"They wake " \
+        "when you fall, pet. Do not thank me.\" " \
+        "(**#{result[:count]} blessings** smothered · #{result[:cost]} LP#{lp_left ? " · LP left: #{lp_left}" : ''})_"
+    end
+
     def run(event)
       show(event)
     end
@@ -433,6 +473,13 @@ module Commands
 
       page = event.custom_id[/\Aeros:curses:wakepage:(-?\d+):\d+\z/, 1].to_i
       Commands::Curses.show_wake(event, page: page)
+    end
+
+    button(custom_id: /^eros:curses:suppress_all:\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      page = event.custom_id[/\Aeros:curses:suppress_all:(\d+):\d+\z/, 1].to_i
+      Commands::Curses.apply_suppress_all(event, page: page)
     end
 
     button(custom_id: /^eros:curses:remove_all:\d+:\d+$/) do |event|

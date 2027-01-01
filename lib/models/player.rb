@@ -1635,6 +1635,11 @@ class Player < Sequel::Model(:players)
     active_curse_count * CURSE_REMOVE_COST
   end
 
+  # Total LP to smother every active curse at once. Already smothered curses stay.
+  def suppress_all_curses_cost
+    active_curse_count * CURSE_SUPPRESS_COST
+  end
+
   def remove_all_curses!
     return curse_ledger_locked_result if curse_ledger_locked_result
 
@@ -1671,6 +1676,53 @@ class Player < Sequel::Model(:players)
       cost: paid,
       curses: list,
       message: "You've purged **all #{deleted} curses** in one rite — " \
+               "#{paid} LP spent. (LP left: #{lp})"
+    }
+  end
+
+  def suppress_all_curses!
+    return curse_ledger_locked_result if curse_ledger_locked_result
+    if condition?('ink_unbound')
+      return {
+        ok: false,
+        error: :ink_unbound,
+        message: 'The ink will not hold. **Ink Unbound** keeps every curse awake, and Syn cannot smother one until it wears off.'
+      }
+    end
+
+    list = active_curses_ordered
+    return { ok: false, error: :no_curses, message: "You don't have any curses to suppress!" } if list.empty?
+
+    cost = lp_price(list.size * CURSE_SUPPRESS_COST)
+    unless spend_lp!(cost, already_priced: true)
+      return {
+        ok: false,
+        error: :insufficient_lp,
+        count: list.size,
+        cost: cost,
+        message: "You don't have enough Lust Points! Smothering all #{list.size} curses costs " \
+                 "**#{cost} LP** (you have #{lp})."
+      }
+    end
+
+    updated = DB[:player_curses]
+              .where(player_id: discord_id, curse_id: list.map(&:id), is_suppressed: false)
+              .update(is_suppressed: true)
+    if updated.zero?
+      refund_lp!(cost)
+      return { ok: false, error: :curse_not_found, message: 'Curse not found.' }
+    end
+    if updated < list.size
+      refund_lp!(lp_price((list.size - updated) * CURSE_SUPPRESS_COST))
+    end
+    paid = lp_price(updated * CURSE_SUPPRESS_COST)
+
+    {
+      ok: true,
+      count: updated,
+      cost: paid,
+      curses: list,
+      message: "You've smothered **all #{updated} curses** until your next defeat — " \
                "#{paid} LP spent. (LP left: #{lp})"
     }
   end
