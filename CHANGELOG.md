@@ -4,9 +4,20 @@ All notable changes to **Endless Ruins of Sin** are recorded here.
 
 Format: newest entries first. Dates use the day the work landed in this repo.
 
-Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. Each later dated update is the next 2.x.
+Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. **2.1** is the later update that same day. Each later dated update is the next 2.x.
 
 ---
+
+## 2.1 — 2026-12-31
+
+### Added
+
+- When a weekly goal or a season goal clears, Syn posts a short note in the mail channel on the support server.
+- Playing inside the support server grants **+5% LP**. The support server's boost count raises that bonus, and the booster bonus, at **3, 5, 10, 13, and 20** boosts. Each tier also mails every delver **3,000 / 5,000 / 10,000 / 13,000 / 20,000 LP**. If boosts fall back below a tier and the server reaches it again, that mail is sent again. Syn posts the milestone in the mail channel. Run `bundle exec rake db:migrate` so the tier can be remembered.
+
+### Changed
+
+- `e,dev mail` deletes the command message and posts the reply in the mail log channel on the support server. The command is heard even outside an NSFW channel.
 
 ## 2.0 — 2026-12-31
 
@@ -36,12 +47,9 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Achievements and titles cover form bonds, form weaknesses, weekly goals, climb contracts, practice bouts, season goals, the bestiary, pinned scenes, and the floor-1 camp. Season Regular marks three cleared season goals.
 - `/achievements` shows a total that includes secret achievements. Secrets stay unnamed, and the page says how many unnamed secrets are in that total.
 - If more than 3 achievements unlock at once, the notice says how many unlocked instead of listing each one.
-- When a weekly goal or a season goal clears, Syn posts a short note in the mail channel on the support server.
-- Playing inside the support server grants **+5% LP**. The support server's boost count raises that bonus, and the booster bonus, at **3, 5, 10, 13, and 20** boosts. Each tier also mails every delver **3,000 / 5,000 / 10,000 / 13,000 / 20,000 LP**. If boosts fall back below a tier and the server reaches it again, that mail is sent again. Syn posts the milestone in the mail channel. Run `bundle exec rake db:migrate` so the tier can be remembered.
 
 ### Changed
 
-- `e,dev mail` deletes the command message and posts the reply in the mail log channel on the support server. The command is heard even outside an NSFW channel.
 - Mini-boss arrivals describe the body in the hall instead of reciting the fight's numbers.
 - Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
 - The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
