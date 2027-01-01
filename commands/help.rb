@@ -32,7 +32,7 @@ module Commands
       'curses' => {
         label: 'Curses', emoji: '🩸', blurb: 'View, remove, suppress and unsuppress curses',
         commands: [
-          ['/curses', 'e,curses', "Syn's curse ledger: page your blessings five at a time and pay her — reluctantly — to Suppress, Unsuppress, or Remove each one"],
+          ['/curses', 'e,curses', "Syn's curse ledger: page your blessings five at a time and pay her — reluctantly — to Suppress, Unsuppress, or Remove each one, or Suppress ALL at once"],
           ['/removecurse', 'e,removecurse [N]', 'Remove a curse for 75 LP'],
           ['/suppresscurse', 'e,suppresscurse [N]', 'Silence a curse for 120 LP until your next defeat']
         ]

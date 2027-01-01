@@ -30,6 +30,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/curses` | `e,curses` | Syn’s ledger |
 | `/removecurse` | `e,removecurse [N]` | Remove a curse (**75 LP**) |
 | `/suppresscurse` | `e,suppresscurse [N]` | Silence until defeat (**120 LP**) |
+| `/curses` → **Suppress ALL** | — | Smother every awake curse at once (**120 LP** each) |
 | `/curses` → **Unsuppress** | — | Wake one smothered curse now (**40 LP**) |
 
 ## Gear & shops
