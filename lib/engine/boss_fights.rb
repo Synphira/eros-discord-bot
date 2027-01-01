@@ -1031,6 +1031,9 @@ module Engine
       if relic_key == 'first_altar_stone' && defined?(Engine::LoreLife) && (whisper = Engine::LoreLife.altar_whisper(player))
         message = "#{message}\n#{whisper}"
       end
+      if (taint = Engine::Corruption.boss_line(player))
+        message = "#{message}\n\n#{taint}"
+      end
 
       { ok: true, encounter: encounter, message: message, is_boss: true, relic: relic_key }
     end

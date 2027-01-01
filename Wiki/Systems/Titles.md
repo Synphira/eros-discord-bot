@@ -48,6 +48,8 @@ Seasonal titles from holiday achievements stay after the event.
 | **Tea Guest** | tea ceremonies finished: 3 | You sat for the tower tea until the cup started pouring back |
 | **Royal Consort** | demon royals cleared: 2; succubus submissions: 3; incubus submissions: 3 | You have known both the Succubus Queen and the Incubus King — and their kin |
 | **Pure** | floors cleared this cycle: 30; submissions this cycle ≤ 0 | Clear 30 floors in a cycle without submitting |
+| **Untouched Offering** | untouched tower clears: 1 | You cleared the tower with Corruption on and a score of 0 |
+| **Finished Offering** | fully corrupted tower clears: 1 | You cleared the tower while Fully Corrupted |
 | **Broken** | submissions: 100 | You've completely surrendered to your desires |
 | **Lust Addict** | LP earned: 2000; submissions: 50 | You crave the touch of monsters more than anything |
 | **Pit Survivor** | tentacle pits survived: 5 | You've been claimed by the pit and survived |
@@ -125,6 +127,8 @@ Seasonal titles from holiday achievements stay after the event.
 | **Giggle Toy** | tickling events: 3 | You squirm, shriek, and drip under every feather |
 | **Pretty Sissy** | sissy events: 3 | Lace, lipstick, and a perfect curtsy |
 | **Corrupted** | corruption: 3 | You drank the taint willingly, again and again |
+| **Lewd** | highest corruption: 50 | The tower has written lewdness into you |
+| **Fully Corrupted** | highest corruption: 100 | You reached the end of what the tower can stain |
 | **Living Canvas** | body writing events: 3 | Your skin has been written on by every imp in the tower |
 | **Scent Hound** | musk events: 3 | One breath of musk and you are on your knees |
 | **Fire & Ice** | temperature: 3 | Frost and warm wax have both had their way with you |
