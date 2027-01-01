@@ -294,6 +294,13 @@ module Engine
       if defined?(Engine::SaintQuest) && Engine::SaintQuest.syn_gone?(player)
         lines << 'Drowned Saint — Syn is still in that story.'
       end
+      if defined?(Engine::Aurelle)
+        case Engine::Aurelle.quest_step(player)
+        when 1 then lines << 'Aurelle asked you to speak with Syn.'
+        when 2 then lines << 'Aurelle\'s vow is still open. The six who keep the halls have not all fallen.'
+        when 3 then lines << 'Aurelle is waiting past the last clear.'
+        end
+      end
       lines << 'A climb contract is still pinned at Berry\'s board.' if contract(player)
       lines << 'Floor 1 camp is waiting. Talk, spend, then begin the next climb.' if camp?(player)
       if defined?(Engine::Residents)

@@ -42,6 +42,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - Confessions, indulgences, and Potion of Depravity use the same corruption gain, so crossing a stage still plays its scene. Turning Corruption off hides the score and the condition. Turning it back on restores them.
 - Syn's parlour no longer lists every mark and perk on the first screen. **Marks** opens that list, five designs at a time, with Prev, Next, and Return back to the parlour. Worn marks stay on the first screen as names only.
 - The weekly deepest-floor list is part of the leaderboard instead of a separate `e,leaderboard week` panel.
+- Aurelle's lines, her fight, and what Syn and Berry say about her now follow the old altar vow. She speaks of a clean rescue, the six who keep the halls, and the stone that was carried upstairs. After the temple is known, Syn can name the failed love-goddess worship. A fight with Aurelle uses her own scenes, a half-HP choice, and a purity brand the hall turns to lust. Beating her spends her. It does not kill her.
 - `e,dev mail` deletes the command message and posts the reply in the mail log channel on the support server. The command is heard even outside an NSFW channel.
 
 ### Changed

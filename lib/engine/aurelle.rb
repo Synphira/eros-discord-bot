@@ -98,7 +98,7 @@ module Engine
         colour: 0xf4e7c5,
         log: [
           "**Floor #{player.current_floor}** — white wings close the hall.",
-          { scene: 'Aurelle stands in the candle smoke as if the tower itself has offended her. Gold hair, bare feet, a blade held low. "You are full of this place," she says. "I came to pull delvers out of it. Fight me, or run. I will not bless what you have become."' }
+          { scene: 'Aurelle stands in the candle smoke as if the halls themselves have offended her. Gold hair, bare feet, white wings held tight, a blade held low. "You are full of this place," she says. "I came to pull delvers out before it finishes them. Fight me, or run. I will not bless what you have become."' }
         ],
         choices: choices(player, 'aurelle_challenge')
       }
@@ -109,8 +109,8 @@ module Engine
       [
         "**Floor #{player.current_floor}** — the hall goes quiet, and clean.",
         { scene: blessed ?
-          'Aurelle is waiting where the candles burn lowest. "You are still untouched," she says. "The vow is still open. Purify the tower, if you will hear it."' :
-          'An angel stands in the hall with her wings folded tight, as if the stone might stain them. "I kept the old altar\'s vow after they carried the stone upstairs," she says. "You have not given this tower your sin. Let me bless you, and then hear what I came to ask."' }
+          'Aurelle is waiting where the candles burn lowest. "You are still untouched," she says. "The old vow is still open. Help me pull this place back from what it became, if you will hear it."' :
+          'An angel stands in the hall with her wings folded tight, as if the stone might stain them. "I kept the old altar\'s vow after they carried the stone upstairs," she says. "The first worship wanted a clean rescue. You have not given this tower your sin. Let me bless you, and then hear what I came to ask."' }
       ]
     end
 
@@ -164,8 +164,8 @@ module Engine
         name: NAME,
         colour: 0xf4e7c5,
         log: [
-          'Aurelle steps into the throne room. The goddess is spent, and the angel does not bow.',
-          { scene: '"This ends," Aurelle says. Her blade is already bright. Eros laughs, breathless, tentacles loose on the stone. "Choose, pet. Me, or the clean little vow."' }
+          'The return stalls. Aurelle is in the throne room, and the goddess is spent. The angel does not bow.',
+          { scene: '"This ends," Aurelle says. Her blade is already bright over the old stone. Eros laughs, breathless, tentacles loose on the throne. "Choose, pet. Me, or the clean little rescue that already starved once."' }
         ],
         choices: choices(player, 'aurelle_throne')
       }
@@ -178,7 +178,7 @@ module Engine
 
         player.set_tracker!('aurelle_blessed', 1)
         count = player.grant_purity_tokens!(1)
-        line = "Aurelle touches your brow. A **Purity Token** settles against your heart. You hold **#{count}**."
+        line = "Aurelle touches your brow. Her blessing settles against your heart as a **Purity Token**. You hold **#{count}**."
         return done(line) unless quest_step(player).zero?
 
         player.store_event!(type: 'aurelle_clean', mode: 'choice', name: NAME, level: player.current_floor)
@@ -193,7 +193,7 @@ module Engine
       when 'aurelle_accept'
         player.clear_event!
         player.set_tracker!('aurelle_quest_step', 1)
-        done('Aurelle nods once. "Speak to Syn first. The builder should hear the vow before the priests fall."')
+        done('Aurelle nods once. "Speak to Syn first. The builder should hear the vow before the six who keep these halls fall."')
       else
         player.clear_event!
         done('Aurelle lets you pass. The hall remembers the white of her wings.')
@@ -224,14 +224,14 @@ module Engine
       if key.to_s == 'aurelle_protect_angel'
         player.set_tracker!('aurelle_path', 'angel')
         player.set_tracker!('aurelle_quest_step', 4)
-        return done('You step in front of Aurelle. Eros does not argue. Her tentacles take the angel whole, white feathers vanishing into the goddess. When Eros looks at you again, she is more goddess than lover, and she is not finished.')
+        return done('You step in front of Aurelle. Eros does not argue. Her tentacles take the angel whole, white feathers vanishing into the goddess. When Eros looks at you again, the pretty rescue is gone. What sits the throne is the hunger this tower was raised to feed, and she is not finished.')
       end
 
       player.set_tracker!('aurelle_path', 'eros')
       player.set_tracker!('aurelle_quest_step', 4)
       player.set_tracker!('aurelle_hostile', 1)
       grant = grant_weapon!(player)
-      done("You stand with Eros. Aurelle leaves the throne room bleeding, and she will hunt you for it. #{grant}")
+      done("You stand with Eros. Aurelle leaves the throne room spent, wings torn, and she will hunt you for it. #{grant}")
     end
 
     def note_syn!(player)
@@ -262,7 +262,7 @@ module Engine
       return false unless (QUEST_BOSSES - beaten).empty?
 
       player.set_tracker!('aurelle_quest_step', 3)
-      log << '_The throne room is not empty. Something white is waiting past the clear. Press **Continue**._'
+      log << '_She is about to send you back. Something white is waiting instead. Press **Continue**._'
       true
     end
 
@@ -301,6 +301,7 @@ module Engine
         name: NAME,
         type: 'fae',
         type_name: hostile?(player) ? 'Roaming · Angel' : 'Angel of Purity',
+        gender: 'female',
         color: 0xf4e7c5,
         strength: [(24 * threat.stat_mult * cycle).round, 1].max,
         agility: [(22 * threat.stat_mult * cycle).round, 1].max,
@@ -313,13 +314,17 @@ module Engine
     end
 
     def hostile_intro(player, encounter)
+      threat = ThreatCalculator.monster_modifiers(player)
+      cycle = player.cycle_multiplier
+      cycle_note = player.current_cycle.to_i > 1 ? " · Cycle #{player.current_cycle} ×#{cycle.round(2)}" : ''
       <<~MSG.strip
         **Floor #{player.current_floor}** — white feathers on the stone.
 
         You encounter **Aurelle** _(Roaming · Angel)_!
-        _She came to purify the tower. Now she has come for you. Fleeing her is almost impossible._
+        _She kept the old altar's vow. Now she has come for the delver who would not be rescued. Fleeing her is almost impossible._
 
         This foe is a roaming boss. Beat or satisfy her and the hall opens again — the floor does not.
+        _(Threat #{threat.category.to_s.upcase} — ×#{threat.stat_mult} power · ×#{threat.lust_mult} lust#{cycle_note})_
         HP #{encounter.hp}/#{encounter.max_hp} · STR #{encounter.strength} · AGI #{encounter.agility} · Lust hit #{encounter.lust_damage}
       MSG
     end
@@ -334,7 +339,7 @@ module Engine
     end
 
     def eros_look
-      'Eros no longer sits the throne like a lover waiting to be climbed to. The horns are a crown. The tentacles are a mantle. What Aurelle left in her has made the goddess look like the thing the temple was built to worship.'
+      'Eros no longer sits the throne like a courtesy waiting to be climbed to. The horns are a crown. The tentacles are a mantle. What Aurelle left in her has made the goddess look like the hunger this tower was raised to feed.'
     end
 
     def feather_effects(player)
@@ -363,7 +368,10 @@ module Engine
         {
           key: 'aurelle_vow', label: 'Aurelle', question: 'An angel asked me to purify the tower.',
           category: 'general', unlock: :aurelle_vow,
-          syn: '"Aurelle." Syn\'s smirk goes thin. "She kept the old altar\'s vow after I carried the stone upstairs. She wants the priests down and Eros quiet. Do it, if you like. I built this place. I will still be here when her wings are gone."'
+          syn: '"Aurelle." Syn\'s smirk goes thin. "She kept the old altar\'s vow after I carried the stone upstairs. She wants the six who keep these halls down, and the one at the top quiet. Do it, if you like. I built this place. I will still be here when her wings are gone."',
+          berry: '"An angel," Berry says, and does not sound pleased. "She wants you clean, sugar. Clean is not what this place is for. If she asked you to talk to Syn, go talk to Syn. Then come back and eat something. Wings or no wings, I still feed my customers."',
+          revealed_syn: '"Aurelle." Syn does not smile. "She kept the old altar\'s vow after I carried that stone up to Eros. The first worship wanted a love-goddess and a clean way out. They starved her. Aurelle still thinks a delver can be pulled out before the temple finishes them. She wants my clergy down and Eros quiet. Cute. I built this temple. I will still be here when her wings are gone."',
+          revealed_berry: '"She kept the old altar after Syn carried the stone up," Berry says. "She is not clergy. She does not get a floor. If she wants you out of the temple before it finishes you, she can get in line behind me wanting you fed. Ask Syn. She built this. I just keep you standing."'
         }
       ]
     end

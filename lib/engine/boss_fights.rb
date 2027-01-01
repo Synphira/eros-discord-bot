@@ -578,6 +578,35 @@ module Engine
         sated: ['Eros arches on her throne and cums with a cry that echoes down every floor of the tower, her tentacles shuddering and coiling tight around the throne, suckers flashing crimson. She sinks back, flushed and glowing, and laughs softly. "Good pet. Go on, then. I\'ll be waiting for you to climb back to me."'],
         unimpressed: ['Eros barely glances at you, examining her nails while a tentacle idly curls and uncurls. "Is that all? I have had better devotion from the slimes on floor one."'],
         beaten: ['Your final blow drives Eros back into her throne, her tentacles lashing once before settling. She stares at you, then laughs, low and delighted. "Defiant to the very top. How delicious." She waves you past with one black-cuffed wrist. "Run along, pet. The tower will bring you back to me."']
+      },
+      'Aurelle' => {
+        assault: {
+          'vagina' => ['Aurelle pins you with a white wing and works two fingers into your cunt, furious that the hall has taught her hands this. "This is not the rescue," she says, and the tower makes the touch burn anyway.',
+                       'She kneels over you like a vow breaking and grinds her thigh between your legs, gold hair falling, blade forgotten on the stone, until your pussy clenches around nothing and then around her.'],
+          'penis' => ['Aurelle wraps a clean hand around your cock and strokes you like she is trying to wash the heat out, and every pull only makes you leak harder for her.',
+                      'She takes you in her mouth with the same severity she kept for the altar, gold hair brushing your thighs, wings shaking while she sucks you toward a fall she swore she would prevent.'],
+          'anus' => ['Aurelle turns you, spreads you, and works slick fingers into your ass, whispering that this is what the tower does to a vow. She does not stop.',
+                     'White wings cage your hips while she opens you from behind, slow and unwilling, and the hall drinks every sound you make.'],
+          'breasts' => ['Aurelle cups your breasts as if blessing them, then mouths your nipples until the blessing becomes hunger and you arch into her.',
+                        'White feathers brush your chest while she sucks and pinches, gold hair against your skin, the old rescue rewritten as want.'],
+          'any' => ['Aurelle takes you the way the tower takes a vow: wings pinning, hands that meant to save you now holding you open, gold hair and candle-smoke and a purity that is already wet.']
+        },
+        willing: {
+          'vagina' => ['You open your thighs for Aurelle and she fills your cunt with her fingers, horrified and wet, wings trembling as the rescue turns into a kneel.',
+                       'You pull her down between your legs and she licks your pussy like a penance, gold hair against your thighs, the old vow coming apart on her tongue.'],
+          'penis' => ['You offer your cock and Aurelle takes it in her mouth, severe and shaking, sucking you as if surrender could still be washed clean.',
+                      'You guide her hand to your cock and she strokes you through the fall, wings folding around you both.'],
+          'anus' => ['You present yourself and Aurelle fills your ass with slick fingers, calling it a rescue even as the hall makes you moan for her.',
+                     'You bend for the angel and she opens you from behind, white wings over your back, the blade set aside.'],
+          'breasts' => ['You bare your breasts and Aurelle mouths them, blessing turning to hunger, gold hair spilling over your chest.',
+                        'You press into her hands and she sucks your nipples until the old vow is only breath.'],
+          'any' => ['You kneel for Aurelle and she receives you like a last rescue, then the tower takes the kneeling and makes it worship of a different goddess.']
+        },
+        wanting: ['Aurelle\'s wings flare. "Again," she says, voice thin. "You are not clean yet."',
+                  'She looks at you like a stain she has started to want. "Do not stop. I have to finish this."'],
+        sated: ['Aurelle shudders, wings spilling white across the stone, and goes still with a sound she did not mean to make. The hall has had her. She lets you go, flushed, furious, and spent.'],
+        unimpressed: ['Aurelle looks you over and finds the offering thin. "The old altar has had more honest kneeling than that."'],
+        beaten: ['Your last blow drives Aurelle back. Her wings drag the stone, gold hair loose, blade low. She is spent, not slain. "This is not over," she says, and the hall lets you pass.']
       }
     }.freeze
 
@@ -610,7 +639,10 @@ module Engine
                            '%<name>s laughs as you turn to run. "Sit." Your body obeys before your mind does, and you stay right where she wants you.'],
       'dominion_heat' => ["The tower pulses with %<name>s's will, and every sin in its walls floods into you as heat!",
                           '%<name>s blows you a kiss, and it lands between your legs like a hot, wet tongue!'],
-      'dominion_rage' => ['%<name>s rises from her throne, horns silhouetted, red eyes blazing, her tentacles lashing the air. "Enough playing. Kneel for your goddess." Her touch burns hotter than ever!']
+      'dominion_rage' => ['%<name>s rises from her throne, horns silhouetted, red eyes blazing, her tentacles lashing the air. "Enough playing. Kneel for your goddess." Her touch burns hotter than ever!'],
+      'purity_brand' => ['%<name>s brands you with a clean white heat that the hall immediately turns to lust. "Be washed," she says, and your body answers the wrong goddess.',
+                         '%<name>s lays a wing across your chest and the old vow goes through you like a hand. The stone drinks the mercy and gives you back hunger.'],
+      'purity_brand_rage' => ['%<name>s stops offering mercy. The blade stays sheathed. Her touch burns hotter, and the rescue is gone from her mouth.']
     }.freeze
 
     TROPHIES = {
@@ -1198,6 +1230,12 @@ module Engine
         give: 'You kneel. Eros cradles your face, whispers *good pet*, and her tentacles draw you up into her lap, where ' \
               'her hands, her mouth, her suckered darlings and her whole temple of silk and heat take you apart while ' \
               'she murmurs your name.'
+      },
+      'Aurelle' => {
+        intro: 'Aurelle stops, blade lowered, wings opening over the hall. *"One last mercy,"* she says. *"Kneel, and I will pull you out of this place. Or stand. I will not leave a delver half-finished."*',
+        resist_label: 'Refuse the rescue', give_label: 'Kneel to be saved',
+        resist: 'You refuse her. Aurelle\'s face goes white with anger, and she comes in anyway — wing, blade-hilt, and a purity that the hall has already learned to heat.',
+        give: 'You kneel. Aurelle takes the kneeling as a rescue, and the tower takes the rescue as surrender. Her hands, her mouth, and her wings hold you through it.'
       }
     }.freeze
 
@@ -1205,7 +1243,7 @@ module Engine
     LEGACY_NAMES = { 'The Tower Lord' => 'Eros', 'Ancient Treant' => 'Verdant Dryad' }.freeze
 
     # Names that never take "the" in combat text.
-    PROPER_NAMES = %w[Eros Syn].freeze
+    PROPER_NAMES = %w[Eros Syn Aurelle].freeze
 
     def canonical_name(boss_name)
       LEGACY_NAMES.fetch(boss_name.to_s, boss_name.to_s)
@@ -1282,6 +1320,12 @@ module Engine
         elsif parts.include?('penis')
           'One thick white tentacle coils around your cock and strokes you while her inked hand holds you open, ' \
             'the bell at her ear ticking with each pull.'
+        end
+      when 'Aurelle'
+        if parts.include?('vagina')
+          'Her fingers slide into your pussy and curl, severe and shaking, while her wings hold you open.'
+        elsif parts.include?('penis')
+          'Her hand closes around your cock and strokes you slow, as if the rescue could still be finished this way.'
         end
       end
     end
@@ -1730,6 +1774,20 @@ module Engine
           encounter[:lust_damage] = (encounter[:lust_damage] * 1.3).round
           encounter[:enraged] = true
         end
+
+      when 'purity_brand'
+        if rand(100) < 35
+          log << special_line(player, 'purity_brand', name,
+                              "#{name} brands you with a clean heat the hall turns to lust!")
+          player.gain_lust!(10)
+          log << "Lust +10! (now #{player.lust})"
+        end
+        if encounter[:hp] < (encounter[:max_hp] * 0.4) && !encounter[:enraged]
+          log << special_line(player, 'purity_brand_rage', name,
+                              "#{name} stops offering mercy — her touch burns hotter!")
+          encounter[:lust_damage] = (encounter[:lust_damage] * 1.25).round
+          encounter[:enraged] = true
+        end
       end
 
       nil
@@ -1803,6 +1861,10 @@ module Engine
                            'in her violet eyes banks. "Tell them," she says, Syn\'s tired mouth and Eros\'s purr ' \
                            'at once, "that you looked at both of us and did not look away." The cracked glass ' \
                            'takes her back. You are wet, ink-smudged, and marked.',
+      'Aurelle' => 'She lets you go the way a vow lets go of a mouth that has already spoken. White wings ' \
+                   'fold. Gold hair sticks to her throat. "The hall has had me," Aurelle says, and the purity ' \
+                   'in it is gone. She does not bless you. She leaves you the corridor, flushed and furious, ' \
+                   'and the old rescue walks out of the room on unsteady feet.',
       'Eros' => 'She does not rise from the throne. She does not have to: the whole room leans toward her ' \
                 'satisfaction like plants toward a window. "There," Eros purrs, as her tentacles uncoil ' \
                 'from you with obscene reluctance, suckers letting go one kiss at a time. "That is how a ' \

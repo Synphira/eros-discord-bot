@@ -892,7 +892,9 @@ module Engine
       cost = [(@player.max_defiance * PHASE_RESIST_COST).round, 1].max
       lp = (PHASE_GIVE_LP * @player.lp_cycle_multiplier).round
       give_hint = "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)"
-      log << "**The #{enc[:name].delete_prefix('The ')} changes tactics!** " \
+      foe = enc[:name].to_s.delete_prefix('The ')
+      label = Engine::BossFights::PROPER_NAMES.include?(enc[:name].to_s) ? foe : "The #{foe}"
+      log << "**#{label} changes tactics!** " \
              "**#{spec[:resist_label]}** _(−#{cost} defiance, a heavy blow, but it fights harder after)_ or " \
              "**#{spec[:give_label]}** _#{give_hint}_?"
       @player.store_encounter!(enc)

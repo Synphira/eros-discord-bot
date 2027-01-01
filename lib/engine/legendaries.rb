@@ -196,7 +196,7 @@ module Engine
       when 'Crown of the Seven Sins'
         'Nerys sets **Crown of the Seven Sins** on the roots and smiles. "She said you earned the pretty one. Wear it where the tower can see."'
       when 'Angel Feather'
-        'Nerys lays **Angel Feather** on the roots. It is lighter than it looks. "She did not swallow this one," Nerys says. "Wear it while you are still clean. It likes that."'
+        'Nerys lays **Angel Feather** on the roots. It is lighter than it looks. "Eros took the angel," Nerys says. "She did not swallow this one. Wear it while you are still clean. It likes that."'
       when "Listener's Mantle"
         'Nerys settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "Vex kept the Original," she says. "This lesser sister is yours to buy."'
       else
