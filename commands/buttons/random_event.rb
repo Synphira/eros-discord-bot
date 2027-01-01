@@ -38,6 +38,11 @@ module Commands
           next
         end
 
+        if defined?(Engine::TowerLife) && Engine::TowerLife.clear_ledger?(player)
+          Commands::Explore.show_clear_ledger(event, player)
+          next
+        end
+
         result = Engine::RandomEvents.continue!(player)
         Commands::Explore.render_event(event, player, result)
       end

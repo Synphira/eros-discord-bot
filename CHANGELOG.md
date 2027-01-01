@@ -10,10 +10,15 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ## 2.2 — 2027-01-01
 
+### Changed
+
+- Beating Eros keeps the victory screen to the fight and the clear. The climb ledger, with LP and the new cycle rates, opens as its own panel on the next **Explore** or **Continue**, before the floor-1 camp. Title and achievement notices from the clear wait on that ledger.
+
 ### Fixed
 
 - The form bond buff menu no longer fails after three picks. It offers the buffs that form has not taken yet, so the fourth choice still opens.
 - Opening the Badges page now awards staff titles the same way Profile and Titles already do. A bug tester still needs their Discord ID in the running bot's `BUG_TESTER_IDS`, then a restart, before **Debugger** and **Climax Checker** appear.
+- The Eros victory screen no longer cuts its text off in the middle of lines when the clear, the ledger, and the unlock notices all land at once.
 
 ## 2.1 — 2026-12-31
 

@@ -103,13 +103,15 @@ module Commands
         return
       end
 
-      result[:log].concat(player.check_progress!)
+      progress = player.check_progress!
+      result[:log].concat(progress) unless result[:tower_cleared]
       Engine::ContentOptions.scrub!(player, result[:log])
       Engine::HybridScenes.annotate_log!(player, result[:log])
 
       if result[:tower_cleared]
         Eros.clear_encounter!(player)
         player.set_tracker!('post_encounter', 1)
+        Engine::TowerLife.note_clear_news!(player, progress) if defined?(Engine::TowerLife)
         throne = player.event_data
         actions = throne && throne[:type].to_s == 'aurelle_throne' ? { event_continue: true } : :explore
         ErosUI.reply_v2(event, colour: 0xd4af37, with_actions: actions) do |c|

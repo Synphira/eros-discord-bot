@@ -1344,20 +1344,12 @@ module Engine
       Engine::SinQuest.finish_lust!(@player, log) if sin_clear
       Engine::SinQuest.note_clear!(@player, log) if defined?(Engine::SinQuest) && !sin_clear
       Engine::TowerLife.open_camp!(@player) if defined?(Engine::TowerLife)
-      log << "**#{enc[:name]} yields!** The Endless Ruins shudder — you have conquered the goddess's tower!"
-      log << "Tower clear reward: **+#{clear[:lp]} LP**."
-      log << "The ruins twist and reset around you. You awaken on **Floor 1** of **Cycle #{clear[:new_cycle]}** — " \
-             'your level, stats, LP, and every piece of gear come with you.'
-      log << "_Monsters now have ×#{@player.cycle_multiplier.round(2)} base stats, and LP rewards grow faster, " \
-             "at ×#{@player.lp_cycle_multiplier.round(2)}. Fall, and you return to Cycle 1._"
+      log << "**#{enc[:name]} yields.** The tower is conquered. Clear reward: **+#{clear[:lp]} LP**."
+      log << "You wake on **Floor 1** of **Cycle #{clear[:new_cycle]}**, with your level, stats, LP, and gear."
       worn = Player.worn_off_line(clear[:conditions_expired])
       log << worn if worn
-      log.concat(Engine::TowerLife.ledger_lines(@player, 'Clear')) if defined?(Engine::TowerLife)
-      log << '_Camp is open on floor 1. Talk, spend, then begin the next climb._' if defined?(Engine::TowerLife)
+      Engine::TowerLife.open_clear_ledger!(@player) if defined?(Engine::TowerLife)
       Engine::Aurelle.store_throne!(@player) if defined?(Engine::Aurelle)
-      if (carried = Engine::Corruption.camp_line(@player))
-        log << carried
-      end
       { ok: true, victory: true, satisfied: satisfied, tower_cleared: true, encounter: enc, log: log }
     end
 

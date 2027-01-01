@@ -10,6 +10,11 @@ module Commands
     def run(event, confirm: false)
       player = ErosHelpers.require_player(event) or return
 
+      if defined?(Engine::TowerLife) && Engine::TowerLife.clear_ledger?(player)
+        show_clear_ledger(event, player)
+        return
+      end
+
       if !confirm && player.tracker('post_encounter').positive? && !Eros.encounter_for(player)
         show_continue(event, player)
         return
@@ -137,6 +142,19 @@ module Commands
         )
         c.text_display(content: '_The last fight is over. Look at yourself before the next room._')
         ErosUI.attach_explore_buttons(c, event.user.id)
+      end
+    end
+
+    def show_clear_ledger(event, player)
+      Engine::TowerLife.close_clear_ledger!(player)
+      player.set_tracker!('post_encounter', 0)
+      throne = player.event_data
+      actions = throne && throne[:type].to_s == 'aurelle_throne' ? { event_continue: true } : :explore
+      ErosUI.reply_v2(event, colour: 0xd4af37, with_actions: actions) do |c|
+        c.text_display(content: '## How the climb went')
+        ErosUI.append_action_log(c, Engine::TowerLife.clear_ledger_lines(player))
+        c.text_display(content: '_Camp is open on floor 1. Talk, spend, then begin the next climb._')
+        Commands::Combat.sin_offer_buttons(c, player, event.user.id) if defined?(Commands::Combat)
       end
     end
 
