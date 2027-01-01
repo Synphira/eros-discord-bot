@@ -51,6 +51,8 @@ You’ll see a one-line reminder at the start of a fight when your stance isn’
 
 ## Lust and Defiance
 
+The fight screen keeps the foe's stats at the top. **Your Defiance** is on its own line at the bottom, with lust and your STR, AGI, and RES under it.
+
 - Hits, teasing, and submission raise **lust** (scaled by RES and Submission).
 - At **100 lust**, you climax and lose **Defiance**.
 - **0 Defiance** means you’re broken — see [Defeat](Defeat-Cycles-Burdens.md).

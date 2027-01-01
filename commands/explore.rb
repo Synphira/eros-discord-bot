@@ -75,15 +75,19 @@ module Commands
                        "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
                        "but it keeps attacking and you can't dodge while submitting."
             )
+            c.separator(divider: true, spacing: :small)
+            c.text_display(content: Engine::CombatEngine.player_status_block(player, enc))
           end
         else
-          started = Engine::CombatEngine.start_encounter(player, monster: result.monster)
+          started = Engine::CombatEngine.start_encounter(player, monster: result.monster, intro_stats: true)
           Eros.set_encounter!(player, started[:encounter])
 
           ErosUI.reply_v2(event, colour: result.colour, with_actions: :combat) do |c|
             c.text_display(content: result.message)
             c.separator(divider: true, spacing: :small)
             c.text_display(content: Engine::HybridScenes.annotate(player, started[:message]))
+            c.separator(divider: true, spacing: :small)
+            c.text_display(content: Engine::CombatEngine.player_status_block(player, started[:encounter]))
           end
         end
       when :event
@@ -165,6 +169,8 @@ module Commands
           ErosUI.append_action_log(c, log)
           c.separator(divider: true, spacing: :small)
           c.text_display(content: Engine::HybridScenes.annotate(player, started[:message]))
+          c.separator(divider: true, spacing: :small)
+          c.text_display(content: Engine::CombatEngine.player_status_block(player, started[:encounter]))
         end
         return
       end
@@ -226,6 +232,8 @@ module Commands
         c.text_display(
           content: '**Boss fight!** Choose **Fight**, **Flee**, or **Submit**.' + submit_hint
         )
+        c.separator(divider: true, spacing: :small)
+        c.text_display(content: Engine::CombatEngine.player_status_block(player, enc))
       end
     end
 

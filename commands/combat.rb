@@ -164,17 +164,12 @@ module Commands
       ErosUI.reply_v2(event, colour: colour, with_actions: actions) do |c|
         ErosUI.append_action_log(c, result[:log])
         c.separator(divider: true, spacing: :small)
-        hp_line = if Engine::Minibosses.court?(enc)
-                    Engine::Minibosses.court_status_line(enc)
-                  else
-                    "HP `#{enc[:hp]}/#{enc[:max_hp]}` · STR `#{enc[:strength]}`"
-                  end
         c.text_display(
-          content: "**#{enc[:name]}** _(#{enc[:type_name]})_ #{hp_line} · " \
-                   "Your Defiance `#{player.defiance}/#{player.max_defiance}` · " \
-                   "Lust `#{player.lust}`\n" \
+          content: "#{Engine::CombatEngine.monster_status_line(enc)}\n" \
                    "#{Engine::CombatEngine.new(player).combat_readout(enc)}"
         )
+        c.separator(divider: true, spacing: :small)
+        c.text_display(content: Engine::CombatEngine.player_status_block(player, enc))
       end
     end
 
