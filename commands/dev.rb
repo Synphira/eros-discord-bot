@@ -43,6 +43,7 @@ module Commands
         '`e,dev reset` — defeat reset, progression kept',
         '`e,dev week` — show the current weekly or season override',
         '`e,dev weekgoal` · `e,dev seasongoal` — show the shared goals',
+        '`e,dev totals` — community totals for the whole tower',
         '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
       ]
     ].freeze
@@ -75,6 +76,7 @@ module Commands
         '`e,dev week [key|auto]`',
         '`e,dev weekgoal` · `e,dev weekgoal add <n>` — show or advance the weekly goal',
         '`e,dev seasongoal` · `e,dev seasongoal add <n>` — show or advance the season goal',
+        '`e,dev totals` — community totals for the whole tower',
         '`e,dev syn` · `e,dev synlock` · `e,dev mail` — owner only',
         '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
       ],
@@ -241,6 +243,7 @@ module Commands
         return reply(event, Engine::SeasonGoal.status_line || 'No season goal is active.')
       end
       return send_mail(event, args, target_id) if sub == 'mail'
+      return reply(event, Engine::ProfileSystem.community_totals_text) if sub == 'totals'
 
       if SELF_ONLY.include?(sub) && target_id != event.user.id.to_i
         return reply(event, "`#{sub}` plays out on your own screen. Run it without a user id.")

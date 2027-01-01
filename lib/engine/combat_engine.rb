@@ -754,6 +754,7 @@ module Engine
       unless practice
         @player.gain_lp!(lp_reward)
         @player.bump_tracker!('submissions')
+        Engine::TowerLife.note_week!(@player, 'submits') if defined?(Engine::TowerLife)
         Engine::WeeklyGoal.note!(:submit, log, type: enc[:type]) if defined?(Engine::WeeklyGoal)
         if defined?(Engine::SeasonGoal)
           Engine::SeasonGoal.note_play!(@player)
@@ -1006,6 +1007,7 @@ module Engine
         lp = Engine::Minibosses.reward_lp(@player)
         @player.gain_lp!(lp)
         Engine::Minibosses.note_miniboss_clear!(@player)
+        Engine::TowerLife.note_week!(@player, 'bosses') if defined?(Engine::TowerLife)
         log << "_The mini-boss yields. **+#{lp} LP**._"
       else
         Engine::Minibosses.note_clear!(@player, enc)
@@ -1154,6 +1156,7 @@ module Engine
 
       if is_boss && (enc[:roaming] || enc['roaming'])
         Engine::RoamingBosses.note_clear!(@player, enc, satisfied: satisfied)
+        Engine::TowerLife.note_week!(@player, 'bosses') if defined?(Engine::TowerLife)
         lp = Engine::RoamingBosses.reward_lp(@player, enc)
         lp = (lp * BOSS_SATISFY_LP_MULT).round if satisfied
         @player.gain_lp!(lp)
@@ -1171,6 +1174,7 @@ module Engine
 
       if is_boss
         @player.bump_tracker!('bosses_defeated')
+        Engine::TowerLife.note_week!(@player, 'bosses') if defined?(Engine::TowerLife)
         @player.bump_tracker!('bosses_satisfied') if satisfied
         first_meeting_key = enc[:relic] ? 'relic_bosses_seen' : 'bosses_seen'
         first_meeting = !Array(@player.tracker_hash[first_meeting_key]).map(&:to_s)
@@ -1241,8 +1245,10 @@ module Engine
         lp_gain += @player.curse_effect_sum("#{enc[:type]}_lp_bonus").round
 
         @player.bump_tracker!('monsters_killed')
+        Engine::TowerLife.note_week!(@player, 'kills') if defined?(Engine::TowerLife)
         if Engine::Minibosses.miniboss?(enc)
           Engine::Minibosses.note_miniboss_clear!(@player)
+          Engine::TowerLife.note_week!(@player, 'bosses') if defined?(Engine::TowerLife)
         else
           Engine::Minibosses.note_clear!(@player, enc)
         end
