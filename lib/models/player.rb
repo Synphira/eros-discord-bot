@@ -349,6 +349,7 @@ class Player < Sequel::Model(:players)
     when :is_developer then Engine::Dev.owner?(discord_id) ? 1 : 0
     when :is_bug_tester then Engine::Dev.bug_tester?(discord_id) ? 1 : 0
     when :pure_title then earned_titles.include?('pure') ? 1 : 0
+    when :corruption_peak then defined?(Engine::Corruption) ? Engine::Corruption.peak(self) : tracker('corruption_peak')
     when :max_curses_simultaneous then [tracker(key), active_curse_count].max
     when :submission_to_defeat_ratio
       kills = tracker('monsters_killed')
@@ -432,6 +433,7 @@ class Player < Sequel::Model(:players)
     end
     Engine::TransformationSystem.drop_inactive_bonds!(self) if defined?(Engine::TransformationSystem) && transformations_supported?
     note_highest_level!
+    Engine::Corruption.note_peak!(self) if defined?(Engine::Corruption) && Engine::Corruption.enabled?(self)
     lines = []
     3.times do
       new_titles = Engine::TitleSystem::TITLES.reject { |k, t| earned_titles.include?(k) || t[:support] || t[:mail] }
@@ -571,6 +573,7 @@ class Player < Sequel::Model(:players)
 
     hard_clear = defined?(Engine::HardMode) && Engine::HardMode.active?(self)
     note_styled_clear!
+    Engine::Corruption.note_clear!(self) if defined?(Engine::Corruption)
     data = tracker_hash.dup
     data['cycles_completed'] = data['cycles_completed'].to_i + 1
     data['hard_mode_cycles'] = data['hard_mode_cycles'].to_i + 1 if hard_clear
@@ -890,6 +893,7 @@ class Player < Sequel::Model(:players)
     old_agi = agility
     old_res = resistance
     old_cycle = current_cycle.to_i
+    corruption_before = defined?(Engine::Corruption) ? Engine::Corruption.level(self) : 0
 
     stripped = strip_non_cursed_equipment!
     reactivated = reactivate_suppressed_curses!
@@ -920,6 +924,11 @@ class Player < Sequel::Model(:players)
     update(defiance: starting_defiance)
     bump_tracker!('defeats')
     Engine::NPCSystem.reset_finished!(self)
+    corruption_kept = if defined?(Engine::Corruption)
+                        Engine::Corruption.keep_after_defeat!(self, corruption_before)
+                      else
+                        0
+                      end
 
     {
       level_lost: [old_level - 1, 0].max,
@@ -928,7 +937,8 @@ class Player < Sequel::Model(:players)
       res_lost: [old_res - 5, 0].max,
       gear_lost: stripped,
       curses_reactivated: reactivated,
-      cycle_lost: old_cycle > 1 ? old_cycle : nil
+      cycle_lost: old_cycle > 1 ? old_cycle : nil,
+      corruption_kept: corruption_kept
     }
   end
 
@@ -1800,6 +1810,7 @@ class Player < Sequel::Model(:players)
       gained = heal_defiance!(rooted)
       lines << "Your roots drink in the tower's light — **+#{gained}** defiance. (now #{defiance}/#{max_defiance})" if gained.positive?
     end
+    lines.concat(Engine::Corruption.combat_start!(self)) if defined?(Engine::Corruption)
     lines
   end
 

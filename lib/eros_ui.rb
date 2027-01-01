@@ -908,7 +908,7 @@ module ErosUI
 
   def format_condition_line(cond)
     floors = cond['floors'].to_i
-    duration = cond['key'] == Engine::Corruption::KEY ? 'until defeat' : "#{floors} floor#{'s' unless floors == 1}"
+    duration = cond['key'] == Engine::Corruption::KEY ? 'half remains after defeat' : "#{floors} floor#{'s' unless floors == 1}"
     summary = cond['effects'] ? Engine::FetishEvents.describe_effects(cond['effects']) : cond['summary']
     mark =
       if condition_chastity?(cond) then '🔒'

@@ -75,7 +75,22 @@ module Engine
         end
       end
       pool = TRAP_POOL if pool.empty?
-      pool.sample.dup.tap { |t| t.delete(:tag) }
+      trap = if player
+               weighted = pool.map { |t| [t, Engine::Corruption.trap_weight(player, t)] }
+               roll = rand * weighted.sum { |(_, weight)| weight }
+               picked = pool.last
+               weighted.each do |candidate, weight|
+                 roll -= weight
+                 if roll <= 0
+                   picked = candidate
+                   break
+                 end
+               end
+               picked
+             else
+               pool.sample
+             end
+      trap.dup.tap { |t| t.delete(:tag) }
     end
 
     def self.trap_choices
@@ -245,13 +260,16 @@ module Engine
       return [lines.join("\n"), false] unless climax[:broken]
       return [lines.join("\n"), false] if player.try_cheat_death!(lines)
 
-      player.reset_run!
+      loss = player.reset_run!
       curse = player.apply_defeat_curse!
       if curse[:curse]
         lines << "You've been cursed with **#{curse[:curse].name}**: #{curse[:entry][:description]}"
       end
       lines << "You've been completely broken by the trap!"
       lines << 'Floor, defiance, and lust reset — LP, curses, and living gear persist; normal gear and trophies are lost.'
+      if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+        lines << kept
+      end
       [lines.join("\n"), true]
     end
 
@@ -640,10 +658,13 @@ module Engine
         lines.concat(Array(climax[:lines]))
         broken = climax[:broken] && !@player.try_cheat_death!(lines)
         if broken
-          @player.reset_run!
+          loss = @player.reset_run!
           curse = @player.apply_defeat_curse!
           lines << "You've been cursed with **#{curse[:curse].name}**: #{curse[:entry][:description]}" if curse[:curse]
           lines << "Even her lightest touch was too much. Floor, defiance, and lust reset — LP, curses, and living gear persist."
+          if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+            lines << kept
+          end
         end
       end
 
@@ -887,7 +908,7 @@ module Engine
           _#{monster[:type_description]}_
           #{monster[:trait_line] ? "_#{monster[:trait]} — #{monster[:trait_line]}_" : ''}
           #{Engine::ThreatCalculator.monster_opener(@player)}
-          #{monster[:type].to_s == 'human' ? 'They look like they mean to have you.' : 'It looks hungry...'}
+          #{Engine::Corruption.hallway_line(@player) ? "#{Engine::Corruption.hallway_line(@player)}\n" : ''}#{monster[:type].to_s == 'human' ? 'They look like they mean to have you.' : 'It looks hungry...'}
           HP #{monster[:hp]}/#{monster[:max_hp]} · STR #{monster[:strength]} · AGI #{monster[:agility]} · Lust hit #{monster[:lust_damage]}
           _Threat #{Engine::ThreatCalculator.calculate(@player).category.to_s.upcase} warps this foe._
         MSG

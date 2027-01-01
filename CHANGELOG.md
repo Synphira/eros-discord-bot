@@ -21,6 +21,10 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Changed
 
+- Corruption now matters across the climb. Submitting still adds 5. Corrupting rooms add or remove 15, and their buttons say so. Themed corruption rooms add 10. Defeat keeps half the score. A tower clear carries it. Potion of Purity still washes it clean. Potion of Depravity costs 400 LP.
+- While Corruption is on, bosses, Eros, Syn, Berry, and the residents notice the stage. From Lewd, corrupting rooms press the offer, and hallway fights notice the stain. From Depraved, a fight opens with extra lust. Corrupting rooms and traps grow more common as the score rises.
+- New titles and achievements: **Lewd** at 50, **Fully Corrupted** at 100, **Untouched Offering** for a clear at 0 with Corruption on, and **Finished Offering** for a clear at 100.
+- Confessions, indulgences, and Potion of Depravity use the same corruption gain, so crossing a stage still plays its scene. Turning Corruption off hides the score and the condition. Turning it back on restores them.
 - Syn's parlour no longer lists every mark and perk on the first screen. **Marks** opens that list, five designs at a time, with Prev, Next, and Return back to the parlour. Worn marks stay on the first screen as names only.
 - The weekly deepest-floor list is part of the leaderboard instead of a separate `e,leaderboard week` panel.
 - `e,dev mail` deletes the command message and posts the reply in the mail log channel on the support server. The command is heard even outside an NSFW channel.

@@ -20,6 +20,9 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: '## The Residents')
         c.text_display(content: notice) if notice
+        if (taint = Engine::Corruption.resident_line(player))
+          c.text_display(content: taint)
+        end
         Commands::LoreLife.attach(c, player, 'residents', event.user.id) unless defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
         c.text_display(
           content: if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)

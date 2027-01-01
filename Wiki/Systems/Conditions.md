@@ -55,9 +55,9 @@ These do not need a content option.
 | **Overwhelming Arousal** | 2 | lust taken ×1.15 | Dagger of Aching Desire backlash | **Aphrodisiacs** (`aphrodisiacs`) to find the dagger |
 | **Submissive Urge** | 2 | Submission +2, STR -1, flee -15% | Whip of Will-Breaking backlash | **Spanking & Discipline** (`spanking`) to find the whip |
 | **Opened Seam** | 2 | lust taken ×1.1 | Covar's Seam Ripper backlash | None for the weapon itself; Covar sells it after the dress is restored |
-| **Corruption** | Until defeat | Scales with the corruption score: submit LP, satisfy, lust taken, healing, and later Submission, RES, and max defiance | Submit to monsters, or take a corrupting event | **Corruption** (`corruption`) |
+| **Corruption** | Half remains after defeat | Scales with the corruption score: submit LP, satisfy, lust taken, healing, and later Submission, RES, and max defiance | Submit to monsters, or take a corrupting event | **Corruption** (`corruption`) |
 
-Corruption is stored as a score from 0 to 100. It rises by 5 each time you submit to a monster. The condition stays on `/status` while the score is above 0, and defeat clears it.
+Corruption is stored as a score from 0 to 100. It rises by 5 each time you submit to a monster, by 15 in a corrupting room, and by 10 in a themed corruption room. The condition stays on `/status` while the score is above 0. Defeat keeps half the score, rounded down. A tower clear carries the score. Potion of Purity washes it to 0. While the Corruption option is off, the score is ignored.
 
 ## Event conditions
 

@@ -1337,6 +1337,9 @@ module Engine
       log.concat(Engine::TowerLife.ledger_lines(@player, 'Clear')) if defined?(Engine::TowerLife)
       log << '_Camp is open on floor 1. Talk, spend, then begin the next climb._' if defined?(Engine::TowerLife)
       Engine::Aurelle.store_throne!(@player) if defined?(Engine::Aurelle)
+      if (carried = Engine::Corruption.camp_line(@player))
+        log << carried
+      end
       { ok: true, victory: true, satisfied: satisfied, tower_cleared: true, encounter: enc, log: log }
     end
 
@@ -1381,6 +1384,9 @@ module Engine
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
       log << human_reset_line(enc)
+      if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+        log << kept
+      end
       if defined?(Engine::TowerLife)
         log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
       end
@@ -1418,6 +1424,9 @@ module Engine
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
       log << human_reset_line(enc)
+      if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+        log << kept
+      end
       if defined?(Engine::TowerLife)
         log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
       end

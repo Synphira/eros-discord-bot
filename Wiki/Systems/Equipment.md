@@ -83,8 +83,8 @@ Common gear is a small, real lean: a first kill, a cleaner head, a faster escape
 | **Bottled Sanctuary** | 300 LP | Your next exploration is safe: no monsters, traps, or events. |
 | **Bottled Ceremony** | 240 LP | Carry it (up to 3): your next monster starts charmed by the tea — far easier to satisfy. Berry also bottles what delvers decant at tea ceremonies. |
 | **Defiance Potion** | 140 LP | Carry it (up to 3). In a fight, drink one to restore 30% of your max defiance. Once per fight. |
-| **Potion of Purity** | 2000 LP | Drink on the spot: washes away all of your corruption. |
-| **Potion of Depravity** | 40 LP | Drink on the spot: deepens your corruption by 25, toward Fully Corrupted. |
+| **Potion of Purity** | 1000 LP | Drink on the spot: washes away all of your corruption. |
+| **Potion of Depravity** | 400 LP | Drink on the spot: deepens your corruption by 25, toward Fully Corrupted. |
 | **Male Becoming Draught** | 400 LP | Drink on the spot: permanently become male (penis, anus). Also washes away any condition that changed your gender. |
 | **FtM Becoming Draught** | 400 LP | Drink on the spot: permanently become male (FtM: vagina, anus). Also washes away any condition that changed your gender. |
 | **Female Becoming Draught** | 400 LP | Drink on the spot: permanently become female (vagina, anus, breasts). Also washes away any condition that changed your gender. |
