@@ -12,7 +12,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Added
 
-- More profile badges, earned from the climb and from finishing stories. Each badge has a rarity. The profile shows the 7 rarest badges a delver holds. The Badges page lists the rest, split into Seasonal, Tower, Stories, and Staff, a page at a time. New climb and story badges use plain marks until custom emoji are ready.
+- More profile badges, earned from the climb and from finishing stories. Each badge has a rarity. The profile shows the 7 rarest badges a delver holds, with the developer and debugger marks first. Holding both keeps the developer mark on the profile and leaves the debugger mark on the Badges page. The Badges page lists the rest, split into Seasonal, Tower, Stories, and Staff, a page at a time. New climb and story badges use plain marks until custom emoji are ready.
 
 ## 2.0 — 2026-12-31
 

@@ -80,8 +80,8 @@ module Engine
     ].freeze
 
     STAFF_MARKS = {
-      'developer' => { name: 'Developer', emoji: '<:Developer:1567991747462697060>', weight: 100 },
-      'debugger' => { name: 'Debugger', emoji: '<:Debugger:1567991787836936334>', weight: 92 }
+      'developer' => { name: 'Developer', emoji: '<:Developer:1567991747462697060>', weight: 120, source: 'Staff' },
+      'debugger' => { name: 'Debugger', emoji: '<:Debugger:1567991787836936334>', weight: 110, source: 'Staff' }
     }.freeze
 
     SEASON_WEIGHT = 48
@@ -250,9 +250,17 @@ module Engine
              .sort_by { |row| [-row[:weight].to_i, row[:order]] }
     end
 
-    # The seven rarest badges the delver holds. Equal weight keeps catalog order.
+    # Staff marks lead the profile. Holding both hides Debugger on the card;
+    # the Badges page still lists it. The remaining slots are the rarest
+    # other badges, and the card still stops at seven.
     def shelf(player)
-      held_entries(player).first(SHELF)
+      rows = held_entries(player)
+      if holds?(player, 'developer') && holds?(player, 'debugger')
+        rows = rows.reject { |row| row[:key] == 'debugger' }
+      end
+      staff = STAFF.filter_map { |key| rows.find { |row| row[:key] == key } }
+      rest = rows.reject { |row| STAFF.include?(row[:key]) }
+      (staff + rest).first(SHELF)
     end
 
     def emoji_for(key)
