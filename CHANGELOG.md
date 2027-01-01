@@ -13,6 +13,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 ### Fixed
 
 - The form bond buff menu no longer fails after three picks. It offers the buffs that form has not taken yet, so the fourth choice still opens.
+- Opening the Badges page now awards staff titles the same way Profile and Titles already do. A bug tester still needs their Discord ID in the running bot's `BUG_TESTER_IDS`, then a restart, before **Debugger** and **Climax Checker** appear.
 
 ## 2.1 — 2026-12-31
 
