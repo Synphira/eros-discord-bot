@@ -12,6 +12,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Added
 
+- **Aurelle**, Angel of Purity, can appear in the halls. At 0 corruption she offers a Purity Token and a quest to purify the tower: ask Syn about her, clear the six domain lords while relics stay away, then choose after Eros falls. Protecting Eros gives **Throne's Mercy** and makes Aurelle a roaming boss. Protecting Aurelle makes Eros harder, changes her look, and puts **Angel Feather** on Nerys's legendary shelf. Both pieces count as legendaries, so only one can be worn and the Legendary Shelf waits on them once they can be earned. At full corruption Aurelle offers an optional fight. Beating her makes that roaming hunt start. She appears rarely, and more often when appearance or corruption is high.
 - Humans now walk the halls: delvers, rogues, bandits, and other people, rolled as a man or a woman. Humans leave no curse. Beating one pays ×1.5 LP. Losing to one still restarts the run, and they take 20% of your LP.
 - Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once, waiting in `/equipment` → Mail. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.

@@ -33,6 +33,6 @@ Wandering trainers, not a counter. From floor 26 they are guaranteed once per cy
 | **Pip** | Traps (self-appointed trapwright) |
 | **Sister Nectar** | The Milking Shrine |
 | **The Pale Cartographer** | Reading the next few rooms |
-| **Nerys** | An Alraune who practices as a witch. Costly lust-magic books and vestments. Spell books stack a willingness to be satisfied instead of dealing damage. She also sells every legendary piece after its story is finished. Her grove-counter story can slow her later-cycle prices, or soften plant lust on floors 16–20 |
+| **Nerys** | An Alraune who practices as a witch. Costly lust-magic books and vestments. Spell books stack a willingness to be satisfied instead of dealing damage. She also sells every legendary piece after its story is finished, including **Angel Feather** after Aurelle is taken. Her grove-counter story can slow her later-cycle prices, or soften plant lust on floors 16–20 |
 
 → [People](../People/Index.md) · [Equipment](../Systems/Equipment.md) · [Living gear](../Systems/Living-Gear.md) · [Outfits](../Systems/Outfits.md)

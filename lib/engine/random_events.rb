@@ -250,6 +250,7 @@ module Engine
       return Engine::FetishEvents.choices(player, type) if Engine::FetishEvents.event?(type)
       return Engine::NPCSystem.choices(player, data[:npc], data[:stage]) if type == 'npc'
       return Engine::Trainers.choices(player, data) if type == 'trainers'
+      return Engine::Aurelle.choices(player, type) if defined?(Engine::Aurelle) && type.start_with?('aurelle_')
       return Engine::Treasure.chest_choices(player) if type == 'chest'
       return Engine::Altars.choices(player) if type == 'altar'
       return Engine::Exploration.trap_choices if type == 'trap'
@@ -420,6 +421,7 @@ module Engine
       return choose_fetish!(player, data, choice_key.to_s, level, log) if Engine::FetishEvents.event?(data[:type])
       return choose_npc!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'npc'
       return Engine::Trainers.choose!(player, data, choice_key.to_s, log) if data[:type].to_s == 'trainers'
+      return Engine::Aurelle.choose!(player, data, choice_key.to_s) if defined?(Engine::Aurelle) && data[:type].to_s.start_with?('aurelle_')
       return Engine::Treasure.choose_chest!(player, data, choice_key.to_s) if data[:type].to_s == 'chest'
       return choose_altar!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'altar'
       return choose_trap!(player, data, choice_key.to_s) if data[:type].to_s == 'trap'
@@ -959,6 +961,9 @@ module Engine
     def continue!(player)
       data = player.event_data
       return { ok: false, error: :none, log: ['No ongoing event.'] } unless data
+      if data[:type].to_s == 'aurelle_throne' && defined?(Engine::Aurelle)
+        return Engine::Aurelle.continue_throne!(player)
+      end
       return { ok: false, error: :wrong_mode, log: ['This event is waiting on a choice.'] } unless data[:mode] == 'timed'
 
       type = data[:type].to_s
