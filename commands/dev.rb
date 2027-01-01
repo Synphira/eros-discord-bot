@@ -43,6 +43,7 @@ module Commands
         '`e,dev reset` — defeat reset, progression kept',
         '`e,dev week` — show the current weekly or season override',
         '`e,dev weekgoal` · `e,dev seasongoal` — show the shared goals',
+        '`e,dev totals` — community totals for the whole tower',
         '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
       ]
     ].freeze
@@ -75,11 +76,13 @@ module Commands
         '`e,dev week [key|auto]`',
         '`e,dev weekgoal` · `e,dev weekgoal add <n>` — show or advance the weekly goal',
         '`e,dev seasongoal` · `e,dev seasongoal add <n>` — show or advance the season goal',
-        '`e,dev syn` · `e,dev synlock` · `e,dev mail` — owner only',
+        '`e,dev totals` — community totals for the whole tower',
+        '`e,dev syn` · `e,dev synlock` · `e,dev mail` · `e,dev resetleaderboard` — owner only',
         '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
       ],
       [
         '`e,dev mail help` — this mail list',
+        '`e,dev mail` deletes your message. The reply posts in the mail log channel.',
         '`e,dev mail all lp <n> [note]`',
         '`e,dev mail all treat <season|name> <n> [note]`',
         '`e,dev mail all equipment <name> [-- note]` · `item` also works',
@@ -94,7 +97,11 @@ module Commands
       ]
     ].freeze
 
-    OWNER_ONLY = %w[mail syn synlock unchimera].freeze
+    OWNER_ONLY = %w[mail syn synlock unchimera resetleaderboard].freeze
+
+    # Owner mail confirmations leave the channel the command was typed in.
+    MAIL_LOG_GUILD_ID = Engine::MailChannel::GUILD_ID
+    MAIL_LOG_CHANNEL_ID = Engine::MailChannel::CHANNEL_ID
 
     module_function
 
@@ -105,7 +112,50 @@ module Commands
     def reply(event, text)
       note = Thread.current[:eros_dev_target]
       text = "#{note}\n#{text}" if note
-      ErosUI.reply_v2(event, colour: COLOUR) { |c| c.text_display(content: text[0, 3900]) }
+      channel = Thread.current[:eros_mail_reply_channel]
+      if channel
+        ErosUI.send_v2(channel, colour: COLOUR, owner_id: event.user.id) { |c| c.text_display(content: text[0, 3900]) }
+      else
+        ErosUI.reply_v2(event, colour: COLOUR) { |c| c.text_display(content: text[0, 3900]) }
+      end
+    end
+
+    # `e,dev mail` and `e,dev <user id> mail` both count. Only a developer
+    # may slip this command past the NSFW channel gate.
+    def mail_command?(name, arguments, event = nil)
+      return false unless name.to_s == 'dev'
+      return false if event && !Engine::Dev.developer?(event.user.id)
+
+      args = Array(arguments)
+      return true if args[0].to_s.downcase == 'mail'
+
+      !snowflake(args[0]).nil? && args[1].to_s.downcase == 'mail'
+    end
+
+    def prepare_mail_privacy!(event)
+      delete_mail_command!(event)
+      channel = mail_log_channel(event)
+      if channel
+        Thread.current[:eros_mail_reply_channel] = channel
+      else
+        warn '[dev mail] mail log channel is unreachable; replying in the command channel.'
+        Thread.current[:eros_mail_reply_channel] = event.channel
+      end
+    end
+
+    def delete_mail_command!(event)
+      message = event.respond_to?(:message) ? event.message : nil
+      message&.delete
+    rescue StandardError => e
+      warn "[dev mail] could not delete the command message: #{e.message}"
+    end
+
+    def mail_log_channel(event)
+      Engine::MailChannel.install!(event.bot) if event.respond_to?(:bot) && event.bot
+      Engine::MailChannel.channel
+    rescue StandardError => e
+      warn "[dev mail] could not resolve the mail log channel: #{e.message}"
+      nil
     end
 
     def snowflake(token)
@@ -167,6 +217,7 @@ module Commands
         sub = args.shift.to_s
       end
       sub = sub.downcase
+      prepare_mail_privacy!(event) if sub == 'mail'
       return show_help(event, args[0]) if sub.empty? || sub == 'help'
       return refuse_owner_only(event, sub) if owner_only_command?(sub, args) && !Engine::Dev.owner?(event.user.id)
       if sub == 'unchimera'
@@ -192,6 +243,11 @@ module Commands
         return reply(event, Engine::SeasonGoal.status_line || 'No season goal is active.')
       end
       return send_mail(event, args, target_id) if sub == 'mail'
+      return reply(event, Engine::ProfileSystem.community_totals_text) if sub == 'totals'
+      if sub == 'resetleaderboard'
+        count = Engine::ProfileSystem.reset_leaderboards!
+        return reply(event, "Leaderboards cleared for **#{count}** delver#{count == 1 ? '' : 's'}. All-time and weekly rankings start from the next climb. Career progress, titles, and community totals are unchanged.")
+      end
 
       if SELF_ONLY.include?(sub) && target_id != event.user.id.to_i
         return reply(event, "`#{sub}` plays out on your own screen. Run it without a user id.")
@@ -260,6 +316,7 @@ module Commands
       end
     ensure
       Thread.current[:eros_dev_target] = nil
+      Thread.current[:eros_mail_reply_channel] = nil
     end
 
     # One text display, kept under Discord's 4000-character component cap.

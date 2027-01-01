@@ -22,6 +22,8 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Human Clear** | Clear the tower with no hybrid form worn | 100 LP |
 | **One Shape** | Clear the tower without changing the form you wore | 80 LP |
 | **Burdened Clear** | Clear the tower while carrying 3 burdens | 140 LP |
+| **Untouched Offering** | Clear the tower with Corruption enabled and a score of 0 | 150 LP |
+| **Finished Offering** | Clear the tower while Fully Corrupted | 150 LP |
 | **Depraved One** | Clear Eros, Goddess of Lust 7 times with every content theme enabled as you face her | 1000 LP |
 | **Royal Court** | Clear both the Succubus Queen and the Incubus King | 100 LP |
 | **Adored By All** | Win admirers of 3 different monster kinds | 150 LP |
@@ -240,6 +242,8 @@ The page total includes secret achievements. Secrets stay unnamed until you earn
 | **Ticklish** | Get tickled senseless 3 times | 20 LP |
 | **Pretty in Pink** | Get dolled up 3 times | 25 LP |
 | **Tainted** | Drink from the corrupting font 3 times | 30 LP |
+| **Lewd** | Reach a corruption score of 50 | 40 LP |
+| **Fully Corrupted** | Reach a corruption score of 100 | 80 LP |
 | **Labelled** | Get written on 3 times | 20 LP |
 | **Musk-Drunk** | Roll in a musk den 3 times | 25 LP |
 | **Hot and Cold** | Play with ice or wax 3 times | 20 LP |

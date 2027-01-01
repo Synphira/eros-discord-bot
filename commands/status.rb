@@ -53,6 +53,12 @@ module Commands
           menu.option(label: "Conditions (#{conditions})", value: 'conditions',
                       description: 'Active floor effects',
                       emoji: { name: '🩸' }, default: current == :conditions)
+          menu.option(label: 'Unlocks', value: 'unlocks',
+                      description: 'What is close to unlocking',
+                      emoji: { name: '🔓' }, default: current == :unlocks)
+          menu.option(label: 'Company', value: 'company',
+                      description: 'Admirers following you',
+                      emoji: { name: '🐾' }, default: current == :company)
           if candy.positive?
             menu.option(label: "Eat Candy (#{candy})", value: 'candy',
                         description: 'Spend a Halloween sweet',
@@ -364,6 +370,22 @@ module Commands
       end
     end
 
+    def unlocks(event)
+      player = ErosHelpers.require_player(event) or return
+      ErosUI.reply_v2(event, colour: 0x6b5b95) do |c|
+        ErosUI.build_unlocks_container(c, player)
+        status_nav(c, player, event, current: :unlocks)
+      end
+    end
+
+    def company(event)
+      player = ErosHelpers.require_player(event) or return
+      ErosUI.reply_v2(event, colour: 0x6b5b95) do |c|
+        ErosUI.build_company_container(c, player)
+        status_nav(c, player, event, current: :company)
+      end
+    end
+
     def conditions(event, page: 0)
       player = ErosHelpers.require_player(event) or return
       threat = Engine::ThreatCalculator.calculate(player)
@@ -434,6 +456,8 @@ module Commands
       when 'burdens' then Commands::Status.burdens(event)
       when 'bonuses' then Commands::Status.bonuses(event)
       when 'conditions' then Commands::Status.conditions(event, page: 0)
+      when 'unlocks' then Commands::Status.unlocks(event)
+      when 'company' then Commands::Status.company(event)
       when 'candy' then Commands::Status.eat_candy(event)
       when 'leftovers' then Commands::Status.eat_leftovers(event)
       when 'stocking' then Commands::Status.eat_stocking(event)

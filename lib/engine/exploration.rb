@@ -75,7 +75,22 @@ module Engine
         end
       end
       pool = TRAP_POOL if pool.empty?
-      pool.sample.dup.tap { |t| t.delete(:tag) }
+      trap = if player
+               weighted = pool.map { |t| [t, Engine::Corruption.trap_weight(player, t)] }
+               roll = rand * weighted.sum { |(_, weight)| weight }
+               picked = pool.last
+               weighted.each do |candidate, weight|
+                 roll -= weight
+                 if roll <= 0
+                   picked = candidate
+                   break
+                 end
+               end
+               picked
+             else
+               pool.sample
+             end
+      trap.dup.tap { |t| t.delete(:tag) }
     end
 
     def self.trap_choices
@@ -245,13 +260,16 @@ module Engine
       return [lines.join("\n"), false] unless climax[:broken]
       return [lines.join("\n"), false] if player.try_cheat_death!(lines)
 
-      player.reset_run!
+      loss = player.reset_run!
       curse = player.apply_defeat_curse!
       if curse[:curse]
         lines << "You've been cursed with **#{curse[:curse].name}**: #{curse[:entry][:description]}"
       end
       lines << "You've been completely broken by the trap!"
       lines << 'Floor, defiance, and lust reset — LP, curses, and living gear persist; normal gear and trophies are lost.'
+      if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+        lines << kept
+      end
       [lines.join("\n"), true]
     end
 
@@ -640,10 +658,13 @@ module Engine
         lines.concat(Array(climax[:lines]))
         broken = climax[:broken] && !@player.try_cheat_death!(lines)
         if broken
-          @player.reset_run!
+          loss = @player.reset_run!
           curse = @player.apply_defeat_curse!
           lines << "You've been cursed with **#{curse[:curse].name}**: #{curse[:entry][:description]}" if curse[:curse]
           lines << "Even her lightest touch was too much. Floor, defiance, and lust reset — LP, curses, and living gear persist."
+          if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+            lines << kept
+          end
         end
       end
 
@@ -739,6 +760,23 @@ module Engine
           },
           message: "You are still before the **#{data[:name]}**. Choose a button."
         )
+      elsif data[:type].to_s == 'aurelle_throne'
+        RoomResult.new(
+          kind: :event,
+          colour: COLOURS[:event],
+          with_actions: false,
+          event_result: {
+            mode: :continue,
+            name: data[:name],
+            colour: 0xf4e7c5,
+            log: [
+              'The throne room is not finished.',
+              '_Press **Continue**._'
+            ],
+            choices: []
+          },
+          message: 'The throne room is not finished. Press **Continue**.'
+        )
       else
         RoomResult.new(
           kind: :event,
@@ -771,6 +809,20 @@ module Engine
     end
 
     def monster_room
+      if defined?(Engine::Aurelle) && (meet = Engine::Aurelle.maybe_meet!(@player))
+        if meet[:roaming]
+          colour = meet[:encounter].is_a?(Hash) ? meet[:encounter][:color] : meet[:encounter].color
+          return RoomResult.new(
+            kind: :boss,
+            monster: meet[:encounter],
+            colour: colour || COLOURS[:monster],
+            with_actions: true,
+            message: meet[:message]
+          )
+        end
+        return event_room(meet.merge(ok: true))
+      end
+
       if (roaming = Engine::RoamingBosses.maybe_start!(@player))
         colour = roaming[:encounter].is_a?(Hash) ? roaming[:encounter][:color] : roaming[:encounter].color
         return RoomResult.new(
@@ -856,7 +908,7 @@ module Engine
           _#{monster[:type_description]}_
           #{monster[:trait_line] ? "_#{monster[:trait]} — #{monster[:trait_line]}_" : ''}
           #{Engine::ThreatCalculator.monster_opener(@player)}
-          #{monster[:type].to_s == 'human' ? 'They look like they mean to have you.' : 'It looks hungry...'}
+          #{Engine::Corruption.hallway_line(@player) ? "#{Engine::Corruption.hallway_line(@player)}\n" : ''}#{monster[:type].to_s == 'human' ? 'They look like they mean to have you.' : 'It looks hungry...'}
           HP #{monster[:hp]}/#{monster[:max_hp]} · STR #{monster[:strength]} · AGI #{monster[:agility]} · Lust hit #{monster[:lust_damage]}
           _Threat #{Engine::ThreatCalculator.calculate(@player).category.to_s.upcase} warps this foe._
         MSG

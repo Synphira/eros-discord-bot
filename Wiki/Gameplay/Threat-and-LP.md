@@ -20,8 +20,10 @@ Open `/status` → **Bonuses** (this support server):
 | --- | --- |
 | Wear the server **tag** | +5% LP · title *Tagged Devotee* |
 | **Boost** the server | +5% LP · 10% off LP prices · extra Lich's Phylactery charge per run · titles *Tower Patron* / *Beloved of the Tower* |
+| Play **in the support server** | +5% LP while that climb happens there |
+| **3 / 5 / 10 / 13 / 20** server boosts | Highest tier adds in-server LP and booster LP. Each tier mails every delver 3,000 / 5,000 / 10,000 / 13,000 / 20,000 LP |
 
-Drop the tag or boost and those titles go away. Bonuses work in DMs and other servers.
+Drop the tag or boost and those titles go away. Tag and boost work in DMs and other servers. The in-server bonus applies only while you play in the support server. If boosts fall below a tier and the server reaches it again, that mail is sent again.
 
 ## Threat
 

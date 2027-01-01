@@ -282,56 +282,88 @@ module Commands
       end
     end
 
-    def show_leaderboard(event, stat = nil, page: nil)
+    def leaderboard_request(stat, extra = nil, period: nil)
+      raw = stat.to_s.downcase.strip
+      more = extra.to_s.downcase.strip
+      chosen = Engine::ProfileSystem.normalize_period(period) if period
+      if %w[week weekly all alltime all-time lifetime].include?(raw)
+        chosen = Engine::ProfileSystem.normalize_period(raw)
+        raw = more
+      elsif %w[week weekly all alltime all-time lifetime].include?(more)
+        chosen = Engine::ProfileSystem.normalize_period(more)
+      end
+      chosen ||= 'all'
+      chosen = 'week' if raw == 'week'
+      raw = nil if raw == 'week' || raw.empty?
+      [chosen, raw]
+    end
+
+    def show_leaderboard(event, stat = nil, page: nil, period: nil, extra: nil)
       return if ErosHelpers.guard_channel!(event)
 
-      if stat.to_s == 'week'
-        rows = Engine::TowerLife.weekly_floors
-        ErosUI.reply_v2(event, colour: COLOUR) do |c|
-          c.text_display(content: '## This week — deepest floor')
-          lines = rows.each_with_index.map { |row, i| "**#{i + 1}.** #{row[:player].character_name} — floor #{row[:floor]}" }
-          c.text_display(content: lines.empty? ? '_No climbs recorded this week._' : lines.join("\n"))
-        end
-        return
-      end
-
-      keys = Engine::ProfileSystem::STATS.keys
+      period, stat = leaderboard_request(stat, extra, period: period)
+      keys = Engine::ProfileSystem.stats_for(period).keys
       # Paging wraps: Next on the last ranking cycles back to the first.
-      stat = page.nil? ? Engine::ProfileSystem.normalize_stat(stat) : keys[page.to_i % keys.size]
+      stat = page.nil? ? Engine::ProfileSystem.normalize_stat(stat, period) : keys[page.to_i % keys.size]
       index = keys.index(stat)
-      spec = Engine::ProfileSystem::STATS[stat]
-      rows = Engine::ProfileSystem.leaderboard(stat, limit: 10)
+      spec = Engine::ProfileSystem.stats_for(period)[stat]
+      rows = Engine::ProfileSystem.leaderboard(stat, limit: 10, period: period)
       viewer = Player[event.user.id]
+      heading = period == 'week' ? 'This week' : 'All time'
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
-        c.text_display(content: "## Leaderboard — #{spec[:label]}")
+        c.text_display(content: "## Leaderboard — #{heading} — #{spec[:label]}")
         if rows.empty?
-          c.text_display(content: '_No named delvers yet. Set a character name to appear here._')
+          empty = if period == 'week'
+                    '_No scores on this weekly board yet._'
+                  else
+                    '_No named delvers yet. Set a character name to appear here._'
+                  end
+          c.text_display(content: empty)
         else
           lines = rows.each_with_index.map do |row, i|
             p = row[:player]
             title = p.active_title_name
             title_part = title ? " _(#{title})_" : ''
-            "**#{i + 1}.** #{p.character_name}#{title_part} — #{Engine::ProfileSystem.format_value(stat, row[:value])}"
+            "**#{i + 1}.** #{p.character_name}#{title_part} — #{Engine::ProfileSystem.format_value(stat, row[:value], period: period)}"
           end
           c.text_display(content: lines.join("\n"))
         end
         if viewer
-          rank = Engine::ProfileSystem.rank_of(viewer, stat)
-          note = if Engine::ProfileSystem.hidden_from_leaderboard?(viewer)
-                   'You are hidden from the leaderboard.'
+          rank = Engine::ProfileSystem.rank_of(viewer, stat, period: period)
+          note = if Engine::ProfileSystem.hidden_from_leaderboard?(viewer, period: period)
+                   'You are hidden from this leaderboard.'
+                 elsif viewer.character_name.to_s.empty?
+                   'Set a character name (`/profile` → **Rename** in the menu) to appear on the leaderboard.'
                  elsif rank
                    "Your rank: **##{rank}**"
+                 elsif period == 'week'
+                   'No score on this weekly board yet.'
                  else
                    'Set a character name (`/profile` → **Rename** in the menu) to appear on the leaderboard.'
                  end
           c.text_display(content: "-# #{note}")
         end
         c.row do |row|
-          row.button(label: '◀ Prev', style: :secondary, custom_id: "eros:lb:page:#{index - 1}:#{event.user.id}")
+          row.string_select(custom_id: "eros:lb:when:#{event.user.id}", placeholder: 'Weekly or all time',
+                            min_values: 1, max_values: 1) do |menu|
+            menu.option(label: 'All time', value: 'all', default: period == 'all')
+            menu.option(label: 'This week', value: 'week', default: period == 'week')
+          end
+        end
+        c.row do |row|
+          row.string_select(custom_id: "eros:lb:pick:#{period}:#{event.user.id}", placeholder: 'Ranking',
+                            min_values: 1, max_values: 1) do |menu|
+            Engine::ProfileSystem.stats_for(period).each do |key, board|
+              menu.option(label: board[:label], value: key, default: key == stat)
+            end
+          end
+        end
+        c.row do |row|
+          row.button(label: '◀ Prev', style: :secondary, custom_id: "eros:lb:turn:#{period}:#{index - 1}:#{event.user.id}")
           row.button(label: "#{spec[:label]} (#{index + 1}/#{keys.size})", style: :primary,
-                     custom_id: "eros:lb:page:info:#{event.user.id}", disabled: true)
-          row.button(label: 'Next ▶', style: :secondary, custom_id: "eros:lb:page:#{index + 1}:#{event.user.id}")
+                     custom_id: "eros:lb:turn:#{period}:info:#{event.user.id}", disabled: true)
+          row.button(label: 'Next ▶', style: :secondary, custom_id: "eros:lb:turn:#{period}:#{index + 1}:#{event.user.id}")
         end
         attach_nav(c, event.user.id, :leaderboard) if viewer
       end
@@ -567,13 +599,35 @@ module Commands
       Commands::Profile.show_leaderboard(event, page: page)
     end
 
+    button(custom_id: /^eros:lb:turn:(?:all|week):-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      period, page = event.custom_id[/\Aeros:lb:turn:(all|week):(-?\d+):\d+\z/, 1..2]
+      Commands::Profile.show_leaderboard(event, page: page.to_i, period: period)
+    end
+
+    string_select(custom_id: /^eros:lb:when:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Profile.show_leaderboard(event, period: Array(event.values).first.to_s)
+    end
+
+    string_select(custom_id: /^eros:lb:pick:(?:all|week):\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      period = event.custom_id[/\Aeros:lb:pick:(all|week):\d+\z/, 1]
+      Commands::Profile.show_leaderboard(event, Array(event.values).first.to_s, period: period)
+    end
+
     application_command(:profile) { |event| Commands::Profile.show_profile(event, lookup: event.options['name'].to_s) }
     application_command(:titles) { |event| Commands::Profile.show_titles(event) }
     application_command(:title) { |event| Commands::Profile.set_title(event, event.options['name'].to_s) }
     application_command(:achievements) do |event|
       Commands::Profile.show_achievements(event, category: event.options['category'])
     end
-    application_command(:leaderboard) { |event| Commands::Profile.show_leaderboard(event, event.options['stat']) }
+    application_command(:leaderboard) do |event|
+      Commands::Profile.show_leaderboard(event, event.options['stat'], period: event.options['period'])
+    end
     application_command(:name) do |event|
       Commands::Profile.set_name(event, event.options['name'].to_s)
     end
@@ -598,8 +652,8 @@ module Commands
       nil
     end
 
-    command(:leaderboard, aliases: [:lb], description: 'Top delvers (cycles, depth, level, kills, lp, admirers)') do |event, stat|
-      Commands::Profile.show_leaderboard(event, stat)
+    command(:leaderboard, aliases: [:lb], description: 'Top delvers, all time or this week') do |event, stat, extra|
+      Commands::Profile.show_leaderboard(event, stat, extra: extra)
       nil
     end
 
