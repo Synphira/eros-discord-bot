@@ -4,9 +4,15 @@ All notable changes to **Endless Ruins of Sin** are recorded here.
 
 Format: newest entries first. Dates use the day the work landed in this repo.
 
-Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. Each later dated update is the next 2.x.
+Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. **2.1** is the later update that same day. Each later dated update is the next 2.x.
 
 ---
+
+## 2.1 — 2026-12-31
+
+### Added
+
+- More profile badges, earned from the climb and from finishing stories. Each badge has a rarity. The profile shows the 7 rarest badges a delver holds. The Badges page lists the rest, split into Seasonal, Tower, Stories, and Staff, a page at a time. New climb and story badges use plain marks until custom emoji are ready.
 
 ## 2.0 — 2026-12-31
 
