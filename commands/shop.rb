@@ -50,29 +50,12 @@ module Commands
       total = Commands::CursedShop.stock_names.size
 
       shops = [
-        ["Berry's Gear",
-         'Weapons, armour, and accessories in clean steel and soft lies — Berry\'s own counter. ' \
-         'No living gear; she has standards.',
-         "eros:shop:cat:weapon:#{event.user.id}"],
-        ["Berry's Potions",
-         'Draughts and elixirs, growth and shrinking tonics, and the Becoming draughts. ' \
-         'Everything is drunk on the spot — no takeaway.',
-         "eros:shop:cat:special:#{event.user.id}"],
-        ['Cursed Gear — Covar',
-         "Living gear that remembers being worn. Call back what you have torn free " \
-         "(**#{unlocked}/#{total}** pieces unlocked), or talk to the keeper.",
-         "eros:cshop:open:#{event.user.id}"],
-        ["Berry's Quests",
-         'Errands from the quest board. Berry pays in Lust Points and opinions.',
-         "eros:quests:view:#{event.user.id}"],
-        ["Syn's Parlour",
-         'Syn\'s bench behind the curtain: ink, marks, and designs that unlock with your themes.',
-         "eros:parlour:view:#{event.user.id}"],
-        ['The Residents',
-         'The tower\'s settled souls and their trades: Madame Vex, who listens to living gear; Pip, who ' \
-         'worships the traps; Sister Nectar of the milking shrine; the Pale Cartographer, who reads ' \
-         'the dreaming land; and Nerys, an Alraune who practices as a witch and sells lust magic and legendaries.',
-         "eros:residents:view:#{event.user.id}"]
+        ["Berry's Gear", 'Weapons, armour, and accessories.', "eros:shop:cat:weapon:#{event.user.id}"],
+        ["Berry's Potions", 'Drunk on the spot.', "eros:shop:cat:special:#{event.user.id}"],
+        ['Cursed Gear — Covar', "#{unlocked}/#{total} pieces unlocked.", "eros:cshop:open:#{event.user.id}"],
+        ["Berry's Quests", 'Errands for Lust Points.', "eros:quests:view:#{event.user.id}"],
+        ["Syn's Parlour", 'Tattoos and piercings.', "eros:parlour:view:#{event.user.id}"],
+        ['The Residents', 'Vex, Pip, Nectar, Fang, and Nerys.', "eros:residents:view:#{event.user.id}"]
       ]
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
@@ -92,9 +75,9 @@ module Commands
         end
         Commands::LoreLife.attach(c, player, 'shop', event.user.id) unless shut
         c.text_display(content: "Your Lust Points: **#{player.lp}**")
-        shops.each do |name, blurb, custom_id|
+        shops.each do |name, _blurb, custom_id|
           c.section do |section|
-            section.text_display(content: "**#{name}**\n#{blurb}")
+            section.text_display(content: "**#{name}**")
             section.button(label: 'Visit', style: :primary, custom_id: custom_id)
           end
         end
@@ -172,6 +155,13 @@ module Commands
         end
 
         attach_legendaries(c, player, event.user.id) unless potions
+        readable = items + form_items
+        unless potions
+          readable += Engine::Legendaries.for_vendor(:berry).select { |spec| Engine::Legendaries.visible?(player, spec) }.filter_map do |spec|
+            ::Equipment.first(name: spec[:name])
+          end
+        end
+        attach_read_select(c, player, category, page, event.user.id, readable)
 
         if notice
           c.separator(divider: true, spacing: :small)
@@ -180,9 +170,68 @@ module Commands
 
         c.separator(divider: false, spacing: :small)
         c.text_display(
-          content: potions ? '-# Shelf tabs · each potion is drunk where you stand · All Shops to switch counter'
-                           : '-# Category tabs · each item has its own Buy button · Prev/Next · All Shops to switch counter'
+          content: potions ? '-# Shelf tabs · Read opens the full potion · drunk where you stand · All Shops to switch counter'
+                           : '-# Category tabs · Buy stays on the shelf · Read opens description and stats · Prev/Next · All Shops'
         )
+      end
+    end
+
+    def item_detail(item, player)
+      owned = player.owns_equipment?(item.id) && item.type != 'special'
+      tag = owned ? ' _(owned)_' : ''
+      spec = Engine::Legendaries.template_for(item.name)
+      price = spec&.dig(:vendor) == :berry ? Engine::Legendaries.price(player, spec) : Engine::Shop.price_for(player, item)
+      base = spec&.dig(:vendor) == :berry ? spec[:cost].to_i : item.cost.to_i
+      price_tag = price < base ? "#{price} LP _(was #{base})_" : "#{price} LP"
+      mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+      content = "**#{item.name}** (#{price_tag})#{tag} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_"
+      content += "\n#{mods}" unless mods.to_s.empty? || mods == '_none_'
+      content + ErosUI.worn_replace_line(player, item).to_s
+    end
+
+    def attach_read_select(container, player, category, page, owner_id, items)
+      readable = items.compact.uniq
+      return if readable.empty?
+
+      container.row do |row|
+        row.string_select(custom_id: "eros:shop:read:#{category}:#{page}:#{owner_id}",
+                          placeholder: 'Read an item…', min_values: 1, max_values: 1) do |menu|
+          readable.first(25).each do |item|
+            menu.option(label: item.name[0, 100], value: item.id.to_s,
+                        description: Engine::ItemRarity.label(item).to_s[0, 100])
+          end
+        end
+      end
+    end
+
+    def show_item(event, item_id, category, page)
+      player = ErosHelpers.require_player(event) or return
+      item = ::Equipment[item_id.to_i]
+      unless item
+        show(event, player, category: category, page: page, notice: 'That piece is not on this shelf.')
+        return
+      end
+
+      legendary = Engine::Legendaries.template_for(item.name)&.dig(:vendor) == :berry
+      owned = player.owns_equipment?(item.id) && item.type != 'special'
+      price = legendary ? Engine::Legendaries.price(player, Engine::Legendaries.template_for(item.name)) : Engine::Shop.price_for(player, item)
+      buy_id = if legendary
+                 "eros:shop:legend:#{item.id}:#{event.user.id}"
+               else
+                 "eros:shop:buy:#{item.id}:#{category}:#{page}:#{event.user.id}"
+               end
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: item_detail(item, player))
+        c.row do |row|
+          row.button(
+            label: owned ? 'Owned' : 'Buy',
+            style: owned ? :secondary : :success,
+            custom_id: buy_id,
+            disabled: owned || player.lp < price
+          )
+          row.button(label: 'Back to shelf', style: :secondary,
+                     custom_id: "eros:shop:shelf:#{category}:#{page}:#{event.user.id}")
+        end
       end
     end
 
@@ -205,8 +254,7 @@ module Commands
         state = owned ? ' _(already owned)_' : " _(#{cost} LP)_"
         container.section do |section|
           section.text_display(
-            content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_\n" \
-                     "_#{item.description}_\n#{mods}"
+            content: "**#{item.name}**#{state} — _#{Engine::ItemRarity.label(item)}_"
           )
           section.button(
             label: owned ? 'Owned' : "Buy #{cost} LP",
@@ -216,6 +264,23 @@ module Commands
           )
         end
       end
+    end
+
+    string_select(custom_id: /^eros:shop:read:(weapon|armor|accessory|special):\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      category, page = event.custom_id.match(/\Aeros:shop:read:(weapon|armor|accessory|special):(\d+):\d+\z/).captures
+      Commands::Shop.show_item(event, Array(event.values).first, category, page.to_i)
+    end
+
+    button(custom_id: /^eros:shop:shelf:(weapon|armor|accessory|special):\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      category, page = event.custom_id.match(/\Aeros:shop:shelf:(weapon|armor|accessory|special):(\d+):\d+\z/).captures
+      player = Player[event.user.id]
+      next unless player
+
+      Commands::Shop.show(event, player, category: category, page: page.to_i)
     end
 
     button(custom_id: /^eros:shop:legend:\d+:\d+$/) do |event|

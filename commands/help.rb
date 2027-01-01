@@ -32,7 +32,7 @@ module Commands
       'curses' => {
         label: 'Curses', emoji: '🩸', blurb: 'View, remove, suppress and unsuppress curses',
         commands: [
-          ['/curses', 'e,curses', "Syn's curse ledger: page your blessings five at a time and pay her — reluctantly — to Suppress, Unsuppress, or Remove each one"],
+          ['/curses', 'e,curses', "Syn's curse ledger, five blessings a page"],
           ['/removecurse', 'e,removecurse [N]', 'Remove a curse for 75 LP'],
           ['/suppresscurse', 'e,suppresscurse [N]', 'Silence a curse for 120 LP until your next defeat']
         ]
@@ -40,14 +40,14 @@ module Commands
       'gear' => {
         label: 'Gear & Shops', emoji: '🛍️', blurb: 'Shop, equipment, living gear and the parlour',
         commands: [
-          ['/shop', 'e,shop [category]', 'The Shops menu — pick a counter (gear, potions, cursed gear, quests, parlour), or jump straight to an aisle'],
+          ['/shop', 'e,shop [category]', 'Open the Shops menu, or jump to an aisle'],
           ['/buy · /sell', 'e,buy [item] · e,sell [item]', 'Buy a shop item or sell normal gear by name'],
-          ['/equipment', 'e,equipment', 'Your gear, trophy, inventory, and mail'],
-          ['/equip · /unequip', 'e,equip [item] · e,unequip [item]', 'Wear or take off gear (one trophy at a time, one legendary at a time)'],
+          ['/equipment', 'e,equipment', 'Gear, trophy, inventory, and mail'],
+          ['/equip · /unequip', 'e,equip [item] · e,unequip [item]', 'Wear or take off gear'],
           ['/remove', 'e,remove [item]', 'Tear off living gear for LP'],
-          ['/cursedshop', 'e,cursedshop [weapon|armor|accessory]', "Covar Zephyren's counter: browse living gear by aisle, take back what you've torn free for free, and buy his seam ripper after the dress is on him — talk to him, take him to bed, or open his Quests tab"],
-          ['/parlour', 'e,parlour', "Syn's permanent tattoos and piercings. Her Quests tab holds her errands"],
-          ['/quests', 'e,quests', "Berry's quest board: errands for bonus Lust Points"]
+          ['/cursedshop', 'e,cursedshop [weapon|armor|accessory]', "Covar's living gear. The counter holds the rest"],
+          ['/parlour', 'e,parlour', "Syn's tattoos and piercings"],
+          ['/quests', 'e,quests', "Berry's quest board"]
         ]
       },
       'progress' => {
@@ -76,15 +76,27 @@ module Commands
       **1. Create a delver.** Use `/create`, pick a body type and how willing you are to submit, then name yourself.
       **2. Explore.** `/explore` opens the next room: a monster, a trap, a treasure chest, an event, or the stairs down.
       **3. Fight, flee or submit.** Beating a monster earns **Lust Points (LP)**. Fleeing depends on Agility. Submitting can satisfy it for LP, but your lust rises.
-      **4. Watch your Defiance.** Defiance is your will to resist. Lust builds with every hit, and an orgasm at 100 lust drains Defiance. At 0 you are **broken**: back to floor 1 at level 1, with a new curse.
-      **4b. Curses find you anyway.** Cumming in combat, satisfying a monster, and even winning a fight can all earn you a curse — and every curse feeds your **Threat**, making the tower's monsters stronger and hornier. Deeper cycles brand you more often. Manage them with `/curses`, `/removecurse` and `/suppresscurse`. Humans leave no curse. Beating one pays more LP; losing to one takes LP with the run.
-      **5. Spend your LP.** Grow stronger in `/levelup`, buy gear at Berry's counter in `/shop`, remove curses, or get marks from Syn in `/parlour`. Berry also posts **quests** on her own board in `/quests` — do her errands (defeat monsters, open chests, satisfy bosses…) for bonus LP.
-      **6. Rest.** `/rest` clears your lust and restores Defiance. After that, explore 5 rooms before you can rest again.
-      **7. Go deeper.** A boss waits every 5 floors, and Eros, Goddess of Lust, waits on floor 35. Clear the tower to start a harder cycle with bigger rewards.
-      **8. Cycles.** Beating the tower sends you back to floor 1 on a new **cycle** — you keep your delver, gear, titles and progress, and collect a clear bonus in LP. Each cycle, monsters and bosses hit harder (their strength compounds by about ×1.3 per cycle) and LP rewards grow faster (about ×1.5 per cycle), and the tower brands you with curses more readily. Cycles are the long game: climb, clear, climb again.
-      **9. Burdens.** At the start of a cycle — **floor 1** — take or shed up to **3 burdens** in `/status` (+25% LP each). Once you leave floor 1, those three stay locked until you clear. **Rerolls** (paid shuffle into a different torment — never an oath) and **Oaths** (up to 2 extra torments at +10% LP each) work on any floor; reroll price climbs mid-climb and resets on floor 1. The ten: **Hungry Tower**, **Glass Defiance**, **Slow Feet**, **Tempting Dark**, **Branded Start**, **Thin Skin**, **Open Knees**, **Soft Will**, **Clumsy Grip**, **Shallow Rest**.
-      **10. Make it yours.** Turn themes on or off any time in `/options`.
+      **4. Watch your Defiance.** Lust builds with every hit. At 0 Defiance you are **broken**: back to floor 1, with a new curse.
+      **5. Spend your LP.** `/levelup`, `/shop`, `/parlour`, and Berry's `/quests`.
+      **6. Rest.** `/rest` clears lust and restores Defiance. Then explore 5 rooms before the next rest.
+      **7. Make it yours.** Turn themes on or off any time in `/options`.
+
+      Curses, cycles, and burdens have their own pages below. Those pages keep the full rules.
     TEXT
+
+    TUTORIAL_PAGES = {
+      'tutorial_curses' => <<~TEXT.strip,
+        **Curses find you anyway.** Cumming in combat, satisfying a monster, and even winning a fight can all earn you a curse — and every curse feeds your **Threat**, making the tower's monsters stronger and hornier. Deeper cycles brand you more often. Manage them with `/curses`, `/removecurse` and `/suppresscurse`. Humans leave no curse. Beating one pays more LP; losing to one takes LP with the run.
+      TEXT
+      'tutorial_cycles' => <<~TEXT.strip,
+        **Go deeper.** A boss waits every 5 floors, and Eros, Goddess of Lust, waits on floor 35. Clear the tower to start a harder cycle with bigger rewards.
+
+        **Cycles.** Beating the tower sends you back to floor 1 on a new **cycle** — you keep your delver, gear, titles and progress, and collect a clear bonus in LP. Each cycle, monsters and bosses hit harder (their strength compounds by about ×1.3 per cycle) and LP rewards grow faster (about ×1.5 per cycle), and the tower brands you with curses more readily. Cycles are the long game: climb, clear, climb again.
+      TEXT
+      'tutorial_burdens' => <<~TEXT.strip
+        **Burdens.** At the start of a cycle — **floor 1** — take or shed up to **3 burdens** in `/status` (+25% LP each). Once you leave floor 1, those three stay locked until you clear. **Rerolls** (paid shuffle into a different torment — never an oath) and **Oaths** (up to 2 extra torments at +10% LP each) work on any floor; reroll price climbs mid-climb and resets on floor 1. The ten: **Hungry Tower**, **Glass Defiance**, **Slow Feet**, **Tempting Dark**, **Branded Start**, **Thin Skin**, **Open Knees**, **Soft Will**, **Clumsy Grip**, **Shallow Rest**.
+      TEXT
+    }.freeze
 
     module_function
 
@@ -117,6 +129,17 @@ module Commands
           c.text_display(content: "## Right now\n#{now_lines(player).join("\n")}")
         elsif page == 'tutorial'
           c.text_display(content: "## How to Play\n#{TUTORIAL}")
+          c.row do |row|
+            row.button(label: 'Curses', style: :secondary, custom_id: "eros:help:tutorial:curses:#{owner}")
+            row.button(label: 'Cycles', style: :secondary, custom_id: "eros:help:tutorial:cycles:#{owner}")
+            row.button(label: 'Burdens', style: :secondary, custom_id: "eros:help:tutorial:burdens:#{owner}")
+          end
+        elsif TUTORIAL_PAGES.key?(page)
+          title = page.delete_prefix('tutorial_').capitalize
+          c.text_display(content: "## How to Play — #{title}\n#{TUTORIAL_PAGES.fetch(page)}")
+          c.row do |row|
+            row.button(label: '◀ How to Play', style: :primary, custom_id: "eros:help:tutorial:#{owner}")
+          end
         else
           spec = PAGES.fetch(page)
           c.text_display(content: "## #{spec[:emoji]} #{spec[:label]}")
@@ -156,6 +179,11 @@ module Commands
 
     button(custom_id: /^eros:help:tutorial:\d+$/) do |event|
       Commands::Help.show_from_component(event, 'tutorial')
+    end
+
+    button(custom_id: /^eros:help:tutorial:(curses|cycles|burdens):\d+$/) do |event|
+      page = event.custom_id[/\Aeros:help:tutorial:(curses|cycles|burdens):\d+\z/, 1]
+      Commands::Help.show_from_component(event, "tutorial_#{page}")
     end
 
     button(custom_id: /^eros:help:now:\d+$/) do |event|

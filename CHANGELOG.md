@@ -22,6 +22,15 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 ### Changed
 
 - `/status` is shorter. The worn title, the hybrid name beside your body, and the bonded-form mark now live on `/profile`. Status still shows the form's buff, weakness, and bond stage.
+- Syn's parlour keeps the greeting. **Marks** pages five designs, and a worn mark's perk opens from its name.
+- Berry's shelf shows name, price, and rarity. **Read** opens the paragraph and stats. Buy stays on the shelf.
+- The shop menu and the residents hub show a name and Visit. The longer greeting waits on the visit.
+- Help's tutorial keeps the short steps. Curses, cycles, and burdens have their own pages. Gear help is one line per command.
+- Vex's visit offers **Bench** and **Rack**. Nerys's visit offers **Counter**.
+- Codex locked hints page five at a time. Recovered fragments stay in the select.
+- A talk answer stands alone, with **Subject list** to go back.
+- Syn's curse ledger keeps five blessings a page. Her speech and the price rules sit behind **Syn's terms**.
+- Status keeps body, stats, form, and threat. Next unlocks and admirers move to the status menu.
 - Corruption now matters across the climb. Submitting still adds 5. Corrupting rooms add or remove 15, and their buttons say so. Themed corruption rooms add 10. Defeat keeps half the score. A tower clear carries it. Potion of Purity still washes it clean. Potion of Depravity costs 400 LP.
 - While Corruption is on, bosses, Eros, Syn, Berry, and the residents notice the stage. From Lewd, corrupting rooms press the offer, and hallway fights notice the stain. From Depraved, a fight opens with extra lust. Corrupting rooms and traps grow more common as the score rises.
 - New titles and achievements: **Lewd** at 50, **Fully Corrupted** at 100, **Untouched Offering** for a clear at 0 with Corruption on, and **Finished Offering** for a clear at 100.

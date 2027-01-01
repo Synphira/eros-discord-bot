@@ -51,6 +51,16 @@ module Commands
           content: "**Your marks** #{owned.size}/#{Engine::Marks.max_marks(player)} · **LP** #{player.lp}\n" \
                    "#{worn.empty? ? bare : worn.join(' · ')}"
         )
+        if owned.any?
+          c.row do |row|
+            row.string_select(custom_id: "eros:parlour:worn:#{event.user.id}", placeholder: 'Read a worn mark…',
+                              min_values: 1, max_values: 1) do |menu|
+              owned.each do |key|
+                menu.option(label: Engine::Marks::MARKS[key][:name][0, 100], value: key)
+              end
+            end
+          end
+        end
         c.separator(divider: true, spacing: :small)
 
         if Engine::SaintQuest.syn_gone?(player)
@@ -149,6 +159,22 @@ module Commands
         end
         c.row do |row|
           row.button(label: 'Return', style: :primary, custom_id: "eros:parlour:view:#{owner}")
+        end
+      end
+    end
+
+    def show_worn(event, key)
+      player = ErosHelpers.require_player(event) or return
+      mark = Engine::Marks::MARKS[key.to_s]
+      unless mark && Engine::Marks.owns?(player, key)
+        show(event, notice: 'That mark is not on your skin.')
+        return
+      end
+
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "#{Engine::Marks.label(key)}\n#{mark[:perk]}")
+        c.row do |row|
+          row.button(label: 'Return', style: :primary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
       end
     end
@@ -275,6 +301,12 @@ module Commands
 
       page = event.custom_id[/\Aeros:parlour:marks:(-?\d+):\d+\z/, 1].to_i
       Commands::Parlour.show_marks(event, page)
+    end
+
+    string_select(custom_id: /^eros:parlour:worn:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Parlour.show_worn(event, Array(event.values).first)
     end
 
     button(custom_id: /^eros:saint:(needle|stool):\d+$/) do |event|
