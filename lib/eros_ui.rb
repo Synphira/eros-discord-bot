@@ -719,18 +719,15 @@ module ErosUI
 
   def build_status_container(container, player)
     threat = Engine::ThreatCalculator.calculate(player)
-    title = player.active_title_name
-    hybrid = player.active_transformation_name
 
-    # Header + identity
-    name_line = "### #{player.display_name}"
-    name_line += " — _#{title}_" if title
+    # Header + identity. Title and worn form live on /profile; the form
+    # block below still names the form with its buff, weakness, and bond.
     identity = [
       '## Delver Status',
       '_Descend. Endure. Desire._',
       '',
-      name_line,
-      "**#{player.gender}**#{hybrid ? " · Hybrid: **#{hybrid}**" : ''}",
+      "### #{player.display_name}",
+      "**#{player.gender}**",
       "Lv **#{player.level}** · Cycle **#{player.current_cycle}** · " \
       "Floor **#{player.current_floor}**/#{Engine::Tower::FINAL_BOSS_FLOOR}"
     ]
@@ -776,8 +773,7 @@ module ErosUI
       bond = Engine::TransformationSystem.deepen_stage(player, key)
       container.text_display(
         content: "**Form** #{form[:name]} — #{form[:buff_description]}\n" \
-                 "Weak to **#{weak_label}** ×#{weak_mult} lust · Bond **#{bond}**/10" \
-                 "#{Engine::TowerLife.bond_cosmetic(player) ? " · #{Engine::TowerLife.bond_cosmetic(player)}" : ''}"
+                 "Weak to **#{weak_label}** ×#{weak_mult} lust · Bond **#{bond}**/10"
       )
     end
     container.text_display(content: Engine::TowerLife.floor_mod_line(player))
