@@ -1321,6 +1321,9 @@ module Engine
       log << worn if worn
       log.concat(Engine::TowerLife.ledger_lines(@player, 'Clear')) if defined?(Engine::TowerLife)
       log << '_Camp is open on floor 1. Talk, spend, then begin the next climb._' if defined?(Engine::TowerLife)
+      if (carried = Engine::Corruption.camp_line(@player))
+        log << carried
+      end
       { ok: true, victory: true, satisfied: satisfied, tower_cleared: true, encounter: enc, log: log }
     end
 
