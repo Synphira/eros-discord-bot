@@ -6,6 +6,7 @@ module Commands
     extend Discordrb::Commands::CommandContainer
 
     COLOUR = 0x9b2d6f
+    MARKS_PER_PAGE = 5
 
     INTRO = "## Syn & Berry's\n" \
             "_One half gleams — clean steel, bottled light, **Berry** already writing your name like a claim. " \
@@ -39,23 +40,16 @@ module Commands
         c.text_display(content: intro)
         c.text_display(content: notice) if notice
         Commands::LoreLife.attach(c, player, 'parlour', event.user.id)
-        if offers.any? && !Engine::SaintQuest.syn_gone?(player)
-          designs = offers.map do |_key, m|
-            kind = m[:kind] == :tattoo ? 'Tattoo' : 'Piercing'
-            "**#{m[:name]}** — #{kind}, #{m[:place]}\n#{m[:perk]}"
-          end
-          c.text_display(content: "**Designs**\n#{designs.join("\n\n")}")
-        end
         unless Engine::SaintQuest.syn_gone?(player)
           if (regard = Engine::Regard.line(player, :parlour))
             c.text_display(content: regard)
           end
         end
-        lines = owned.map { |k| "◆ #{Engine::Marks.label(k)} — _#{Engine::Marks::MARKS[k][:perk]}_" }
         bare = Engine::SaintQuest.syn_gone?(player) ? '_Your skin is still bare. The bench is empty._' : '_Your skin is still bare. Syn is already sketching on it in her head._'
+        worn = owned.map { |k| Engine::Marks::MARKS[k][:name] }
         c.text_display(
           content: "**Your marks** #{owned.size}/#{Engine::Marks.max_marks(player)} · **LP** #{player.lp}\n" \
-                   "#{lines.empty? ? bare : lines.join("\n")}"
+                   "#{worn.empty? ? bare : worn.join(' · ')}"
         )
         c.separator(divider: true, spacing: :small)
 
@@ -99,12 +93,62 @@ module Commands
             row.button(label: 'Talk to Syn', style: :primary, custom_id: "eros:talk:syn:#{event.user.id}")
           end
           row.button(label: 'Quests', style: :secondary, custom_id: "eros:parlour:quests:#{event.user.id}")
+          unless Engine::SaintQuest.syn_gone?(player)
+            row.button(label: 'Marks', style: :secondary, custom_id: "eros:parlour:marks:0:#{event.user.id}")
+          end
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
         end
         if Engine::SaintQuest.needle_ready?(player)
           c.row do |row|
             row.button(label: 'Ask Berry for the needle', style: :danger, custom_id: "eros:saint:needle:#{event.user.id}")
           end
+        end
+      end
+    end
+
+    def design_page(player, page)
+      offers = Engine::Marks.available(player).to_a
+      pages = [(offers.size.to_f / MARKS_PER_PAGE).ceil, 1].max
+      page = page.to_i.clamp(0, pages - 1)
+      [offers.slice(page * MARKS_PER_PAGE, MARKS_PER_PAGE) || [], page, pages]
+    end
+
+    def show_marks(event, page = 0)
+      player = ErosHelpers.require_player(event) or return
+
+      if Eros.encounter_for(player)
+        show(event)
+        return
+      end
+      if Engine::SaintQuest.syn_gone?(player)
+        show(event, notice: Engine::SaintQuest.marks_closed_line)
+        return
+      end
+
+      slice, page, pages = design_page(player, page)
+      owner = event.user.id
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "## Syn's marks")
+        if slice.empty?
+          c.text_display(content: '_Syn has nothing new for you right now. More designs unlock with themes in `/options`._')
+        else
+          lines = slice.map do |_key, mark|
+            kind = mark[:kind] == :tattoo ? 'Tattoo' : 'Piercing'
+            price = Engine::Tower.price(mark[:cost])
+            "**#{mark[:name]}** — #{kind}, #{mark[:place]} · #{price} LP\n#{mark[:perk]}"
+          end
+          c.text_display(content: lines.join("\n\n"))
+        end
+        c.row do |row|
+          row.button(label: '◀ Prev', style: :secondary, custom_id: "eros:parlour:marks:#{page - 1}:#{owner}",
+                     disabled: page.zero?)
+          row.button(label: "Page #{page + 1}/#{pages}", style: :secondary,
+                     custom_id: "eros:parlour:marks:info:#{owner}", disabled: true)
+          row.button(label: 'Next ▶', style: :secondary, custom_id: "eros:parlour:marks:#{page + 1}:#{owner}",
+                     disabled: page >= pages - 1)
+        end
+        c.row do |row|
+          row.button(label: 'Return', style: :primary, custom_id: "eros:parlour:view:#{owner}")
         end
       end
     end
@@ -224,6 +268,13 @@ module Commands
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Parlour.show(event)
+    end
+
+    button(custom_id: /^eros:parlour:marks:-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      page = event.custom_id[/\Aeros:parlour:marks:(-?\d+):\d+\z/, 1].to_i
+      Commands::Parlour.show_marks(event, page)
     end
 
     button(custom_id: /^eros:saint:(needle|stool):\d+$/) do |event|
