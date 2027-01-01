@@ -15,10 +15,13 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - `/leaderboard` and `e,leaderboard` now share one board. A menu switches All time and This week. Weekly rankings cover deepest floor, cycles, kills, bosses, submits, LP earned, and admirers, and Prev/Next pages those rankings. Weekly scores start from this update. The owner appears on the weekly board and stays off the all-time board. Unnamed delvers and the developer test account stay hidden. Slash commands need `bundle exec rake commands:register`.
 - `e,dev totals` shows tower-wide floors cleared, cycles completed, defeats, submits, bosses beaten, monsters beaten, traps triggered, curses inflicted, conditions applied, LP earned, and LP spent. Bosses include tower bosses, roaming bosses, and mini-bosses. Debug staff can run it. Defeats, LP spent, and conditions applied count from this update onward.
 - `e,dev resetleaderboard` is owner only. It clears every all-time and weekly ranking so the boards can start fresh. Career progress, titles, achievements, and community totals stay as they are. Rankings then count only play after the reset.
+- When a weekly goal or a season goal clears, Syn posts a short note in the mail channel on the support server.
+- Playing inside the support server grants **+5% LP**. The support server's boost count raises that bonus, and the booster bonus, at **3, 5, 10, 13, and 20** boosts. Each tier also mails every delver **3,000 / 5,000 / 10,000 / 13,000 / 20,000 LP**. If boosts fall back below a tier and the server reaches it again, that mail is sent again. Syn posts the milestone in the mail channel. Run `bundle exec rake db:migrate` so the tier can be remembered.
 
 ### Changed
 
 - The weekly deepest-floor list is part of the leaderboard instead of a separate `e,leaderboard week` panel.
+- `e,dev mail` deletes the command message and posts the reply in the mail log channel on the support server. The command is heard even outside an NSFW channel.
 
 ## 2.0 — 2026-12-31
 

@@ -38,7 +38,7 @@ Support server: [discord.gg/fXWCsyCUyU](https://discord.gg/fXWCsyCUyU)
 - **Shops & residents:** Berry’s counter and quests, Syn’s parlour (marks), Covar’s Cursed Shop (living gear), plus residents like Madame Vex, Pip, Sister Nectar, the Cartographer, and Nerys, an Alraune witch.
 - **Talk** with Syn, Berry, Covar, and residents (categories: General / Clergy / Residents / Temple). Clergy Talk is victory-only.
 - **Content options** (`/options`) — Core themes on by default; Bodies, Kinks, and Fetishes are opt-in. You choose intensity; you do **not** make the bot SFW.
-- **Support bonuses** (`/status` → Bonuses): wear this support server’s Discord **tag** for **+5% LP**; **boost** for another **+5% LP**, **10% off all LP prices**, and an **extra Lich's Phylactery** charge per run. Titles: Tagged Devotee / Tower Patron / Beloved of the Tower (revoked if you drop tag or boost). Works in DMs and other servers.
+- **Support bonuses** (`/status` → Bonuses): wear this support server’s Discord **tag** for **+5% LP**; **boost** for another **+5% LP**, **10% off all LP prices**, and an **extra Lich's Phylactery** charge per run. Titles: Tagged Devotee / Tower Patron / Beloved of the Tower (revoked if you drop tag or boost). Tag and boost work in DMs and other servers. Playing inside the support server adds **+5% LP**. At 3, 5, 10, 13, and 20 server boosts, the in-server bonus and the booster bonus rise, and every delver is mailed 3,000 / 5,000 / 10,000 / 13,000 / 20,000 LP.
 
 ---
 
@@ -121,7 +121,9 @@ works for phones that auto-capitalise).
 | `/restart` | `e,restart` | New delver + body type (confirm); titles/achievements/progress kept; story quests reset |
 
 `e,dev` (prefix only) is locked to `DEVELOPER_ID` and `BUG_TESTER_IDS`. Run
-`e,dev help` for the list.
+`e,dev help` for the list. `e,dev mail` deletes the command message and posts
+the reply in the support-server mail log channel. A cleared weekly or season
+goal posts a short note from Syn in that same channel.
 
 Buttons belong to the player who opened the panel. Button presses **edit** that
 panel; slash/prefix commands send a **new** message. Replies use Discord

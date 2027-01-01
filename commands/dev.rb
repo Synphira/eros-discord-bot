@@ -82,6 +82,7 @@ module Commands
       ],
       [
         '`e,dev mail help` — this mail list',
+        '`e,dev mail` deletes your message. The reply posts in the mail log channel.',
         '`e,dev mail all lp <n> [note]`',
         '`e,dev mail all treat <season|name> <n> [note]`',
         '`e,dev mail all equipment <name> [-- note]` · `item` also works',
@@ -98,6 +99,10 @@ module Commands
 
     OWNER_ONLY = %w[mail syn synlock unchimera resetleaderboard].freeze
 
+    # Owner mail confirmations leave the channel the command was typed in.
+    MAIL_LOG_GUILD_ID = Engine::MailChannel::GUILD_ID
+    MAIL_LOG_CHANNEL_ID = Engine::MailChannel::CHANNEL_ID
+
     module_function
 
     # These open a fight or a scene whose buttons follow the person who typed
@@ -107,7 +112,50 @@ module Commands
     def reply(event, text)
       note = Thread.current[:eros_dev_target]
       text = "#{note}\n#{text}" if note
-      ErosUI.reply_v2(event, colour: COLOUR) { |c| c.text_display(content: text[0, 3900]) }
+      channel = Thread.current[:eros_mail_reply_channel]
+      if channel
+        ErosUI.send_v2(channel, colour: COLOUR, owner_id: event.user.id) { |c| c.text_display(content: text[0, 3900]) }
+      else
+        ErosUI.reply_v2(event, colour: COLOUR) { |c| c.text_display(content: text[0, 3900]) }
+      end
+    end
+
+    # `e,dev mail` and `e,dev <user id> mail` both count. Only a developer
+    # may slip this command past the NSFW channel gate.
+    def mail_command?(name, arguments, event = nil)
+      return false unless name.to_s == 'dev'
+      return false if event && !Engine::Dev.developer?(event.user.id)
+
+      args = Array(arguments)
+      return true if args[0].to_s.downcase == 'mail'
+
+      !snowflake(args[0]).nil? && args[1].to_s.downcase == 'mail'
+    end
+
+    def prepare_mail_privacy!(event)
+      delete_mail_command!(event)
+      channel = mail_log_channel(event)
+      if channel
+        Thread.current[:eros_mail_reply_channel] = channel
+      else
+        warn '[dev mail] mail log channel is unreachable; replying in the command channel.'
+        Thread.current[:eros_mail_reply_channel] = event.channel
+      end
+    end
+
+    def delete_mail_command!(event)
+      message = event.respond_to?(:message) ? event.message : nil
+      message&.delete
+    rescue StandardError => e
+      warn "[dev mail] could not delete the command message: #{e.message}"
+    end
+
+    def mail_log_channel(event)
+      Engine::MailChannel.install!(event.bot) if event.respond_to?(:bot) && event.bot
+      Engine::MailChannel.channel
+    rescue StandardError => e
+      warn "[dev mail] could not resolve the mail log channel: #{e.message}"
+      nil
     end
 
     def snowflake(token)
@@ -169,6 +217,7 @@ module Commands
         sub = args.shift.to_s
       end
       sub = sub.downcase
+      prepare_mail_privacy!(event) if sub == 'mail'
       return show_help(event, args[0]) if sub.empty? || sub == 'help'
       return refuse_owner_only(event, sub) if owner_only_command?(sub, args) && !Engine::Dev.owner?(event.user.id)
       if sub == 'unchimera'
@@ -267,6 +316,7 @@ module Commands
       end
     ensure
       Thread.current[:eros_dev_target] = nil
+      Thread.current[:eros_mail_reply_channel] = nil
     end
 
     # One text display, kept under Discord's 4000-character component cap.

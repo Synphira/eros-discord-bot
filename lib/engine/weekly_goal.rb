@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'mail'
+require_relative 'mail_channel'
 
 module Engine
   # Shared weekly goal for quiet weeks. A season replaces the weekly
@@ -178,6 +179,7 @@ module Engine
                  "The weekly goal is cleared. Every delver gains **#{row[:reward]} LP**."
                end
       end
+      Engine::MailChannel.announce_weekly!(goal, row)
       paid
     end
   end
