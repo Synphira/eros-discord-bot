@@ -166,6 +166,40 @@ module Engine
       player.tracker('camp_pending').positive? && player.current_floor.to_i == 1
     end
 
+    def clear_ledger?(player)
+      player.tracker('clear_ledger_pending').positive?
+    end
+
+    def open_clear_ledger!(player)
+      player.set_tracker!('clear_ledger_pending', 1)
+      player.set_tracker!('clear_ledger_lp', player.tracker('run_lp_gained'))
+      player.set_tracker!('clear_ledger_cycle', player.current_cycle)
+    end
+
+    def note_clear_news!(player, lines)
+      player.set_tracker!('clear_ledger_news', Array(lines).map(&:to_s))
+    end
+
+    def close_clear_ledger!(player)
+      player.set_tracker!('clear_ledger_pending', 0)
+    end
+
+    def clear_ledger_lines(player)
+      lines = ['**Clear ledger**']
+      lp = player.tracker_hash.key?('clear_ledger_lp') ? player.tracker('clear_ledger_lp') : player.tracker('run_lp_gained')
+      lines << "LP this climb: **#{lp}**"
+      if (form = player.active_transformation_key)
+        lines << "Form bond: stage **#{Engine::TransformationSystem.deepen_stage(player, form)}**/10"
+      end
+      lines << "Berry quests finished: **#{player.tracker('berry_quests_completed')}**"
+      cycle = player.tracker('clear_ledger_cycle')
+      cycle = player.current_cycle if cycle <= 0
+      lines << "Now on **Cycle #{cycle}**. Monsters ×#{player.cycle_multiplier.round(2)}, LP ×#{player.lp_cycle_multiplier.round(2)}."
+      news = Array(player.tracker_hash['clear_ledger_news']).map(&:to_s).reject(&:empty?)
+      lines.concat(news)
+      lines
+    end
+
     def open_camp!(player)
       player.set_tracker!('camp_pending', 1)
     end
@@ -293,6 +327,13 @@ module Engine
       lines = []
       if defined?(Engine::SaintQuest) && Engine::SaintQuest.syn_gone?(player)
         lines << 'Drowned Saint — Syn is still in that story.'
+      end
+      if defined?(Engine::Aurelle)
+        case Engine::Aurelle.quest_step(player)
+        when 1 then lines << 'Aurelle asked you to speak with Syn.'
+        when 2 then lines << 'Aurelle\'s vow is still open. The six who keep the halls have not all fallen.'
+        when 3 then lines << 'Aurelle is waiting past the last clear.'
+        end
       end
       lines << 'A climb contract is still pinned at Berry\'s board.' if contract(player)
       lines << 'Floor 1 camp is waiting. Talk, spend, then begin the next climb.' if camp?(player)

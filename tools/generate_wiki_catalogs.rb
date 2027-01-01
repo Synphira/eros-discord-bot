@@ -242,7 +242,7 @@ shop_body << <<~MD
 
   ## Legendary pieces
 
-  Quest rewards. Lost on defeat unless the piece is living gear. Nerys sells them from her legendary tab after the story is done. Wear only one legendary at a time.
+  Quest rewards. Lost on defeat unless the piece is living gear. Nerys sells them from her legendary tab after the story is done. Wear only one legendary at a time. A story choice can close one piece for good. The Legendary Catalogue, The Full Shelf, and the Legendary Shelf title leave that closed piece off the list.
 
   | Name | Slot | Cost | Where | Effects | Description |
   | --- | --- | ---: | --- | --- | --- |

@@ -151,9 +151,7 @@ module Commands
 
     def show_badges(event, category: nil, page: 0)
       player = ErosHelpers.require_player(event) or return
-      Engine::Badges.grant_active!(player)
-      Engine::Badges.grant_earned!(player)
-      Engine::Badges.sync_staff!(player)
+      news = player.check_progress!
       player.refresh
 
       cats = Engine::Badges.visible_categories(player)
@@ -181,6 +179,7 @@ module Commands
                    "-# #{blurb} Rarer badges sit higher. The profile shows the 7 rarest."
         )
         c.text_display(content: slice.empty? ? '_Nothing in this category yet._' : slice.join("\n"))
+        c.text_display(content: news.join("\n")) if news.any?
 
         c.row do |row|
           row.string_select(

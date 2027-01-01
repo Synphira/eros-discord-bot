@@ -6,6 +6,55 @@ newest first. dates are real. the notes are not.
 
 ---
 
+## 2.1 — 2026-12-31
+
+- suppress all. syn will smother every awake curse at once, for a price, and she will hate you the whole time
+- talk to syn left the curse ledger. she is still in the parlour, sharpening something
+- shops and the curse ledger now have an explore button, because typing was a trial
+- after a fight, the tower asks you to look at yourself before the next room
+- the fight screen's own explore button still steps on immediately, like it never learned manners
+- more badges. the profile shows the 7 rarest, and staff marks cut the line
+- holding both staff marks keeps the developer mark on the card. the debugger mark waits on the badges page
+- badges are seasonal, tower, stories, and staff. the new ones wear plain marks until the fancy ones arrive
+- e,lb, e,bag, and e,inv. the other short names sit beside the full command in help
+- e,e and e,s still explore and show status. some traditions survive
+- aurelle, angel of purity, can appear in the halls. at 0 corruption she offers a purity token and a vow
+- ask syn, clear the six domain lords, keep relics away, then choose after eros falls
+- protect eros and aurelle becomes a roaming boss, and eros hands you throne's mercy
+- protect aurelle and eros gets harder, changes her look, and leaves an angel feather on nerys's shelf
+- both pieces are legendaries. only one legendary can be worn. the piece you turned away leaves the shelf, like it was never invited
+- at full corruption aurelle offers a fight. beat her and the hunt starts
+- she appears rarely, and more often when you look expensive or stained
+- the leaderboard is one board now. a menu switches all time and this week
+- weekly rankings cover depth, cycles, kills, bosses, submits, lp, and admirers
+- the owner appears on the weekly board and stays off the all-time board. the test account stays hidden everywhere
+- e,dev totals shows what the whole tower has done, including some numbers that only started counting today
+- e,dev resetleaderboard is owner only. career progress stays. the boards start over, like a fresh embarrassment
+- when a weekly goal or a season goal clears, syn posts a short note in the mail channel
+- playing in the support server pays +5% lp. boosts raise that, and the booster bonus, at 3, 5, 10, 13, and 20
+- each boost tier also mails every delver a very large pile of lp. if the count falls and returns, the mail comes again
+- status is shorter. title, form name, and bond mark moved to profile
+- syn's parlour keeps the greeting. marks pages five designs. a worn mark's perk opens from its name
+- berry's shelf shows name, price, and rarity. read opens the paragraph
+- the shop menu and the residents hub show a name and visit
+- help's tutorial keeps the short steps. curses, cycles, and burdens have their own pages
+- gear help is one line per command
+- vex offers bench and rack. nerys offers counter
+- codex locked hints page five at a time
+- a talk answer stands alone, with subject list to go back
+- syn's curse ledger keeps five blessings a page. her speech sits behind syn's terms
+- status keeps body, stats, form, and threat. next unlocks and admirers moved to the menu
+- corruption now matters. submit +5, corrupting rooms ±15, themed rooms +10. defeat keeps half. a clear carries it
+- potion of purity still washes it. potion of depravity costs 400 lp
+- while corruption is on, the clergy notice the stage. from lewd the rooms press. from depraved a fight opens hotter
+- new titles and achievements for lewd, fully corrupted, untouched offering, and finished offering
+- confessions, indulgences, and the depravity potion use the same gain. turning corruption off hides the score. turning it back on restores it
+- syn's parlour no longer lists every mark on the first screen
+- the weekly deepest-floor list lives on the leaderboard now
+- e,dev mail deletes the command message and posts the reply in the mail log. the command is heard even outside an nsfw channel
+- fight screens keep the foe at the top. your defiance sits at the bottom. the hallway no longer repeats the foe's hp line
+- spaceship
+
 ## 2.0 — 2026-12-31
 
 - humans now walk the halls and have multiple facial expressions

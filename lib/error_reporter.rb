@@ -24,7 +24,8 @@ module ErrorReporter
     [/already been acknowledged|40060/i, 'Interaction answered twice (e.g. respond after update).'],
     [/Missing Access|Missing Permissions|50001|50013/i, 'Bot lacks permission in that channel or server.'],
     [/custom_id.*(duplicate|unique)|must be unique/i, 'Two components share the same custom_id.'],
-    [/options.*25|must be less than or equal to 25/i, 'A select menu has more than 25 options.'],
+    [/options: Must be between 1 and 25/i, 'A select menu has no options, or more than 25.'],
+    [/must be less than or equal to 25/i, 'A select menu has more than 25 options.'],
     [/SQLite3|Sequel::/, 'Database error — check migrations (`bundle exec rake db:migrate`).'],
     [/NoMethodError|NameError/, 'Called something on the wrong object (often nil).']
   ].freeze

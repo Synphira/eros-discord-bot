@@ -392,6 +392,8 @@ module Engine
     }.freeze
 
     REPEAT_GENERAL = {
+      'aurelle_vow' => { berry: '"Still an angel. Still not what this place is for, sugar. Eat something."',
+                         syn: '"Still Aurelle. Still wants the halls quiet. I am still here."' },
       'this_place' => { berry: '"Home, work, endless stairs. Still true, sugar."',
                         syn: '"Still hungry. Still built to ruin you properly. Climb."' },
       'each_other' => { berry: '"Still mine, still trouble, still worth it."',
@@ -1396,7 +1398,7 @@ module Engine
           CLERGY_SELF_TOPICS.fetch(person, [])
         else
           list = fairy_topics(player)
-          list += Engine::Aurelle.topics if person == 'syn' && defined?(Engine::Aurelle)
+          list += Engine::Aurelle.topics if %w[syn berry].include?(person) && defined?(Engine::Aurelle)
           list += Engine::LoreLife.topics_for(person) if defined?(Engine::LoreLife)
           return list.map { |topic| present(player, topic) }
         end

@@ -622,7 +622,7 @@ module Engine
     def mutations_for(player, key = deepen_key(player))
       return [] if key.nil? || key.empty?
 
-      Array(player.tracker_hash["form_mutations_#{key}"]).select { |m| MUTATIONS.key?(m.to_s) }
+      Array(player.tracker_hash["form_mutations_#{key}"]).map(&:to_s).select { |m| MUTATIONS.key?(m) }.uniq
     end
 
     def pending_mutations(player, key = deepen_key(player))
@@ -664,8 +664,11 @@ module Engine
     end
 
     def mutation_choices(player, key = deepen_key(player))
-      stage = mutations_for(player, key).size
-      MUTATIONS.keys.rotate(stage * 2).first(3) - mutations_for(player, key)
+      chosen = mutations_for(player, key)
+      remaining = MUTATIONS.keys - chosen
+      return [] if remaining.empty?
+
+      remaining.rotate((chosen.size * 2) % remaining.size).first(3)
     end
 
     def choose_mutation!(player, mutation_key)

@@ -892,7 +892,9 @@ module Engine
       cost = [(@player.max_defiance * PHASE_RESIST_COST).round, 1].max
       lp = (PHASE_GIVE_LP * @player.lp_cycle_multiplier).round
       give_hint = "(+#{PHASE_GIVE_LUST} lust, +#{lp} LP, +1 satisfaction, it recovers a little)"
-      log << "**The #{enc[:name].delete_prefix('The ')} changes tactics!** " \
+      foe = enc[:name].to_s.delete_prefix('The ')
+      label = Engine::BossFights::PROPER_NAMES.include?(enc[:name].to_s) ? foe : "The #{foe}"
+      log << "**#{label} changes tactics!** " \
              "**#{spec[:resist_label]}** _(−#{cost} defiance, a heavy blow, but it fights harder after)_ or " \
              "**#{spec[:give_label]}** _#{give_hint}_?"
       @player.store_encounter!(enc)
@@ -1342,20 +1344,12 @@ module Engine
       Engine::SinQuest.finish_lust!(@player, log) if sin_clear
       Engine::SinQuest.note_clear!(@player, log) if defined?(Engine::SinQuest) && !sin_clear
       Engine::TowerLife.open_camp!(@player) if defined?(Engine::TowerLife)
-      log << "**#{enc[:name]} yields!** The Endless Ruins shudder — you have conquered the goddess's tower!"
-      log << "Tower clear reward: **+#{clear[:lp]} LP**."
-      log << "The ruins twist and reset around you. You awaken on **Floor 1** of **Cycle #{clear[:new_cycle]}** — " \
-             'your level, stats, LP, and every piece of gear come with you.'
-      log << "_Monsters now have ×#{@player.cycle_multiplier.round(2)} base stats, and LP rewards grow faster, " \
-             "at ×#{@player.lp_cycle_multiplier.round(2)}. Fall, and you return to Cycle 1._"
+      log << "**#{enc[:name]} yields.** The tower is conquered. Clear reward: **+#{clear[:lp]} LP**."
+      log << "You wake on **Floor 1** of **Cycle #{clear[:new_cycle]}**, with your level, stats, LP, and gear."
       worn = Player.worn_off_line(clear[:conditions_expired])
       log << worn if worn
-      log.concat(Engine::TowerLife.ledger_lines(@player, 'Clear')) if defined?(Engine::TowerLife)
-      log << '_Camp is open on floor 1. Talk, spend, then begin the next climb._' if defined?(Engine::TowerLife)
+      Engine::TowerLife.open_clear_ledger!(@player) if defined?(Engine::TowerLife)
       Engine::Aurelle.store_throne!(@player) if defined?(Engine::Aurelle)
-      if (carried = Engine::Corruption.camp_line(@player))
-        log << carried
-      end
       { ok: true, victory: true, satisfied: satisfied, tower_cleared: true, encounter: enc, log: log }
     end
 

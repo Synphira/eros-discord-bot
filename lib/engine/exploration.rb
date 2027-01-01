@@ -770,12 +770,12 @@ module Engine
             name: data[:name],
             colour: 0xf4e7c5,
             log: [
-              'The throne room is not finished.',
+              'She has not sent you back yet.',
               '_Press **Continue**._'
             ],
             choices: []
           },
-          message: 'The throne room is not finished. Press **Continue**.'
+          message: 'She has not sent you back yet. Press **Continue**.'
         )
       else
         RoomResult.new(

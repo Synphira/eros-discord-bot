@@ -26,10 +26,13 @@ module Commands
       )
       return unless Engine::TransformationSystem.pending_mutations(player, active_key).positive?
 
+      choices = Engine::TransformationSystem.mutation_choices(player, active_key)
+      return if choices.empty?
+
       container.row do |row|
         row.string_select(custom_id: "eros:mutation:pick:#{owner_id}", placeholder: 'Your form stirs — choose a bond buff…',
                           min_values: 1, max_values: 1) do |menu|
-          Engine::TransformationSystem.mutation_choices(player, active_key).each do |m|
+          choices.first(25).each do |m|
             spec = Engine::TransformationSystem::MUTATIONS[m]
             menu.option(label: spec[:name], value: m, description: spec[:description][0, 100])
           end
