@@ -112,7 +112,7 @@ Gear, conditions, and curses still change the capped sheet. Past the cap, extra 
 - Temperature Play (`temperature`)
 - Tickling (`tickling`) — Feather Array, Feather Vines, and other tickle rooms. The array is a timed ordeal: **Continue** to endure, with a chance to slip free each turn.
 
-Some holiday seasons lean on related fetish options while they’re running.
+Each holiday season has one related fetish option. While that option is off, that season’s rooms stay closed, including the rooms that are not tagged with a second theme. The shared season goal still shows while the holiday is running.
 
 Themed rooms that these options unlock can leave [conditions](Conditions.md) on you. If the option is off, that room cannot appear, and its condition cannot be earned that way.
 

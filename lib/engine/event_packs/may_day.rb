@@ -5,7 +5,7 @@ module Engine
     # Maypole Raising (May 1–2). Wine / trackers → titles persist after.
     MAY_DAY = {
       'maypole_dance' => {
-        name: 'Maypole Dance', season: :may_day, tracker: 'maypole_events',
+        name: 'Maypole Dance', season: :may_day, tag: 'maypole_bind', tracker: 'maypole_events',
         blurb: 'a ribboned pole rises in a hall that should not fit a meadow.',
         intro: 'Ribbons stream from a wooden pole planted in stone. Music without musicians. Dancers — some human, ' \
                'some not — already circling. A note in Syn\'s hand: *Pick a ribbon. Or be the pole. Both wind tight.*',
@@ -45,7 +45,7 @@ module Engine
                  text: 'The pole sprouts arms. May does not do polite declines!' }
       },
       'may_queen_crowning' => {
-        name: 'May Queen Crowning', season: :may_day, tracker: 'maypole_events',
+        name: 'May Queen Crowning', season: :may_day, tag: 'maypole_bind', tracker: 'maypole_events',
         blurb: 'a flower crown floats, waiting for a head that will kneel.',
         intro: 'A crown of live blooms hangs in the air. Something smiles behind it. "Kneel for the title," they say. ' \
                '"Or crown someone else with your mouth. May is generous."',

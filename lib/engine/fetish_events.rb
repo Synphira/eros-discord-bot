@@ -1206,6 +1206,9 @@ module Engine
       spec = event(key) or return false
       if spec[:season]
         return false unless Engine::Seasons.active?(spec[:season])
+
+        option = spec[:tag] || Engine::ContentOptions.season_option(spec[:season])
+        return false if option && player && !Engine::ContentOptions.enabled?(player, option)
       end
 
       parts = player.body_parts_list.map(&:to_s)

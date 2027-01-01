@@ -662,8 +662,8 @@ module Commands
     button(custom_id: /^eros:lb:turn:(?:all|week):-?\d+:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
-      period, page = event.custom_id[/\Aeros:lb:turn:(all|week):(-?\d+):\d+\z/, 1..2]
-      Commands::Profile.show_leaderboard(event, page: page.to_i, period: period)
+      match = event.custom_id.match(/\Aeros:lb:turn:(all|week):(-?\d+):\d+\z/)
+      Commands::Profile.show_leaderboard(event, page: match[2].to_i, period: match[1])
     end
 
     string_select(custom_id: /^eros:lb:when:\d+$/) do |event|

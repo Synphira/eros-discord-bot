@@ -5,7 +5,7 @@ module Engine
     # Midnight Oath (Dec 31–Jan 2). Bubbles / trackers → titles persist after.
     NEW_YEAR = {
       'midnight_kiss' => {
-        name: 'Midnight Kiss', season: :new_year, tracker: 'midnight_events',
+        name: 'Midnight Kiss', season: :new_year, tag: 'resolutions', tracker: 'midnight_events',
         blurb: 'a clockface hangs in the air, hands almost together.',
         intro: 'The hallway holds its breath. A translucent clock ticks toward twelve without a wall to hang on. ' \
                'Someone steps close enough to share air. "Temple rule," they murmur. "When it strikes, you kiss. ' \
@@ -31,7 +31,7 @@ module Engine
                  text: 'The clock cracks into teeth. Midnight does not do polite declines!' }
       },
       'resolution_desk' => {
-        name: 'Resolution Desk', season: :new_year, tracker: 'midnight_events',
+        name: 'Resolution Desk', season: :new_year, tag: 'resolutions', tracker: 'midnight_events',
         blurb: 'a desk, a quill, and a ledger open to blank vows.',
         intro: 'Ink smells like citrus and iron. A ledger waits with your name already written at the top. The quill ' \
                'twitches. A note in Syn\'s hand — or a forgery with excellent taste — reads: *Swear something filthy. ' \

@@ -5,7 +5,7 @@ module Engine
     # Pride Parade (June 25–July 1). Glitter / trackers → titles persist after.
     PRIDE = {
       'pride_float' => {
-        name: 'Pride Parade Float', season: :pride, tracker: 'pride_events',
+        name: 'Pride Parade Float', season: :pride, tag: 'pride_excess', tracker: 'pride_events',
         blurb: 'a float that should not fit the hallway rolls past anyway.',
         intro: 'Music without musicians. Confetti without a ceiling. A float packed with sweaty, glittering bodies ' \
                'creaks down stone that was never meant for wheels. A note in Syn\'s hand: *Climb up. Or be the ' \
@@ -46,7 +46,7 @@ module Engine
                  text: 'The float sprouts colourful arms. Pride does not do polite declines!' }
       },
       'found_family_toast' => {
-        name: 'Found-Family Toast', season: :pride, tracker: 'pride_events',
+        name: 'Found-Family Toast', season: :pride, tag: 'pride_excess', tracker: 'pride_events',
         blurb: 'a circle of strangers raises cups that were never poured.',
         intro: 'Warm light. Cups that fill themselves with something sweet and filthy. Someone grins like they already ' \
                'know your name. "Toast with us," they say. "Or be the toast. Found family is generous."',

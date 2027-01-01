@@ -138,6 +138,25 @@ module Engine
       (spec[:option_labels] || {}).fetch(size.to_s, size.to_s)
     end
 
+    # Each holiday's opt-in theme. Untagged seasonal rooms still belong to it.
+    SEASON_OPTIONS = {
+      'halloween' => 'halloween_scares',
+      'thanksgiving' => 'feast_excess',
+      'christmas' => 'naughty_list',
+      'new_year' => 'resolutions',
+      'valentines' => 'heartbreak',
+      'mardi_gras' => 'parade_filth',
+      'easter' => 'spring_rut',
+      'april_fools' => 'cruel_pranks',
+      'may_day' => 'maypole_bind',
+      'midsummer' => 'fairy_rings',
+      'pride' => 'pride_excess'
+    }.freeze
+
+    def season_option(season)
+      SEASON_OPTIONS[season.to_s]
+    end
+
     def preference(key)
       PREFERENCES[key.to_s]
     end
