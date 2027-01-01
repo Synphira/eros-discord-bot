@@ -173,8 +173,8 @@ module Commands
         c.text_display(content: "## 📖 Legendary Catalogue — #{found}/#{catalog.size} obtained")
         c.text_display(
           content: 'Legendary pieces stay on this list after you obtain them. New legendaries join the ' \
-                   'catalogue when the tower adds them. Covar\'s Seam Ripper and Listener\'s Mantle are a ' \
-                   'choice: the one your dress ending closed is left off this list.'
+                   'catalogue when the tower adds them. Some pieces are a choice: the one your dress ' \
+                   'ending or Aurelle choice closed is left off this list.'
         )
         lines = catalog.map do |entry|
           if entry[:obtained]

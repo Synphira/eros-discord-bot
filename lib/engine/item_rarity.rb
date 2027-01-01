@@ -40,6 +40,8 @@ module Engine
     LEGENDARY_NAMES = CATALOG.map { |entry| entry[:name] }.freeze
     SEAM_RIPPER = "Covar's Seam Ripper"
     LISTENER_MANTLE = "Listener's Mantle"
+    THRONE_MERCY = "Throne's Mercy"
+    ANGEL_FEATHER = 'Angel Feather'
 
     module_function
 
@@ -47,17 +49,22 @@ module Engine
       LEGENDARY_NAMES.include?(name.to_s)
     end
 
-    # Vex's dress choice closes one legendary for good. Keep the Original
-    # and the Seam Ripper never opens. Send it to the mannequin and the
-    # Listener's Mantle never opens. Before that choice, both still count.
+    # A story choice can close one legendary for good. Vex's dress ending
+    # keeps either the Seam Ripper or Listener's Mantle closed. Aurelle's
+    # throne choice keeps either Throne's Mercy or Angel Feather closed.
+    # Before that choice, both still count.
     def locked_out?(player, name)
-      ending = player.tracker_hash['vex_ending'].to_s
-      return false if ending.empty?
-
       case name.to_s
-      when SEAM_RIPPER then ending == 'keep'
-      when LISTENER_MANTLE then ending == 'mannequin'
-      else false
+      when SEAM_RIPPER
+        player.tracker_hash['vex_ending'].to_s == 'keep'
+      when LISTENER_MANTLE
+        player.tracker_hash['vex_ending'].to_s == 'mannequin'
+      when THRONE_MERCY
+        player.tracker_hash['aurelle_path'].to_s == 'angel'
+      when ANGEL_FEATHER
+        player.tracker_hash['aurelle_path'].to_s == 'eros'
+      else
+        false
       end
     end
 
