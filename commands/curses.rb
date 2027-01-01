@@ -50,6 +50,7 @@ module Commands
               content: '_Syn looks you over, slow and faintly bereaved. "Clean, unblessed skin, pet. ' \
                        'Nothing here for me to admire. The tower will fix that, I\'m sure."_'
             )
+            ErosUI.attach_explore_return(c, event.user.id)
           end
         else
           show_sleeping(event, player, suppressed)
@@ -132,6 +133,7 @@ module Commands
           row.button(label: "Syn's terms", style: :secondary, custom_id: "eros:curses:terms:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
+        ErosUI.attach_explore_return(c, event.user.id)
 
         c.separator(divider: false, spacing: :small)
         c.text_display(
@@ -179,6 +181,7 @@ module Commands
         c.row do |row|
           row.button(label: 'Talk to Berry', style: :secondary, custom_id: "eros:talk:berry:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
+          row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{event.user.id}")
         end
       end
     end
@@ -197,6 +200,7 @@ module Commands
           row.button(label: "Unsuppress (#{suppressed.size})", style: :primary,
                      custom_id: "eros:curses:wake:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
+          row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{event.user.id}")
         end
       end
     end
@@ -264,6 +268,7 @@ module Commands
         c.row do |row|
           row.button(label: '◀ Ledger', style: :secondary, custom_id: "eros:curses:page:0:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
+          row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{event.user.id}")
         end
 
         c.separator(divider: false, spacing: :small)

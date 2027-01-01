@@ -30,6 +30,7 @@ module Commands
         c.row do |row|
           row.button(label: 'Talk to Berry', style: :primary, custom_id: "eros:talk:berry:#{owner}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+          row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{owner}")
         end
         if Engine::SaintQuest.needle_ready?(player)
           c.row do |row|
@@ -85,6 +86,7 @@ module Commands
           content: shut ? '-# The counters are shut. Visit a keeper if you need to hear it from them.'
                         : '-# Or `e,buy` / `e,sell` by name from anywhere.'
         )
+        ErosUI.attach_explore_return(c, event.user.id)
       end
     end
 

@@ -350,6 +350,7 @@ module ErosUI
           custom_id: "eros:shop:page:#{category}:#{[page + 1, pages - 1].min}:#{owner_id}"
         ) if page < pages - 1
       end
+      row.button(label: 'Explore', style: :secondary, custom_id: "eros:explore_path:#{owner_id}")
     end
   end
 
@@ -378,9 +379,18 @@ module ErosUI
     end
   end
 
-  def attach_explore_buttons(container, owner_id)
+  # Return to the halls from a shop or the curse ledger. This Explore
+  # button is not the one on the post-fight screen, so a fight that just
+  # ended still gets the continue screen first.
+  def attach_explore_return(container, owner_id)
     container.row do |row|
       row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{owner_id}")
+    end
+  end
+
+  def attach_explore_buttons(container, owner_id)
+    container.row do |row|
+      row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_now:#{owner_id}")
       row.button(label: 'Rest', style: :secondary, custom_id: "eros:rest:#{owner_id}")
       row.button(label: 'Status', style: :secondary, custom_id: "eros:status_path:#{owner_id}")
       row.button(label: 'Shop', style: :secondary, custom_id: "eros:shop_path:#{owner_id}")
