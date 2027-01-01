@@ -587,6 +587,7 @@ class Player < Sequel::Model(:players)
       active_encounter: nil,
       active_event: nil
     )
+    Engine::TowerLife.note_week!(self, 'cycles') if defined?(Engine::TowerLife)
     note_floor_reached!(1)
     reset_cycle_attempt!(cleared + 1)
     Engine::SaintQuest.note_cycle!(self) if deepen && defined?(Engine::SaintQuest)
@@ -674,6 +675,7 @@ class Player < Sequel::Model(:players)
     entry['remove_parts'] = remove_parts.map(&:to_s) if remove_parts.any?
     list << entry
     update(conditions: list)
+    bump_tracker!('conditions_applied')
     clamp_defiance!
     replaced
   end
@@ -915,6 +917,7 @@ class Player < Sequel::Model(:players)
     run_reset[:phylactery_uses] = 0 if self.class.columns.include?(:phylactery_uses)
     update(run_reset)
     update(defiance: starting_defiance)
+    bump_tracker!('defeats')
     Engine::NPCSystem.reset_finished!(self)
 
     {
@@ -1187,7 +1190,9 @@ class Player < Sequel::Model(:players)
     amount = already_priced ? cost.to_i : lp_price(cost)
     return false if amount.positive? && lp < amount
 
-    update(lp: lp - amount) if amount.positive?
+    if amount.positive?
+      update(lp: lp - amount, trackers: tracker_hash.merge('lp_spent' => tracker('lp_spent') + amount))
+    end
     true
   end
 
@@ -1197,6 +1202,7 @@ class Player < Sequel::Model(:players)
     return if amount <= 0
 
     update(lp: lp + amount, trackers: tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount))
+    Engine::TowerLife.note_week!(self, 'lp', amount) if defined?(Engine::TowerLife)
   end
 
   def gain_lp!(amount)
@@ -1218,6 +1224,7 @@ class Player < Sequel::Model(:players)
       )
     end
     update(attrs)
+    Engine::TowerLife.note_week!(self, 'lp', amount) if amount.positive? && defined?(Engine::TowerLife)
   end
 
   # --- Saved outfits ---------------------------------------------------

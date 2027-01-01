@@ -113,7 +113,7 @@ works for phones that auto-capitalise).
 | `/titles` · `/title` | `e,titles` · `e,title` | Equip titles |
 | `/achievements` | `e,achievements` | Achievements by category |
 | `/transformation` | `e,transformation` (`e,hybrid`) | Hybrid forms / Chimera fusion |
-| `/leaderboard` | `e,leaderboard` | Top delvers. Unnamed delvers and the developer test account are hidden |
+| `/leaderboard` | `e,leaderboard [week\|all] [stat]` | All-time or weekly boards. Unnamed delvers stay hidden. All-time also hides the developer and the owner. The weekly board shows the owner |
 | `/codex` | `e,codex` | Lore fragments earned in play |
 | `/options` | `e,options` | Adult content toggles (+ related menus) |
 | `/fetish_options` | `e,fetish_options` | Toggle one theme by key/name |
