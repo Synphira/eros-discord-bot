@@ -859,6 +859,8 @@ module Commands
       Eros.set_encounter!(player, started[:encounter])
       ErosUI.reply_v2(event, colour: monster[:color], with_actions: :combat) do |c|
         c.text_display(content: started[:message])
+        c.separator(divider: true, spacing: :small)
+        c.text_display(content: Engine::CombatEngine.player_status_block(player, started[:encounter]))
       end
     end
 
@@ -939,6 +941,8 @@ module Commands
                    "submits to satisfy the boss for ×#{Engine::CombatEngine::BOSS_SATISFY_LP_MULT} LP — " \
                    "but it keeps attacking and you can't dodge while submitting."
         )
+        c.separator(divider: true, spacing: :small)
+        c.text_display(content: Engine::CombatEngine.player_status_block(player, enc))
       end
     end
 

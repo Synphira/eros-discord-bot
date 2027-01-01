@@ -44,6 +44,10 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - The weekly deepest-floor list is part of the leaderboard instead of a separate `e,leaderboard week` panel.
 - `e,dev mail` deletes the command message and posts the reply in the mail log channel on the support server. The command is heard even outside an NSFW channel.
 
+### Changed
+
+- Fight screens keep the foe's stats at the top. **Your Defiance** sits on its own line at the bottom, with lust and your fight stats under it. The hallway encounter no longer repeats the foe's HP line.
+
 ## 2.0 — 2026-12-31
 
 ### Added

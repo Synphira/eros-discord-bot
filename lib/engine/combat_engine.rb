@@ -71,8 +71,24 @@ module Engine
       nil
     end
 
-    def self.start_encounter(player, monster: nil)
-      new(player).start_encounter(monster: monster)
+    def self.start_encounter(player, monster: nil, intro_stats: false)
+      new(player).start_encounter(monster: monster, intro_stats: intro_stats)
+    end
+
+    def self.monster_status_line(encounter)
+      snap = encounter.is_a?(Hash) ? encounter : (encounter.respond_to?(:to_h) ? encounter.to_h : {})
+      name = encounter_value(snap, :name) || 'Foe'
+      type_name = encounter_value(snap, :type_name) || 'Monster'
+      if Engine::Minibosses.court?(snap)
+        "**#{name}** _(#{type_name})_ — #{Engine::Minibosses.court_status_line(snap)}"
+      else
+        hp = encounter_value(snap, :hp)
+        max_hp = encounter_value(snap, :max_hp)
+        strength = encounter_value(snap, :strength)
+        agility = encounter_value(snap, :agility)
+        lust = encounter_value(snap, :lust_damage)
+        "**#{name}** _(#{type_name})_ — HP `#{hp}/#{max_hp}` · STR `#{strength}` · AGI `#{agility}` · Lust hit `#{lust}`"
+      end
     end
 
     def self.act!(player, action, encounter)
@@ -148,7 +164,7 @@ module Engine
       @player = player
     end
 
-    def start_encounter(monster: nil)
+    def start_encounter(monster: nil, intro_stats: false)
       template = monster || Exploration.generate_monster(@player.current_floor, player: @player)
       type = (template[:type] || 'beast').to_s
       info = MonsterTypes.fetch(type) || MonsterTypes.fetch(:beast)
@@ -219,7 +235,7 @@ module Engine
       encounter.lust_damage = snapshot[:lust_damage]
       encounter.pliant = snapshot[:pliant]
       @player.store_encounter!(snapshot)
-      message = build_start_message(encounter)
+      message = build_start_message(encounter, monster_stats: !intro_stats)
       if snapshot[:tangled]
         message += "\n\n_Strings rain down from the dark above her and settle around your wrists and " \
                    'ankles — the Marionette Mistress\'s opening courtesy. Your first move will be spent ' \
@@ -1498,6 +1514,15 @@ module Engine
 
     public
 
+    def player_status_block(encounter = nil)
+      "**Your Defiance** `#{@player.defiance}/#{@player.max_defiance}`\n" \
+        "Lust `#{@player.lust}` · STR #{fight_strength(encounter)} · AGI #{fight_agility(encounter)} · RES #{fight_resistance(encounter)}"
+    end
+
+    def self.player_status_block(player, encounter = nil)
+      new(player).player_status_block(encounter)
+    end
+
     def combat_readout(encounter)
       if Engine::Minibosses.court?(encounter)
         bits = Engine::Minibosses.active_partners(encounter).map do |key, partner|
@@ -1518,28 +1543,24 @@ module Engine
       bits.join(' · ')
     end
 
-    def build_start_message(encounter)
+    def build_start_message(encounter, monster_stats: true)
       elite = Engine::Elites.intro(encounter)
       snap = encounter.respond_to?(:to_h) ? encounter.to_h : encounter
+      monster_line = monster_stats ? "\n\n#{self.class.monster_status_line(snap)}" : ''
       if Engine::Minibosses.court?(snap)
         return <<~MSG.strip
-          **Combat!** What do you want to do?#{elite ? "\n\n#{elite}" : ''}
-
-          **#{encounter.name}** _(#{encounter.type_name})_ — #{Engine::Minibosses.court_status_line(snap)}
-          Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{fight_strength(encounter)} · AGI #{fight_agility(encounter)} · RES #{fight_resistance(encounter)}
+          **Combat!** What do you want to do?#{elite ? "\n\n#{elite}" : ''}#{monster_line}
 
           Both of them are in this fight. Choose **Fight Titania**, **Fight Oberon**, **Submit to Titania**, or **Submit to Oberon**. Flee if you can.
           #{combat_readout(snap)}
         MSG
       end
 
+      foe = encounter.type.to_s == 'human' ? 'This person wants you whatever you choose.' : 'This monster wants you whatever you choose.'
       <<~MSG.strip
-        **Combat!** What do you want to do?#{elite ? "\n\n#{elite}" : ''}
+        **Combat!** What do you want to do?#{elite ? "\n\n#{elite}" : ''}#{monster_line}
 
-        **#{encounter.name}** _(#{encounter.type_name})_ — HP `#{encounter.hp}/#{encounter.max_hp}` · STR `#{encounter.strength}` · AGI `#{encounter.agility}` · Lust hit `#{encounter.lust_damage}`
-        Your Defiance `#{@player.defiance}/#{@player.max_defiance}` · Lust `#{@player.lust}` · STR #{fight_strength(encounter)} · AGI #{fight_agility(encounter)} · RES #{fight_resistance(encounter)}
-
-        #{encounter.type.to_s == 'human' ? 'This person wants you whatever you choose.' : 'This monster wants you whatever you choose.'} Choose **Fight**, **Flee**, or **Submit** — or type `e,fight` / `e,flee` / `e,submit`.
+        #{foe} Choose **Fight**, **Flee**, or **Submit** — or type `e,fight` / `e,flee` / `e,submit`.
         #{combat_readout(encounter)}
       MSG
     end
