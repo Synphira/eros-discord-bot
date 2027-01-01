@@ -43,6 +43,7 @@ module Commands
         c.row do |row|
           row.button(label: 'Talk to Covar', style: :primary, custom_id: "eros:talk:covar:#{owner}")
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{owner}")
+          row.button(label: 'Explore', style: :primary, custom_id: "eros:explore_path:#{owner}")
         end
       end
     end
@@ -151,6 +152,7 @@ module Commands
           row.button(label: 'All Shops', style: :secondary, custom_id: "eros:shop:menu:#{event.user.id}")
           row.button(label: 'Equipment', style: :secondary, custom_id: "eros:cshop:equipment:#{event.user.id}")
         end
+        ErosUI.attach_explore_return(c, event.user.id)
 
         c.text_display(content: '-# Category tabs · Take per piece · Prev/Next')
       end

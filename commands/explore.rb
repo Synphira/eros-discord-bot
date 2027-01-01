@@ -7,8 +7,14 @@ module Commands
 
     module_function
 
-    def run(event)
+    def run(event, confirm: false)
       player = ErosHelpers.require_player(event) or return
+
+      if !confirm && player.tracker('post_encounter').positive? && !Eros.encounter_for(player)
+        show_continue(event, player)
+        return
+      end
+      player.set_tracker!('post_encounter', 0) if player.tracker('post_encounter').positive?
 
       if defined?(Engine::TowerLife) && Engine::TowerLife.camp?(player)
         show_camp(event, player)
@@ -112,6 +118,21 @@ module Commands
         ErosUI.reply_v2(event, colour: result.colour, with_actions: :explore) do |c|
           c.text_display(content: result.message)
         end
+      end
+    end
+
+    # Shown when explore starts from anywhere except the Explore button
+    # on the screen that just finished a fight. That screen already
+    # showed defiance and lust; this one shows them again before the
+    # next room can start.
+    def show_continue(event, player)
+      ErosUI.reply_v2(event, colour: 0x6b4c7a) do |c|
+        c.text_display(content: "## Floor #{player.current_floor} · Cycle #{player.current_cycle}")
+        c.text_display(
+          content: "**Defiance** `#{player.defiance}/#{player.max_defiance}` · **Lust** `#{player.lust}`"
+        )
+        c.text_display(content: '_The last fight is over. Look at yourself before the next room._')
+        ErosUI.attach_explore_buttons(c, event.user.id)
       end
     end
 

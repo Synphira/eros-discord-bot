@@ -109,6 +109,7 @@ module Commands
 
       if result[:tower_cleared]
         Eros.clear_encounter!(player)
+        player.set_tracker!('post_encounter', 1)
         ErosUI.reply_v2(event, colour: 0xd4af37, with_actions: :explore) do |c|
           c.text_display(content: '## The Tower Is Conquered')
           ErosUI.append_action_log(c, result[:log])
@@ -122,6 +123,7 @@ module Commands
 
       if result[:fled] || result[:satisfied]
         Eros.clear_encounter!(player)
+        player.set_tracker!('post_encounter', 1)
         ErosUI.reply_v2(event, colour: 0x4a7c59, with_actions: :explore) do |c|
           ErosUI.append_action_log(c, result[:log])
           dress_ask_button(c, player, result[:encounter], event.user.id)
@@ -133,6 +135,7 @@ module Commands
 
       if result[:victory]
         Eros.clear_encounter!(player)
+        player.set_tracker!('post_encounter', 1)
         ErosUI.reply_v2(event, colour: 0x4a7c59, with_actions: :explore) do |c|
           ErosUI.append_action_log(c, result[:log])
           dress_ask_button(c, player, result[:encounter], event.user.id)
@@ -145,6 +148,7 @@ module Commands
 
       if result[:defeated] || result[:broken]
         Eros.clear_encounter!(player)
+        player.set_tracker!('post_encounter', 0)
         ErosUI.reply_v2(event, colour: 0x444444, with_actions: :defeat) do |c|
           ErosUI.append_action_log(c, result[:log])
         end

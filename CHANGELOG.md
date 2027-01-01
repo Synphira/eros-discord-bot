@@ -13,6 +13,8 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 ### Added
 
 - `/curses` has a **Suppress ALL** button when more than one curse is awake. It smothers every awake curse at once for 120 LP each. The Talk to Syn button is gone from the curse ledger.
+- Shops and the curse ledger have an **Explore** button, so you can go back to the halls without typing a command.
+- After a fight, exploring from anywhere except the **Explore** button on that fight's screen opens a continue screen first. It shows the floor, cycle, defiance, and lust, then the usual hall buttons. The fight screen's own **Explore** button still steps on immediately.
 
 ## 2.0 — 2026-12-31
 

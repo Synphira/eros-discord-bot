@@ -72,7 +72,8 @@ class Player < Sequel::Model(:players)
 
   RUN_TRACKERS = %w[run_flee_attempts run_submissions run_floors_cleared run_climaxes climax_addicted floors_since_climax
                     corruption run_kills run_rests run_shop_buys run_form_changes run_lp_gained
-                    camp_pending climb_discount climb_contract climb_contract_progress climb_contract_rested].freeze
+                    camp_pending climb_discount climb_contract climb_contract_progress climb_contract_rested
+                    post_encounter].freeze
 
   # Challenge and Pure counters. These belong to the current cycle, so a
   # tower clear can start a fresh attempt without waiting for a defeat.
