@@ -266,6 +266,7 @@ module Engine
                       ROOMS_TRACKER => rooms_hash(player).merge(type => LIFESPAN_ROOMS)
                     ))
       player.set_tracker!(TOTAL_TRACKER, new_total)
+      Engine::TowerLife.note_week!(player, 'admirers') if defined?(Engine::TowerLife)
       log << "**A monster has become your admirer!** The **#{enc[:name]}** you pleased so thoroughly now " \
              "follows your scent through the tower. Its kind will go easier on you — and it leaves gifts."
       others = types(player) - [type]

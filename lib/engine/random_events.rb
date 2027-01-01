@@ -147,7 +147,7 @@ module Engine
       weights = keys.map do |k|
         tag = EVENT_TAGS[k]
         [k, Engine::TransformationSystem.event_weight(player, tag) * Engine::Biomes.event_weight(player, tag) *
-            longing_multiplier(player, k)]
+            longing_multiplier(player, k) * Engine::Corruption.event_weight(player, tag)]
       end
       roll = rand * weights.sum { |(_, w)| w }
       weights.each do |k, w|
@@ -250,6 +250,7 @@ module Engine
       return Engine::FetishEvents.choices(player, type) if Engine::FetishEvents.event?(type)
       return Engine::NPCSystem.choices(player, data[:npc], data[:stage]) if type == 'npc'
       return Engine::Trainers.choices(player, data) if type == 'trainers'
+      return Engine::Aurelle.choices(player, type) if defined?(Engine::Aurelle) && type.start_with?('aurelle_')
       return Engine::Treasure.chest_choices(player) if type == 'chest'
       return Engine::Altars.choices(player) if type == 'altar'
       return Engine::Exploration.trap_choices if type == 'trap'
@@ -420,6 +421,7 @@ module Engine
       return choose_fetish!(player, data, choice_key.to_s, level, log) if Engine::FetishEvents.event?(data[:type])
       return choose_npc!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'npc'
       return Engine::Trainers.choose!(player, data, choice_key.to_s, log) if data[:type].to_s == 'trainers'
+      return Engine::Aurelle.choose!(player, data, choice_key.to_s) if defined?(Engine::Aurelle) && data[:type].to_s.start_with?('aurelle_')
       return Engine::Treasure.choose_chest!(player, data, choice_key.to_s) if data[:type].to_s == 'chest'
       return choose_altar!(player, data, choice_key.to_s, level, log) if data[:type].to_s == 'altar'
       return choose_trap!(player, data, choice_key.to_s) if data[:type].to_s == 'trap'
@@ -643,14 +645,8 @@ module Engine
         end
         if detailed
           player.gain_lust!(12)
-          if Engine::ContentOptions.enabled?(player, 'corruption')
-            old = Engine::Corruption.level(player)
-            new_level = [old + 5, Engine::Corruption::MAX].min
-            if new_level > old
-              player.set_tracker!(Engine::Corruption::KEY, new_level)
-              Engine::Corruption.refresh!(player)
-              log << "_The confession settles under your skin and stays there — **corruption #{old} → #{new_level}**._"
-            end
+          if Engine::Corruption.enabled?(player)
+            Engine::Corruption.add!(player, Engine::Corruption::CONFESS, log)
           end
           log << 'Lust **+12** (now ' + player.lust.to_s + ').'
         end
@@ -670,14 +666,8 @@ module Engine
         Engine::FetishEvents.apply_condition!(player,
                                               { key: 'indulged', name: 'Indulged', floors: 3,
                                                 effects: { 'submit_lp_bonus' => 2, 'satisfy_bonus' => 0.05 } }, log)
-        if Engine::ContentOptions.enabled?(player, 'corruption')
-          old = Engine::Corruption.level(player)
-          new_level = [old + 5, Engine::Corruption::MAX].min
-          if new_level > old
-            player.set_tracker!(Engine::Corruption::KEY, new_level)
-            Engine::Corruption.refresh!(player)
-            log << "_The absolution settles under your skin and stays there — **corruption #{old} → #{new_level}**._"
-          end
+        if Engine::Corruption.enabled?(player)
+          Engine::Corruption.add!(player, Engine::Corruption::CONFESS, log)
         end
         finish_choice!(player, data, log)
       when 'leave'
@@ -959,6 +949,9 @@ module Engine
     def continue!(player)
       data = player.event_data
       return { ok: false, error: :none, log: ['No ongoing event.'] } unless data
+      if data[:type].to_s == 'aurelle_throne' && defined?(Engine::Aurelle)
+        return Engine::Aurelle.continue_throne!(player)
+      end
       return { ok: false, error: :wrong_mode, log: ['This event is waiting on a choice.'] } unless data[:mode] == 'timed'
 
       type = data[:type].to_s
@@ -1066,6 +1059,9 @@ module Engine
           log << "Your suppressed curses **reawaken**: #{loss[:curses_reactivated].map { |n| "**#{n}**" }.join(', ')}."
         end
         log << 'Floor, defiance, and lust reset — LP, curses, living gear, and deepest floor persist.'
+        if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+          log << kept
+        end
         return { broken: true, log: log }
       end
       { broken: false, log: log }

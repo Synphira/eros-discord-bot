@@ -170,7 +170,7 @@ module Engine
         intro: 'A demon priestess waits behind a velvet altar, a vial of glistening dark oil in her hand. "Kneel," she says ' \
                'softly. "Let me anoint you, and you\'ll never want to be clean again."',
         accept: {
-          label: 'Kneel', text: 'Be anointed (+3 Corruption)',
+          label: 'Kneel', text: 'Be anointed (+15 Corruption)',
           scenes: ['She traces the dark oil across your forehead, down your neck and over your heart, and everywhere it ' \
                    'touches sinks into you as delicious, wicked heat.',
                    'Filthy wants unfurl inside you, and when she asks what you desire, you tell her in words you have never ' \
@@ -182,7 +182,7 @@ module Engine
           lp: 8, lust: 15, special: :corrupt
         },
         alt: {
-          label: 'Refuse the oil', text: 'Cleanse some taint (-3 Corruption, -10 defiance)',
+          label: 'Refuse the oil', text: 'Cleanse some taint (-15 Corruption, -10 defiance)',
           scenes: ['You seize the vial and pour it out onto the stone, then kneel and pray in your own words until the whispers ' \
                    'inside you quiet. It leaves you hollow, trembling, and lighter.'],
           lust: 5, defiance: -10, special: :purify
@@ -196,7 +196,7 @@ module Engine
         intro: 'A black orchid the size of a doorway blooms in a crack in the floor, its petals glossy as oil. Every slow breath ' \
                'it takes releases a shimmer of violet pollen that smells like sin.',
         accept: {
-          label: 'Breathe it in', text: 'Let the pollen in (+3 Corruption)',
+          label: 'Breathe it in', text: 'Let the pollen in (+15 Corruption)',
           scenes: ['You lean into the bloom and inhale deeply. The pollen fizzes through you like dark wine, and your thoughts ' \
                    'slide sideways into soft, sticky filth.',
                    'You find yourself stroking the velvet petals, then stroking yourself, giving in a little more with every breath.'],

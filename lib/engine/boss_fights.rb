@@ -711,6 +711,7 @@ module Engine
     def relic_assignment(player, floor)
       floor = floor.to_i
       return nil if floor >= Tower::FINAL_BOSS_FLOOR
+      return nil if defined?(Engine::Aurelle) && Engine::Aurelle.blocks_relics?(player)
       # Covar's dress quest needs the real Queen / Lich for counsel — while
       # that step is active, their floor cannot be a relic stand-in (even if
       # a relic was already rolled earlier this cycle).
@@ -840,6 +841,9 @@ module Engine
         is_boss: true
       )
       Engine::HardMode.scale_encounter!(player, encounter) if defined?(Engine::HardMode)
+      if boss[:final] && defined?(Engine::Aurelle) && Engine::Aurelle.eros_hardened?(player)
+        Engine::Aurelle.scale_eros!(encounter)
+      end
 
       player.store_encounter!(CombatEngine.encounter_snapshot(encounter))
       start_lines = player.apply_combat_start_effects!(boss[:type])
@@ -907,6 +911,9 @@ module Engine
       end
       gossip = gossip_line(player, boss[:name])
       message += "\n\n#{gossip}" if gossip
+      if (taint = Engine::Corruption.boss_line(player))
+        message += "\n\n#{taint}"
+      end
 
       {
         ok: true,
@@ -923,6 +930,9 @@ module Engine
         "**Floor #{floor} — The Temple of Eros.**",
         "_#{boss[:description]}_"
       ]
+      if defined?(Engine::Aurelle) && Engine::Aurelle.eros_hardened?(player)
+        parts << "_#{Engine::Aurelle.eros_look}_"
+      end
       if (dress = Engine::Seasons.dress_line(boss[:name]))
         parts << "_#{dress}_"
       end
@@ -933,6 +943,9 @@ module Engine
       end
       regard = eros_regard_lines(player)
       parts << regard.join("\n") if regard.any?
+      if (taint = Engine::Corruption.eros_line(player))
+        parts << taint
+      end
       if defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
         parts << Engine::SaintQuest.eros_wrath_dialogue(player)
       end
@@ -1024,6 +1037,9 @@ module Engine
       message += "\n#{start_lines.join("\n")}" if start_lines.any?
       if relic_key == 'first_altar_stone' && defined?(Engine::LoreLife) && (whisper = Engine::LoreLife.altar_whisper(player))
         message = "#{message}\n#{whisper}"
+      end
+      if (taint = Engine::Corruption.boss_line(player))
+        message = "#{message}\n\n#{taint}"
       end
 
       { ok: true, encounter: encounter, message: message, is_boss: true, relic: relic_key }

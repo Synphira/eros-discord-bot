@@ -363,27 +363,41 @@ module Engine
       player.tracker_hash['pinned_scene'].to_s
     end
 
+    def week_key(stat, now = Time.now)
+      "week_#{stat}_#{Engine::Weekly.week_index(now)}"
+    end
+
+    def note_week!(player, stat, by = 1)
+      return unless player && defined?(Engine::Weekly)
+
+      by = by.to_i
+      return if by <= 0
+
+      player.bump_tracker!(week_key(stat), by)
+    end
+
     def note_week_floor!(player)
       return unless defined?(Engine::Weekly)
 
-      key = "week_floor_#{Engine::Weekly.week_index}"
+      key = week_key('floor')
       best = [player.tracker(key), player.current_floor.to_i].max
       player.set_tracker!(key, best)
     end
 
+    def weekly_value(player, stat)
+      return 0 unless player && defined?(Engine::Weekly)
+
+      stat = stat.to_s
+      stat = 'floor' if stat == 'depth'
+      player.tracker(week_key(stat))
+    end
+
     def weekly_floors(limit = 10)
-      return [] unless defined?(Engine::Weekly)
+      return [] unless defined?(Engine::Weekly) && defined?(Engine::ProfileSystem)
 
-      key = "week_floor_#{Engine::Weekly.week_index}"
-      Player.all.filter_map do |player|
-        next if player.character_name.to_s.empty?
-        next if defined?(Engine::ProfileSystem) && Engine::ProfileSystem.hidden_from_leaderboard?(player)
-
-        floor = player.tracker(key)
-        next if floor <= 0
-
-        { player: player, floor: floor }
-      end.sort_by { |row| -row[:floor] }.first(limit)
+      Engine::ProfileSystem.leaderboard('depth', limit: limit, period: 'week').map do |row|
+        { player: row[:player], floor: row[:value] }
+      end
     end
 
     def season_goal_supported?
