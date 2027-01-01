@@ -5,32 +5,32 @@ module Engine
     STATS = {
       'cycles' => {
         label: 'Cycles Completed',
-        value: ->(p) { p.tracker('cycles_completed') },
+        value: ->(p) { Engine::ProfileSystem.board_gain(p, 'cycles', p.tracker('cycles_completed')) },
         format: ->(v) { "#{v} cycle#{'s' unless v == 1}" }
       },
       'depth' => {
         label: 'Deepest Reached',
-        value: ->(p) { p.deepest_depth },
-        format: ->(v) { Player.depth_label(v) }
+        value: ->(p) { Engine::ProfileSystem.board_best(p, 'depth', p.deepest_depth) },
+        format: ->(v) { v.to_i <= 0 ? 'No climb yet' : Player.depth_label(v) }
       },
       'level' => {
         label: 'Highest Level',
-        value: ->(p) { p.progress_value(:highest_level) },
-        format: ->(v) { "Lv #{v}" }
+        value: ->(p) { Engine::ProfileSystem.board_best(p, 'level', p.progress_value(:highest_level)) },
+        format: ->(v) { v.to_i <= 0 ? 'No level yet' : "Lv #{v}" }
       },
       'kills' => {
         label: 'Monsters Defeated',
-        value: ->(p) { p.tracker('monsters_killed') },
+        value: ->(p) { Engine::ProfileSystem.board_gain(p, 'kills', p.tracker('monsters_killed')) },
         format: ->(v) { "#{v} kills" }
       },
       'lp' => {
         label: 'LP Earned',
-        value: ->(p) { p.tracker('lp_earned') },
+        value: ->(p) { Engine::ProfileSystem.board_gain(p, 'lp', p.tracker('lp_earned')) },
         format: ->(v) { "#{v} LP" }
       },
       'admirers' => {
         label: 'Admirers Won',
-        value: ->(p) { Engine::Admirers.total(p) },
+        value: ->(p) { Engine::ProfileSystem.board_gain(p, 'admirers', Engine::Admirers.total(p)) },
         format: ->(v) { "#{v} admirer#{'s' unless v == 1}" }
       }
     }.freeze
@@ -174,6 +174,61 @@ module Engine
         totals['lp_spent'] += player.tracker('lp_spent')
       end
       totals
+    end
+
+    WEEK_TRACKER = /\Aweek_(?:floor|cycles|kills|bosses|submits|lp|admirers)_\d+\z/
+
+    # Career totals stay on the save. After a reset, boards rank only
+    # progress earned since that reset.
+    def boards_reset?(player)
+      player.tracker('lb_reset').positive?
+    end
+
+    def board_gain(player, stat, lifetime)
+      lifetime = lifetime.to_i
+      return lifetime unless boards_reset?(player)
+
+      [lifetime - player.tracker("lb_base_#{stat}"), 0].max
+    end
+
+    def board_best(player, stat, lifetime)
+      return lifetime.to_i unless boards_reset?(player)
+
+      player.tracker("lb_#{stat}")
+    end
+
+    def note_board_depth!(player, depth)
+      return unless player && boards_reset?(player)
+
+      depth = depth.to_i
+      player.set_tracker!('lb_depth', depth) if depth > player.tracker('lb_depth')
+    end
+
+    def note_board_level!(player, level)
+      return unless player && boards_reset?(player)
+
+      level = level.to_i
+      player.set_tracker!('lb_level', level) if level > player.tracker('lb_level')
+    end
+
+    # Clears every all-time and weekly ranking. Profiles, titles,
+    # achievements, and community totals keep the career numbers.
+    def reset_leaderboards!
+      count = 0
+      Player.each do |player|
+        data = player.tracker_hash.dup
+        data.keys.grep(WEEK_TRACKER).each { |key| data.delete(key) }
+        data['lb_reset'] = 1
+        data['lb_base_cycles'] = player.tracker('cycles_completed')
+        data['lb_base_kills'] = player.tracker('monsters_killed')
+        data['lb_base_lp'] = player.tracker('lp_earned')
+        data['lb_base_admirers'] = Engine::Admirers.total(player)
+        data['lb_depth'] = 0
+        data['lb_level'] = 0
+        player.update(trackers: data)
+        count += 1
+      end
+      count
     end
 
     def community_totals_text
