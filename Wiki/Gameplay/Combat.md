@@ -69,6 +69,6 @@ Holiday seasons can rename hallway pests, raise lust pressure, boost submit LP, 
 
 From **cycle 5**, Fae and Eldritch hallway pests join the usual kinds. **Humans** — delvers, rogues, bandits — can appear on any cycle, as a man or a woman. See the [Bestiary](../Bestiary/Index.md).
 
-Some hallway fights are **roaming bosses**. They use boss rules (satisfy meter, half-HP phase) but do **not** open the floor. After the hidden Saint story is finished, **Lingering Sin** can appear in a non-boss fight room. From **cycle 5**, **Syn** can appear the same way while she is in the tower — a much harder fight, meant for delvers who have not been struggling.
+Some hallway fights are **roaming bosses**. They use boss rules (satisfy meter, half-HP phase) but do **not** open the floor. After the hidden Saint story is finished, **Lingering Sin** can appear in a non-boss fight room. From **cycle 5**, **Syn** can appear the same way while she is in the tower — a much harder fight, meant for delvers who have not been struggling. **Aurelle** can become a roaming boss after you beat her challenge, or after you protect Eros from her. Fleeing her then is nearly impossible. See [Aurelle](../People/Aurelle.md).
 
 → [People](../People/Index.md) · [Calendar](../Calendar/Index.md) · [Threat & LP](Threat-and-LP.md)

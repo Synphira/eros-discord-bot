@@ -12,7 +12,7 @@ When no season is running, the tower posts a shared goal that fits that week's m
 
 While a season is running, the weekly goal rests and the tower posts a shared season goal instead. Submits, events, seasonal treats, traps, and stairs from every delver feed one meter. When it clears, every delver receives **1,000–3,000 LP**, scaled to how long the season lasts, waiting in `/equipment` → Mail. Delvers who played that season receive that purse again in mail, so a participant takes home **2,000–5,000 LP**, plus a handful of that season's treats where the season has them, and the Season Kept mark. Treats that do not fit a full stash also wait in that mail. `/status` → Events shows the goal and the count.
 
-A season badge unlocks from play during that live window: exploring, submitting, finishing a seasonal event, eating a treat, or buying a holiday outfit. The badge stays after the season ends.
+A season badge unlocks from play during that live window: exploring, submitting, finishing a seasonal event, eating a treat, or buying a holiday outfit. The badge stays after the season ends. The profile shows the 7 rarest badges you hold. Open **Badges** on the profile menu to see every badge, split into seasonal marks and marks earned in the tower.
 
 ## The year
 

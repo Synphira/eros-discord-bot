@@ -79,7 +79,7 @@ module Commands
 
     application_command(:rest) { |event| Commands::Rest.run(event) }
 
-    command(:rest, description: 'Rest: clear all lust and fully restore defiance (5 explored rooms)') do |event|
+    command(:rest, aliases: [:r], description: 'Rest: clear all lust and fully restore defiance (5 explored rooms)') do |event|
       Commands::Rest.run(event)
       nil
     end

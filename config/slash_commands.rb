@@ -50,8 +50,11 @@ module SlashCommands
       options: [opt('name', 'Form name, or "clear" to return to human')] },
     { name: 'achievements', description: 'View achievements and progress',
       options: [opt('category', 'Category', choices: choices('combat', 'submission', 'exploration', 'cycles', 'events', 'residents', 'curses', 'cursed_shop', 'lust', 'marks', 'fortune', 'kinks', 'forms', 'challenges'))] },
-    { name: 'leaderboard', description: 'Top delvers by cycles, depth, highest level, kills, LP earned, or admirers won',
-      options: [opt('stat', 'Ranking', choices: choices('cycles', 'depth', 'level', 'kills', 'lp', 'admirers'))] },
+    { name: 'leaderboard', description: 'Top delvers, all time or this week',
+      options: [
+        opt('period', 'Weekly or all time', choices: choices('all', 'week')),
+        opt('stat', 'Ranking', choices: choices('cycles', 'depth', 'level', 'kills', 'lp', 'admirers', 'bosses', 'submits'))
+      ] },
     { name: 'codex', description: "Your delver's journal: lore fragments, events, bestiary, and legendaries" },
     { name: 'options', description: 'Content preferences (fetish toggles)' },
     { name: 'fetish_options', description: 'Toggle one content theme on or off (no option = list all)',

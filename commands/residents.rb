@@ -20,6 +20,9 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: '## The Residents')
         c.text_display(content: notice) if notice
+        if (taint = Engine::Corruption.resident_line(player))
+          c.text_display(content: taint)
+        end
         Commands::LoreLife.attach(c, player, 'residents', event.user.id) unless defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
         c.text_display(
           content: if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
@@ -32,17 +35,8 @@ module Commands
         )
         Engine::Residents::RESIDENTS.each do |id, spec|
           exiled = id.to_s == 'vex' && Engine::Residents.vex_exiled?(player)
-          blurb = if exiled
-                    'Her back room at the Cursed Shop stands empty under a sheet. Covar threw her out, and ' \
-                    'the whole tower is pretending not to listen.'
-                  elsif id.to_s == 'vex' && Engine::Residents.vex_restored?(player)
-                    'Back in business in a rundown room with a kettle and strong opinions. Her fees have ' \
-                    'doubled — rent, she says, and she will itemise it.'
-                  else
-                    spec[:blurb]
-                  end
           c.section do |section|
-            section.text_display(content: "**#{spec[:name]}** — _#{spec[:title]}_\n#{blurb}")
+            section.text_display(content: "**#{spec[:name]}** — _#{spec[:title]}_")
             section.button(label: exiled ? 'Gone' : 'Visit', style: :primary,
                            custom_id: "eros:resident:show:#{id}:#{event.user.id}", disabled: exiled)
           end
@@ -117,6 +111,14 @@ module Commands
         c.text_display(content: "## #{spec[:name]} — #{spec[:title]}")
         c.text_display(content: notice) if notice
         Commands::LoreLife.attach(c, player, id, event.user.id) unless shut
+        unless shut
+          blurb = spec[:blurb]
+          if id.to_s == 'vex' && Engine::Residents.vex_restored?(player)
+            blurb = 'Back in business in a rundown room with a kettle and strong opinions. Her fees have ' \
+                    'doubled — rent, she says, and she will itemise it.'
+          end
+          c.text_display(content: blurb) if blurb
+        end
         c.text_display(content: shut ? Engine::SaintQuest.refusal(player, id) : Engine::Residents.resident_intro(id, player))
         unless shut
           case Engine::ThreatCalculator.calculate(player).category
@@ -155,12 +157,32 @@ module Commands
         unless shut
           case id.to_s
           when 'vex'
-            vex_services(c, player, owner, rack_page: rack_page)
-            vex_outfit_counter(c, player, owner, page: rack_page)
+            if view.to_s == 'bench'
+              vex_services(c, player, owner, rack_page: rack_page)
+            elsif view.to_s == 'rack'
+              vex_outfit_counter(c, player, owner, page: rack_page)
+            else
+              c.row do |row|
+                row.button(label: 'Bench', style: :primary, custom_id: "eros:resident:vex:bench:#{owner}")
+                row.button(label: 'Rack', style: :secondary, custom_id: "eros:resident:vex:rack:0:#{owner}")
+              end
+            end
           when 'pip' then pip_services(c, player, owner)
           when 'nectar' then nectar_services(c, player, owner)
           when 'cartographer' then cartographer_services(c, player, owner)
-          when 'alraune' then alraune_counter(c, player, owner, tab: tab, page: stock_page)
+          when 'alraune'
+            if view.to_s == 'counter'
+              alraune_counter(c, player, owner, tab: tab, page: stock_page)
+            else
+              c.row do |row|
+                row.button(label: 'Counter', style: :primary, custom_id: "eros:resident:alraune:counter:#{owner}")
+              end
+            end
+          end
+        end
+        if view.to_s != 'visit' && %w[vex alraune].include?(id.to_s)
+          c.row do |row|
+            row.button(label: spec[:name], style: :secondary, custom_id: "eros:resident:show:#{id}:#{owner}")
           end
         end
 
@@ -460,13 +482,18 @@ module Commands
     end
 
     def alraune_legendaries(c, player, owner)
-      Engine::Legendaries::ITEMS.each do |spec|
+      Engine::Legendaries.for_vendor(:alraune).each do |spec|
         item = ::Equipment.first(name: spec[:name])
         next unless item
 
         owned = player.owns_equipment?(item.id)
         cost = Engine::Legendaries.price(player, spec)
-        mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+        effects = if item.name.to_s == 'Angel Feather' && defined?(Engine::Aurelle)
+                    Engine::Aurelle.feather_effects(player)
+                  else
+                    item.stat_modifiers
+                  end
+        mods = Engine::Treasure.format_stat_changes(effects)
         unlocked = Engine::Legendaries.unlocked?(player, spec)
         state = if owned
                   ' _(already owned)_'
@@ -655,6 +682,7 @@ module Commands
       result = Engine::Residents.buy_vex_outfit!(player, item_id)
       player.refresh
       Commands::Residents.show(event, 'vex', rack_page: Commands::Residents.rack_page_for(player, item_id),
+                                      view: 'rack',
                                       notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
     end
 
@@ -668,15 +696,27 @@ module Commands
       item_id = Array(event.values).first.to_s
       result = action == 'offsel' ? Engine::Residents.negotiate_off!(player, item_id) : Engine::Residents.refit!(player, item_id)
       player.refresh
-      Commands::Residents.show(event, 'vex', rack_page: page.to_i,
+      Commands::Residents.show(event, 'vex', rack_page: page.to_i, view: 'bench',
                                       notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
+    end
+
+    button(custom_id: /^eros:resident:vex:bench:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Residents.show(event, 'vex', view: 'bench')
+    end
+
+    button(custom_id: /^eros:resident:alraune:counter:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Residents.show(event, 'alraune', view: 'counter')
     end
 
     button(custom_id: /^eros:resident:vex:rack:\d+:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
       page = event.custom_id[/\Aeros:resident:vex:rack:(\d+):\d+\z/, 1]
-      Commands::Residents.show(event, 'vex', rack_page: page.to_i)
+      Commands::Residents.show(event, 'vex', rack_page: page.to_i, view: 'rack')
     end
 
     button(custom_id: /^eros:resident:pip:(spotting|wedge|note):\d+$/) do |event|
@@ -713,14 +753,14 @@ module Commands
       next unless ErosHelpers.assert_button_owner!(event)
 
       tab = event.custom_id[/\Aeros:resident:alraune:tab:(spells|vestments|legendaries):\d+\z/, 1]
-      Commands::Residents.show(event, 'alraune', tab: tab)
+      Commands::Residents.show(event, 'alraune', tab: tab, view: 'counter')
     end
 
     button(custom_id: /^eros:resident:alraune:page:(spells|vestments):\d+:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
       tab, page = event.custom_id.match(/\Aeros:resident:alraune:page:(spells|vestments):(\d+):\d+\z/).captures
-      Commands::Residents.show(event, 'alraune', tab: tab, stock_page: page.to_i)
+      Commands::Residents.show(event, 'alraune', tab: tab, stock_page: page.to_i, view: 'counter')
     end
 
     button(custom_id: /^eros:resident:alraune:buy:\d+:\d+$/) do |event|
@@ -732,14 +772,14 @@ module Commands
       item_id = event.custom_id[/\Aeros:resident:alraune:buy:(\d+):\d+\z/, 1]
       item = ::Equipment[item_id.to_i]
       unless item && Engine::Alraune.template_for(item.name)
-        Commands::Residents.show(event, 'alraune', notice: 'That piece is not on her counter.')
+        Commands::Residents.show(event, 'alraune', view: 'counter', notice: 'That piece is not on her counter.')
         next
       end
 
       result = Engine::Alraune.buy!(player, item.name)
       player.refresh
       tab, page = Commands::Residents.alraune_tab_page_for(item)
-      Commands::Residents.show(event, 'alraune', tab: tab, stock_page: page,
+      Commands::Residents.show(event, 'alraune', tab: tab, stock_page: page, view: 'counter',
                                       notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
     end
 
@@ -751,14 +791,15 @@ module Commands
 
       item_id = event.custom_id[/\Aeros:resident:alraune:legend:(\d+):\d+\z/, 1]
       item = ::Equipment[item_id.to_i]
-      unless item && Engine::Legendaries.template_for(item.name)
-        Commands::Residents.show(event, 'alraune', tab: 'legendaries', notice: 'That piece is not on her shelf.')
+      spec = item && Engine::Legendaries.template_for(item.name)
+      unless spec && spec[:vendor] == :alraune
+        Commands::Residents.show(event, 'alraune', tab: 'legendaries', view: 'counter', notice: 'That piece is not on her shelf.')
         next
       end
 
       result = Engine::Legendaries.buy!(player, item.name)
       player.refresh
-      Commands::Residents.show(event, 'alraune', tab: 'legendaries',
+      Commands::Residents.show(event, 'alraune', tab: 'legendaries', view: 'counter',
                                       notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
     end
 
@@ -770,7 +811,7 @@ module Commands
 
       result = Engine::Treasure.buy_covar_exclusive!(player)
       player.refresh
-      Commands::Residents.show(event, 'alraune', tab: 'legendaries',
+      Commands::Residents.show(event, 'alraune', tab: 'legendaries', view: 'counter',
                                       notice: "#{result[:ok] ? '✅' : '❌'} #{result[:message]}")
     end
 
@@ -826,7 +867,7 @@ module Commands
       Commands::Residents.show(event, event.custom_id[/\Aeros:resident:quests:([a-z_]+):\d+\z/, 1], view: 'quests')
     end
 
-    command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, Nerys") do |event|
+    command(:residents, aliases: [:res], description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, Nerys") do |event|
       Commands::Residents.hub(event)
     end
   end

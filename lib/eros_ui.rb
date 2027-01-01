@@ -248,13 +248,7 @@ module ErosUI
     tag = owned ? ' _(owned)_' : ''
     price = Engine::Shop.price_for(player, item)
     price_tag = price < item.cost.to_i ? "#{price} LP _(was #{item.cost})_" : "#{item.cost} LP"
-    mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
-    worn = player.equipment_for_slot(item.slot)
-    replace = worn && worn.id != item.id ? "\nReplaces **#{worn.name}**." : ''
-    content = "**#{item.name}** (#{price_tag})#{tag} — _#{Engine::ItemRarity.label(item)}_\n_#{item.description}_"
-    content += "\n#{mods}" unless mods.to_s.empty? || mods == '_none_'
-    content += replace
-    content += stat_delta_line(player, item)
+    content = "**#{item.name}** (#{price_tag})#{tag} — _#{Engine::ItemRarity.label(item)}_"
 
     buy_id = "eros:shop:buy:#{item.id}:#{category}:#{page}:#{owner_id}"
     buy_id = "#{buy_id}:form" if form
@@ -729,18 +723,15 @@ module ErosUI
 
   def build_status_container(container, player)
     threat = Engine::ThreatCalculator.calculate(player)
-    title = player.active_title_name
-    hybrid = player.active_transformation_name
 
-    # Header + identity
-    name_line = "### #{player.display_name}"
-    name_line += " — _#{title}_" if title
+    # Header + identity. Title and worn form live on /profile; the form
+    # block below still names the form with its buff, weakness, and bond.
     identity = [
       '## Delver Status',
       '_Descend. Endure. Desire._',
       '',
-      name_line,
-      "**#{player.gender}**#{hybrid ? " · Hybrid: **#{hybrid}**" : ''}",
+      "### #{player.display_name}",
+      "**#{player.gender}**",
       "Lv **#{player.level}** · Cycle **#{player.current_cycle}** · " \
       "Floor **#{player.current_floor}**/#{Engine::Tower::FINAL_BOSS_FLOOR}"
     ]
@@ -786,13 +777,10 @@ module ErosUI
       bond = Engine::TransformationSystem.deepen_stage(player, key)
       container.text_display(
         content: "**Form** #{form[:name]} — #{form[:buff_description]}\n" \
-                 "Weak to **#{weak_label}** ×#{weak_mult} lust · Bond **#{bond}**/10" \
-                 "#{Engine::TowerLife.bond_cosmetic(player) ? " · #{Engine::TowerLife.bond_cosmetic(player)}" : ''}"
+                 "Weak to **#{weak_label}** ×#{weak_mult} lust · Bond **#{bond}**/10"
       )
     end
     container.text_display(content: Engine::TowerLife.floor_mod_line(player))
-    unlocks = Engine::TowerLife.next_unlocks(player)
-    container.text_display(content: "### Next unlocks\n#{unlocks.join("\n")}") if unlocks.any?
     if defined?(Engine::HardMode) && (hard = Engine::HardMode.status_line(player))
       container.text_display(content: hard)
     end
@@ -817,27 +805,38 @@ module ErosUI
     end
     container.text_display(content: threat_bits.join("\n"))
 
-    # Company — admirers only; weekly / season / candy → Events panel.
+    player.reconcile_encounter!
+  end
+
+  def build_unlocks_container(container, player)
+    unlocks = Engine::TowerLife.next_unlocks(player)
+    container.text_display(content: "## Next unlocks — #{player.display_name}")
+    container.separator(divider: true, spacing: :small)
+    if unlocks.any?
+      container.text_display(content: unlocks.join("\n"))
+    else
+      container.text_display(content: '_Nothing new is close enough to name yet._')
+    end
+  end
+
+  def build_company_container(container, player)
     admirer_types = Engine::Admirers.types(player)
-    if admirer_types.any? || Engine::Admirers.total(player).positive?
-      container.separator(divider: true, spacing: :small)
-      company = [
-        '### Company',
-        "**Admirers** **#{admirer_types.size}** current · **#{Engine::Admirers.total(player)}** all time"
-      ]
-      if admirer_types.any?
-        soonest = admirer_types.sort_by { |type| Engine::Admirers.rooms_left(player, type) }.first(3)
-        following = soonest.map do |type|
-          name = Engine::Admirers.name_for(player, type) || type
-          "#{name} _(#{Engine::Admirers.rooms_left(player, type)} left)_"
-        end
-        following << "+#{admirer_types.size - 3} more" if admirer_types.size > 3
-        company << "-# Soonest: #{following.join(' · ')}"
-      end
-      container.text_display(content: company.join("\n"))
+    container.text_display(content: "## Company — #{player.display_name}")
+    container.separator(divider: true, spacing: :small)
+    if admirer_types.empty? && Engine::Admirers.total(player).zero?
+      container.text_display(content: '_No admirers yet._')
+      return
     end
 
-    player.reconcile_encounter!
+    company = ["**Admirers** **#{admirer_types.size}** current · **#{Engine::Admirers.total(player)}** all time"]
+    if admirer_types.any?
+      soonest = admirer_types.sort_by { |type| Engine::Admirers.rooms_left(player, type) }
+      soonest.each do |type|
+        name = Engine::Admirers.name_for(player, type) || type
+        company << "#{name} _(#{Engine::Admirers.rooms_left(player, type)} left)_"
+      end
+    end
+    container.text_display(content: company.join("\n"))
   end
 
   def build_events_container(container, player)
@@ -918,7 +917,7 @@ module ErosUI
 
   def format_condition_line(cond)
     floors = cond['floors'].to_i
-    duration = cond['key'] == Engine::Corruption::KEY ? 'until defeat' : "#{floors} floor#{'s' unless floors == 1}"
+    duration = cond['key'] == Engine::Corruption::KEY ? 'half remains after defeat' : "#{floors} floor#{'s' unless floors == 1}"
     summary = cond['effects'] ? Engine::FetishEvents.describe_effects(cond['effects']) : cond['summary']
     mark =
       if condition_chastity?(cond) then '🔒'

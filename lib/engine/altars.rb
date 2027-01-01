@@ -73,7 +73,7 @@ module Engine
         log << "_She comes the way weather returns to a favourite field — without announcement and " \
                "entirely on purpose. Visit **#{visits}**, pet. She is keeping count too._"
       end
-      if Engine::Corruption.level(player) >= 50 && rand < 0.5
+      if Engine::Corruption.score(player) >= 50 && rand < 0.5
         log << "🌹 **Eros visits.** #{CORRUPT_VISIT_PROSE}"
       end
       case rand(3)
