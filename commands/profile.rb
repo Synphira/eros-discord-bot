@@ -8,6 +8,7 @@ module Commands
     COLOUR = 0xd4af37
     TITLES_PER_PAGE = 8
     ACHIEVEMENTS_PER_PAGE = 6
+    BADGES_PER_PAGE = Engine::Badges::PAGE_SIZE
 
     module_function
 
@@ -90,9 +91,14 @@ module Commands
                    "**Hybrid forms** #{target.unlocked_transformations.size}/#{Engine::TransformationSystem.visible(target).size}"
         )
         Engine::Badges.grant_active!(target)
+        Engine::Badges.grant_earned!(target)
         Engine::Badges.sync_staff!(target)
         badge_line = Engine::Badges.profile_line(target)
-        c.text_display(content: badge_line) if badge_line
+        if badge_line
+          head, hint = badge_line.split("\n", 2)
+          c.text_display(content: head)
+          c.text_display(content: hint) if hint
+        end
         if news.any?
           c.separator(divider: true, spacing: :small)
           c.text_display(content: news.join("\n"))
@@ -143,18 +149,59 @@ module Commands
       end
     end
 
-    def show_badges(event)
+    def show_badges(event, category: nil, page: 0)
       player = ErosHelpers.require_player(event) or return
       Engine::Badges.grant_active!(player)
+      Engine::Badges.grant_earned!(player)
       Engine::Badges.sync_staff!(player)
       player.refresh
+
+      cats = Engine::Badges.visible_categories(player)
+      category = cats.key?(category.to_s) ? category.to_s : cats.keys.first
+      lines = Engine::Badges.page_lines(player, category)
+      pages = [(lines.size.to_f / BADGES_PER_PAGE).ceil, 1].max
+      page = page.to_i.clamp(0, pages - 1)
+      slice = lines.slice(page * BADGES_PER_PAGE, BADGES_PER_PAGE) || []
+      held = Engine::Badges.held_entries(player).size
+      blurb = case category
+              when 'season'
+                'Played during that season. A season you missed stays blank.'
+              when 'tower'
+                'Earned from the climb: bosses, levels, clears, marks, and gear.'
+              when 'stories'
+                'Earned by finishing a story in the tower.'
+              else
+                'Held while the role is yours.'
+              end
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(
           content: "## Badges — #{player.display_name}\n" \
-                   '_Marks from seasons you played. They stay. A season you missed stays blank._'
+                   "_#{held} held · **#{cats[category]}**_\n" \
+                   "-# #{blurb} Rarer badges sit higher. The profile shows the 7 rarest."
         )
-        c.text_display(content: Engine::Badges.page_lines(player).join("\n"))
+        c.text_display(content: slice.empty? ? '_Nothing in this category yet._' : slice.join("\n"))
+
+        c.row do |row|
+          row.string_select(
+            custom_id: "eros:badges:pick:#{event.user.id}",
+            placeholder: 'Choose a category…',
+            min_values: 1,
+            max_values: 1
+          ) do |menu|
+            cats.each do |key, label|
+              in_cat = Engine::Badges.rows_in(player, key)
+              got = in_cat.count { |row| Engine::Badges.holds?(player, row[:key]) }
+              menu.option(
+                label: label,
+                value: key,
+                description: "#{got}/#{in_cat.size} held",
+                default: key == category
+              )
+            end
+          end
+        end
+        attach_pager(c, "eros:badges:page:#{category}", page, pages, event.user.id) if pages > 1
         attach_nav(c, event.user.id, :badges)
       end
     end
@@ -423,7 +470,7 @@ module Commands
                       emoji: { name: '🦋' }, default: current == :hybrids)
           menu.option(label: 'Collections', value: 'collections', description: 'Keepsakes you have kept',
                       emoji: { name: '🎁' }, default: current == :collections)
-          menu.option(label: 'Badges', value: 'badges', description: 'Seasons you played',
+          menu.option(label: 'Badges', value: 'badges', description: 'Seasonal and tower marks',
                       emoji: { name: '🎖️' }, default: current == :badges)
           menu.option(label: 'Leaderboard', value: 'leaderboard', description: 'Named delvers',
                       emoji: { name: '📊' }, default: current == :leaderboard)
@@ -570,6 +617,19 @@ module Commands
 
       cat = event.custom_id[/\Aeros:ach:cat:([a-z_]+):\d+\z/, 1]
       Commands::Profile.show_achievements(event, category: cat)
+    end
+
+    string_select(custom_id: /^eros:badges:pick:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Profile.show_badges(event, category: Array(event.values).first.to_s, page: 0)
+    end
+
+    button(custom_id: /^eros:badges:page:[a-z]+:-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      _, cat, page = event.custom_id.match(/\Aeros:badges:page:([a-z]+):(-?\d+):\d+\z/).to_a
+      Commands::Profile.show_badges(event, category: cat, page: page.to_i)
     end
 
     string_select(custom_id: /^eros:ach:pick:\d+$/) do |event|

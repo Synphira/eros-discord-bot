@@ -50,7 +50,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 
 | Slash | Prefix | What it does |
 | --- | --- | --- |
-| `/profile` | `e,profile` · `e,me [name]` | Your profile (menu: titles, badges, collections, and the rest), or look someone up |
+| `/profile` | `e,profile` · `e,me [name]` | Your profile (menu: titles, badges, collections, and the rest), or look someone up. The card shows the 7 rarest badges; Badges lists them all |
 | `/titles` · `/title` | `e,titles` · `e,title` | View and wear titles |
 | `/achievements` | `e,achievements` · `e,ach` | Achievements by category |
 | `/transformation` | `e,transformation` · `e,hybrid` · `e,form` | Hybrids. One form at a time. Changing form drops the old bond |

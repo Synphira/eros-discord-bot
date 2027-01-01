@@ -53,7 +53,7 @@ module Commands
       'progress' => {
         label: 'Progress', emoji: '🏆', blurb: 'Profile, titles, achievements, hybrids, leaderboard',
         commands: [
-          ['/profile', 'e,profile · e,me [name]', 'Your profile menu — titles, badges, collections, and the rest — or look up another delver'],
+          ['/profile', 'e,profile · e,me [name]', 'Your profile menu — titles, badges, collections, and the rest — or look up another delver. The card shows the 7 rarest badges'],
           ['/titles · /title', 'e,titles · e,title [name|auto]', 'View and wear earned titles'],
           ['/achievements', 'e,achievements · e,ach [category]', 'Achievements by category'],
           ['/transformation', 'e,transformation · e,hybrid · e,form [name|clear]', 'Hybrid forms. One form at a time. Changing form drops the old bond'],

@@ -429,6 +429,7 @@ class Player < Sequel::Model(:players)
     sync_cycle_attempt!
     if defined?(Engine::Badges)
       Engine::Badges.grant_active!(self)
+      Engine::Badges.grant_earned!(self)
       Engine::Badges.sync_staff!(self)
     end
     Engine::TransformationSystem.drop_inactive_bonds!(self) if defined?(Engine::TransformationSystem) && transformations_supported?
