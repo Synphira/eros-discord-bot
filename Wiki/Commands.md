@@ -54,7 +54,7 @@ Buttons belong to whoever opened the panel. Pressing a button **edits** that mes
 | `/titles` · `/title` | `e,titles` · `e,title` | View and wear titles |
 | `/achievements` | `e,achievements` | Achievements by category |
 | `/transformation` | `e,transformation` / `e,hybrid` | Hybrids. One form at a time. Changing form drops the old bond |
-| `/leaderboard` | `e,leaderboard` | Top delvers. Unnamed delvers and the developer test account are hidden |
+| `/leaderboard` | `e,leaderboard [week\|all] [stat]` | All-time or weekly boards. Unnamed delvers stay hidden. All-time also hides the developer and the owner. The weekly board shows the owner |
 | `/codex` | `e,codex` | Lore fragments, the event index, and the legendary catalogue |
 
 ## Content options
