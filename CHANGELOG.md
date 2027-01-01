@@ -13,6 +13,15 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 ### Changed
 
 - `/status` is shorter. The worn title, the hybrid name beside your body, and the bonded-form mark now live on `/profile`. Status still shows the form's buff, weakness, and bond stage.
+- Syn's parlour keeps the greeting. **Marks** pages five designs, and a worn mark's perk opens from its name.
+- Berry's shelf shows name, price, and rarity. **Read** opens the paragraph and stats. Buy stays on the shelf.
+- The shop menu and the residents hub show a name and Visit. The longer greeting waits on the visit.
+- Help's tutorial keeps the short steps. Curses, cycles, and burdens have their own pages. Gear help is one line per command.
+- Vex's visit offers **Bench** and **Rack**. Nerys's visit offers **Counter**.
+- Codex locked hints page five at a time. Recovered fragments stay in the select.
+- A talk answer stands alone, with **Subject list** to go back.
+- Syn's curse ledger keeps five blessings a page. Her speech and the price rules sit behind **Syn's terms**.
+- Status keeps body, stats, form, and threat. Next unlocks and admirers move to the status menu.
 
 ## 2.0 — 2026-12-31
 

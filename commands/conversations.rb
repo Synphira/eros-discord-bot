@@ -150,21 +150,27 @@ module Commands
       spec = Engine::Conversations.person(person)
       Engine::Conversations.note_covar_topic!(player, key) if person == 'covar' && result[:ok]
 
-      notice =
-        if result[:ok]
-          text = "**#{spec[:name]} on #{result[:topic][:label]}**\n#{result[:text]}"
-          if person == 'covar' && !was_unlocked && Engine::Conversations.covar_sex_unlocked?(player)
-            text += "\n\n_Covar's grin turns slow and certain. \"There it is. You know me now, delver — " \
-                    'well enough. If that lust ever gets too loud, my bed is behind the curtain. Press ' \
-                    '**Go to bed with Covar** and I\'ll take care of it. All of it."_'
-          end
-          text
-        else
-          result[:message]
-        end
-
       cat = (result.dig(:topic, :category) || category || 'general').to_s
-      show_category(event, person, cat, notice: notice)
+      unless result[:ok]
+        show_category(event, person, cat, notice: result[:message])
+        return
+      end
+
+      text = result[:text].to_s
+      if person == 'covar' && !was_unlocked && Engine::Conversations.covar_sex_unlocked?(player)
+        text += "\n\n_Covar's grin turns slow and certain. \"There it is. You know me now, delver — " \
+                'well enough. If that lust ever gets too loud, my bed is behind the curtain. Press ' \
+                '**Go to bed with Covar** and I\'ll take care of it. All of it."_'
+      end
+
+      ErosUI.reply_v2(event, colour: colour_for(person), attachments: Engine::TalkPortraits.path_for(person)) do |c|
+        c.text_display(content: "## #{spec[:emoji]} #{spec[:name]} on #{result[:topic][:label]}\n#{text}")
+        c.row do |row|
+          row.button(label: '◀ Subject list', style: :primary,
+                     custom_id: "eros:talk:cat:#{person}:#{cat}:#{event.user.id}")
+        end
+        nav_row(c, event, player, person)
+      end
     end
 
     def header(c, player, person, spec, notice)
