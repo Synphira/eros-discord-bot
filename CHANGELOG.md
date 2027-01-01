@@ -4,9 +4,15 @@ All notable changes to **Endless Ruins of Sin** are recorded here.
 
 Format: newest entries first. Dates use the day the work landed in this repo.
 
-Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. Each later dated update is the next 2.x.
+Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. **2.1** is the later update that same day. Each later dated update is the next 2.x.
 
 ---
+
+## 2.1 — 2026-12-31
+
+### Changed
+
+- Syn's parlour no longer lists every mark and perk on the first screen. **Marks** opens that list, five designs at a time, with Prev, Next, and Return back to the parlour. Worn marks stay on the first screen as names only.
 
 ## 2.0 — 2026-12-31
 
@@ -39,7 +45,6 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Changed
 
-- Syn's parlour no longer lists every mark and perk on the first screen. **Marks** opens that list, five designs at a time, with Prev, Next, and Return back to the parlour. Worn marks stay on the first screen as names only.
 - Mini-boss arrivals describe the body in the hall instead of reciting the fight's numbers.
 - Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
 - The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
