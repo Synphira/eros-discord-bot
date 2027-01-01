@@ -1258,7 +1258,8 @@ module Engine
         name: spec[:name],
         colour: COLOUR,
         log: ["**Floor #{level}** — #{spec[:blurb]}", { scene: spec[:intro] },
-              *Array(Engine::ChastitySystem.reminder(player)).map { |r| "_#{r}_" }, 'What do you do?'],
+              *Array(Engine::ChastitySystem.reminder(player)).map { |r| "_#{r}_" },
+              Engine::Corruption.offer_line(player, spec[:tag]), 'What do you do?'].compact,
         choices: choices(player, key)
       }
     end

@@ -1801,6 +1801,7 @@ class Player < Sequel::Model(:players)
       gained = heal_defiance!(rooted)
       lines << "Your roots drink in the tower's light — **+#{gained}** defiance. (now #{defiance}/#{max_defiance})" if gained.positive?
     end
+    lines.concat(Engine::Corruption.combat_start!(self)) if defined?(Engine::Corruption)
     lines
   end
 

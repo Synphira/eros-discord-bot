@@ -209,6 +209,17 @@ module Engine
       ["_Your body leans toward the fight before you do. Lust **+#{lust}** (now #{player.lust})._"]
     end
 
+    def offer_line(player, tag)
+      return nil unless tag.to_s == KEY
+      return nil if score(player) < 50
+
+      if score(player) >= 75
+        '_Your body wants the corrupting choice. Walking away takes more of you than it used to._'
+      else
+        '_The room feels aimed at you. Giving in would be easy, and part of you already knows it._'
+      end
+    end
+
     def hallway_line(player)
       value = score(player)
       return nil if value <= 0

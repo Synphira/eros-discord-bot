@@ -877,7 +877,7 @@ module Engine
           _#{monster[:type_description]}_
           #{monster[:trait_line] ? "_#{monster[:trait]} — #{monster[:trait_line]}_" : ''}
           #{Engine::ThreatCalculator.monster_opener(@player)}
-          #{monster[:type].to_s == 'human' ? 'They look like they mean to have you.' : 'It looks hungry...'}
+          #{Engine::Corruption.hallway_line(@player) ? "#{Engine::Corruption.hallway_line(@player)}\n" : ''}#{monster[:type].to_s == 'human' ? 'They look like they mean to have you.' : 'It looks hungry...'}
           HP #{monster[:hp]}/#{monster[:max_hp]} · STR #{monster[:strength]} · AGI #{monster[:agility]} · Lust hit #{monster[:lust_damage]}
           _Threat #{Engine::ThreatCalculator.calculate(@player).category.to_s.upcase} warps this foe._
         MSG
