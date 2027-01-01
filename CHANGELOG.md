@@ -4,17 +4,26 @@ All notable changes to **Endless Ruins of Sin** are recorded here.
 
 Format: newest entries first. Dates use the day the work landed in this repo.
 
-Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. Each later dated update is the next 2.x.
+Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. **2.1** is the later update that same day. Each later dated update is the next 2.x.
 
 ---
 
-## 2.0 — 2026-12-31
+## 2.1 — 2026-12-31
 
 ### Added
 
 - `/leaderboard` and `e,leaderboard` now share one board. A menu switches All time and This week. Weekly rankings cover deepest floor, cycles, kills, bosses, submits, LP earned, and admirers, and Prev/Next pages those rankings. Weekly scores start from this update. The owner appears on the weekly board and stays off the all-time board. Unnamed delvers and the developer test account stay hidden. Slash commands need `bundle exec rake commands:register`.
 - `e,dev totals` shows tower-wide floors cleared, cycles completed, defeats, submits, bosses beaten, monsters beaten, traps triggered, curses inflicted, conditions applied, LP earned, and LP spent. Bosses include tower bosses, roaming bosses, and mini-bosses. Debug staff can run it. Defeats, LP spent, and conditions applied count from this update onward.
 - `e,dev resetleaderboard` is owner only. It clears every all-time and weekly ranking so the boards can start fresh. Career progress, titles, achievements, and community totals stay as they are. Rankings then count only play after the reset.
+
+### Changed
+
+- The weekly deepest-floor list is part of the leaderboard instead of a separate `e,leaderboard week` panel.
+
+## 2.0 — 2026-12-31
+
+### Added
+
 - Humans now walk the halls: delvers, rogues, bandits, and other people, rolled as a man or a woman. Humans leave no curse. Beating one pays ×1.5 LP. Losing to one still restarts the run, and they take 20% of your LP.
 - Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once, waiting in `/equipment` → Mail. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
@@ -42,7 +51,6 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Changed
 
-- The weekly deepest-floor list is part of the leaderboard instead of a separate `e,leaderboard week` panel.
 - Mini-boss arrivals describe the body in the hall instead of reciting the fight's numbers.
 - Every ordinary gear piece now leans a play style. Common scraps still help a kill, a flee, or a clearer head. Uncommon and rare pieces push that lean harder. Chest finds, hallway loot, boss trophies, living gear, and Marcus's charm follow the same rule. Ward charms still soften one monster type, and they also make that type easier to dodge.
 - The Legendary Catalogue and The Full Shelf no longer count Covar's Seam Ripper or Listener's Mantle after Vex's dress choice locks that piece away. A completionist shelf can still fill.
