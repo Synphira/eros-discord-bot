@@ -148,7 +148,7 @@ module Engine
         description: 'Carry it (up to 3). In a fight, drink one to restore 30% of your max defiance. Once per fight.' },
       { name: 'Potion of Purity', type: 'special', slot: 'consumable', cost: 500, rarity: 3,
         description: 'Drink on the spot: washes away all of your corruption.' },
-      { name: 'Potion of Depravity', type: 'special', slot: 'consumable', cost: 10, rarity: 3,
+      { name: 'Potion of Depravity', type: 'special', slot: 'consumable', cost: 200, rarity: 3,
         description: 'Drink on the spot: deepens your corruption by 25, toward Fully Corrupted.' },
       { name: 'Male Becoming Draught', type: 'special', slot: 'consumable', cost: 100, rarity: 4,
         description: 'Drink on the spot: permanently become male (penis, anus). Also washes away any ' \

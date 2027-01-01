@@ -147,7 +147,7 @@ module Engine
       weights = keys.map do |k|
         tag = EVENT_TAGS[k]
         [k, Engine::TransformationSystem.event_weight(player, tag) * Engine::Biomes.event_weight(player, tag) *
-            longing_multiplier(player, k)]
+            longing_multiplier(player, k) * Engine::Corruption.event_weight(player, tag)]
       end
       roll = rand * weights.sum { |(_, w)| w }
       weights.each do |k, w|

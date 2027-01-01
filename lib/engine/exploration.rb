@@ -75,7 +75,22 @@ module Engine
         end
       end
       pool = TRAP_POOL if pool.empty?
-      pool.sample.dup.tap { |t| t.delete(:tag) }
+      trap = if player
+               weighted = pool.map { |t| [t, Engine::Corruption.trap_weight(player, t)] }
+               roll = rand * weighted.sum { |(_, weight)| weight }
+               picked = pool.last
+               weighted.each do |candidate, weight|
+                 roll -= weight
+                 if roll <= 0
+                   picked = candidate
+                   break
+                 end
+               end
+               picked
+             else
+               pool.sample
+             end
+      trap.dup.tap { |t| t.delete(:tag) }
     end
 
     def self.trap_choices

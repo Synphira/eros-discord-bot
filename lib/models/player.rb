@@ -349,6 +349,7 @@ class Player < Sequel::Model(:players)
     when :is_developer then Engine::Dev.owner?(discord_id) ? 1 : 0
     when :is_bug_tester then Engine::Dev.bug_tester?(discord_id) ? 1 : 0
     when :pure_title then earned_titles.include?('pure') ? 1 : 0
+    when :corruption_peak then defined?(Engine::Corruption) ? Engine::Corruption.peak(self) : tracker('corruption_peak')
     when :max_curses_simultaneous then [tracker(key), active_curse_count].max
     when :submission_to_defeat_ratio
       kills = tracker('monsters_killed')
@@ -431,6 +432,7 @@ class Player < Sequel::Model(:players)
     end
     Engine::TransformationSystem.drop_inactive_bonds!(self) if defined?(Engine::TransformationSystem) && transformations_supported?
     note_highest_level!
+    Engine::Corruption.note_peak!(self) if defined?(Engine::Corruption) && Engine::Corruption.enabled?(self)
     lines = []
     3.times do
       new_titles = Engine::TitleSystem::TITLES.reject { |k, t| earned_titles.include?(k) || t[:support] || t[:mail] }
@@ -570,6 +572,7 @@ class Player < Sequel::Model(:players)
 
     hard_clear = defined?(Engine::HardMode) && Engine::HardMode.active?(self)
     note_styled_clear!
+    Engine::Corruption.note_clear!(self) if defined?(Engine::Corruption)
     data = tracker_hash.dup
     data['cycles_completed'] = data['cycles_completed'].to_i + 1
     data['hard_mode_cycles'] = data['hard_mode_cycles'].to_i + 1 if hard_clear
