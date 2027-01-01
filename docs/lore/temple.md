@@ -58,7 +58,7 @@ What the game's mechanics mean inside the world:
 
 Floors 31–34 are her **dreaming court**: the stretch where the reshaping land moves fastest, half inside her dreams, so rooms arrive half-decided and manifestations are common — altars at every turn, tentacles in the candlelight, a voice that already knows your name. It is less stocked than the domains below and more personal. The danger is not the monsters. It is being individually noticed for four floors.
 
-Floor 35 is the **throne and heart of the temple**: her throne set over the source of the dungeon's lust magic, the well the whole building drinks from. The clergy raised the throne room around that source the way a chapel is raised around a relic. The ruined altar young Syn knelt at **rests before the throne**, carried up and set there — what she found at the bottom of her life, enthroned at the top of her work.
+Floor 35 is the **throne and heart of the temple**: her throne set over the source of the dungeon's lust magic, the well the whole building drinks from. The clergy raised the throne room around that source the way a chapel is raised around a relic. The ruined altar young Syn knelt at **rests before the throne**, carried up and set there — what she found at the bottom of her life, enthroned at the top of her work. **Aurelle** kept that altar's older vow after the stone was carried upstairs. She is not clergy. See [aurelle.md](aurelle.md).
 
 There is no exit at the top. Win against Eros or surrender to her, floor 35 ends the same way: **she returns you herself**, pleased, and the cycle takes you around again. The last thing a delver learns in a run is that reaching the goddess was never the way out. It is the reason there is no way out.
 

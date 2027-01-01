@@ -52,6 +52,30 @@ module Engine
         rarity: 5,
         description: 'A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds.',
         stat_modifiers: { 'resistance' => 4, 'lust_mult' => 0.88, 'max_hp' => 12, 'appearance' => 5 }
+      },
+      {
+        name: "Throne's Mercy",
+        vendor: :eros,
+        unlock: :aurelle_eros,
+        hint: 'Eros gives this blade to the delver who protected her from Aurelle.',
+        type: 'weapon',
+        slot: 'weapon',
+        cost: 0,
+        rarity: 5,
+        description: 'A blade Eros puts in the hand of the delver who stood with her. It is warm, and it remembers the angel it turned aside.',
+        stat_modifiers: { 'strength' => 5, 'agility' => 3, 'damage' => 2, 'crit_chance' => 0.06 }
+      },
+      {
+        name: 'Angel Feather',
+        vendor: :alraune,
+        unlock: :aurelle_angel,
+        hint: 'Buy it from Nerys after Aurelle is taken by Eros.',
+        type: 'accessory',
+        slot: 'trophy',
+        cost: 260,
+        rarity: 5,
+        description: 'One feather Eros did not swallow. It hits harder the cleaner you are.',
+        stat_modifiers: { 'strength' => 1, 'agility' => 1, 'resistance' => 1, 'max_hp' => 6 }
       }
     ].freeze
 
@@ -82,6 +106,10 @@ module Engine
         defined?(Engine::Residents) && Engine::Residents.vex_kept_dress?(player)
       when :sins
         defined?(Engine::SinQuest) && Engine::SinQuest.done?(player)
+      when :aurelle_eros
+        defined?(Engine::Aurelle) && Engine::Aurelle.path(player) == 'eros'
+      when :aurelle_angel
+        defined?(Engine::Aurelle) && Engine::Aurelle.feather_unlocked?(player)
       else
         false
       end
@@ -148,6 +176,8 @@ module Engine
         'Nerys only sells that mantle after Madame Vex keeps the Original.'
       when :sins
         'Nerys only sells that crown after you beat Lust on the seven-sin climb.'
+      when :aurelle_angel
+        'Nerys only sells that feather after Aurelle is taken by Eros.'
       else
         'That piece is not for sale yet.'
       end
@@ -165,6 +195,8 @@ module Engine
         'Nerys slides **Vow of the Second Wedding** across the roots. "Berry cried. Syn pretended not to. The shelf keeps the matching piece."'
       when 'Crown of the Seven Sins'
         'Nerys sets **Crown of the Seven Sins** on the roots and smiles. "She said you earned the pretty one. Wear it where the tower can see."'
+      when 'Angel Feather'
+        'Nerys lays **Angel Feather** on the roots. It is lighter than it looks. "She did not swallow this one," Nerys says. "Wear it while you are still clean. It likes that."'
       when "Listener's Mantle"
         'Nerys settles **Listener\'s Mantle** over your shoulders. The cloth listens, then holds. "Vex kept the Original," she says. "This lesser sister is yours to buy."'
       else

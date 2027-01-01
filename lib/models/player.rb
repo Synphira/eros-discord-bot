@@ -2092,6 +2092,9 @@ class Player < Sequel::Model(:players)
   # temperament, stored per-player — the shared template keeps its own.
   def gear_effects_for(item)
     base = item.stat_modifiers
+    if item.name.to_s == 'Angel Feather' && defined?(Engine::Aurelle)
+      return Engine::Aurelle.feather_effects(self)
+    end
     return base unless item.cursed
 
     overrides = tracker_hash['gear_refits']

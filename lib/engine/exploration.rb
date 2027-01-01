@@ -739,6 +739,23 @@ module Engine
           },
           message: "You are still before the **#{data[:name]}**. Choose a button."
         )
+      elsif data[:type].to_s == 'aurelle_throne'
+        RoomResult.new(
+          kind: :event,
+          colour: COLOURS[:event],
+          with_actions: false,
+          event_result: {
+            mode: :continue,
+            name: data[:name],
+            colour: 0xf4e7c5,
+            log: [
+              'The throne room is not finished.',
+              '_Press **Continue**._'
+            ],
+            choices: []
+          },
+          message: 'The throne room is not finished. Press **Continue**.'
+        )
       else
         RoomResult.new(
           kind: :event,
@@ -771,6 +788,20 @@ module Engine
     end
 
     def monster_room
+      if defined?(Engine::Aurelle) && (meet = Engine::Aurelle.maybe_meet!(@player))
+        if meet[:roaming]
+          colour = meet[:encounter].is_a?(Hash) ? meet[:encounter][:color] : meet[:encounter].color
+          return RoomResult.new(
+            kind: :boss,
+            monster: meet[:encounter],
+            colour: colour || COLOURS[:monster],
+            with_actions: true,
+            message: meet[:message]
+          )
+        end
+        return event_room(meet.merge(ok: true))
+      end
+
       if (roaming = Engine::RoamingBosses.maybe_start!(@player))
         colour = roaming[:encounter].is_a?(Hash) ? roaming[:encounter][:color] : roaming[:encounter].color
         return RoomResult.new(
