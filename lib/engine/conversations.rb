@@ -1580,6 +1580,9 @@ module Engine
       Engine::Pride.mark_syn_crumb!(player) if topic[:key] == 'pride'
       # The holiday outfit line lives in the talk header. Prepending it here
       # printed it twice on the same panel as the answer.
+      if (taint = Engine::Corruption.talk_line(player, person))
+        text = "#{text}\n\n#{taint}"
+      end
       { ok: true, person: person, topic: topic, text: text, heard_before: heard,
         satisfied_extra: !satisfied_extra.nil? }
     end

@@ -907,6 +907,9 @@ module Engine
       end
       gossip = gossip_line(player, boss[:name])
       message += "\n\n#{gossip}" if gossip
+      if (taint = Engine::Corruption.boss_line(player))
+        message += "\n\n#{taint}"
+      end
 
       {
         ok: true,
@@ -933,6 +936,9 @@ module Engine
       end
       regard = eros_regard_lines(player)
       parts << regard.join("\n") if regard.any?
+      if (taint = Engine::Corruption.eros_line(player))
+        parts << taint
+      end
       if defined?(Engine::SaintQuest) && Engine::SaintQuest.eros_wrath?(player)
         parts << Engine::SaintQuest.eros_wrath_dialogue(player)
       end
