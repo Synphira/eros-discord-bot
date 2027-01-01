@@ -16,6 +16,7 @@ The former monolithic `docs/lore.md` is a short pointer here. Prefer these files
 | [residents.md](residents.md) | Covar; Vex, Pip, Nectar, Fang, Nerys; settling rules; day-in-the-life; resident voice samples |
 | [wandering_npcs.md](wandering_npcs.md) | Mira, Lillia, Elara, Marcus, Thomas, Alex, Tobin, Lacta; afterlives; Trapped Delver rules |
 | [relics.md](relics.md) | Seven relic bosses; gossip; voice whispers; Syn’s glass visit |
+| [aurelle.md](aurelle.md) | Aurelle, Angel of Purity; the old altar vow; the purify quest |
 | [meta.md](meta.md) | Future implementation notes; open questions; ideas to build on later |
 
 ## Related

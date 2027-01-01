@@ -38,7 +38,7 @@ Support server: [discord.gg/fXWCsyCUyU](https://discord.gg/fXWCsyCUyU)
 - **Shops & residents:** Berry’s counter and quests, Syn’s parlour (marks), Covar’s Cursed Shop (living gear), plus residents like Madame Vex, Pip, Sister Nectar, the Cartographer, and Nerys, an Alraune witch.
 - **Talk** with Syn, Berry, Covar, and residents (categories: General / Clergy / Residents / Temple). Clergy Talk is victory-only.
 - **Content options** (`/options`) — Core themes on by default; Bodies, Kinks, and Fetishes are opt-in. You choose intensity; you do **not** make the bot SFW.
-- **Support bonuses** (`/status` → Bonuses): wear this support server’s Discord **tag** for **+5% LP**; **boost** for another **+5% LP**, **10% off all LP prices**, and an **extra Lich's Phylactery** charge per run. Titles: Tagged Devotee / Tower Patron / Beloved of the Tower (revoked if you drop tag or boost). Works in DMs and other servers.
+- **Support bonuses** (`/status` → Bonuses): wear this support server’s Discord **tag** for **+5% LP**; **boost** for another **+5% LP**, **10% off all LP prices**, and an **extra Lich's Phylactery** charge per run. Titles: Tagged Devotee / Tower Patron / Beloved of the Tower (revoked if you drop tag or boost). Tag and boost work in DMs and other servers. Playing inside the support server adds **+5% LP**. At 3, 5, 10, 13, and 20 server boosts, the in-server bonus and the booster bonus rise, and every delver is mailed 3,000 / 5,000 / 10,000 / 13,000 / 20,000 LP.
 
 ---
 
@@ -91,37 +91,39 @@ works for phones that auto-capitalise).
 
 | Slash | Prefix | What it does |
 |-------|--------|--------------|
-| `/help` | `e,help` | Paged command list, Tutorial, Support link |
+| `/help` | `e,help` · `e,h` | Paged command list, Tutorial, Support link |
 | `/create` · `/start` | `e,create` · `e,start` | Create a delver: body type, submission stance, name |
-| `/status` | `e,status` | Sheet, Threat, Burdens, **Bonuses**, Conditions |
-| `/explore` | `e,explore` | Next room |
-| `/rest` | `e,rest` | Clear lust + full Defiance; then 5 explored rooms |
-| `/fight` · `/flee` · `/submit` | `e,fight` · `e,flee` · `e,submit` | Combat (also buttons) |
-| `/levelup` | `e,levelup [stat\|level]` | Spend LP on STR / AGI / RES or a level |
-| `/curses` | `e,curses` | Syn’s curse ledger |
-| `/removecurse` | `e,removecurse [N]` | Purge a curse (**75 LP**) |
-| `/suppresscurse` | `e,suppresscurse [N]` | Silence a curse until defeat (**120 LP**) |
-| `/shop` | `e,shop [category]` | Shops menu (gear, potions, cursed, quests, parlour) |
+| `/status` | `e,status` · `e,s` | Sheet, Threat, Burdens, **Bonuses**, Conditions |
+| `/explore` | `e,explore` · `e,e` | Next room |
+| `/rest` | `e,rest` · `e,r` | Clear lust + full Defiance; then 5 explored rooms |
+| `/fight` · `/flee` · `/submit` | `e,fight` · `e,f` · `e,flee` · `e,submit` · `e,sub` | Combat (also buttons) |
+| `/levelup` | `e,levelup` · `e,lu [stat\|level]` | Spend LP on STR / AGI / RES or a level |
+| `/curses` | `e,curses` · `e,cur` | Syn’s curse ledger |
+| `/removecurse` | `e,removecurse` · `e,rc [N]` | Purge a curse (**75 LP**) |
+| `/suppresscurse` | `e,suppresscurse` · `e,suppress` · `e,sc [N]` | Silence a curse until defeat (**120 LP**) |
+| `/shop` | `e,shop` · `e,sh [category]` | Shops menu (gear, potions, cursed, quests, parlour) |
 | `/buy` · `/sell` | `e,buy` · `e,sell` | Buy / sell by name (living gear cannot be sold) |
-| `/equipment` | `e,equipment` | Gear, trophy, inventory, and mail |
-| `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear / remove normal gear (one trophy at a time, one legendary at a time) |
+| `/equipment` | `e,equipment` · `e,bag` · `e,inv` | Gear, trophy, inventory, and mail |
+| `/equip` · `/unequip` | `e,equip` · `e,eq` · `e,unequip` | Wear / remove normal gear (one trophy at a time, one legendary at a time) |
 | `/remove` | `e,remove [item]` | Tear off living gear for LP (unlocks Cursed Shop) |
-| `/cursedshop` | `e,cursedshop` | Covar’s counter — free reclaim of torn living gear; Talk / bed |
-| `/parlour` | `e,parlour` | Syn’s permanent marks |
-| `/quests` | `e,quests` | Berry’s quest board (+ Talk to Syn / Berry) |
-| `/profile` · `/name` | `e,profile` · `e,name` | Profile / rename / look up by character name |
+| `/cursedshop` | `e,cursedshop` · `e,cs` | Covar’s counter — free reclaim of torn living gear; Talk / bed |
+| `/parlour` | `e,parlour` · `e,par` | Syn’s permanent marks. **Marks** lists designs and effects, five to a page |
+| `/quests` | `e,quests` · `e,q` | Berry’s quest board (+ Talk to Syn / Berry) |
+| `/profile` · `/name` | `e,profile` · `e,me` · `e,name` | Profile / rename / look up by character name |
 | `/titles` · `/title` | `e,titles` · `e,title` | Equip titles |
-| `/achievements` | `e,achievements` | Achievements by category |
-| `/transformation` | `e,transformation` (`e,hybrid`) | Hybrid forms / Chimera fusion |
-| `/leaderboard` | `e,leaderboard` | Top delvers. Unnamed delvers and the developer test account are hidden |
-| `/codex` | `e,codex` | Lore fragments earned in play |
-| `/options` | `e,options` | Adult content toggles (+ related menus) |
+| `/achievements` | `e,achievements` · `e,ach` | Achievements by category |
+| `/transformation` | `e,transformation` · `e,hybrid` · `e,form` | Hybrid forms |
+| `/leaderboard` | `e,leaderboard` · `e,lb [week\|all] [stat]` | All-time or weekly boards. Unnamed delvers stay hidden. All-time also hides the developer and the owner. The weekly board shows the owner |
+| `/codex` | `e,codex` · `e,journal` | Lore fragments earned in play |
+| `/options` | `e,options` · `e,opt` | Adult content toggles (+ related menus) |
 | `/fetish_options` | `e,fetish_options` | Toggle one theme by key/name |
 | — | `e,sluttify [on/off]` | Every theme on or off (prefix only) |
 | `/restart` | `e,restart` | New delver + body type (confirm); titles/achievements/progress kept; story quests reset |
 
 `e,dev` (prefix only) is locked to `DEVELOPER_ID` and `BUG_TESTER_IDS`. Run
-`e,dev help` for the list.
+`e,dev help` for the list. `e,dev mail` deletes the command message and posts
+the reply in the support-server mail log channel. A cleared weekly or season
+goal posts a short note from Syn in that same channel.
 
 Buttons belong to the player who opened the panel. Button presses **edit** that
 panel; slash/prefix commands send a **new** message. Replies use Discord

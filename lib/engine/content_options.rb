@@ -153,6 +153,7 @@ module Engine
       saved = player.preferences.is_a?(Hash) ? player.preferences.dup : {}
       saved[key.to_s] = value ? true : false
       player.update(preferences: saved)
+      Engine::Corruption.sync_option!(player) if key.to_s == 'corruption' && defined?(Engine::Corruption)
     end
 
     def preferences_for(player)

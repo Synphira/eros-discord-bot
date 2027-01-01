@@ -8,6 +8,7 @@ module Commands
     COLOUR = 0x6b4a8b
     EVENTS_PER_PAGE = 12
     BESTIARY_PER_PAGE = 12
+    HINTS_PER_PAGE = 5
 
     module_function
 
@@ -74,11 +75,14 @@ module Commands
       end
     end
 
-    def fragments(event, notice: nil)
+    def fragments(event, notice: nil, page: 0)
       player = ErosHelpers.require_player(event) or return
       entries = Engine::Codex.entries(player)
       unlocked = entries.select { |e| e[:unlocked] }
       locked = entries.reject { |e| e[:unlocked] }
+      pages = [(locked.size.to_f / HINTS_PER_PAGE).ceil, 1].max
+      page = page.to_i.clamp(0, pages - 1)
+      hint_slice = locked.slice(page * HINTS_PER_PAGE, HINTS_PER_PAGE) || []
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## 📖 Delver's Journal — Fragments\n" \
@@ -103,9 +107,19 @@ module Commands
           end
         end
 
-        if locked.any?
-          lines = locked.map { |e| "🔒 **#{e[:title]}** — #{e[:hint]}" }
+        if hint_slice.any?
+          lines = hint_slice.map { |e| "🔒 **#{e[:title]}** — #{e[:hint]}" }
           c.text_display(content: lines.join("\n"))
+        end
+        if pages > 1
+          c.row do |row|
+            row.button(label: '◀ Prev', style: :secondary,
+                       custom_id: "eros:codex:fragpage:#{page - 1}:#{event.user.id}", disabled: page.zero?)
+            row.button(label: "Hints #{page + 1}/#{pages}", style: :secondary,
+                       custom_id: "eros:codex:fragpage:info:#{event.user.id}", disabled: true)
+            row.button(label: 'Next ▶', style: :secondary,
+                       custom_id: "eros:codex:fragpage:#{page + 1}:#{event.user.id}", disabled: page >= pages - 1)
+          end
         end
 
         c.row do |row|
@@ -254,6 +268,13 @@ module Commands
       next unless ErosHelpers.assert_button_owner!(event)
 
       Commands::Codex.fragments(event)
+    end
+
+    button(custom_id: /^eros:codex:fragpage:-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      page = event.custom_id[/\Aeros:codex:fragpage:(-?\d+):\d+\z/, 1].to_i
+      Commands::Codex.fragments(event, page: page)
     end
 
     button(custom_id: /^eros:codex:legendaries:\d+$/) do |event|

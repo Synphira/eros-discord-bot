@@ -109,7 +109,9 @@ module Commands
 
       if result[:tower_cleared]
         Eros.clear_encounter!(player)
-        ErosUI.reply_v2(event, colour: 0xd4af37, with_actions: :explore) do |c|
+        throne = player.event_data
+        actions = throne && throne[:type].to_s == 'aurelle_throne' ? { event_continue: true } : :explore
+        ErosUI.reply_v2(event, colour: 0xd4af37, with_actions: actions) do |c|
           c.text_display(content: '## The Tower Is Conquered')
           ErosUI.append_action_log(c, result[:log])
           dress_ask_button(c, player, result[:encounter], event.user.id)
@@ -280,7 +282,7 @@ module Commands
     application_command(:flee) { |event| Commands::Combat.run_action(event, :flee) }
     application_command(:submit) { |event| Commands::Combat.run_action(event, :submit) }
 
-    command(:fight, description: 'Attack the current monster') do |event|
+    command(:fight, aliases: [:f], description: 'Attack the current monster') do |event|
       Commands::Combat.run_action(event, :fight)
       nil
     end
@@ -290,7 +292,7 @@ module Commands
       nil
     end
 
-    command(:submit, description: 'Submit to the monster') do |event|
+    command(:submit, aliases: [:sub], description: 'Submit to the monster') do |event|
       Commands::Combat.run_action(event, :submit)
       nil
     end

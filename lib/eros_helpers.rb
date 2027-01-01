@@ -11,7 +11,14 @@ module ErosHelpers
   # in it, whatever each channel's own flag says.
   AGE_RESTRICTED_SERVER = 3
 
+  def note_support_play!(event)
+    return unless defined?(Engine::SupportBonuses)
+
+    Engine::SupportBonuses.note_play!(event)
+  end
+
   def channel_blocked?(event)
+    note_support_play!(event)
     return false unless event.respond_to?(:channel) && event.channel
     return false unless event.respond_to?(:server) && event.server
     return false if nsfw_channel?(event.channel)

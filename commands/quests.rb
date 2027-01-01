@@ -146,7 +146,7 @@ module Commands
 
     application_command(:quests) { |event| Commands::Quests.show(event) }
 
-    command(:quests, description: "Berry's quest board: errands for Lust Points at Syn & Berry's") do |event|
+    command(:quests, aliases: [:q], description: "Berry's quest board: errands for Lust Points at Syn & Berry's") do |event|
       Commands::Quests.show(event)
       nil
     end

@@ -117,7 +117,9 @@ module Commands
 
     def show_camp(event, player)
       ErosUI.reply_v2(event, colour: 0xd4af37) do |c|
-        c.text_display(content: "## Camp — Floor 1\nThe climb is cleared. The halls let you breathe. Talk, spend, change burdens, then begin the next descent.")
+        camp = "## Camp — Floor 1\nThe climb is cleared. The halls let you breathe. Talk, spend, change burdens, then begin the next descent."
+        camp = "#{camp}\n#{Engine::Corruption.camp_line(player)}" if Engine::Corruption.camp_line(player)
+        c.text_display(content: camp)
         c.row do |row|
           row.button(label: 'Talk', style: :secondary, custom_id: "eros:camp:talk:#{event.user.id}")
           row.button(label: 'Shop', style: :secondary, custom_id: "eros:shop_path:#{event.user.id}")
@@ -236,7 +238,7 @@ module Commands
 
     application_command(:explore) { |event| Commands::Explore.run(event) }
 
-    command(:explore, description: 'Step deeper into the endless dungeon') do |event|
+    command(:explore, aliases: [:e], description: 'Step deeper into the endless dungeon') do |event|
       Commands::Explore.run(event)
       nil
     end

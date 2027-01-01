@@ -148,7 +148,7 @@ module Engine
         description: 'Carry it (up to 3). In a fight, drink one to restore 30% of your max defiance. Once per fight.' },
       { name: 'Potion of Purity', type: 'special', slot: 'consumable', cost: 500, rarity: 3,
         description: 'Drink on the spot: washes away all of your corruption.' },
-      { name: 'Potion of Depravity', type: 'special', slot: 'consumable', cost: 10, rarity: 3,
+      { name: 'Potion of Depravity', type: 'special', slot: 'consumable', cost: 200, rarity: 3,
         description: 'Drink on the spot: deepens your corruption by 25, toward Fully Corrupted.' },
       { name: 'Male Becoming Draught', type: 'special', slot: 'consumable', cost: 100, rarity: 4,
         description: 'Drink on the spot: permanently become male (penis, anus). Also washes away any ' \
@@ -445,13 +445,15 @@ module Engine
       end
 
       player.spend_lp!(cost, already_priced: true)
-      new_level = [old + 25, Engine::Corruption::MAX].min
-      player.set_tracker!(Engine::Corruption::KEY, new_level)
-      Engine::Corruption.refresh!(player)
-      stage_name = Engine::Corruption.stage(new_level)&.at(1) || 'Touched'
-      { ok: true,
-        message: "You down the potion. Heat settles under your skin and stays there — **corruption " \
-                 "#{old} → #{new_level}** (#{stage_name})." }
+      log = []
+      Engine::Corruption.add!(player, Engine::Corruption::POTION, log)
+      new_level = Engine::Corruption.level(player)
+      stage_name = Engine::Corruption.stage_name(new_level)
+      extra = log.map { |line| line.is_a?(Hash) ? line[:scene] : line }.compact.join("\n")
+      message = "You down the potion. Heat settles under your skin and stays there — **corruption " \
+                "#{old} → #{new_level}** (#{stage_name})."
+      message = "#{message}\n#{extra}" unless extra.empty?
+      { ok: true, message: message }
     end
 
     def buy_size_potion(player, item, part, delta, cost = nil)

@@ -255,7 +255,7 @@ module Commands
 
     application_command(:options) { |event| Commands::Options.show(event) }
 
-    command(:options, description: 'Content preferences') do |event|
+    command(:options, aliases: [:opt], description: 'Content preferences') do |event|
       Commands::Options.show(event)
       nil
     end
@@ -291,6 +291,7 @@ module Commands
       saved = player.preferences.is_a?(Hash) ? player.preferences.dup : {}
       keys.each { |k| saved[k] = value }
       player.update(preferences: saved)
+      Engine::Corruption.sync_option!(player) if defined?(Engine::Corruption)
 
       message =
         if value

@@ -802,13 +802,13 @@ module Engine
         intro: 'A basin of glossy black water sits on a pedestal carved with writhing, coupling figures. It smells of sex and ' \
                'sweet smoke, and soft whispers rise from it, promising that giving in would feel *so* much better than fighting.',
         accept: {
-          label: 'Drink', text: 'Let the taint in (+3 Corruption)',
+          label: 'Drink', text: 'Let the taint in (+15 Corruption)',
           scenes: ['The water slides down your throat like warm honey, and heat floods straight between your legs. Filthy thoughts ' \
                    'bloom in your head, and for a long moment you cannot remember why you were resisting at all.'],
           lp: 8, lust: 15, special: :corrupt
         },
         alt: {
-          label: 'Purge', text: 'Force some taint out (-3 Corruption, -10 defiance)',
+          label: 'Purge', text: 'Force some taint out (-15 Corruption, -10 defiance)',
           scenes: ['You plunge your hands into the black water and force the whispers back, gritting your teeth as the taint you ' \
                    'have gathered drains out through your fingertips. It leaves you shaking and spent.'],
           lust: 5, defiance: -10, special: :purify
@@ -1258,7 +1258,8 @@ module Engine
         name: spec[:name],
         colour: COLOUR,
         log: ["**Floor #{level}** — #{spec[:blurb]}", { scene: spec[:intro] },
-              *Array(Engine::ChastitySystem.reminder(player)).map { |r| "_#{r}_" }, 'What do you do?'],
+              *Array(Engine::ChastitySystem.reminder(player)).map { |r| "_#{r}_" },
+              Engine::Corruption.offer_line(player, spec[:tag]), 'What do you do?'].compact,
         choices: choices(player, key)
       }
     end

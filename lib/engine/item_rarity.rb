@@ -26,6 +26,14 @@ module Engine
       {
         name: 'Crown of the Seven Sins',
         hint: 'Buy it from Nerys after beating Lust at the end of the seven-sin climb.'
+      },
+      {
+        name: "Throne's Mercy",
+        hint: 'Eros gives this blade to the delver who protected her from Aurelle.'
+      },
+      {
+        name: 'Angel Feather',
+        hint: 'Buy it from Nerys after Aurelle is taken by Eros.'
       }
     ].freeze
 
