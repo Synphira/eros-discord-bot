@@ -20,6 +20,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Changed
 
+- Syn's parlour no longer lists every mark and perk on the first screen. **Marks** opens that list, five designs at a time, with Prev, Next, and Return back to the parlour. Worn marks stay on the first screen as names only.
 - The weekly deepest-floor list is part of the leaderboard instead of a separate `e,leaderboard week` panel.
 - `e,dev mail` deletes the command message and posts the reply in the mail log channel on the support server. The command is heard even outside an NSFW channel.
 

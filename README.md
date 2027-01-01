@@ -107,7 +107,7 @@ works for phones that auto-capitalise).
 | `/equip` · `/unequip` | `e,equip` · `e,unequip` | Wear / remove normal gear (one trophy at a time, one legendary at a time) |
 | `/remove` | `e,remove [item]` | Tear off living gear for LP (unlocks Cursed Shop) |
 | `/cursedshop` | `e,cursedshop` | Covar’s counter — free reclaim of torn living gear; Talk / bed |
-| `/parlour` | `e,parlour` | Syn’s permanent marks |
+| `/parlour` | `e,parlour` | Syn’s permanent marks. **Marks** lists designs and effects, five to a page |
 | `/quests` | `e,quests` | Berry’s quest board (+ Talk to Syn / Berry) |
 | `/profile` · `/name` | `e,profile` · `e,name` | Profile / rename / look up by character name |
 | `/titles` · `/title` | `e,titles` · `e,title` | Equip titles |
