@@ -4,15 +4,20 @@ All notable changes to **Endless Ruins of Sin** are recorded here.
 
 Format: newest entries first. Dates use the day the work landed in this repo.
 
-Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. Each later dated update is the next 2.x.
+Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. **2.1** is the later update that same day. Each later dated update is the next 2.x.
 
 ---
+
+## 2.1 — 2026-12-31
+
+### Added
+
+- **Aurelle**, Angel of Purity, can appear in the halls. At 0 corruption she offers a Purity Token and a quest to purify the tower: ask Syn about her, clear the six domain lords while relics stay away, then choose after Eros falls. Protecting Eros gives **Throne's Mercy** and makes Aurelle a roaming boss. Protecting Aurelle makes Eros harder, changes her look, and puts **Angel Feather** on Nerys's legendary shelf. Both pieces count as legendaries, so only one can be worn and the Legendary Shelf waits on them once they can be earned. At full corruption Aurelle offers an optional fight. Beating her makes that roaming hunt start. She appears rarely, and more often when appearance or corruption is high.
 
 ## 2.0 — 2026-12-31
 
 ### Added
 
-- **Aurelle**, Angel of Purity, can appear in the halls. At 0 corruption she offers a Purity Token and a quest to purify the tower: ask Syn about her, clear the six domain lords while relics stay away, then choose after Eros falls. Protecting Eros gives **Throne's Mercy** and makes Aurelle a roaming boss. Protecting Aurelle makes Eros harder, changes her look, and puts **Angel Feather** on Nerys's legendary shelf. Both pieces count as legendaries, so only one can be worn and the Legendary Shelf waits on them once they can be earned. At full corruption Aurelle offers an optional fight. Beating her makes that roaming hunt start. She appears rarely, and more often when appearance or corruption is high.
 - Humans now walk the halls: delvers, rogues, bandits, and other people, rolled as a man or a woman. Humans leave no curse. Beating one pays ×1.5 LP. Losing to one still restarts the run, and they take 20% of your LP.
 - Five more cycle torments: Thin Skin, Open Knees, Soft Will, Clumsy Grip, and Shallow Rest. They can be carried as burdens or sworn as oaths.
 - Quiet weeks now have a shared weekly goal that fits the weekly modifier. Progress is tower-wide. When the goal clears, every delver receives the LP reward once, waiting in `/equipment` → Mail. The goal rests while a season is running. `/status` → Events shows the count. `e,dev weekgoal` shows it, and `e,dev weekgoal add <n>` advances it.
