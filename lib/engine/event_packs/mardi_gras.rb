@@ -5,7 +5,7 @@ module Engine
     # Carnival of Beads (Sat–Fat Tuesday). Cake / trackers → titles persist after.
     MARDI_GRAS = {
       'bead_toss' => {
-        name: 'Bead Toss', season: :mardi_gras, tracker: 'carnival_events',
+        name: 'Bead Toss', season: :mardi_gras, tag: 'parade_filth', tracker: 'carnival_events',
         blurb: 'a balcony rains purple-gold-green beads into the hall.',
         intro: 'Beads clatter on stone. Someone on a balcony — mask, smirk, too many strings — holds a throw like a ' \
                'dare. "Show me something," they call. "Or take what falls either way."',
@@ -30,7 +30,7 @@ module Engine
                  text: 'The thrower drops into the hall with teeth. Carnival does not do polite declines!' }
       },
       'king_cake_table' => {
-        name: 'King Cake Table', season: :mardi_gras, tracker: 'carnival_events',
+        name: 'King Cake Table', season: :mardi_gras, tag: 'parade_filth', tracker: 'carnival_events',
         blurb: 'a table of sugar-purple cake waits with a plastic baby somewhere inside.',
         intro: 'King cake coils on a sideboard, sugar in carnival colours. A note in Syn\'s handwriting — or a forgery ' \
                'with excellent taste — reads: *Find the baby. Or be the baby. Both throw the next party.*',

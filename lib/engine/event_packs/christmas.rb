@@ -5,7 +5,7 @@ module Engine
     # Yule of Surrender (Dec 20–26). Candy / trackers → titles persist after.
     CHRISTMAS = {
       'under_the_mistletoe' => {
-        name: 'Under the Mistletoe', season: :christmas, tracker: 'mistletoe_events',
+        name: 'Under the Mistletoe', season: :christmas, tag: 'naughty_list', tracker: 'mistletoe_events',
         blurb: 'a sprig of mistletoe hung exactly where you have to pass.',
         intro: 'The hallway narrows under a hanging sprig — berries bright, ribbon tighter than necessary. ' \
                'Someone is already waiting on the other side, smiling like a dare. "Temple rule," they say. ' \
@@ -31,7 +31,7 @@ module Engine
                  text: 'The sprig sprouts arms. Yule does not do polite declines!' }
       },
       'gift_under_the_tree' => {
-        name: 'Gift Under the Tree', season: :christmas, tracker: 'mistletoe_events',
+        name: 'Gift Under the Tree', season: :christmas, tag: 'naughty_list', tracker: 'mistletoe_events',
         blurb: 'a wrapped box ticks once under a crooked pine.',
         intro: 'A tower alcove hosts a pine that should not fit. Beneath it: one gift with your name spelled wrong ' \
                'on purpose. The bow breathes. A note in Syn\'s handwriting — or a forgery with excellent taste — ' \

@@ -9,7 +9,7 @@ She meets a delver whose corruption is 0 and offers a blessing: one Purity Token
 Defeat in this tower is surrender, not death. Aurelle can be spent, wings torn, and still hunt.
 
 - **Protect Eros.** Aurelle leaves spent and hunts the delver as a roaming boss. Eros gives **Throne's Mercy**. Angel Feather stays closed.
-- **Protect Aurelle.** Eros swallows the angel. From then on Eros is harder to fight and harder to please, and she looks less like a courtesy and more like the hunger the temple was raised to feed. Nerys sells **Angel Feather**, strongest when corruption is lowest. Throne's Mercy stays closed.
+- **Protect Aurelle.** Eros swallows the angel, and Aurelle does not return to the halls. From then on Eros is harder to fight and harder to please, and she looks less like a courtesy and more like the hunger the temple was raised to feed. Nerys sells **Angel Feather**, strongest when corruption is lowest. Throne's Mercy stays closed.
 - The closed piece leaves the Legendary Catalogue and The Full Shelf.
 
 A delver at full corruption does not get the blessing. Aurelle challenges them instead. The fight is optional until they beat her. After that she roams, and leaving the fight is nearly impossible. Satisfying her is the tower winning the old vow: purity becomes want, and she lets the hall go.

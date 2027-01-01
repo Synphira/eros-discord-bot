@@ -5,7 +5,7 @@ module Engine
     # Fool's Trap (April 1). Sweets / trackers → titles persist after.
     APRIL_FOOLS = {
       'fake_chest' => {
-        name: 'Fake Chest', season: :april_fools, tracker: 'april_prank_events',
+        name: 'Fake Chest', season: :april_fools, tag: 'cruel_pranks', tracker: 'april_prank_events',
         blurb: 'a treasure chest that is trying too hard to look innocent.',
         intro: 'Wood gleam. Gold trim. A lock that clicks open before you touch it. A note in Pip\'s handwriting — ' \
                'or Syn\'s forgery of Pip\'s handwriting — reads: *Definitely not a prank. Open me.*',
@@ -39,7 +39,7 @@ module Engine
                  text: 'Teeth. Confetti. The joke had teeth all along!' }
       },
       'whoopee_hallway' => {
-        name: 'Whoopee Hallway', season: :april_fools, tracker: 'april_prank_events',
+        name: 'Whoopee Hallway', season: :april_fools, tag: 'cruel_pranks', tracker: 'april_prank_events',
         blurb: 'a hallway paved with cushions that should not sigh.',
         intro: 'Every step farts silk. Pip\'s handiwork — or a temple that learned from her. At the far end, a ' \
                'masked figure holds a string of fool\'s sweets like a prize. "Cross," they call. "Or crawl. Both are funny."',

@@ -5,7 +5,7 @@ module Engine
     # Hare's Hunt (Good Friday–Easter Monday). Eggs / trackers → titles persist after.
     EASTER = {
       'egg_hunt' => {
-        name: 'Egg Hunt', season: :easter, tracker: 'easter_hunt_events',
+        name: 'Egg Hunt', season: :easter, tag: 'spring_rut', tracker: 'easter_hunt_events',
         blurb: 'painted eggs gleam in cracks that should not hold candy.',
         intro: 'Foil-wrapped eggs wink from crevices, under silk, inside a boot that is definitely watching you. A ' \
                'note in Syn\'s handwriting — or a forgery with excellent taste — reads: *Find them. Or be found. ' \
@@ -40,7 +40,7 @@ module Engine
                  text: 'The basket sprouts teeth. Spring furniture wants a prize named you!' }
       },
       'warren_alcove' => {
-        name: 'Warren Alcove', season: :easter, tracker: 'easter_hunt_events',
+        name: 'Warren Alcove', season: :easter, tag: 'spring_rut', tracker: 'easter_hunt_events',
         blurb: 'a soft burrow cut into the stone, smelling of fur and chocolate.',
         intro: 'The alcove is lined with stolen cushions and shed silk. Something with long ears waits in the dark, ' \
                'paw tapping. "Come nest," it says. "Or hop away. Both make me chase."',

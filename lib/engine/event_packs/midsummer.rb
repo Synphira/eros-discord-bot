@@ -5,7 +5,7 @@ module Engine
     # Longest Day (June 20–22). Honey / trackers → titles persist after.
     MIDSUMMER = {
       'solstice_circle' => {
-        name: 'Solstice Circle', season: :midsummer, tracker: 'midsummer_events',
+        name: 'Solstice Circle', season: :midsummer, tag: 'fairy_rings', tracker: 'midsummer_events',
         blurb: 'a ring of gold light opens in a hall that should not hold a meadow.',
         intro: 'Daisies and sun-dust mark a perfect circle on stone. Music without musicians. Dancers — some human, ' \
                'some not — already circling. A note in Syn\'s hand: *Step in. Or be the sun. Both burn sweet.*',
@@ -45,7 +45,7 @@ module Engine
                  text: 'The ring sprouts arms. Midsummer does not do polite declines!' }
       },
       'golden_hour_crowning' => {
-        name: 'Golden Hour Crowning', season: :midsummer, tracker: 'midsummer_events',
+        name: 'Golden Hour Crowning', season: :midsummer, tag: 'fairy_rings', tracker: 'midsummer_events',
         blurb: 'a sun halo floats, waiting for a head that will kneel.',
         intro: 'A halo of late light hangs in the air. Something smiles behind it. "Kneel for the hour," they say. ' \
                '"Or crown someone else with your mouth. The longest day is generous."',

@@ -5,7 +5,7 @@ module Engine
     # Heartstring Claim (Feb 12–15). Hearts / trackers → titles persist after.
     VALENTINES = {
       'valentine_door' => {
-        name: 'Valentine Door', season: :valentines, tracker: 'valentine_events',
+        name: 'Valentine Door', season: :valentines, tag: 'heartbreak', tracker: 'valentine_events',
         blurb: 'a door marked with a paper heart waits for a knock.',
         intro: 'A tower door wears a crooked paper heart and a ribbon that looks like Syn\'s humour. From the other ' \
                'side: a giggle, a growl, or both. Someone knocks back first. "Be mine… or be taken."',
@@ -37,7 +37,7 @@ module Engine
                  text: 'The jamb sprouts teeth — Valentine furniture, hungry for a claim!' }
       },
       'cupids_alcove' => {
-        name: "Cupid's Alcove", season: :valentines, tracker: 'valentine_events',
+        name: "Cupid's Alcove", season: :valentines, tag: 'heartbreak', tracker: 'valentine_events',
         blurb: 'an alcove where a drawn bow waits above a pile of roses.',
         intro: 'Roses carpet the stone. A translucent bow hangs in the air, arrow nocked at your chest — or lower. ' \
                'A note in Syn\'s handwriting — or a forgery with excellent taste — reads: *Stand still. Or run. ' \

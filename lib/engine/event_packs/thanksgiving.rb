@@ -5,7 +5,7 @@ module Engine
     # Feast of the Willing (Nov 23–30). Rewards (leftovers, trackers → titles) persist.
     THANKSGIVING = {
       'guest_at_the_table' => {
-        name: 'Guest at the Table', season: :thanksgiving, tracker: 'feast_table_events',
+        name: 'Guest at the Table', season: :thanksgiving, tag: 'feast_excess', tracker: 'feast_table_events',
         blurb: 'a long table set for one more guest — you.',
         intro: 'White cloth, candle stubs, and a place card with your name spelled wrong on purpose. Something ' \
                'under the tablecloth breathes warm against your calf. A carving fork is already in someone\'s ' \
@@ -31,7 +31,7 @@ module Engine
                  text: 'The cloth sprouts teeth. Feast furniture wants a course named you!' }
       },
       'carving_station' => {
-        name: 'Carving Station', season: :thanksgiving, tracker: 'feast_table_events',
+        name: 'Carving Station', season: :thanksgiving, tag: 'feast_excess', tracker: 'feast_table_events',
         blurb: 'a carving board, a sharp knife, and too much butter.',
         intro: 'A sideboard waits in a side hall: roast, gravy boat, and a knife that looks like Syn\'s humour. ' \
                'A note in flour-dusted ink: *Carve yourself a portion. Or be the portion. Both feed the temple.*',

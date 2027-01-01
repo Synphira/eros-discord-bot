@@ -6,7 +6,9 @@ module Commands
     extend Discordrb::Commands::CommandContainer
 
     COLOUR = 0x9b2d6f
-    PAGE_SIZE = 5
+    # Four curses a page. Five, plus a result notice, a smothered list, and
+    # the Unsuppress button, crosses Discord's 40-component cap.
+    PAGE_SIZE = 4
 
     module_function
 
@@ -63,14 +65,13 @@ module Commands
         c.text_display(
           content: '_Syn calls these blessings. She will ruin them for Lust Points, and she will not pretend to like it._'
         )
-        c.text_display(content: notice) if notice
         c.separator(divider: true, spacing: :small)
-        c.text_display(
-          content: "**Active blessings:** #{player.active_curse_count} · **Smothered:** #{suppressed.size} · " \
-                   "**Your LP:** #{player.lp}\n" \
-                   "-# Remove #{Player::CURSE_REMOVE_COST} LP · Suppress #{Player::CURSE_SUPPRESS_COST} LP · " \
-                   "Unsuppress #{Player::CURSE_UNSUPPRESS_COST} LP. Syn's terms are one tap away."
-        )
+        summary = "**Active blessings:** #{player.active_curse_count} · **Smothered:** #{suppressed.size} · " \
+                  "**Your LP:** #{player.lp}\n" \
+                  "-# Remove #{Player::CURSE_REMOVE_COST} LP · Suppress #{Player::CURSE_SUPPRESS_COST} LP · " \
+                  "Unsuppress #{Player::CURSE_UNSUPPRESS_COST} LP. Syn's terms are one tap away."
+        summary = "#{notice}\n\n#{summary}" if notice
+        c.text_display(content: summary)
         entries.each do |entry|
           curse = entry[:curse]
           type_name = Engine::CurseCatalog.type_label(entry[:type])
@@ -240,13 +241,12 @@ module Commands
                    '"Pay me the same again and I will peel the ink back. Gladly. I still charge. Waking ' \
                    'a blessing is not a favour, pet. It is a purchase."_'
         )
-        c.text_display(content: notice) if notice
         c.separator(divider: true, spacing: :small)
-        c.text_display(
-          content: "**Smothered blessings:** #{suppressed.size} · **Your LP:** #{player.lp}\n" \
-                   "_**Unsuppress** (#{cost} LP) pays Syn to wake one now. Only smothered blessings " \
-                   'are on this page. The ones already awake stay on the ledger._'
-        )
+        summary = "**Smothered blessings:** #{suppressed.size} · **Your LP:** #{player.lp}\n" \
+                  "_**Unsuppress** (#{cost} LP) pays Syn to wake one now. Only smothered blessings " \
+                  'are on this page. The ones already awake stay on the ledger._'
+        summary = "#{notice}\n\n#{summary}" if notice
+        c.text_display(content: summary)
 
         slice.each do |curse|
           type_name = Engine::CurseCatalog.type_label(Engine::CurseCatalog.type_for(curse.name))

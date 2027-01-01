@@ -4,7 +4,8 @@ module Engine
   # Aurelle, Angel of Purity. She kept the vow of the ruined altar after
   # Syn carried that stone upstairs. She is not clergy. A clean delver
   # can take her blessing. A fully corrupted delver can refuse her fight.
-  # Either ending of her quest can put her back in the halls.
+  # Protecting Eros puts her back in the halls as a roaming boss.
+  # Protecting the angel ends with Eros swallowing her, and she does not return.
   module Aurelle
     NAME = 'Aurelle'
     QUEST_BOSSES = [
@@ -60,6 +61,8 @@ module Engine
 
     def maybe_meet!(player)
       return nil unless player
+      # Eros swallowed her. The angel ending is not a roam.
+      return nil if path(player) == 'angel'
       return start_hostile!(player) if hostile?(player) && rand < spawn_chance(player)
       return nil if hostile?(player)
 

@@ -6,7 +6,7 @@ module Engine
     # Oct 30–Nov 5 window; rewards (trackers → titles, candy) persist after.
     HALLOWEEN = {
       'trick_or_treat' => {
-        name: 'Trick or Treat', season: :halloween, tracker: 'trick_or_treat_events',
+        name: 'Trick or Treat', season: :halloween, tag: 'halloween_scares', tracker: 'trick_or_treat_events',
         blurb: 'a door marked with a pumpkin grin waits for a knock.',
         intro: 'A tower door has been decorated — badly — with a carved pumpkin and a scrap of lace. ' \
                'From the other side: a giggle, a growl, or both. Someone knocks back first. "Trick… or treat?"',
@@ -38,7 +38,7 @@ module Engine
                  text: 'The jamb sprouts teeth — All Hallows furniture, hungry for costume night!' }
       },
       'jack_o_lantern_shrine' => {
-        name: 'Jack-o\'-Lantern Shrine', season: :halloween, tracker: 'trick_or_treat_events',
+        name: 'Jack-o\'-Lantern Shrine', season: :halloween, tag: 'halloween_scares', tracker: 'trick_or_treat_events',
         blurb: 'a hollowed pumpkin glows with an indecent little flame.',
         intro: 'A jack-o\'-lantern sits on a low plinth, candle flickering behind a lewd carved grin. A note ' \
                'in Syn\'s handwriting — or a forgery with excellent taste — reads: *Light me. Or smash me. ' \

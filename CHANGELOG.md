@@ -4,7 +4,7 @@ All notable changes to **Endless Ruins of Sin** are recorded here.
 
 Format: newest entries first. Dates use the day the work landed in this repo.
 
-Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. **2.1** is the later update that same day. Each later dated update is the next 2.x.
+Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 35 and cycles, content options, hybrids, wandering NPCs, help, elites, weekly modifiers, and the parlour were all in place. Earlier dates are pre-release. Updates from 1.1 through 1.21 are the next 1.x. **2.0** is 2026-12-31. **2.1** is the later update that same day. **2.2** is 2027-01-01. Each later dated update is the next 2.x.
 
 ---
 
@@ -13,12 +13,16 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 ### Changed
 
 - Beating Eros keeps the victory screen to the fight and the clear. The climb ledger, with LP and the new cycle rates, opens as its own panel on the next **Explore** or **Continue**, before the floor-1 camp. Title and achievement notices from the clear wait on that ledger.
+- Syn's curse ledger shows four blessings a page, and a result notice shares the summary line. A full page with that notice no longer exceeds Discord's component limit.
+- Every holiday room now follows that season's content option. Turning the option off keeps the untagged seasonal rooms closed too. The shared season goal still shows while the holiday is running.
 
 ### Fixed
 
 - The form bond buff menu no longer fails after three picks. It offers the buffs that form has not taken yet, so the fourth choice still opens.
 - Opening the Badges page now awards staff titles the same way Profile and Titles already do. A bug tester still needs their Discord ID in the running bot's `BUG_TESTER_IDS`, then a restart, before **Debugger** and **Climax Checker** appear.
 - The Eros victory screen no longer cuts its text off in the middle of lines when the clear, the ledger, and the unlock notices all land at once.
+- Leaderboard Prev and Next no longer crash when the ranking changes.
+- After you protect Aurelle and Eros swallows her, Aurelle no longer appears in the halls or offers a fight you can walk away from.
 
 ## 2.1 — 2026-12-31
 
