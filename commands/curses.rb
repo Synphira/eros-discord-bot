@@ -444,7 +444,7 @@ module Commands
 
     application_command(:curses) { |event| Commands::Curses.run(event) }
 
-    command(:curses, description: "Syn's curse ledger: pay her to suppress, unsuppress, or remove blessings") do |event|
+    command(:curses, aliases: [:cur], description: "Syn's curse ledger: pay her to suppress, unsuppress, or remove blessings") do |event|
       Commands::Curses.run(event)
       nil
     end

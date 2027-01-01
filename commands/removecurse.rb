@@ -60,7 +60,7 @@ module Commands
       number ? Commands::RemoveCurse.apply(event, number.to_i - 1) : Commands::RemoveCurse.show_menu(event)
     end
 
-    command(:removecurse, description: 'Spend 50 LP to remove a curse') do |event, choice|
+    command(:removecurse, aliases: [:rc], description: 'Spend 50 LP to remove a curse') do |event, choice|
       if choice && !choice.empty?
         Commands::RemoveCurse.apply(event, choice.to_i - 1)
       else
@@ -78,7 +78,7 @@ module Commands
       end
     end
 
-    command(:suppresscurse, aliases: [:suppress],
+    command(:suppresscurse, aliases: %i[suppress sc],
                             description: 'Spend 25 LP to suppress a curse until your next defeat') do |event, choice|
       if choice && !choice.empty?
         Commands::RemoveCurse.apply(event, choice.to_i - 1, action: :suppress)

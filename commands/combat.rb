@@ -282,7 +282,7 @@ module Commands
     application_command(:flee) { |event| Commands::Combat.run_action(event, :flee) }
     application_command(:submit) { |event| Commands::Combat.run_action(event, :submit) }
 
-    command(:fight, description: 'Attack the current monster') do |event|
+    command(:fight, aliases: [:f], description: 'Attack the current monster') do |event|
       Commands::Combat.run_action(event, :fight)
       nil
     end
@@ -292,7 +292,7 @@ module Commands
       nil
     end
 
-    command(:submit, description: 'Submit to the monster') do |event|
+    command(:submit, aliases: [:sub], description: 'Submit to the monster') do |event|
       Commands::Combat.run_action(event, :submit)
       nil
     end

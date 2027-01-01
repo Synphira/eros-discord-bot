@@ -379,7 +379,7 @@ module Commands
     application_command(:buy) { |event| Commands::Shop.buy(event, event.options['item']) }
     application_command(:sell) { |event| Commands::Shop.sell(event, event.options['item']) }
 
-    command(:shop, description: 'Browse the shop by category') do |event, category|
+    command(:shop, aliases: [:sh], description: 'Browse the shop by category') do |event, category|
       if category && !category.empty?
         Commands::Shop.run(event, category: category)
       else
