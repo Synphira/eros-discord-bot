@@ -98,7 +98,7 @@ module Engine
       line = "**Corruption — #{stage_name(value)}** `#{value}/#{MAX}`"
       line += " _(#{FetishEvents.describe_effects(effects(value))})_" if value.positive?
       line += "\n-# +#{SUBMIT} each time you submit · corrupting rooms +#{DRINK} · themed rooms +#{THEMED} · " \
-              'Potion of Purity washes it clean'
+              'defeat keeps half · Potion of Purity washes it clean'
       line
     end
 
@@ -147,12 +147,12 @@ module Engine
 
     # Defeat keeps half the score, rounded down. Potion of Purity is the
     # full wash. The option being off clears the stored score with the run.
-    def keep_after_defeat!(player)
+    def keep_after_defeat!(player, before)
       return 0 unless enabled?(player)
 
-      kept = level(player) / 2
+      kept = before.to_i / 2
       player.set_tracker!(KEY, kept)
-      refresh!(player) if kept.positive?
+      refresh!(player)
       kept
     end
 

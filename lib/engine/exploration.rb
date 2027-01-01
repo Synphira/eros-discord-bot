@@ -245,13 +245,16 @@ module Engine
       return [lines.join("\n"), false] unless climax[:broken]
       return [lines.join("\n"), false] if player.try_cheat_death!(lines)
 
-      player.reset_run!
+      loss = player.reset_run!
       curse = player.apply_defeat_curse!
       if curse[:curse]
         lines << "You've been cursed with **#{curse[:curse].name}**: #{curse[:entry][:description]}"
       end
       lines << "You've been completely broken by the trap!"
       lines << 'Floor, defiance, and lust reset — LP, curses, and living gear persist; normal gear and trophies are lost.'
+      if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+        lines << kept
+      end
       [lines.join("\n"), true]
     end
 
@@ -640,10 +643,13 @@ module Engine
         lines.concat(Array(climax[:lines]))
         broken = climax[:broken] && !@player.try_cheat_death!(lines)
         if broken
-          @player.reset_run!
+          loss = @player.reset_run!
           curse = @player.apply_defeat_curse!
           lines << "You've been cursed with **#{curse[:curse].name}**: #{curse[:entry][:description]}" if curse[:curse]
           lines << "Even her lightest touch was too much. Floor, defiance, and lust reset — LP, curses, and living gear persist."
+          if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+            lines << kept
+          end
         end
       end
 

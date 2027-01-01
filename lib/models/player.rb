@@ -887,6 +887,7 @@ class Player < Sequel::Model(:players)
     old_agi = agility
     old_res = resistance
     old_cycle = current_cycle.to_i
+    corruption_before = defined?(Engine::Corruption) ? Engine::Corruption.level(self) : 0
 
     stripped = strip_non_cursed_equipment!
     reactivated = reactivate_suppressed_curses!
@@ -916,6 +917,11 @@ class Player < Sequel::Model(:players)
     update(run_reset)
     update(defiance: starting_defiance)
     Engine::NPCSystem.reset_finished!(self)
+    corruption_kept = if defined?(Engine::Corruption)
+                        Engine::Corruption.keep_after_defeat!(self, corruption_before)
+                      else
+                        0
+                      end
 
     {
       level_lost: [old_level - 1, 0].max,
@@ -924,7 +930,8 @@ class Player < Sequel::Model(:players)
       res_lost: [old_res - 5, 0].max,
       gear_lost: stripped,
       curses_reactivated: reactivated,
-      cycle_lost: old_cycle > 1 ? old_cycle : nil
+      cycle_lost: old_cycle > 1 ? old_cycle : nil,
+      corruption_kept: corruption_kept
     }
   end
 

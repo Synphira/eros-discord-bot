@@ -1054,6 +1054,9 @@ module Engine
           log << "Your suppressed curses **reawaken**: #{loss[:curses_reactivated].map { |n| "**#{n}**" }.join(', ')}."
         end
         log << 'Floor, defiance, and lust reset — LP, curses, living gear, and deepest floor persist.'
+        if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+          log << kept
+        end
         return { broken: true, log: log }
       end
       { broken: false, log: log }

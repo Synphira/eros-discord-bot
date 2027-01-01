@@ -1365,6 +1365,9 @@ module Engine
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
       log << human_reset_line(enc)
+      if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+        log << kept
+      end
       if defined?(Engine::TowerLife)
         log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
       end
@@ -1402,6 +1405,9 @@ module Engine
       end
       log << "You are cast out of **Cycle #{loss[:cycle_lost]}** — the tower begins again from **Cycle 1**." if loss[:cycle_lost]
       log << human_reset_line(enc)
+      if (kept = Engine::Corruption.defeat_line(loss[:corruption_kept]))
+        log << kept
+      end
       if defined?(Engine::TowerLife)
         log.concat(Engine::TowerLife.ledger_lines(@player, 'Defeat', gear_lost: loss[:gear_lost], curse: result[:curse]&.name))
       end
