@@ -643,14 +643,8 @@ module Engine
         end
         if detailed
           player.gain_lust!(12)
-          if Engine::ContentOptions.enabled?(player, 'corruption')
-            old = Engine::Corruption.level(player)
-            new_level = [old + 5, Engine::Corruption::MAX].min
-            if new_level > old
-              player.set_tracker!(Engine::Corruption::KEY, new_level)
-              Engine::Corruption.refresh!(player)
-              log << "_The confession settles under your skin and stays there — **corruption #{old} → #{new_level}**._"
-            end
+          if Engine::Corruption.enabled?(player)
+            Engine::Corruption.add!(player, Engine::Corruption::CONFESS, log)
           end
           log << 'Lust **+12** (now ' + player.lust.to_s + ').'
         end
@@ -670,14 +664,8 @@ module Engine
         Engine::FetishEvents.apply_condition!(player,
                                               { key: 'indulged', name: 'Indulged', floors: 3,
                                                 effects: { 'submit_lp_bonus' => 2, 'satisfy_bonus' => 0.05 } }, log)
-        if Engine::ContentOptions.enabled?(player, 'corruption')
-          old = Engine::Corruption.level(player)
-          new_level = [old + 5, Engine::Corruption::MAX].min
-          if new_level > old
-            player.set_tracker!(Engine::Corruption::KEY, new_level)
-            Engine::Corruption.refresh!(player)
-            log << "_The absolution settles under your skin and stays there — **corruption #{old} → #{new_level}**._"
-          end
+        if Engine::Corruption.enabled?(player)
+          Engine::Corruption.add!(player, Engine::Corruption::CONFESS, log)
         end
         finish_choice!(player, data, log)
       when 'leave'

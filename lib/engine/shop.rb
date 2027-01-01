@@ -445,13 +445,15 @@ module Engine
       end
 
       player.spend_lp!(cost, already_priced: true)
-      new_level = [old + 25, Engine::Corruption::MAX].min
-      player.set_tracker!(Engine::Corruption::KEY, new_level)
-      Engine::Corruption.refresh!(player)
-      stage_name = Engine::Corruption.stage(new_level)&.at(1) || 'Touched'
-      { ok: true,
-        message: "You down the potion. Heat settles under your skin and stays there — **corruption " \
-                 "#{old} → #{new_level}** (#{stage_name})." }
+      log = []
+      Engine::Corruption.add!(player, Engine::Corruption::POTION, log)
+      new_level = Engine::Corruption.level(player)
+      stage_name = Engine::Corruption.stage_name(new_level)
+      extra = log.map { |line| line.is_a?(Hash) ? line[:scene] : line }.compact.join("\n")
+      message = "You down the potion. Heat settles under your skin and stays there — **corruption " \
+                "#{old} → #{new_level}** (#{stage_name})."
+      message = "#{message}\n#{extra}" unless extra.empty?
+      { ok: true, message: message }
     end
 
     def buy_size_potion(player, item, part, delta, cost = nil)
