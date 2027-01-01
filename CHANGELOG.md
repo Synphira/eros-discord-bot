@@ -21,6 +21,7 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ### Changed
 
+- `/status` is shorter. The worn title, the hybrid name beside your body, and the bonded-form mark now live on `/profile`. Status still shows the form's buff, weakness, and bond stage.
 - Corruption now matters across the climb. Submitting still adds 5. Corrupting rooms add or remove 15, and their buttons say so. Themed corruption rooms add 10. Defeat keeps half the score. A tower clear carries it. Potion of Purity still washes it clean. Potion of Depravity costs 400 LP.
 - While Corruption is on, bosses, Eros, Syn, Berry, and the residents notice the stage. From Lewd, corrupting rooms press the offer, and hallway fights notice the stain. From Depraved, a fight opens with extra lust. Corrupting rooms and traps grow more common as the score rises.
 - New titles and achievements: **Lewd** at 50, **Fully Corrupted** at 100, **Untouched Offering** for a clear at 0 with Corruption on, and **Finished Offering** for a clear at 100.
