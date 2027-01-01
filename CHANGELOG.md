@@ -8,6 +8,12 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ---
 
+## 2.2 — 2027-01-01
+
+### Fixed
+
+- The form bond buff menu no longer fails after three picks. It offers the buffs that form has not taken yet, so the fourth choice still opens.
+
 ## 2.1 — 2026-12-31
 
 ### Added
