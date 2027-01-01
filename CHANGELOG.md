@@ -10,6 +10,15 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 
 ## 2.1 — 2026-12-31
 
+### Added
+
+- **Aurelle**, Angel of Purity, can appear in the halls. At 0 corruption she offers a Purity Token and a quest to purify the tower: ask Syn about her, clear the six domain lords while relics stay away, then choose after Eros falls. Protecting Eros gives **Throne's Mercy** and makes Aurelle a roaming boss. Protecting Aurelle makes Eros harder, changes her look, and puts **Angel Feather** on Nerys's legendary shelf. Both pieces count as legendaries, so only one can be worn and the Legendary Shelf waits on them once they can be earned. At full corruption Aurelle offers an optional fight. Beating her makes that roaming hunt start. She appears rarely, and more often when appearance or corruption is high.
+- `/leaderboard` and `e,leaderboard` now share one board. A menu switches All time and This week. Weekly rankings cover deepest floor, cycles, kills, bosses, submits, LP earned, and admirers, and Prev/Next pages those rankings. Weekly scores start from this update. The owner appears on the weekly board and stays off the all-time board. Unnamed delvers and the developer test account stay hidden. Slash commands need `bundle exec rake commands:register`.
+- `e,dev totals` shows tower-wide floors cleared, cycles completed, defeats, submits, bosses beaten, monsters beaten, traps triggered, curses inflicted, conditions applied, LP earned, and LP spent. Bosses include tower bosses, roaming bosses, and mini-bosses. Debug staff can run it. Defeats, LP spent, and conditions applied count from this update onward.
+- `e,dev resetleaderboard` is owner only. It clears every all-time and weekly ranking so the boards can start fresh. Career progress, titles, achievements, and community totals stay as they are. Rankings then count only play after the reset.
+- When a weekly goal or a season goal clears, Syn posts a short note in the mail channel on the support server.
+- Playing inside the support server grants **+5% LP**. The support server's boost count raises that bonus, and the booster bonus, at **3, 5, 10, 13, and 20** boosts. Each tier also mails every delver **3,000 / 5,000 / 10,000 / 13,000 / 20,000 LP**. If boosts fall back below a tier and the server reaches it again, that mail is sent again. Syn posts the milestone in the mail channel. Run `bundle exec rake db:migrate` so the tier can be remembered.
+
 ### Changed
 
 - `/status` is shorter. The worn title, the hybrid name beside your body, and the bonded-form mark now live on `/profile`. Status still shows the form's buff, weakness, and bond stage.
@@ -22,6 +31,13 @@ Versions: **1.0** is 2026-10-04. That is the first complete public climb: floor 
 - A talk answer stands alone, with **Subject list** to go back.
 - Syn's curse ledger keeps five blessings a page. Her speech and the price rules sit behind **Syn's terms**.
 - Status keeps body, stats, form, and threat. Next unlocks and admirers move to the status menu.
+- Corruption now matters across the climb. Submitting still adds 5. Corrupting rooms add or remove 15, and their buttons say so. Themed corruption rooms add 10. Defeat keeps half the score. A tower clear carries it. Potion of Purity still washes it clean. Potion of Depravity costs 400 LP.
+- While Corruption is on, bosses, Eros, Syn, Berry, and the residents notice the stage. From Lewd, corrupting rooms press the offer, and hallway fights notice the stain. From Depraved, a fight opens with extra lust. Corrupting rooms and traps grow more common as the score rises.
+- New titles and achievements: **Lewd** at 50, **Fully Corrupted** at 100, **Untouched Offering** for a clear at 0 with Corruption on, and **Finished Offering** for a clear at 100.
+- Confessions, indulgences, and Potion of Depravity use the same corruption gain, so crossing a stage still plays its scene. Turning Corruption off hides the score and the condition. Turning it back on restores them.
+- Syn's parlour no longer lists every mark and perk on the first screen. **Marks** opens that list, five designs at a time, with Prev, Next, and Return back to the parlour. Worn marks stay on the first screen as names only.
+- The weekly deepest-floor list is part of the leaderboard instead of a separate `e,leaderboard week` panel.
+- `e,dev mail` deletes the command message and posts the reply in the mail log channel on the support server. The command is heard even outside an NSFW channel.
 
 ## 2.0 — 2026-12-31
 

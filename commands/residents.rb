@@ -20,6 +20,9 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: '## The Residents')
         c.text_display(content: notice) if notice
+        if (taint = Engine::Corruption.resident_line(player))
+          c.text_display(content: taint)
+        end
         Commands::LoreLife.attach(c, player, 'residents', event.user.id) unless defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
         c.text_display(
           content: if defined?(Engine::SaintQuest) && Engine::SaintQuest.shop_closed?(player)
@@ -479,13 +482,18 @@ module Commands
     end
 
     def alraune_legendaries(c, player, owner)
-      Engine::Legendaries::ITEMS.each do |spec|
+      Engine::Legendaries.for_vendor(:alraune).each do |spec|
         item = ::Equipment.first(name: spec[:name])
         next unless item
 
         owned = player.owns_equipment?(item.id)
         cost = Engine::Legendaries.price(player, spec)
-        mods = Engine::Treasure.format_stat_changes(item.stat_modifiers)
+        effects = if item.name.to_s == 'Angel Feather' && defined?(Engine::Aurelle)
+                    Engine::Aurelle.feather_effects(player)
+                  else
+                    item.stat_modifiers
+                  end
+        mods = Engine::Treasure.format_stat_changes(effects)
         unlocked = Engine::Legendaries.unlocked?(player, spec)
         state = if owned
                   ' _(already owned)_'
@@ -783,7 +791,8 @@ module Commands
 
       item_id = event.custom_id[/\Aeros:resident:alraune:legend:(\d+):\d+\z/, 1]
       item = ::Equipment[item_id.to_i]
-      unless item && Engine::Legendaries.template_for(item.name)
+      spec = item && Engine::Legendaries.template_for(item.name)
+      unless spec && spec[:vendor] == :alraune
         Commands::Residents.show(event, 'alraune', tab: 'legendaries', view: 'counter', notice: 'That piece is not on her shelf.')
         next
       end

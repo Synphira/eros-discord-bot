@@ -57,7 +57,7 @@ module Commands
           ['/titles · /title', 'e,titles · e,title [name|auto]', 'View and wear earned titles'],
           ['/achievements', 'e,achievements [category]', 'Achievements by category'],
           ['/transformation', 'e,transformation [name|clear]', 'Hybrid forms. One form at a time. Changing form drops the old bond'],
-          ['/leaderboard', 'e,leaderboard [cycles|depth|level|kills|lp|admirers]', 'Top delvers, including admirers won'],
+          ['/leaderboard', 'e,leaderboard [week|all] [stat]', 'All-time or weekly boards. Weekly ranks depth, cycles, kills, bosses, submits, LP, and admirers'],
           ['/codex', 'e,codex', "Your delver's journal: lore fragments, the event index, and the legendary catalogue"]
         ]
       },

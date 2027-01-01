@@ -51,6 +51,7 @@ module Engine
       name = (encounter[:name] || encounter['name']).to_s
       player.bump_tracker!('lingering_sin_clears') if name == 'Lingering Sin'
       player.bump_tracker!('syn_roaming_clears') if name == 'Syn'
+      Engine::Aurelle.note_defeat!(player, encounter) if defined?(Engine::Aurelle) && !satisfied
     end
 
     def flee_cap(encounter)

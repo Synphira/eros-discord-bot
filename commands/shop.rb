@@ -70,6 +70,9 @@ module Commands
                    end
         )
         c.text_display(content: notice) if notice
+        if !shut && (taint = Engine::Corruption.shop_line(player))
+          c.text_display(content: taint)
+        end
         Commands::LoreLife.attach(c, player, 'shop', event.user.id) unless shut
         c.text_display(content: "Your Lust Points: **#{player.lp}**")
         shops.each do |name, _blurb, custom_id|

@@ -89,7 +89,7 @@ Gear, conditions, and curses still change the capped sheet. Past the cap, extra 
 - Broken Resolutions (`resolutions`)
 - Bunny Service (`bunny_service`)
 - Clowns (`clowns`) — also lets clown monsters appear in the halls
-- Corruption (`corruption`)
+- Corruption (`corruption`) — a 0–100 score. Submitting, corrupting rooms, and Potion of Depravity raise it. Defeat keeps half. Potion of Purity washes it. The tower notices the stage while this is on.
 - Cruel Pranks (`cruel_pranks`)
 - Degradation (`degradation`)
 - Fairy Rings (`fairy_rings`)

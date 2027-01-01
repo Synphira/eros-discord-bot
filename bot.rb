@@ -16,6 +16,7 @@ require_relative 'lib/engine/weekly'
 require_relative 'lib/engine/weekly_goal'
 require_relative 'lib/engine/season_goal'
 require_relative 'lib/engine/mail'
+require_relative 'lib/engine/mail_channel'
 require_relative 'lib/engine/tower_life'
 require_relative 'lib/engine/halloween'
 require_relative 'lib/engine/labor_day'
@@ -57,6 +58,7 @@ require_relative 'lib/engine/monster_types'
 require_relative 'lib/engine/monster_scenes'
 require_relative 'lib/engine/curse_catalog'
 require_relative 'lib/engine/roaming_bosses'
+require_relative 'lib/engine/aurelle'
 require_relative 'lib/engine/minibosses'
 require_relative 'lib/engine/sin_quest'
 require_relative 'lib/engine/exploration'
@@ -101,7 +103,11 @@ ErrorReporter.attach(bot)
 # through ErosHelpers.guard_channel!, which can answer privately.)
 module ErosPrefixGate
   def execute_command(name, event, arguments, chained = false, check_permissions = true)
-    if ErosHelpers.channel_blocked?(event)
+    # Mail is answered in the log channel, so the owner can send it
+    # outside an NSFW channel. The command message is deleted either way.
+    ErosHelpers.note_support_play!(event)
+    mail = Commands::Dev.mail_command?(name, arguments, event)
+    if ErosHelpers.channel_blocked?(event) && !mail
       ErosHelpers.log_blocked!(event, "prefix command #{name}")
       return nil
     end
@@ -174,6 +180,7 @@ end
 Presence.install!(bot)
 GuildWatch.install!(bot)
 Engine::SupportBonuses.install!(bot)
+Engine::MailChannel.install!(bot)
 
 puts 'Starting Endless Ruins of Sin Discord bot...'
 bot.run

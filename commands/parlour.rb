@@ -45,8 +45,8 @@ module Commands
             c.text_display(content: regard)
           end
         end
-        worn = owned.map { |k| Engine::Marks::MARKS[k][:name] }
         bare = Engine::SaintQuest.syn_gone?(player) ? '_Your skin is still bare. The bench is empty._' : '_Your skin is still bare. Syn is already sketching on it in her head._'
+        worn = owned.map { |k| Engine::Marks::MARKS[k][:name] }
         c.text_display(
           content: "**Your marks** #{owned.size}/#{Engine::Marks.max_marks(player)} · **LP** #{player.lp}\n" \
                    "#{worn.empty? ? bare : worn.join(' · ')}"
