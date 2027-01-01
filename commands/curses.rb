@@ -60,24 +60,16 @@ module Commands
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(content: "## 🖤 Syn's Curse Ledger — #{player.display_name}")
         c.text_display(
-          content: '_Syn catches your chin and turns you toward the parlour light. Her expression ' \
-                   'softens as she reads your skin. "Beautiful," she murmurs. "The tower blesses you, ' \
-                   'and you come to me asking for vandalism." Her needle taps the ledger. "Understand ' \
-                   'me, pet: these curses are blessings — works of art. I loathe removing them, and I ' \
-                   'only smother them under protest. But Lust Points talk. Pay me, and I will ruin the ' \
-                   'artwork. Just do not mistake payment for approval."_'
+          content: '_Syn calls these blessings. She will ruin them for Lust Points, and she will not pretend to like it._'
         )
         c.text_display(content: notice) if notice
         c.separator(divider: true, spacing: :small)
         c.text_display(
           content: "**Active blessings:** #{player.active_curse_count} · **Smothered:** #{suppressed.size} · " \
                    "**Your LP:** #{player.lp}\n" \
-                   "_**Remove** (#{Player::CURSE_REMOVE_COST} LP) pays Syn to destroy one for good. " \
-                   "**Suppress** (#{Player::CURSE_SUPPRESS_COST} LP) pays her to smother one until your " \
-                   "next defeat. **Unsuppress** (#{Player::CURSE_UNSUPPRESS_COST} LP) pays to wake " \
-                   'a smothered blessing now. She accepts the Lust Points. She does not accept your taste._'
+                   "-# Remove #{Player::CURSE_REMOVE_COST} LP · Suppress #{Player::CURSE_SUPPRESS_COST} LP · " \
+                   "Unsuppress #{Player::CURSE_UNSUPPRESS_COST} LP. Syn's terms are one tap away."
         )
-
         entries.each do |entry|
           curse = entry[:curse]
           type_name = Engine::CurseCatalog.type_label(entry[:type])
@@ -137,6 +129,7 @@ module Commands
               custom_id: "eros:curses:wake:#{event.user.id}"
             )
           end
+          row.button(label: "Syn's terms", style: :secondary, custom_id: "eros:curses:terms:#{event.user.id}")
           row.button(label: 'Parlour', style: :secondary, custom_id: "eros:parlour:view:#{event.user.id}")
         end
 
@@ -144,6 +137,32 @@ module Commands
         c.text_display(
           content: '-# Curse numbers stay the same on every page · or use `e,removecurse N` / `e,suppresscurse N`'
         )
+      end
+    end
+
+    def show_terms(event)
+      player = ErosHelpers.require_player(event) or return
+      return show_sealed(event, player) if Engine::SaintQuest.syn_gone?(player)
+
+      ErosUI.reply_v2(event, colour: COLOUR) do |c|
+        c.text_display(content: "## 🖤 Syn's terms — #{player.display_name}")
+        c.text_display(
+          content: '_Syn catches your chin and turns you toward the parlour light. Her expression ' \
+                   'softens as she reads your skin. "Beautiful," she murmurs. "The tower blesses you, ' \
+                   'and you come to me asking for vandalism." Her needle taps the ledger. "Understand ' \
+                   'me, pet: these curses are blessings — works of art. I loathe removing them, and I ' \
+                   'only smother them under protest. But Lust Points talk. Pay me, and I will ruin the ' \
+                   'artwork. Just do not mistake payment for approval."_'
+        )
+        c.text_display(
+          content: "_**Remove** (#{Player::CURSE_REMOVE_COST} LP) pays Syn to destroy one for good. " \
+                   "**Suppress** (#{Player::CURSE_SUPPRESS_COST} LP) pays her to smother one until your " \
+                   "next defeat. **Unsuppress** (#{Player::CURSE_UNSUPPRESS_COST} LP) pays to wake " \
+                   'a smothered blessing now. She accepts the Lust Points. She does not accept your taste._'
+        )
+        c.row do |row|
+          row.button(label: '◀ Ledger', style: :primary, custom_id: "eros:curses:page:0:#{event.user.id}")
+        end
       end
     end
 
@@ -423,6 +442,12 @@ module Commands
       show(event)
     end
 
+    button(custom_id: /^eros:curses:terms:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Curses.show_terms(event)
+    end
+
     button(custom_id: /^eros:curses:page:-?\d+:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -466,7 +491,7 @@ module Commands
 
     application_command(:curses) { |event| Commands::Curses.run(event) }
 
-    command(:curses, description: "Syn's curse ledger: pay her to suppress, unsuppress, or remove blessings") do |event|
+    command(:curses, aliases: [:cur], description: "Syn's curse ledger: pay her to suppress, unsuppress, or remove blessings") do |event|
       Commands::Curses.run(event)
       nil
     end

@@ -8,6 +8,7 @@ module Commands
     COLOUR = 0xd4af37
     TITLES_PER_PAGE = 8
     ACHIEVEMENTS_PER_PAGE = 6
+    BADGES_PER_PAGE = Engine::Badges::PAGE_SIZE
 
     module_function
 
@@ -90,9 +91,14 @@ module Commands
                    "**Hybrid forms** #{target.unlocked_transformations.size}/#{Engine::TransformationSystem.visible(target).size}"
         )
         Engine::Badges.grant_active!(target)
+        Engine::Badges.grant_earned!(target)
         Engine::Badges.sync_staff!(target)
         badge_line = Engine::Badges.profile_line(target)
-        c.text_display(content: badge_line) if badge_line
+        if badge_line
+          head, hint = badge_line.split("\n", 2)
+          c.text_display(content: head)
+          c.text_display(content: hint) if hint
+        end
         if news.any?
           c.separator(divider: true, spacing: :small)
           c.text_display(content: news.join("\n"))
@@ -143,18 +149,59 @@ module Commands
       end
     end
 
-    def show_badges(event)
+    def show_badges(event, category: nil, page: 0)
       player = ErosHelpers.require_player(event) or return
       Engine::Badges.grant_active!(player)
+      Engine::Badges.grant_earned!(player)
       Engine::Badges.sync_staff!(player)
       player.refresh
+
+      cats = Engine::Badges.visible_categories(player)
+      category = cats.key?(category.to_s) ? category.to_s : cats.keys.first
+      lines = Engine::Badges.page_lines(player, category)
+      pages = [(lines.size.to_f / BADGES_PER_PAGE).ceil, 1].max
+      page = page.to_i.clamp(0, pages - 1)
+      slice = lines.slice(page * BADGES_PER_PAGE, BADGES_PER_PAGE) || []
+      held = Engine::Badges.held_entries(player).size
+      blurb = case category
+              when 'season'
+                'Played during that season. A season you missed stays blank.'
+              when 'tower'
+                'Earned from the climb: bosses, levels, clears, marks, and gear.'
+              when 'stories'
+                'Earned by finishing a story in the tower.'
+              else
+                'Held while the role is yours.'
+              end
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
         c.text_display(
           content: "## Badges — #{player.display_name}\n" \
-                   '_Marks from seasons you played. They stay. A season you missed stays blank._'
+                   "_#{held} held · **#{cats[category]}**_\n" \
+                   "-# #{blurb} Rarer badges sit higher. The profile shows the 7 rarest."
         )
-        c.text_display(content: Engine::Badges.page_lines(player).join("\n"))
+        c.text_display(content: slice.empty? ? '_Nothing in this category yet._' : slice.join("\n"))
+
+        c.row do |row|
+          row.string_select(
+            custom_id: "eros:badges:pick:#{event.user.id}",
+            placeholder: 'Choose a category…',
+            min_values: 1,
+            max_values: 1
+          ) do |menu|
+            cats.each do |key, label|
+              in_cat = Engine::Badges.rows_in(player, key)
+              got = in_cat.count { |row| Engine::Badges.holds?(player, row[:key]) }
+              menu.option(
+                label: label,
+                value: key,
+                description: "#{got}/#{in_cat.size} held",
+                default: key == category
+              )
+            end
+          end
+        end
+        attach_pager(c, "eros:badges:page:#{category}", page, pages, event.user.id) if pages > 1
         attach_nav(c, event.user.id, :badges)
       end
     end
@@ -282,56 +329,88 @@ module Commands
       end
     end
 
-    def show_leaderboard(event, stat = nil, page: nil)
+    def leaderboard_request(stat, extra = nil, period: nil)
+      raw = stat.to_s.downcase.strip
+      more = extra.to_s.downcase.strip
+      chosen = Engine::ProfileSystem.normalize_period(period) if period
+      if %w[week weekly all alltime all-time lifetime].include?(raw)
+        chosen = Engine::ProfileSystem.normalize_period(raw)
+        raw = more
+      elsif %w[week weekly all alltime all-time lifetime].include?(more)
+        chosen = Engine::ProfileSystem.normalize_period(more)
+      end
+      chosen ||= 'all'
+      chosen = 'week' if raw == 'week'
+      raw = nil if raw == 'week' || raw.empty?
+      [chosen, raw]
+    end
+
+    def show_leaderboard(event, stat = nil, page: nil, period: nil, extra: nil)
       return if ErosHelpers.guard_channel!(event)
 
-      if stat.to_s == 'week'
-        rows = Engine::TowerLife.weekly_floors
-        ErosUI.reply_v2(event, colour: COLOUR) do |c|
-          c.text_display(content: '## This week — deepest floor')
-          lines = rows.each_with_index.map { |row, i| "**#{i + 1}.** #{row[:player].character_name} — floor #{row[:floor]}" }
-          c.text_display(content: lines.empty? ? '_No climbs recorded this week._' : lines.join("\n"))
-        end
-        return
-      end
-
-      keys = Engine::ProfileSystem::STATS.keys
+      period, stat = leaderboard_request(stat, extra, period: period)
+      keys = Engine::ProfileSystem.stats_for(period).keys
       # Paging wraps: Next on the last ranking cycles back to the first.
-      stat = page.nil? ? Engine::ProfileSystem.normalize_stat(stat) : keys[page.to_i % keys.size]
+      stat = page.nil? ? Engine::ProfileSystem.normalize_stat(stat, period) : keys[page.to_i % keys.size]
       index = keys.index(stat)
-      spec = Engine::ProfileSystem::STATS[stat]
-      rows = Engine::ProfileSystem.leaderboard(stat, limit: 10)
+      spec = Engine::ProfileSystem.stats_for(period)[stat]
+      rows = Engine::ProfileSystem.leaderboard(stat, limit: 10, period: period)
       viewer = Player[event.user.id]
+      heading = period == 'week' ? 'This week' : 'All time'
 
       ErosUI.reply_v2(event, colour: COLOUR) do |c|
-        c.text_display(content: "## Leaderboard — #{spec[:label]}")
+        c.text_display(content: "## Leaderboard — #{heading} — #{spec[:label]}")
         if rows.empty?
-          c.text_display(content: '_No named delvers yet. Set a character name to appear here._')
+          empty = if period == 'week'
+                    '_No scores on this weekly board yet._'
+                  else
+                    '_No named delvers yet. Set a character name to appear here._'
+                  end
+          c.text_display(content: empty)
         else
           lines = rows.each_with_index.map do |row, i|
             p = row[:player]
             title = p.active_title_name
             title_part = title ? " _(#{title})_" : ''
-            "**#{i + 1}.** #{p.character_name}#{title_part} — #{Engine::ProfileSystem.format_value(stat, row[:value])}"
+            "**#{i + 1}.** #{p.character_name}#{title_part} — #{Engine::ProfileSystem.format_value(stat, row[:value], period: period)}"
           end
           c.text_display(content: lines.join("\n"))
         end
         if viewer
-          rank = Engine::ProfileSystem.rank_of(viewer, stat)
-          note = if Engine::ProfileSystem.hidden_from_leaderboard?(viewer)
-                   'You are hidden from the leaderboard.'
+          rank = Engine::ProfileSystem.rank_of(viewer, stat, period: period)
+          note = if Engine::ProfileSystem.hidden_from_leaderboard?(viewer, period: period)
+                   'You are hidden from this leaderboard.'
+                 elsif viewer.character_name.to_s.empty?
+                   'Set a character name (`/profile` → **Rename** in the menu) to appear on the leaderboard.'
                  elsif rank
                    "Your rank: **##{rank}**"
+                 elsif period == 'week'
+                   'No score on this weekly board yet.'
                  else
                    'Set a character name (`/profile` → **Rename** in the menu) to appear on the leaderboard.'
                  end
           c.text_display(content: "-# #{note}")
         end
         c.row do |row|
-          row.button(label: '◀ Prev', style: :secondary, custom_id: "eros:lb:page:#{index - 1}:#{event.user.id}")
+          row.string_select(custom_id: "eros:lb:when:#{event.user.id}", placeholder: 'Weekly or all time',
+                            min_values: 1, max_values: 1) do |menu|
+            menu.option(label: 'All time', value: 'all', default: period == 'all')
+            menu.option(label: 'This week', value: 'week', default: period == 'week')
+          end
+        end
+        c.row do |row|
+          row.string_select(custom_id: "eros:lb:pick:#{period}:#{event.user.id}", placeholder: 'Ranking',
+                            min_values: 1, max_values: 1) do |menu|
+            Engine::ProfileSystem.stats_for(period).each do |key, board|
+              menu.option(label: board[:label], value: key, default: key == stat)
+            end
+          end
+        end
+        c.row do |row|
+          row.button(label: '◀ Prev', style: :secondary, custom_id: "eros:lb:turn:#{period}:#{index - 1}:#{event.user.id}")
           row.button(label: "#{spec[:label]} (#{index + 1}/#{keys.size})", style: :primary,
-                     custom_id: "eros:lb:page:info:#{event.user.id}", disabled: true)
-          row.button(label: 'Next ▶', style: :secondary, custom_id: "eros:lb:page:#{index + 1}:#{event.user.id}")
+                     custom_id: "eros:lb:turn:#{period}:info:#{event.user.id}", disabled: true)
+          row.button(label: 'Next ▶', style: :secondary, custom_id: "eros:lb:turn:#{period}:#{index + 1}:#{event.user.id}")
         end
         attach_nav(c, event.user.id, :leaderboard) if viewer
       end
@@ -391,7 +470,7 @@ module Commands
                       emoji: { name: '🦋' }, default: current == :hybrids)
           menu.option(label: 'Collections', value: 'collections', description: 'Keepsakes you have kept',
                       emoji: { name: '🎁' }, default: current == :collections)
-          menu.option(label: 'Badges', value: 'badges', description: 'Seasons you played',
+          menu.option(label: 'Badges', value: 'badges', description: 'Seasonal and tower marks',
                       emoji: { name: '🎖️' }, default: current == :badges)
           menu.option(label: 'Leaderboard', value: 'leaderboard', description: 'Named delvers',
                       emoji: { name: '📊' }, default: current == :leaderboard)
@@ -540,6 +619,19 @@ module Commands
       Commands::Profile.show_achievements(event, category: cat)
     end
 
+    string_select(custom_id: /^eros:badges:pick:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Profile.show_badges(event, category: Array(event.values).first.to_s, page: 0)
+    end
+
+    button(custom_id: /^eros:badges:page:[a-z]+:-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      _, cat, page = event.custom_id.match(/\Aeros:badges:page:([a-z]+):(-?\d+):\d+\z/).to_a
+      Commands::Profile.show_badges(event, category: cat, page: page.to_i)
+    end
+
     string_select(custom_id: /^eros:ach:pick:\d+$/) do |event|
       next unless ErosHelpers.assert_button_owner!(event)
 
@@ -567,18 +659,40 @@ module Commands
       Commands::Profile.show_leaderboard(event, page: page)
     end
 
+    button(custom_id: /^eros:lb:turn:(?:all|week):-?\d+:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      period, page = event.custom_id[/\Aeros:lb:turn:(all|week):(-?\d+):\d+\z/, 1..2]
+      Commands::Profile.show_leaderboard(event, page: page.to_i, period: period)
+    end
+
+    string_select(custom_id: /^eros:lb:when:\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      Commands::Profile.show_leaderboard(event, period: Array(event.values).first.to_s)
+    end
+
+    string_select(custom_id: /^eros:lb:pick:(?:all|week):\d+$/) do |event|
+      next unless ErosHelpers.assert_button_owner!(event)
+
+      period = event.custom_id[/\Aeros:lb:pick:(all|week):\d+\z/, 1]
+      Commands::Profile.show_leaderboard(event, Array(event.values).first.to_s, period: period)
+    end
+
     application_command(:profile) { |event| Commands::Profile.show_profile(event, lookup: event.options['name'].to_s) }
     application_command(:titles) { |event| Commands::Profile.show_titles(event) }
     application_command(:title) { |event| Commands::Profile.set_title(event, event.options['name'].to_s) }
     application_command(:achievements) do |event|
       Commands::Profile.show_achievements(event, category: event.options['category'])
     end
-    application_command(:leaderboard) { |event| Commands::Profile.show_leaderboard(event, event.options['stat']) }
+    application_command(:leaderboard) do |event|
+      Commands::Profile.show_leaderboard(event, event.options['stat'], period: event.options['period'])
+    end
     application_command(:name) do |event|
       Commands::Profile.set_name(event, event.options['name'].to_s)
     end
 
-    command(:profile, description: 'View your profile, or another delver by character name') do |event, *parts|
+    command(:profile, aliases: [:me], description: 'View your profile, or another delver by character name') do |event, *parts|
       Commands::Profile.show_profile(event, lookup: parts.join(' '))
       nil
     end
@@ -593,13 +707,13 @@ module Commands
       nil
     end
 
-    command(:achievements, description: 'View achievements (optionally by category)') do |event, category|
+    command(:achievements, aliases: [:ach], description: 'View achievements (optionally by category)') do |event, category|
       Commands::Profile.show_achievements(event, category: category&.downcase)
       nil
     end
 
-    command(:leaderboard, description: 'Top delvers (cycles, depth, level, kills, lp, admirers)') do |event, stat|
-      Commands::Profile.show_leaderboard(event, stat)
+    command(:leaderboard, aliases: [:lb], description: 'Top delvers, all time or this week') do |event, stat, extra|
+      Commands::Profile.show_leaderboard(event, stat, extra: extra)
       nil
     end
 

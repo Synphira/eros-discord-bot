@@ -308,7 +308,7 @@ module Commands
       Commands::Transformation.set_by_name(event, event.options['name'].to_s)
     end
 
-    command(:transformation, aliases: %i[hybrid transform],
+    command(:transformation, aliases: %i[hybrid transform form],
                              description: 'View hybrid forms, or take one: e,transformation <name|clear>') do |event, *parts|
       Commands::Transformation.set_by_name(event, parts.join(' '))
       nil

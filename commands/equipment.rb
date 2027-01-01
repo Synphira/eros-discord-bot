@@ -504,12 +504,12 @@ module Commands
     application_command(:unequip) { |event| Commands::Equipment.unequip(event, event.options['item']) }
     application_command(:remove) { |event| Commands::Equipment.remove_cursed(event, event.options['item']) }
 
-    command(:equipment, description: 'View your equipment') do |event|
+    command(:equipment, aliases: %i[bag inv], description: 'View your equipment') do |event|
       Commands::Equipment.run(event)
       nil
     end
 
-    command(:equip, description: 'Equip an item') do |event, *parts|
+    command(:equip, aliases: [:eq], description: 'Equip an item') do |event, *parts|
       Commands::Equipment.equip(event, parts.join(' '))
       nil
     end
