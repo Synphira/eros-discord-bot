@@ -578,7 +578,7 @@ module Commands
       Commands::Profile.set_name(event, event.options['name'].to_s)
     end
 
-    command(:profile, description: 'View your profile, or another delver by character name') do |event, *parts|
+    command(:profile, aliases: [:me], description: 'View your profile, or another delver by character name') do |event, *parts|
       Commands::Profile.show_profile(event, lookup: parts.join(' '))
       nil
     end
@@ -593,12 +593,12 @@ module Commands
       nil
     end
 
-    command(:achievements, description: 'View achievements (optionally by category)') do |event, category|
+    command(:achievements, aliases: [:ach], description: 'View achievements (optionally by category)') do |event, category|
       Commands::Profile.show_achievements(event, category: category&.downcase)
       nil
     end
 
-    command(:leaderboard, description: 'Top delvers (cycles, depth, level, kills, lp, admirers)') do |event, stat|
+    command(:leaderboard, aliases: [:lb], description: 'Top delvers (cycles, depth, level, kills, lp, admirers)') do |event, stat|
       Commands::Profile.show_leaderboard(event, stat)
       nil
     end

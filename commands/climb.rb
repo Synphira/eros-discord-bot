@@ -92,16 +92,6 @@ module Commands
       nil
     end
 
-    command(:e, description: 'Explore') do |event|
-      Commands::Explore.run(event)
-      nil
-    end
-
-    command(:s, description: 'Status') do |event|
-      Commands::Status.run(event)
-      nil
-    end
-
     command(:climb, description: 'Explore, or repeat your last combat choice') do |event|
       player = ErosHelpers.require_player(event)
       next unless player

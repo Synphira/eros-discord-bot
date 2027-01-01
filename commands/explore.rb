@@ -236,7 +236,7 @@ module Commands
 
     application_command(:explore) { |event| Commands::Explore.run(event) }
 
-    command(:explore, description: 'Step deeper into the endless dungeon') do |event|
+    command(:explore, aliases: [:e], description: 'Step deeper into the endless dungeon') do |event|
       Commands::Explore.run(event)
       nil
     end

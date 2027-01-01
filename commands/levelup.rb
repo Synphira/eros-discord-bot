@@ -83,7 +83,7 @@ module Commands
       end
     end
 
-    command(:levelup, description: 'Spend Lust Points to upgrade stats or level') do |event, choice|
+    command(:levelup, aliases: [:lu], description: 'Spend Lust Points to upgrade stats or level') do |event, choice|
       if choice && !choice.empty?
         Commands::LevelUp.apply(event, choice)
       else

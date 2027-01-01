@@ -495,7 +495,7 @@ module Commands
 
     application_command(:status) { |event| Commands::Status.run(event) }
 
-    command(:status, description: 'Show HP, LP, curses, and Threat Level') do |event|
+    command(:status, aliases: [:s], description: 'Show HP, LP, curses, and Threat Level') do |event|
       Commands::Status.run(event)
       nil
     end

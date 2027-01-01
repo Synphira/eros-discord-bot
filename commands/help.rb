@@ -14,57 +14,57 @@ module Commands
         label: 'Getting Started', emoji: '🗝️', blurb: 'Create, view and restart your delver',
         commands: [
           ['/create · /start', 'e,create · e,start', 'Create your delver: body type, submission stance and name'],
-          ['/status', 'e,status', 'Character sheet: stats, deepest floor, Threat — and cycle burdens at a cycle\'s start'],
+          ['/status', 'e,status · e,s', 'Character sheet: stats, deepest floor, Threat — and cycle burdens at a cycle\'s start'],
           ['/name', 'e,name [name]', 'Set or change your character name'],
           ['/restart', 'e,restart', 'New delver and body type; titles, achievements and progress are kept'],
-          ['/help', 'e,help', 'This menu']
+          ['/help', 'e,help · e,h', 'This menu']
         ]
       },
       'explore' => {
         label: 'Exploring & Combat', emoji: '⚔️', blurb: 'Explore, fight, rest and level up',
         commands: [
-          ['/explore', 'e,explore', 'Enter the next room: monster, trap, chest, event or stairs'],
-          ['/fight · /flee · /submit', 'e,fight · e,flee · e,submit', 'Combat actions (also buttons)'],
-          ['/rest', 'e,rest', 'Clear all lust and fully restore defiance, then 5 explored rooms before the next rest'],
-          ['/levelup', 'e,levelup [stat|level]', 'Spend LP on STR, AGI, RES or a whole level']
+          ['/explore', 'e,explore · e,e', 'Enter the next room: monster, trap, chest, event or stairs'],
+          ['/fight · /flee · /submit', 'e,fight · e,f · e,flee · e,submit · e,sub', 'Combat actions (also buttons)'],
+          ['/rest', 'e,rest · e,r', 'Clear all lust and fully restore defiance, then 5 explored rooms before the next rest'],
+          ['/levelup', 'e,levelup · e,lu [stat|level]', 'Spend LP on STR, AGI, RES or a whole level']
         ]
       },
       'curses' => {
         label: 'Curses', emoji: '🩸', blurb: 'View, remove, suppress and unsuppress curses',
         commands: [
-          ['/curses', 'e,curses', "Syn's curse ledger: page your blessings five at a time and pay her — reluctantly — to Suppress, Unsuppress, or Remove each one"],
-          ['/removecurse', 'e,removecurse [N]', 'Remove a curse for 75 LP'],
-          ['/suppresscurse', 'e,suppresscurse [N]', 'Silence a curse for 120 LP until your next defeat']
+          ['/curses', 'e,curses · e,cur', "Syn's curse ledger: page your blessings five at a time and pay her — reluctantly — to Suppress, Unsuppress, or Remove each one"],
+          ['/removecurse', 'e,removecurse · e,rc [N]', 'Remove a curse for 75 LP'],
+          ['/suppresscurse', 'e,suppresscurse · e,suppress · e,sc [N]', 'Silence a curse for 120 LP until your next defeat']
         ]
       },
       'gear' => {
         label: 'Gear & Shops', emoji: '🛍️', blurb: 'Shop, equipment, living gear and the parlour',
         commands: [
-          ['/shop', 'e,shop [category]', 'The Shops menu — pick a counter (gear, potions, cursed gear, quests, parlour), or jump straight to an aisle'],
+          ['/shop', 'e,shop · e,sh [category]', 'The Shops menu — pick a counter (gear, potions, cursed gear, quests, parlour), or jump straight to an aisle'],
           ['/buy · /sell', 'e,buy [item] · e,sell [item]', 'Buy a shop item or sell normal gear by name'],
-          ['/equipment', 'e,equipment', 'Your gear, trophy, inventory, and mail'],
-          ['/equip · /unequip', 'e,equip [item] · e,unequip [item]', 'Wear or take off gear (one trophy at a time, one legendary at a time)'],
+          ['/equipment', 'e,equipment · e,bag · e,inv', 'Your gear, trophy, inventory, and mail'],
+          ['/equip · /unequip', 'e,equip · e,eq [item] · e,unequip [item]', 'Wear or take off gear (one trophy at a time, one legendary at a time)'],
           ['/remove', 'e,remove [item]', 'Tear off living gear for LP'],
-          ['/cursedshop', 'e,cursedshop [weapon|armor|accessory]', "Covar Zephyren's counter: browse living gear by aisle, take back what you've torn free for free, and buy his seam ripper after the dress is on him — talk to him, take him to bed, or open his Quests tab"],
-          ['/parlour', 'e,parlour', "Syn's permanent tattoos and piercings. Her Quests tab holds her errands"],
-          ['/quests', 'e,quests', "Berry's quest board: errands for bonus Lust Points"]
+          ['/cursedshop', 'e,cursedshop · e,cs [weapon|armor|accessory]', "Covar Zephyren's counter: browse living gear by aisle, take back what you've torn free for free, and buy his seam ripper after the dress is on him — talk to him, take him to bed, or open his Quests tab"],
+          ['/parlour', 'e,parlour · e,par', "Syn's permanent tattoos and piercings. Her Quests tab holds her errands"],
+          ['/quests', 'e,quests · e,q', "Berry's quest board: errands for bonus Lust Points"]
         ]
       },
       'progress' => {
         label: 'Progress', emoji: '🏆', blurb: 'Profile, titles, achievements, hybrids, leaderboard',
         commands: [
-          ['/profile', 'e,profile [name]', 'Your profile menu — titles, badges, collections, and the rest — or look up another delver'],
+          ['/profile', 'e,profile · e,me [name]', 'Your profile menu — titles, badges, collections, and the rest — or look up another delver'],
           ['/titles · /title', 'e,titles · e,title [name|auto]', 'View and wear earned titles'],
-          ['/achievements', 'e,achievements [category]', 'Achievements by category'],
-          ['/transformation', 'e,transformation [name|clear]', 'Hybrid forms. One form at a time. Changing form drops the old bond'],
-          ['/leaderboard', 'e,leaderboard [cycles|depth|level|kills|lp|admirers]', 'Top delvers, including admirers won'],
-          ['/codex', 'e,codex', "Your delver's journal: lore fragments, the event index, and the legendary catalogue"]
+          ['/achievements', 'e,achievements · e,ach [category]', 'Achievements by category'],
+          ['/transformation', 'e,transformation · e,hybrid · e,form [name|clear]', 'Hybrid forms. One form at a time. Changing form drops the old bond'],
+          ['/leaderboard', 'e,leaderboard · e,lb [cycles|depth|level|kills|lp|admirers]', 'Top delvers, including admirers won'],
+          ['/codex', 'e,codex · e,journal', "Your delver's journal: lore fragments, the event index, and the legendary catalogue"]
         ]
       },
       'options' => {
         label: 'Content Options', emoji: '🎚️', blurb: 'Choose which themes the tower shows you',
         commands: [
-          ['/options', 'e,options', 'Content toggles (body sizes come from Potions in /shop). Hard Mode after a cleared cycle, floor 1'],
+          ['/options', 'e,options · e,opt', 'Content toggles (body sizes come from Potions in /shop). Hard Mode after a cleared cycle, floor 1'],
           ['/fetish_options', 'e,fetish_options [option] [on/off]', 'Toggle one theme (no arguments lists them all)'],
           [nil, 'e,hardmode [on/off]', 'Toggle Hard Mode on floor 1 after a cleared cycle'],
           [nil, 'e,sluttify [on/off]', 'Turn every theme on or off at once']
@@ -139,7 +139,7 @@ module Commands
                      disabled: page == 'tutorial')
           row.button(label: 'Support', style: :link, emoji: { name: '💬' }, url: SUPPORT_URL)
         end
-        c.text_display(content: '-# Every slash command also works with the `e,` prefix, like `e,explore`.')
+        c.text_display(content: '-# Every slash command also works with the `e,` prefix, like `e,explore` or `e,e`. Short names such as `e,bag` and `e,lb` are listed beside the full command.')
       end
     end
 
@@ -164,7 +164,7 @@ module Commands
 
     application_command(:help) { |event| Commands::Help.run(event) }
 
-    command(:help, description: 'Commands, tutorial and support') do |event|
+    command(:help, aliases: [:h], description: 'Commands, tutorial and support') do |event|
       Commands::Help.run(event)
       nil
     end

@@ -239,7 +239,7 @@ module Commands
 
     application_command(:parlour) { |event| Commands::Parlour.show(event) }
 
-    command(:parlour, description: "Visit Syn's parlour bench at Syn & Berry's: tattoos and piercings") do |event|
+    command(:parlour, aliases: [:par], description: "Visit Syn's parlour bench at Syn & Berry's: tattoos and piercings") do |event|
       Commands::Parlour.show(event)
       nil
     end

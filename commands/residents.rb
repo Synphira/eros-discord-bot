@@ -826,7 +826,7 @@ module Commands
       Commands::Residents.show(event, event.custom_id[/\Aeros:resident:quests:([a-z_]+):\d+\z/, 1], view: 'quests')
     end
 
-    command(:residents, description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, Nerys") do |event|
+    command(:residents, aliases: [:res], description: "The tower's settled residents: Vex, Pip, Sister Nectar, the Cartographer, Nerys") do |event|
       Commands::Residents.hub(event)
     end
   end

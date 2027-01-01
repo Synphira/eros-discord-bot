@@ -535,7 +535,7 @@ module Commands
 
     application_command(:cursedshop) { |event| Commands::CursedShop.run(event) }
 
-    command(:cursedshop, description: 'Covar: reclaim torn living gear, or buy his seam ripper') do |event, category|
+    command(:cursedshop, aliases: [:cs], description: 'Covar: reclaim torn living gear, or buy his seam ripper') do |event, category|
       Commands::CursedShop.run(event, category: category.to_s)
       nil
     end
