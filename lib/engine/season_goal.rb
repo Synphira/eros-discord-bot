@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'mail'
+require_relative 'mail_channel'
 
 module Engine
   # Shared season goal. While a calendar season is running, the weekly goal
@@ -269,6 +270,7 @@ module Engine
                    "Delvers who played gain **#{row[:bonus]} LP** more#{extra}."
                end
       end
+      Engine::MailChannel.announce_season!(goal, row)
     end
 
     def grant_treats!(player, pack, amount)

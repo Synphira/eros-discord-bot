@@ -121,7 +121,9 @@ works for phones that auto-capitalise).
 | `/restart` | `e,restart` | New delver + body type (confirm); titles/achievements/progress kept; story quests reset |
 
 `e,dev` (prefix only) is locked to `DEVELOPER_ID` and `BUG_TESTER_IDS`. Run
-`e,dev help` for the list.
+`e,dev help` for the list. `e,dev mail` deletes the command message and posts
+the reply in the support-server mail log channel. A cleared weekly or season
+goal posts a short note from Syn in that same channel.
 
 Buttons belong to the player who opened the panel. Button presses **edit** that
 panel; slash/prefix commands send a **new** message. Replies use Discord
