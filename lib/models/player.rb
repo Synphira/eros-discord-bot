@@ -418,6 +418,7 @@ class Player < Sequel::Model(:players)
 
   def note_highest_level!
     set_tracker!('highest_level', level.to_i) if level.to_i > tracker('highest_level')
+    Engine::ProfileSystem.note_board_level!(self, level) if defined?(Engine::ProfileSystem)
   end
 
   def highest_level_reached
@@ -590,6 +591,7 @@ class Player < Sequel::Model(:players)
       active_encounter: nil,
       active_event: nil
     )
+    Engine::TowerLife.note_week!(self, 'cycles') if defined?(Engine::TowerLife)
     note_floor_reached!(1)
     reset_cycle_attempt!(cleared + 1)
     Engine::SaintQuest.note_cycle!(self) if deepen && defined?(Engine::SaintQuest)
@@ -677,6 +679,7 @@ class Player < Sequel::Model(:players)
     entry['remove_parts'] = remove_parts.map(&:to_s) if remove_parts.any?
     list << entry
     update(conditions: list)
+    bump_tracker!('conditions_applied')
     clamp_defiance!
     replaced
   end
@@ -919,6 +922,7 @@ class Player < Sequel::Model(:players)
     run_reset[:phylactery_uses] = 0 if self.class.columns.include?(:phylactery_uses)
     update(run_reset)
     update(defiance: starting_defiance)
+    bump_tracker!('defeats')
     Engine::NPCSystem.reset_finished!(self)
     corruption_kept = if defined?(Engine::Corruption)
                         Engine::Corruption.keep_after_defeat!(self, corruption_before)
@@ -949,6 +953,7 @@ class Player < Sequel::Model(:players)
     depth = depth_for(current_cycle, floor)
     attrs[:trackers] = tracker_hash.merge('deepest_depth' => depth) if depth > tracker('deepest_depth')
     update(attrs) unless attrs.empty?
+    Engine::ProfileSystem.note_board_depth!(self, depth) if defined?(Engine::ProfileSystem)
     Engine::TowerLife.note_week_floor!(self) if defined?(Engine::TowerLife)
     Engine::TowerLife.note_contract!(self, :floor_no_rest, nil, amount: 20) if defined?(Engine::TowerLife) && floor >= 20
     current_floor
@@ -1197,7 +1202,9 @@ class Player < Sequel::Model(:players)
     amount = already_priced ? cost.to_i : lp_price(cost)
     return false if amount.positive? && lp < amount
 
-    update(lp: lp - amount) if amount.positive?
+    if amount.positive?
+      update(lp: lp - amount, trackers: tracker_hash.merge('lp_spent' => tracker('lp_spent') + amount))
+    end
     true
   end
 
@@ -1207,6 +1214,7 @@ class Player < Sequel::Model(:players)
     return if amount <= 0
 
     update(lp: lp + amount, trackers: tracker_hash.merge('lp_earned' => tracker('lp_earned') + amount))
+    Engine::TowerLife.note_week!(self, 'lp', amount) if defined?(Engine::TowerLife)
   end
 
   def gain_lp!(amount)
@@ -1228,6 +1236,7 @@ class Player < Sequel::Model(:players)
       )
     end
     update(attrs)
+    Engine::TowerLife.note_week!(self, 'lp', amount) if amount.positive? && defined?(Engine::TowerLife)
   end
 
   # --- Saved outfits ---------------------------------------------------
@@ -2094,6 +2103,9 @@ class Player < Sequel::Model(:players)
   # temperament, stored per-player — the shared template keeps its own.
   def gear_effects_for(item)
     base = item.stat_modifiers
+    if item.name.to_s == 'Angel Feather' && defined?(Engine::Aurelle)
+      return Engine::Aurelle.feather_effects(self)
+    end
     return base unless item.cursed
 
     overrides = tracker_hash['gear_refits']

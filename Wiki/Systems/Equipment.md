@@ -132,6 +132,8 @@ Quest rewards. Lost on defeat unless the piece is living gear. Nerys sells them 
 | **Vow of the Second Wedding** | accessory | 400 LP | Buy it from Nerys after Syn's second wedding. | +4 LP per fight ended, +2 LP on submit, lust resist +2, max defiance +8, Appearance +4 | A matching band from the vows Syn renewed with Berry. The tower pays better when it sees you wearing a promise. |
 | **Listener's Mantle** | chest | 420 LP | Buy it from Nerys after Madame Vex keeps the Original. | RES +4, lust taken ×0.88, max defiance +12, Appearance +5 | A lesser sister of the Original, cut for the delver who let Vex keep her dress. It listens, and it holds. |
 | **Crown of the Seven Sins** | head | 480 LP | Buy it from Nerys after beating Lust at the end of the seven-sin climb. | max defiance +14, RES +2, lust resist +2, +3 LP per fight ended, Appearance +4 | A crown Eros had Berry keep for the delver who beat her sins given form. It sits warm, and the tower pays attention. |
+| **Throne's Mercy** | weapon | — | Eros gives it if you protect her from Aurelle | STR +5, AGI +3, damage +2, crit chance +6% | A blade Eros puts in the hand of the delver who stood with her. |
+| **Angel Feather** | trophy | 260 LP | Buy it from Nerys after Aurelle is taken by Eros | Stronger the lower your corruption. At 0: STR +6, AGI +6, RES +6, max defiance +30, lust taken ×0.75 | One feather Eros did not swallow. |
 
 ## Nerys
 

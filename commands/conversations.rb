@@ -149,6 +149,7 @@ module Commands
       result = Engine::Conversations.answer(player, person, key)
       spec = Engine::Conversations.person(person)
       Engine::Conversations.note_covar_topic!(player, key) if person == 'covar' && result[:ok]
+      Engine::Aurelle.note_syn!(player) if person == 'syn' && key.to_s == 'aurelle_vow' && result[:ok] && defined?(Engine::Aurelle)
 
       notice =
         if result[:ok]

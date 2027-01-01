@@ -1311,6 +1311,7 @@ module Engine
 
       unlock = topic[:unlock]
       return true if unlock.nil? || unlock == :always
+      return Engine::Aurelle.talk_ready?(player) if unlock == :aurelle_vow && defined?(Engine::Aurelle)
       return Engine::Halloween.syn_halloween_unlocked?(player) if unlock == :halloween
       return Engine::LaborDay.syn_labor_unlocked?(player) if unlock == :labor_day
       return Engine::Thanksgiving.syn_feast_unlocked?(player) if unlock == :thanksgiving
@@ -1339,6 +1340,7 @@ module Engine
       return "Defeat or satisfy #{topic[:boss]} (floor #{topic[:floor]}) once" if topic[:boss]
 
       unlock = topic[:unlock]
+      return 'Accept Aurelle\'s vow, then ask Syn about her' if unlock == :aurelle_vow
       return topic[:unlock_text].to_s if unlock == :always || unlock.nil? ||
                                          %i[halloween labor_day thanksgiving christmas new_year valentines mardi_gras easter april_fools may_day midsummer pride].include?(unlock)
 
@@ -1394,6 +1396,7 @@ module Engine
           CLERGY_SELF_TOPICS.fetch(person, [])
         else
           list = fairy_topics(player)
+          list += Engine::Aurelle.topics if person == 'syn' && defined?(Engine::Aurelle)
           list += Engine::LoreLife.topics_for(person) if defined?(Engine::LoreLife)
           return list.map { |topic| present(player, topic) }
         end

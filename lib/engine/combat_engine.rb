@@ -713,6 +713,9 @@ module Engine
       if (cap = Engine::RoamingBosses.flee_cap(enc))
         flee_chance = [flee_chance, cap].min
       end
+      if defined?(Engine::Aurelle) && Engine::Aurelle.hostile?(@player) && (enc[:name] || enc['name']).to_s == Engine::Aurelle::NAME
+        flee_chance = [flee_chance, Engine::Aurelle::HOSTILE_FLEE_CAP].min
+      end
       flee_chance = [flee_chance, Engine::SaintQuest::WRATH_FLEE_CAP].min if eros_wrath_fight?(enc)
       if defined?(Engine::HardMode) && (hard_cap = Engine::HardMode.flee_cap(@player, enc))
         flee_chance = [flee_chance, hard_cap].min
@@ -754,6 +757,7 @@ module Engine
       unless practice
         @player.gain_lp!(lp_reward)
         @player.bump_tracker!('submissions')
+        Engine::TowerLife.note_week!(@player, 'submits') if defined?(Engine::TowerLife)
         Engine::WeeklyGoal.note!(:submit, log, type: enc[:type]) if defined?(Engine::WeeklyGoal)
         if defined?(Engine::SeasonGoal)
           Engine::SeasonGoal.note_play!(@player)
@@ -832,6 +836,10 @@ module Engine
                else
                  self.class.boss_satisfy_needed(@player)
                end
+      if defined?(Engine::Aurelle) && Engine::Aurelle.eros_hardened?(@player) &&
+         Engine::BossFights.canonical_name((enc[:name] || enc['name']).to_s) == 'Eros'
+        needed += 2
+      end
       if rand < chance
         enc[:satisfaction] = enc[:satisfaction].to_i + 1
         if enc[:satisfaction] >= needed
@@ -1006,6 +1014,7 @@ module Engine
         lp = Engine::Minibosses.reward_lp(@player)
         @player.gain_lp!(lp)
         Engine::Minibosses.note_miniboss_clear!(@player)
+        Engine::TowerLife.note_week!(@player, 'bosses') if defined?(Engine::TowerLife)
         log << "_The mini-boss yields. **+#{lp} LP**._"
       else
         Engine::Minibosses.note_clear!(@player, enc)
@@ -1154,6 +1163,7 @@ module Engine
 
       if is_boss && (enc[:roaming] || enc['roaming'])
         Engine::RoamingBosses.note_clear!(@player, enc, satisfied: satisfied)
+        Engine::TowerLife.note_week!(@player, 'bosses') if defined?(Engine::TowerLife)
         lp = Engine::RoamingBosses.reward_lp(@player, enc)
         lp = (lp * BOSS_SATISFY_LP_MULT).round if satisfied
         @player.gain_lp!(lp)
@@ -1171,6 +1181,7 @@ module Engine
 
       if is_boss
         @player.bump_tracker!('bosses_defeated')
+        Engine::TowerLife.note_week!(@player, 'bosses') if defined?(Engine::TowerLife)
         @player.bump_tracker!('bosses_satisfied') if satisfied
         first_meeting_key = enc[:relic] ? 'relic_bosses_seen' : 'bosses_seen'
         first_meeting = !Array(@player.tracker_hash[first_meeting_key]).map(&:to_s)
@@ -1188,6 +1199,7 @@ module Engine
         boss_line!(enc, :beaten, log) unless satisfied
         note_broodmother_feat!(enc, log, satisfied: satisfied)
         Engine::SaintQuest.note_fight!(@player, enc, log, satisfied: satisfied) if defined?(Engine::SaintQuest)
+        Engine::Aurelle.note_boss!(@player, enc, log) if defined?(Engine::Aurelle)
         if first_meeting && (memento = Engine::BossFights.memento_for(enc[:name]))
           @player.add_keepsake!(memento)
           log << "_Kept, for the shelf: #{memento}._"
@@ -1241,8 +1253,10 @@ module Engine
         lp_gain += @player.curse_effect_sum("#{enc[:type]}_lp_bonus").round
 
         @player.bump_tracker!('monsters_killed')
+        Engine::TowerLife.note_week!(@player, 'kills') if defined?(Engine::TowerLife)
         if Engine::Minibosses.miniboss?(enc)
           Engine::Minibosses.note_miniboss_clear!(@player)
+          Engine::TowerLife.note_week!(@player, 'bosses') if defined?(Engine::TowerLife)
         else
           Engine::Minibosses.note_clear!(@player, enc)
         end
@@ -1303,6 +1317,7 @@ module Engine
       end
       @player.set_tracker!('depraved_armed', 0)
       granted_warmth = defined?(Engine::SaintQuest) && Engine::SaintQuest.note_eros!(@player, log, satisfied: satisfied)
+      Engine::Aurelle.note_eros!(@player, log) if defined?(Engine::Aurelle)
       if satisfied && (closing = Engine::BossFights.satisfy_closing(enc[:name]))
         log << { scene: closing }
       end
@@ -1321,6 +1336,7 @@ module Engine
       log << worn if worn
       log.concat(Engine::TowerLife.ledger_lines(@player, 'Clear')) if defined?(Engine::TowerLife)
       log << '_Camp is open on floor 1. Talk, spend, then begin the next climb._' if defined?(Engine::TowerLife)
+      Engine::Aurelle.store_throne!(@player) if defined?(Engine::Aurelle)
       if (carried = Engine::Corruption.camp_line(@player))
         log << carried
       end
