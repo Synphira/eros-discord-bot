@@ -77,7 +77,7 @@ module Commands
         '`e,dev weekgoal` · `e,dev weekgoal add <n>` — show or advance the weekly goal',
         '`e,dev seasongoal` · `e,dev seasongoal add <n>` — show or advance the season goal',
         '`e,dev totals` — community totals for the whole tower',
-        '`e,dev syn` · `e,dev synlock` · `e,dev mail` — owner only',
+        '`e,dev syn` · `e,dev synlock` · `e,dev mail` · `e,dev resetleaderboard` — owner only',
         '`win`, `boss`, `relic`, `finalboss`, `elite`, `event`, and `npc` play on your own screen'
       ],
       [
@@ -97,7 +97,7 @@ module Commands
       ]
     ].freeze
 
-    OWNER_ONLY = %w[mail syn synlock unchimera].freeze
+    OWNER_ONLY = %w[mail syn synlock unchimera resetleaderboard].freeze
 
     # Owner mail confirmations leave the channel the command was typed in.
     MAIL_LOG_GUILD_ID = Engine::MailChannel::GUILD_ID
@@ -244,6 +244,10 @@ module Commands
       end
       return send_mail(event, args, target_id) if sub == 'mail'
       return reply(event, Engine::ProfileSystem.community_totals_text) if sub == 'totals'
+      if sub == 'resetleaderboard'
+        count = Engine::ProfileSystem.reset_leaderboards!
+        return reply(event, "Leaderboards cleared for **#{count}** delver#{count == 1 ? '' : 's'}. All-time and weekly rankings start from the next climb. Career progress, titles, and community totals are unchanged.")
+      end
 
       if SELF_ONLY.include?(sub) && target_id != event.user.id.to_i
         return reply(event, "`#{sub}` plays out on your own screen. Run it without a user id.")

@@ -417,6 +417,7 @@ class Player < Sequel::Model(:players)
 
   def note_highest_level!
     set_tracker!('highest_level', level.to_i) if level.to_i > tracker('highest_level')
+    Engine::ProfileSystem.note_board_level!(self, level) if defined?(Engine::ProfileSystem)
   end
 
   def highest_level_reached
@@ -942,6 +943,7 @@ class Player < Sequel::Model(:players)
     depth = depth_for(current_cycle, floor)
     attrs[:trackers] = tracker_hash.merge('deepest_depth' => depth) if depth > tracker('deepest_depth')
     update(attrs) unless attrs.empty?
+    Engine::ProfileSystem.note_board_depth!(self, depth) if defined?(Engine::ProfileSystem)
     Engine::TowerLife.note_week_floor!(self) if defined?(Engine::TowerLife)
     Engine::TowerLife.note_contract!(self, :floor_no_rest, nil, amount: 20) if defined?(Engine::TowerLife) && floor >= 20
     current_floor
